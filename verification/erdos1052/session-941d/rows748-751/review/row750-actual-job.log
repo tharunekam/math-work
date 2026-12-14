@@ -1,0 +1,982 @@
+﻿2026-12-14T09:37:15.6020828Z Current runner version: '2.338.2'
+2026-12-14T09:37:15.6040700Z ##[group]Runner Image Provisioner
+2026-12-14T09:37:15.6041558Z Hosted Compute Agent
+2026-12-14T09:37:15.6041999Z Version: 20261111.635
+2026-12-14T09:37:15.6042444Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T09:37:15.6042953Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T09:37:15.6043464Z Worker ID: {f189a9db-ee80-4498-be36-c17ac8a87be4}
+2026-12-14T09:37:15.6043949Z Region: centralus
+2026-12-14T09:37:15.6044684Z Cloud: Azure
+2026-12-14T09:37:15.6045084Z ##[endgroup]
+2026-12-14T09:37:15.6046218Z ##[group]Operating System
+2026-12-14T09:37:15.6046667Z Ubuntu
+2026-12-14T09:37:15.6047016Z 26.04.1
+2026-12-14T09:37:15.6047356Z LTS
+2026-12-14T09:37:15.6047732Z ##[endgroup]
+2026-12-14T09:37:15.6048177Z ##[group]Runner Image
+2026-12-14T09:37:15.6048594Z Image: ubuntu-26.04
+2026-12-14T09:37:15.6048987Z Version: 20261129.15.1
+2026-12-14T09:37:15.6049890Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T09:37:15.6050937Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T09:37:15.6051790Z ##[endgroup]
+2026-12-14T09:37:15.6052646Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T09:37:15.6054398Z Actions: read
+2026-12-14T09:37:15.6054895Z Contents: write
+2026-12-14T09:37:15.6055327Z Metadata: read
+2026-12-14T09:37:15.6055742Z ##[endgroup]
+2026-12-14T09:37:15.6057276Z Secret source: Actions
+2026-12-14T09:37:15.6057898Z Cache mode: write
+2026-12-14T09:37:15.6058424Z Prepare workflow directory
+2026-12-14T09:37:15.6313241Z Prepare all required actions
+2026-12-14T09:37:15.6368991Z Getting action download info
+2026-12-14T09:37:15.9676311Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T09:37:16.0365228Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T09:37:16.2039174Z Complete job name: row (750)
+2026-12-14T09:37:16.2668362Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T09:37:16.2669105Z with:
+2026-12-14T09:37:16.2669573Z   ref: d59a73819cc64e701daee071731079cf89cdc2d6
+2026-12-14T09:37:16.2670055Z   path: control
+2026-12-14T09:37:16.2670429Z   fetch-depth: 1
+2026-12-14T09:37:16.2670851Z   persist-credentials: false
+2026-12-14T09:37:16.2671500Z   filter: blob:none
+2026-12-14T09:37:16.2672387Z   sparse-checkout: verification/erdos1052/session-941d/rows748-751
+lemmas/E1052Session941d/Row748
+lemmas/E1052Session941d/Row750
+lemmas/E1052Session941d/Row751
+2026-12-14T09:37:16.2673362Z   repository: tharunekam/math-work
+2026-12-14T09:37:16.2676330Z   token: ***
+2026-12-14T09:37:16.2676759Z   ssh-strict: true
+2026-12-14T09:37:16.2677137Z   ssh-user: git
+2026-12-14T09:37:16.2677495Z   clean: true
+2026-12-14T09:37:16.2677885Z   sparse-checkout-cone-mode: true
+2026-12-14T09:37:16.2678313Z   fetch-tags: false
+2026-12-14T09:37:16.2678742Z   show-progress: true
+2026-12-14T09:37:16.2679198Z   lfs: false
+2026-12-14T09:37:16.2679568Z   submodules: false
+2026-12-14T09:37:16.2679946Z   set-safe-directory: true
+2026-12-14T09:37:16.2680364Z   allow-unsafe-pr-checkout: false
+2026-12-14T09:37:16.2680997Z ##[endgroup]
+2026-12-14T09:37:16.5059511Z Syncing repository: tharunekam/math-work
+2026-12-14T09:37:16.5062441Z ##[group]Getting Git version info
+2026-12-14T09:37:16.5063577Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-14T09:37:16.5065014Z [command]/usr/bin/git version
+2026-12-14T09:37:16.5065656Z git version 2.56.1
+2026-12-14T09:37:16.5067966Z ##[endgroup]
+2026-12-14T09:37:16.5076618Z Temporarily overriding HOME='/home/runner/work/_temp/aab7966d-499d-4214-b559-0992b8374edf' before making global git config changes
+2026-12-14T09:37:16.5078373Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T09:37:16.5079977Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T09:37:16.5133373Z ##[group]Initializing the repository
+2026-12-14T09:37:16.5137611Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-14T09:37:16.5219051Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T09:37:16.5220292Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T09:37:16.5221327Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T09:37:16.5222236Z hint: call:
+2026-12-14T09:37:16.5222688Z hint:
+2026-12-14T09:37:16.5223197Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T09:37:16.5223898Z hint:
+2026-12-14T09:37:16.5224472Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T09:37:16.5225327Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T09:37:16.5226219Z hint:
+2026-12-14T09:37:16.5226732Z hint: 	git branch -m <name>
+2026-12-14T09:37:16.5227327Z hint:
+2026-12-14T09:37:16.5228110Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T09:37:16.5229197Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-14T09:37:16.5236048Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T09:37:16.5281524Z ##[endgroup]
+2026-12-14T09:37:16.5282402Z ##[group]Disabling automatic garbage collection
+2026-12-14T09:37:16.5283363Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T09:37:16.5309946Z ##[endgroup]
+2026-12-14T09:37:16.5310677Z ##[group]Setting up auth
+2026-12-14T09:37:16.5314355Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:37:16.5337333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:37:16.5673976Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:37:16.5697660Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:37:16.5888227Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:37:16.5912075Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:37:16.6094952Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T09:37:16.6128056Z ##[endgroup]
+2026-12-14T09:37:16.6128998Z ##[group]Fetching the repository
+2026-12-14T09:37:16.6137697Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin d59a73819cc64e701daee071731079cf89cdc2d6
+2026-12-14T09:37:17.0701873Z From https://github.com/tharunekam/math-work
+2026-12-14T09:37:17.0703462Z  * branch            d59a73819cc64e701daee071731079cf89cdc2d6 -> FETCH_HEAD
+2026-12-14T09:37:17.0706884Z ##[endgroup]
+2026-12-14T09:37:17.0708302Z ##[group]Determining the checkout info
+2026-12-14T09:37:17.0709478Z ##[endgroup]
+2026-12-14T09:37:17.0710484Z ##[group]Setting up sparse checkout
+2026-12-14T09:37:17.0713440Z [command]/usr/bin/git sparse-checkout set verification/erdos1052/session-941d/rows748-751 lemmas/E1052Session941d/Row748 lemmas/E1052Session941d/Row750 lemmas/E1052Session941d/Row751
+2026-12-14T09:37:17.0763676Z ##[endgroup]
+2026-12-14T09:37:17.0765002Z ##[group]Checking out the ref
+2026-12-14T09:37:17.0766605Z [command]/usr/bin/git checkout --progress --force d59a73819cc64e701daee071731079cf89cdc2d6
+2026-12-14T09:37:17.7513118Z Note: switching to 'd59a73819cc64e701daee071731079cf89cdc2d6'.
+2026-12-14T09:37:17.7514682Z 
+2026-12-14T09:37:17.7515138Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T09:37:17.7516133Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T09:37:17.7516747Z state without impacting any branches by switching back to a branch.
+2026-12-14T09:37:17.7517139Z 
+2026-12-14T09:37:17.7517358Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T09:37:17.7518016Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T09:37:17.7518347Z 
+2026-12-14T09:37:17.7518579Z   git switch -c <new-branch-name>
+2026-12-14T09:37:17.7518817Z 
+2026-12-14T09:37:17.7519059Z Or undo this operation with:
+2026-12-14T09:37:17.7519297Z 
+2026-12-14T09:37:17.7519521Z   git switch -
+2026-12-14T09:37:17.7519836Z 
+2026-12-14T09:37:17.7520217Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T09:37:17.7520596Z 
+2026-12-14T09:37:17.7521392Z HEAD is now at d59a738 [problem-Erdos1052][sess-20261214-0559-941d] checkpoint: freeze original rows748/750/751 source and workflow | remaining sorrys: 0 source, 3 unproved rows
+2026-12-14T09:37:17.7524638Z ##[endgroup]
+2026-12-14T09:37:17.7574166Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T09:37:17.7594120Z d59a73819cc64e701daee071731079cf89cdc2d6
+2026-12-14T09:37:17.7600996Z ##[group]Removing auth
+2026-12-14T09:37:17.7604418Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:37:17.7625436Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:37:17.7862625Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:37:17.7883647Z http.https://github.com/.extraheader
+2026-12-14T09:37:17.7888595Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T09:37:17.7913297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:37:17.8142950Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:37:17.8167967Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:37:17.8395326Z ##[endgroup]
+2026-12-14T09:37:17.8588310Z ##[group]Run git -C control fetch --depth=1 --no-tags --filter=blob:none origin 6dbbb0787087f5b0bbc9483383a7f18fbcbfb474
+2026-12-14T09:37:17.8589305Z [36;1mgit -C control fetch --depth=1 --no-tags --filter=blob:none origin 6dbbb0787087f5b0bbc9483383a7f18fbcbfb474[0m
+2026-12-14T09:37:17.8613454Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:37:17.8613910Z ##[endgroup]
+2026-12-14T09:37:18.2448006Z From https://github.com/tharunekam/math-work
+2026-12-14T09:37:18.2448788Z  * branch            6dbbb0787087f5b0bbc9483383a7f18fbcbfb474 -> FETCH_HEAD
+2026-12-14T09:37:18.2513061Z ##[group]Run python3 - <<'PY'
+2026-12-14T09:37:18.2513435Z [36;1mpython3 - <<'PY'[0m
+2026-12-14T09:37:18.2513709Z [36;1mimport ast[0m
+2026-12-14T09:37:18.2513986Z [36;1mfrom pathlib import Path[0m
+2026-12-14T09:37:18.2514421Z [36;1mfor p in Path('control/verification/erdos1052/session-941d/rows748-751').rglob('*.py'):[0m
+2026-12-14T09:37:18.2514903Z [36;1m    ast.parse(p.read_text(), filename=str(p))[0m
+2026-12-14T09:37:18.2515270Z [36;1mprint('Python source parsing passed')[0m
+2026-12-14T09:37:18.2515581Z [36;1mPY[0m
+2026-12-14T09:37:18.2535468Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:37:18.2535811Z ##[endgroup]
+2026-12-14T09:37:18.2867637Z Python source parsing passed
+2026-12-14T09:37:18.2940127Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/prepare_runtime.py --toolchain "$RUNNER_TEMP/row-runtime" --output "$RUNNER_TEMP/runtime-evidence"
+2026-12-14T09:37:18.2941429Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/prepare_runtime.py --toolchain "$RUNNER_TEMP/row-runtime" --output "$RUNNER_TEMP/runtime-evidence"[0m
+2026-12-14T09:37:18.2961355Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:37:18.2961695Z ##[endgroup]
+2026-12-14T09:37:30.5218367Z {"compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)", "ended_at_utc": "2026-12-14T09:37:30.517554+00:00", "files_and_symlinks": 17505, "release": {"bytes": 570405234, "sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235", "url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"}, "runtime_directory": "/home/runner/work/_temp/row-runtime", "runtime_manifest": "/home/runner/work/_temp/row-runtime/runtime-manifest.json", "runtime_manifest_sha256": "e857639b0d4e3742f3d0c468d56d5a6fa85d58728241e1f41a3852c203d5d66a", "scope": "Runtime preparation only", "session_id": "sess-20261214-0559-941d", "started_at_utc": "2026-12-14T09:37:18.332831+00:00", "status": "prepared"}
+2026-12-14T09:37:30.5521764Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py generate --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work"
+2026-12-14T09:37:30.5522798Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py generate --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work"[0m
+2026-12-14T09:37:30.5543793Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:37:30.5544048Z ##[endgroup]
+2026-12-14T09:37:33.6794981Z [000] generation-compile-PureNumericDefault
+2026-12-14T09:37:45.0875730Z [001] generation-compile-lemmas.H3ResidualF2f3.Composition
+2026-12-14T09:37:45.7052953Z [002] generation-compile-lemmas.H3SegmentedF2f3.Adapter
+2026-12-14T09:37:46.1230030Z [003] generate-full-cursors
+2026-12-14T09:37:49.3800508Z [004] emit-proof-candidates
+2026-12-14T09:37:49.6819939Z {"cursor_data": {"bytes": 127703, "git_blob": "a9e56016ccc461ed03f08feee942e9f0c13a2b82", "sha256": "dc64709ac7e6183b7b563e1417197b7f5fb16ae15a14c6b95e7b3a87aceb563e"}, "finished_utc": "2026-12-14T09:37:49.679055+00:00", "generator_source_commit": "6dbbb0787087f5b0bbc9483383a7f18fbcbfb474", "proof_acceptance": false, "publication_manifest": "publish-candidate.json", "row": 750, "runtime": {"binary_sha256": {"bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550", "bin/leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"}, "checked_utc": "2026-12-14T09:37:33.673770+00:00", "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6", "files_and_symlinks": 17505, "regular_file_bytes": 3037354159, "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235", "status": "passed", "toolchain": "leanprover/lean4:v4.33.1"}, "schema_version": 1, "segment_count": 66, "session_id": "sess-20261214-0559-941d", "source_modules": 72, "started_utc": "2026-12-14T09:37:33.674450+00:00", "status": "generated_unverified"}
+2026-12-14T09:37:49.6968415Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/publish.py --row 750 --manifest "$RUNNER_TEMP/row-work/publish-candidate.json" --root "$RUNNER_TEMP/row-work" --publish --output "$RUNNER_TEMP/candidate-publication.json"
+2026-12-14T09:37:49.6969664Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/publish.py --row 750 --manifest "$RUNNER_TEMP/row-work/publish-candidate.json" --root "$RUNNER_TEMP/row-work" --publish --output "$RUNNER_TEMP/candidate-publication.json"[0m
+2026-12-14T09:37:49.6991380Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:37:49.6991652Z env:
+2026-12-14T09:37:49.6994181Z   GH_TOKEN: ***
+2026-12-14T09:37:49.6994432Z ##[endgroup]
+2026-12-14T09:38:33.1994644Z {
+2026-12-14T09:38:33.1995676Z   "acceptance": "not_inferred",
+2026-12-14T09:38:33.1996834Z   "attempted_commit": "11bded2b107067b124526e66dfc242b339e68feb",
+2026-12-14T09:38:33.1998078Z   "attempted_commit_is_observed_head": true,
+2026-12-14T09:38:33.1998983Z   "attempts": 3,
+2026-12-14T09:38:33.1999481Z   "bindings": [
+2026-12-14T09:38:33.1999932Z     {
+2026-12-14T09:38:33.2000468Z       "bytes": 133128,
+2026-12-14T09:38:33.2001278Z       "git_blob": "492e539c40135a697cd75990dfafac1330e5c8e6",
+2026-12-14T09:38:33.2002296Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Cursors.lean",
+2026-12-14T09:38:33.2003456Z       "repository_path": "lemmas/E1052Session941d/Row750/Cursors.lean",
+2026-12-14T09:38:33.2004556Z       "sha256": "925075c5065afb8d70ab1bb40ccf0064080e1ac493e6b22ea60d1cbb535baa50"
+2026-12-14T09:38:33.2005072Z     },
+2026-12-14T09:38:33.2005340Z     {
+2026-12-14T09:38:33.2005635Z       "bytes": 18286,
+2026-12-14T09:38:33.2005995Z       "git_blob": "b1b391daa8694112952a18382dee027174401ae9",
+2026-12-14T09:38:33.2006536Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Final.lean",
+2026-12-14T09:38:33.2007125Z       "repository_path": "lemmas/E1052Session941d/Row750/Final.lean",
+2026-12-14T09:38:33.2007671Z       "sha256": "36916cfdbab19d67a9e235be16ac2d946f503f32cf87f040576ce6acf41f0c40"
+2026-12-14T09:38:33.2008142Z     },
+2026-12-14T09:38:33.2008389Z     {
+2026-12-14T09:38:33.2008613Z       "bytes": 1727,
+2026-12-14T09:38:33.2009088Z       "git_blob": "912a931ba0c3325a8880377dc7446e40b227e327",
+2026-12-14T09:38:33.2009586Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Literal.lean",
+2026-12-14T09:38:33.2010137Z       "repository_path": "lemmas/E1052Session941d/Row750/Literal.lean",
+2026-12-14T09:38:33.2010627Z       "sha256": "a957a6fb5ca664128d43d9f881234f754e336f9b56118220952da1292a0a5936"
+2026-12-14T09:38:33.2011025Z     },
+2026-12-14T09:38:33.2011514Z     {
+2026-12-14T09:38:33.2011769Z       "bytes": 804,
+2026-12-14T09:38:33.2012109Z       "git_blob": "c0e48989d721eb8e92adea77c7bf56d350be2ea6",
+2026-12-14T09:38:33.2012620Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment00.lean",
+2026-12-14T09:38:33.2013239Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment00.lean",
+2026-12-14T09:38:33.2013813Z       "sha256": "288a605bc14de849db31f698e13839d430a1bd284003fa8518e743eb7d2d5f57"
+2026-12-14T09:38:33.2014245Z     },
+2026-12-14T09:38:33.2014518Z     {
+2026-12-14T09:38:33.2014794Z       "bytes": 804,
+2026-12-14T09:38:33.2015133Z       "git_blob": "4ec57384ffa2cd76753de298dd2e0f5ca775189f",
+2026-12-14T09:38:33.2015664Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment01.lean",
+2026-12-14T09:38:33.2016186Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment01.lean",
+2026-12-14T09:38:33.2016796Z       "sha256": "11de4ddbd03bac25f011a335ec8400705015a1e85c2b182878c262f5d3345a55"
+2026-12-14T09:38:33.2017229Z     },
+2026-12-14T09:38:33.2017501Z     {
+2026-12-14T09:38:33.2017779Z       "bytes": 804,
+2026-12-14T09:38:33.2018123Z       "git_blob": "411091db88911a9963de0d97172b9ef86b3b31b7",
+2026-12-14T09:38:33.2018608Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment02.lean",
+2026-12-14T09:38:33.2019544Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment02.lean",
+2026-12-14T09:38:33.2020116Z       "sha256": "87b5695fd8f32ef758f755f2e2a31e747787420e817c3426957ae79f99e8cf6c"
+2026-12-14T09:38:33.2020665Z     },
+2026-12-14T09:38:33.2020942Z     {
+2026-12-14T09:38:33.2021392Z       "bytes": 804,
+2026-12-14T09:38:33.2021815Z       "git_blob": "c0d10178de22fce2412b0493de77bade872e1b13",
+2026-12-14T09:38:33.2022318Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment03.lean",
+2026-12-14T09:38:33.2022865Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment03.lean",
+2026-12-14T09:38:33.2023402Z       "sha256": "31445ce294ddb94ab19dc62b71e28a20794363b9c98f6de610a81c896e981758"
+2026-12-14T09:38:33.2023825Z     },
+2026-12-14T09:38:33.2024116Z     {
+2026-12-14T09:38:33.2024387Z       "bytes": 804,
+2026-12-14T09:38:33.2024767Z       "git_blob": "bfb5b1c3782bcaf48034c658f750d1ebcaf79d01",
+2026-12-14T09:38:33.2025432Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment04.lean",
+2026-12-14T09:38:33.2025953Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment04.lean",
+2026-12-14T09:38:33.2026523Z       "sha256": "4a2132c23bc17c02193e5275942d7769d2ed41734c7cfdbbbfb4c844c11396fe"
+2026-12-14T09:38:33.2026946Z     },
+2026-12-14T09:38:33.2027184Z     {
+2026-12-14T09:38:33.2027434Z       "bytes": 804,
+2026-12-14T09:38:33.2027770Z       "git_blob": "bf1c07853a024263308924557ef2e2890cd41497",
+2026-12-14T09:38:33.2028332Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment05.lean",
+2026-12-14T09:38:33.2028951Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment05.lean",
+2026-12-14T09:38:33.2029469Z       "sha256": "3c9c53576d24df7855645b367106adbd7d49f46e1d614053c5e2171ef084f1a9"
+2026-12-14T09:38:33.2030101Z     },
+2026-12-14T09:38:33.2030352Z     {
+2026-12-14T09:38:33.2030635Z       "bytes": 804,
+2026-12-14T09:38:33.2030980Z       "git_blob": "5cf61a2d2f1f1ab5994ca4b78109bba2e4724b69",
+2026-12-14T09:38:33.2031717Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment06.lean",
+2026-12-14T09:38:33.2032280Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment06.lean",
+2026-12-14T09:38:33.2032811Z       "sha256": "6b55a5c74efa36b5a8410691537c86898bfabce5ab7594f7be00beedae47d908"
+2026-12-14T09:38:33.2033275Z     },
+2026-12-14T09:38:33.2033533Z     {
+2026-12-14T09:38:33.2033752Z       "bytes": 804,
+2026-12-14T09:38:33.2034107Z       "git_blob": "1c9cb6b33ed2d24b92d0ab249b1fdafdd9e545c8",
+2026-12-14T09:38:33.2034617Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment07.lean",
+2026-12-14T09:38:33.2035293Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment07.lean",
+2026-12-14T09:38:33.2035836Z       "sha256": "a5a7220f3cf83a20bce96e2e40e32b52fe2bf6e56bc6d1c405a7efaa0eef71dc"
+2026-12-14T09:38:33.2036521Z     },
+2026-12-14T09:38:33.2036906Z     {
+2026-12-14T09:38:33.2037262Z       "bytes": 804,
+2026-12-14T09:38:33.2037765Z       "git_blob": "b87fc47482860bf3287cf10acf58a34928d3aa42",
+2026-12-14T09:38:33.2038566Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment08.lean",
+2026-12-14T09:38:33.2039315Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment08.lean",
+2026-12-14T09:38:33.2039866Z       "sha256": "2ae441efef740e41e180defa11d220414a0262de6eaf15717dbe796ccc9c2c3c"
+2026-12-14T09:38:33.2040258Z     },
+2026-12-14T09:38:33.2040484Z     {
+2026-12-14T09:38:33.2040756Z       "bytes": 804,
+2026-12-14T09:38:33.2041065Z       "git_blob": "23c5d71ceeea9be576d27b62d9ceb694acee9499",
+2026-12-14T09:38:33.2041733Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment09.lean",
+2026-12-14T09:38:33.2042217Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment09.lean",
+2026-12-14T09:38:33.2042712Z       "sha256": "4b2a31f4b4e72c89b2bd6be17e6df531304984260cb5a19c04e6b19624af166e"
+2026-12-14T09:38:33.2043166Z     },
+2026-12-14T09:38:33.2043426Z     {
+2026-12-14T09:38:33.2043683Z       "bytes": 804,
+2026-12-14T09:38:33.2044179Z       "git_blob": "0c45163afa7975043c5c869fb0a889b0c2f9117d",
+2026-12-14T09:38:33.2044647Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment10.lean",
+2026-12-14T09:38:33.2045214Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment10.lean",
+2026-12-14T09:38:33.2045757Z       "sha256": "17c646727520ac091f820ddcfe7acf98ddd78f8e58d69b22caad4c593cc581c2"
+2026-12-14T09:38:33.2046306Z     },
+2026-12-14T09:38:33.2046571Z     {
+2026-12-14T09:38:33.2046849Z       "bytes": 804,
+2026-12-14T09:38:33.2047207Z       "git_blob": "54464368181f933447ae35602ee776df5752d028",
+2026-12-14T09:38:33.2047745Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment11.lean",
+2026-12-14T09:38:33.2048278Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment11.lean",
+2026-12-14T09:38:33.2049054Z       "sha256": "f391dfa522815549eb1d1e9325816ca392a5f7104e641f0b7416f6b0b76f0c92"
+2026-12-14T09:38:33.2050027Z     },
+2026-12-14T09:38:33.2050656Z     {
+2026-12-14T09:38:33.2051098Z       "bytes": 804,
+2026-12-14T09:38:33.2051932Z       "git_blob": "00bf0c05caf99632790976c0ecc89ca2ac38de32",
+2026-12-14T09:38:33.2052989Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment12.lean",
+2026-12-14T09:38:33.2054073Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment12.lean",
+2026-12-14T09:38:33.2055172Z       "sha256": "42dc6a04e535f631ded946298bbed5e5b9f26bf64b87774a043a368c6128a76b"
+2026-12-14T09:38:33.2055677Z     },
+2026-12-14T09:38:33.2055933Z     {
+2026-12-14T09:38:33.2056264Z       "bytes": 804,
+2026-12-14T09:38:33.2056639Z       "git_blob": "3005cd4c2dac0b79ef953dcd25466dbb86b8c74b",
+2026-12-14T09:38:33.2057198Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment13.lean",
+2026-12-14T09:38:33.2057772Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment13.lean",
+2026-12-14T09:38:33.2058496Z       "sha256": "cddb2717bcc8269481daf075dfaf9b6b9591e757fea5ec5ab01a504ea138c795"
+2026-12-14T09:38:33.2059088Z     },
+2026-12-14T09:38:33.2059383Z     {
+2026-12-14T09:38:33.2059683Z       "bytes": 804,
+2026-12-14T09:38:33.2060058Z       "git_blob": "0408c9cdf882554c53987cf29d1afa22872169f1",
+2026-12-14T09:38:33.2060596Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment14.lean",
+2026-12-14T09:38:33.2061442Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment14.lean",
+2026-12-14T09:38:33.2061970Z       "sha256": "50afe6d1e75081e67aa6f3f30c75cee51ac219300727ca8b4c05506cd2cb06ec"
+2026-12-14T09:38:33.2062491Z     },
+2026-12-14T09:38:33.2062756Z     {
+2026-12-14T09:38:33.2063003Z       "bytes": 804,
+2026-12-14T09:38:33.2063360Z       "git_blob": "ffbedc426a9ed56205fb0d1e84d7a901fddd63f8",
+2026-12-14T09:38:33.2063903Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment15.lean",
+2026-12-14T09:38:33.2064496Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment15.lean",
+2026-12-14T09:38:33.2065180Z       "sha256": "2c3f6c1f8a02b319082dd1762c2d1b80b3331a44a06dcd4f945af5dc8f3cadb9"
+2026-12-14T09:38:33.2065734Z     },
+2026-12-14T09:38:33.2066041Z     {
+2026-12-14T09:38:33.2066340Z       "bytes": 804,
+2026-12-14T09:38:33.2066725Z       "git_blob": "9c6d213419f7c8e38ebde7b59a5602c44654f2b5",
+2026-12-14T09:38:33.2067316Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment16.lean",
+2026-12-14T09:38:33.2067802Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment16.lean",
+2026-12-14T09:38:33.2068429Z       "sha256": "104cc61095921c63ac4002872b764467b4bf758f647fc53ede1dbf371056e5f2"
+2026-12-14T09:38:33.2068971Z     },
+2026-12-14T09:38:33.2069244Z     {
+2026-12-14T09:38:33.2069547Z       "bytes": 804,
+2026-12-14T09:38:33.2069905Z       "git_blob": "18b362a7ba684426d47cab6f1cbdb74a67f7c5d7",
+2026-12-14T09:38:33.2070455Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment17.lean",
+2026-12-14T09:38:33.2071329Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment17.lean",
+2026-12-14T09:38:33.2072174Z       "sha256": "842269a1547712e49e08eef27daccc1174aeb56c75d24db04c87dbcc5cfa06f2"
+2026-12-14T09:38:33.2073071Z     },
+2026-12-14T09:38:33.2073425Z     {
+2026-12-14T09:38:33.2074308Z       "bytes": 804,
+2026-12-14T09:38:33.2074729Z       "git_blob": "4dddb0f19643575117041dccb15bd186ed5f0d25",
+2026-12-14T09:38:33.2075217Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment18.lean",
+2026-12-14T09:38:33.2075901Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment18.lean",
+2026-12-14T09:38:33.2076705Z       "sha256": "df781fb5a51fb70a6c4cdecc5ab20cef0a75a2bce20c397426ede380876097ba"
+2026-12-14T09:38:33.2077202Z     },
+2026-12-14T09:38:33.2077503Z     {
+2026-12-14T09:38:33.2077774Z       "bytes": 804,
+2026-12-14T09:38:33.2078154Z       "git_blob": "13f2966f8cbbc85988435d17ce5fbabd8d7ebec3",
+2026-12-14T09:38:33.2078705Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment19.lean",
+2026-12-14T09:38:33.2079309Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment19.lean",
+2026-12-14T09:38:33.2080169Z       "sha256": "8f890b838731c3a7b2d01f11a91bc874142e78dce9f2472a197b3c984ccb43da"
+2026-12-14T09:38:33.2080737Z     },
+2026-12-14T09:38:33.2081025Z     {
+2026-12-14T09:38:33.2081594Z       "bytes": 804,
+2026-12-14T09:38:33.2081970Z       "git_blob": "d403db38c910f71a51c7e2607c246837a0a32b93",
+2026-12-14T09:38:33.2082542Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment20.lean",
+2026-12-14T09:38:33.2083129Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment20.lean",
+2026-12-14T09:38:33.2083677Z       "sha256": "eefce8af20f5ad04de7cab6f80b040b99c7f3e6831c1e56bb84905f6ba8e04a8"
+2026-12-14T09:38:33.2084186Z     },
+2026-12-14T09:38:33.2084467Z     {
+2026-12-14T09:38:33.2084787Z       "bytes": 804,
+2026-12-14T09:38:33.2085134Z       "git_blob": "f872c7ec756f4f9657413047538d5e77d46c4e3c",
+2026-12-14T09:38:33.2085619Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment21.lean",
+2026-12-14T09:38:33.2086206Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment21.lean",
+2026-12-14T09:38:33.2086830Z       "sha256": "29258083a6ec6be9fd0d13a9cdc161c11351aadbae9e7588b33a57bc003bc538"
+2026-12-14T09:38:33.2087307Z     },
+2026-12-14T09:38:33.2087577Z     {
+2026-12-14T09:38:33.2087840Z       "bytes": 804,
+2026-12-14T09:38:33.2088211Z       "git_blob": "e948f258ff3a1eb723abcdf64ee241519251e476",
+2026-12-14T09:38:33.2088913Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment22.lean",
+2026-12-14T09:38:33.2089496Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment22.lean",
+2026-12-14T09:38:33.2090058Z       "sha256": "716727287310b33313c45c15d1f4f768f1e65e6fef723813ad3f1c5fa7332ea7"
+2026-12-14T09:38:33.2090509Z     },
+2026-12-14T09:38:33.2090825Z     {
+2026-12-14T09:38:33.2091080Z       "bytes": 804,
+2026-12-14T09:38:33.2091636Z       "git_blob": "767a8d09ed343ef220bdac9dc279e1455efeecc1",
+2026-12-14T09:38:33.2092163Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment23.lean",
+2026-12-14T09:38:33.2092764Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment23.lean",
+2026-12-14T09:38:33.2093435Z       "sha256": "5a2519310be19dc3444d1b2072bb2e196c0cb5506e248abc231ebae0efcbc245"
+2026-12-14T09:38:33.2093916Z     },
+2026-12-14T09:38:33.2094176Z     {
+2026-12-14T09:38:33.2094481Z       "bytes": 804,
+2026-12-14T09:38:33.2094804Z       "git_blob": "9c01a15518ad5c9dc6162ea787a63b55331bb3fb",
+2026-12-14T09:38:33.2095361Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment24.lean",
+2026-12-14T09:38:33.2095918Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment24.lean",
+2026-12-14T09:38:33.2096519Z       "sha256": "1c71a3673299789fb9aec45c2c34048fed4f5ceb1ce6d73001da0b226daf787c"
+2026-12-14T09:38:33.2097012Z     },
+2026-12-14T09:38:33.2097257Z     {
+2026-12-14T09:38:33.2097554Z       "bytes": 804,
+2026-12-14T09:38:33.2097893Z       "git_blob": "aebb17ff2a9a62f8666c11a829b8edb939871110",
+2026-12-14T09:38:33.2098450Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment25.lean",
+2026-12-14T09:38:33.2099203Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment25.lean",
+2026-12-14T09:38:33.2099777Z       "sha256": "21a5d9e6670bb79dca6a1f1d0b243a2cc1036e9074c6206a31181bdcb1922b0b"
+2026-12-14T09:38:33.2100295Z     },
+2026-12-14T09:38:33.2100551Z     {
+2026-12-14T09:38:33.2100790Z       "bytes": 804,
+2026-12-14T09:38:33.2101380Z       "git_blob": "3b03e71dafb9a740c2ae0c3dc1771a4446315849",
+2026-12-14T09:38:33.2101904Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment26.lean",
+2026-12-14T09:38:33.2102537Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment26.lean",
+2026-12-14T09:38:33.2103170Z       "sha256": "91ff3c8b627a8943c973a83cee6a0f669500aa161c96aacc0b71b86e4ef86e2c"
+2026-12-14T09:38:33.2103726Z     },
+2026-12-14T09:38:33.2104084Z     {
+2026-12-14T09:38:33.2104428Z       "bytes": 804,
+2026-12-14T09:38:33.2104894Z       "git_blob": "6db9436052210410214aba863ad3060d580ed898",
+2026-12-14T09:38:33.2105716Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment27.lean",
+2026-12-14T09:38:33.2106364Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment27.lean",
+2026-12-14T09:38:33.2106972Z       "sha256": "5890435ee6b2a0e12c10b7fce5bbbd905d4d30f7d833a024bbf50903bfd9305b"
+2026-12-14T09:38:33.2107511Z     },
+2026-12-14T09:38:33.2107768Z     {
+2026-12-14T09:38:33.2108053Z       "bytes": 804,
+2026-12-14T09:38:33.2108402Z       "git_blob": "67bf367971f0398a13de5e281e0d29de3a9a633b",
+2026-12-14T09:38:33.2108955Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment28.lean",
+2026-12-14T09:38:33.2109495Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment28.lean",
+2026-12-14T09:38:33.2110554Z       "sha256": "8fe422069bfd795b861cde388f900c7f9d9bdfe38917f2dbf8f8165acb979779"
+2026-12-14T09:38:33.2111597Z     },
+2026-12-14T09:38:33.2111858Z     {
+2026-12-14T09:38:33.2112211Z       "bytes": 804,
+2026-12-14T09:38:33.2112688Z       "git_blob": "bbf31d2e322db83122bd49d4f06064d5ec68aa02",
+2026-12-14T09:38:33.2113253Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment29.lean",
+2026-12-14T09:38:33.2113915Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment29.lean",
+2026-12-14T09:38:33.2114516Z       "sha256": "206b72e0e1bd3991de47bcf6f73622492b8d4ec0edfc63230fd5870cce9d80df"
+2026-12-14T09:38:33.2115026Z     },
+2026-12-14T09:38:33.2115343Z     {
+2026-12-14T09:38:33.2115612Z       "bytes": 804,
+2026-12-14T09:38:33.2116055Z       "git_blob": "b470ab09dc535fbdbcee5af495a88b75b211d376",
+2026-12-14T09:38:33.2116628Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment30.lean",
+2026-12-14T09:38:33.2117341Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment30.lean",
+2026-12-14T09:38:33.2118046Z       "sha256": "721028b732c966ad090a32bf01152b3787150b0f19002f36417852d23fd3fed9"
+2026-12-14T09:38:33.2118547Z     },
+2026-12-14T09:38:33.2118862Z     {
+2026-12-14T09:38:33.2119134Z       "bytes": 804,
+2026-12-14T09:38:33.2119473Z       "git_blob": "61fa934f0b275e8bb9e6cf4ca2d7757565cd25ff",
+2026-12-14T09:38:33.2120057Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment31.lean",
+2026-12-14T09:38:33.2120644Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment31.lean",
+2026-12-14T09:38:33.2121464Z       "sha256": "fc0093f1b6fd66fdc556dbb300ea4a430eca3baf447c9590ee69b2e89161cff6"
+2026-12-14T09:38:33.2121945Z     },
+2026-12-14T09:38:33.2122193Z     {
+2026-12-14T09:38:33.2122520Z       "bytes": 804,
+2026-12-14T09:38:33.2122934Z       "git_blob": "40c8ea2a5603b16822df8848950a9bfb2ad4574f",
+2026-12-14T09:38:33.2123488Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment32.lean",
+2026-12-14T09:38:33.2124456Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment32.lean",
+2026-12-14T09:38:33.2125138Z       "sha256": "5bc7335b224007f7c1d91e0bf3881faf3792aef5bec45ea1e3dbb22143b88d15"
+2026-12-14T09:38:33.2125852Z     },
+2026-12-14T09:38:33.2126116Z     {
+2026-12-14T09:38:33.2126429Z       "bytes": 804,
+2026-12-14T09:38:33.2126988Z       "git_blob": "b9e10bfc73d90577ab1254361681c926842cc3bc",
+2026-12-14T09:38:33.2127586Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment33.lean",
+2026-12-14T09:38:33.2128284Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment33.lean",
+2026-12-14T09:38:33.2128938Z       "sha256": "a01c6c53df9f75d22933b7499b8195ca454f193e0d7e9d167b3725acb6bf946a"
+2026-12-14T09:38:33.2129454Z     },
+2026-12-14T09:38:33.2129828Z     {
+2026-12-14T09:38:33.2130077Z       "bytes": 804,
+2026-12-14T09:38:33.2130463Z       "git_blob": "277ea9098431cdaf3433677efeb8ca300d35e3aa",
+2026-12-14T09:38:33.2130967Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment34.lean",
+2026-12-14T09:38:33.2131679Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment34.lean",
+2026-12-14T09:38:33.2132284Z       "sha256": "c2805e2df655234ac5384c81ec72b5bf675a0723d4031cbbd9c325de6deb71a9"
+2026-12-14T09:38:33.2132758Z     },
+2026-12-14T09:38:33.2133189Z     {
+2026-12-14T09:38:33.2133452Z       "bytes": 804,
+2026-12-14T09:38:33.2133825Z       "git_blob": "680fc883e3df2ccc20e91357dfd1b8e56e7f4ce3",
+2026-12-14T09:38:33.2134397Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment35.lean",
+2026-12-14T09:38:33.2134989Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment35.lean",
+2026-12-14T09:38:33.2135539Z       "sha256": "1ff79341300b916b4a605166396385f69b85d750fd4b98e00286d28c8c349415"
+2026-12-14T09:38:33.2135994Z     },
+2026-12-14T09:38:33.2136251Z     {
+2026-12-14T09:38:33.2136554Z       "bytes": 804,
+2026-12-14T09:38:33.2136913Z       "git_blob": "df0dc6f4118776dc841805ea132e692ec771d8c3",
+2026-12-14T09:38:33.2137531Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment36.lean",
+2026-12-14T09:38:33.2138107Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment36.lean",
+2026-12-14T09:38:33.2138720Z       "sha256": "4ec5f133fcf218eddd51162c9540c19ede6dc4b47aee4260cfba4814be5a4560"
+2026-12-14T09:38:33.2139191Z     },
+2026-12-14T09:38:33.2139439Z     {
+2026-12-14T09:38:33.2139719Z       "bytes": 804,
+2026-12-14T09:38:33.2140046Z       "git_blob": "1e27e60373934b7fa64e5142eed57e0919129607",
+2026-12-14T09:38:33.2140467Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment37.lean",
+2026-12-14T09:38:33.2141020Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment37.lean",
+2026-12-14T09:38:33.2141810Z       "sha256": "d62ebf474eecc0ea6ce3f5076dd4746eb0ae8a01a3b9957ed6058b8f1473d460"
+2026-12-14T09:38:33.2142237Z     },
+2026-12-14T09:38:33.2142509Z     {
+2026-12-14T09:38:33.2142728Z       "bytes": 804,
+2026-12-14T09:38:33.2143033Z       "git_blob": "bf851cd16b84067a59ad3292c7f01de338638526",
+2026-12-14T09:38:33.2143562Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment38.lean",
+2026-12-14T09:38:33.2144037Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment38.lean",
+2026-12-14T09:38:33.2144641Z       "sha256": "116ede2b2ab9db80bbd609237c3ed67a2b2b71b788312b654cef7847c053c9ac"
+2026-12-14T09:38:33.2145108Z     },
+2026-12-14T09:38:33.2145386Z     {
+2026-12-14T09:38:33.2145736Z       "bytes": 804,
+2026-12-14T09:38:33.2146047Z       "git_blob": "3320989156b1787ac4ef42413afaeef688d156c8",
+2026-12-14T09:38:33.2146547Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment39.lean",
+2026-12-14T09:38:33.2147071Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment39.lean",
+2026-12-14T09:38:33.2147613Z       "sha256": "ffbaf01193345026ddfc07f0fc94d3cf0cdf97e3396f47d1cc1846d01c0a069e"
+2026-12-14T09:38:33.2148129Z     },
+2026-12-14T09:38:33.2148372Z     {
+2026-12-14T09:38:33.2148621Z       "bytes": 804,
+2026-12-14T09:38:33.2148992Z       "git_blob": "736a70e708fe1c838b58750aa166fef78512c268",
+2026-12-14T09:38:33.2149456Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment40.lean",
+2026-12-14T09:38:33.2150066Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment40.lean",
+2026-12-14T09:38:33.2150628Z       "sha256": "df0e932c5c81856a6007bf1ef9674929f70b269ab322a00b3630830bc6a387ee"
+2026-12-14T09:38:33.2151317Z     },
+2026-12-14T09:38:33.2151577Z     {
+2026-12-14T09:38:33.2151821Z       "bytes": 804,
+2026-12-14T09:38:33.2152173Z       "git_blob": "35443200434d8913fd21b47cab962565fab8c45e",
+2026-12-14T09:38:33.2152658Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment41.lean",
+2026-12-14T09:38:33.2153263Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment41.lean",
+2026-12-14T09:38:33.2153762Z       "sha256": "30148b2c5ca2e659cc67b9189f1b96e89186291402137620fa8b07f4c88b57d6"
+2026-12-14T09:38:33.2154180Z     },
+2026-12-14T09:38:33.2154450Z     {
+2026-12-14T09:38:33.2154692Z       "bytes": 804,
+2026-12-14T09:38:33.2154990Z       "git_blob": "d793123c02fe0fec78eca0c1706645024c082ac7",
+2026-12-14T09:38:33.2155457Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment42.lean",
+2026-12-14T09:38:33.2155949Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment42.lean",
+2026-12-14T09:38:33.2156692Z       "sha256": "ebb3b4189418c43103fe628031fdd980a7a3fe227d4ee64bc508e29b946bd4d1"
+2026-12-14T09:38:33.2157101Z     },
+2026-12-14T09:38:33.2157321Z     {
+2026-12-14T09:38:33.2157582Z       "bytes": 804,
+2026-12-14T09:38:33.2157891Z       "git_blob": "91e7afe2c5545b5de3d34eab3579031f0de15fdc",
+2026-12-14T09:38:33.2158387Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment43.lean",
+2026-12-14T09:38:33.2158927Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment43.lean",
+2026-12-14T09:38:33.2159446Z       "sha256": "4d5723489413948123b41b2cb8950f857e474cb4292076c4baa628215aed2c4e"
+2026-12-14T09:38:33.2159882Z     },
+2026-12-14T09:38:33.2160127Z     {
+2026-12-14T09:38:33.2160363Z       "bytes": 804,
+2026-12-14T09:38:33.2160711Z       "git_blob": "25bcad267f2cc4ff3a1cd6ef171c4f7b12a70bc3",
+2026-12-14T09:38:33.2161323Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment44.lean",
+2026-12-14T09:38:33.2161798Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment44.lean",
+2026-12-14T09:38:33.2162310Z       "sha256": "7e0741bd12277d47f359d31ba83bf84e0e56c099adceefeb04ad1e0827ce3fa9"
+2026-12-14T09:38:33.2162637Z     },
+2026-12-14T09:38:33.2162866Z     {
+2026-12-14T09:38:33.2163101Z       "bytes": 804,
+2026-12-14T09:38:33.2163377Z       "git_blob": "05824be301a4b374885c97f3d20883cb3f96d176",
+2026-12-14T09:38:33.2163746Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment45.lean",
+2026-12-14T09:38:33.2164125Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment45.lean",
+2026-12-14T09:38:33.2164944Z       "sha256": "c100bd435ca8094da139f9fa5b8d1093723069d6e7aa5b23cbacfee07c795c9d"
+2026-12-14T09:38:33.2165396Z     },
+2026-12-14T09:38:33.2165623Z     {
+2026-12-14T09:38:33.2165881Z       "bytes": 804,
+2026-12-14T09:38:33.2166212Z       "git_blob": "82959f4bb586908af036eb95dc76f0a1f2bb0f28",
+2026-12-14T09:38:33.2166679Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment46.lean",
+2026-12-14T09:38:33.2167085Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment46.lean",
+2026-12-14T09:38:33.2167480Z       "sha256": "5e8b757c92d366a216331bd5238e1853b21445b4d3d09426bda8f8e92c53a0b0"
+2026-12-14T09:38:33.2167805Z     },
+2026-12-14T09:38:33.2168023Z     {
+2026-12-14T09:38:33.2168228Z       "bytes": 804,
+2026-12-14T09:38:33.2168483Z       "git_blob": "341758ac5640bd0e1563d5a6993ea16c947346dd",
+2026-12-14T09:38:33.2168837Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment47.lean",
+2026-12-14T09:38:33.2169246Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment47.lean",
+2026-12-14T09:38:33.2169654Z       "sha256": "87232087a0491015e464e0544e2c0170cce3e2bff60952d943da7d0b3f26b53b"
+2026-12-14T09:38:33.2169969Z     },
+2026-12-14T09:38:33.2170154Z     {
+2026-12-14T09:38:33.2170364Z       "bytes": 804,
+2026-12-14T09:38:33.2170631Z       "git_blob": "5d9d5c7c563cbd52c6bb969e11fd589448dadc25",
+2026-12-14T09:38:33.2170997Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment48.lean",
+2026-12-14T09:38:33.2171768Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment48.lean",
+2026-12-14T09:38:33.2172215Z       "sha256": "f31d083ceb7bdd998aa9b66bd27857cf07e1f390626a52a94a5281cf0a3caf67"
+2026-12-14T09:38:33.2172557Z     },
+2026-12-14T09:38:33.2172775Z     {
+2026-12-14T09:38:33.2172983Z       "bytes": 804,
+2026-12-14T09:38:33.2173238Z       "git_blob": "8ea609da4816740122481e143b002beae02d9a4c",
+2026-12-14T09:38:33.2173573Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment49.lean",
+2026-12-14T09:38:33.2173975Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment49.lean",
+2026-12-14T09:38:33.2174386Z       "sha256": "004cbf23929aff2c59dff50b940b73d6c41078617c858294a8dc7b77dfe5bbe4"
+2026-12-14T09:38:33.2174709Z     },
+2026-12-14T09:38:33.2174950Z     {
+2026-12-14T09:38:33.2175136Z       "bytes": 804,
+2026-12-14T09:38:33.2175459Z       "git_blob": "65a4764944b2c6fe3e9a0a6858ed26a8969f791b",
+2026-12-14T09:38:33.2176133Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment50.lean",
+2026-12-14T09:38:33.2176557Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment50.lean",
+2026-12-14T09:38:33.2176948Z       "sha256": "d8f2ce8bd6f1cecca763c17dcde55014bf6d736435b241475fe535ffbdab1236"
+2026-12-14T09:38:33.2177259Z     },
+2026-12-14T09:38:33.2177444Z     {
+2026-12-14T09:38:33.2177646Z       "bytes": 804,
+2026-12-14T09:38:33.2177916Z       "git_blob": "b193e9dc3925e3005110fe5a006f2a8c4b6eead0",
+2026-12-14T09:38:33.2178261Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment51.lean",
+2026-12-14T09:38:33.2178621Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment51.lean",
+2026-12-14T09:38:33.2179025Z       "sha256": "56a11072f7108353adb20df4a2182bacb49412eb3a8f938653715f77eebc40a9"
+2026-12-14T09:38:33.2179346Z     },
+2026-12-14T09:38:33.2179521Z     {
+2026-12-14T09:38:33.2179790Z       "bytes": 804,
+2026-12-14T09:38:33.2180026Z       "git_blob": "16c46d4c8ba4601e10cf875bff6e7cdd37b912c0",
+2026-12-14T09:38:33.2180379Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment52.lean",
+2026-12-14T09:38:33.2180798Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment52.lean",
+2026-12-14T09:38:33.2181298Z       "sha256": "4cd92362031b8b657232bd7f36ec699c4e4be38e22b86a1d577008eda2d69f6f"
+2026-12-14T09:38:33.2181656Z     },
+2026-12-14T09:38:33.2181831Z     {
+2026-12-14T09:38:33.2182027Z       "bytes": 804,
+2026-12-14T09:38:33.2182294Z       "git_blob": "48e123fc808e764471e5580db0485450e6bbe044",
+2026-12-14T09:38:33.2182617Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment53.lean",
+2026-12-14T09:38:33.2182980Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment53.lean",
+2026-12-14T09:38:33.2183365Z       "sha256": "888b6b7d9f15b6279e75fa300d2d5ee0320f29de1bb1aa032a813ed4d0d43681"
+2026-12-14T09:38:33.2183689Z     },
+2026-12-14T09:38:33.2183881Z     {
+2026-12-14T09:38:33.2184068Z       "bytes": 804,
+2026-12-14T09:38:33.2184314Z       "git_blob": "f181eb2a0bc6fff0c6eeae2636209ac744c892bb",
+2026-12-14T09:38:33.2184657Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment54.lean",
+2026-12-14T09:38:33.2185018Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment54.lean",
+2026-12-14T09:38:33.2185439Z       "sha256": "50bbf54ca1350b6b27a8f95d93ab14c4a42478e66415bb7d30262effd49751c6"
+2026-12-14T09:38:33.2185764Z     },
+2026-12-14T09:38:33.2186188Z     {
+2026-12-14T09:38:33.2186382Z       "bytes": 804,
+2026-12-14T09:38:33.2186630Z       "git_blob": "9d9b845598c43b0a7d93386ee1a393d083649cb0",
+2026-12-14T09:38:33.2186991Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment55.lean",
+2026-12-14T09:38:33.2187364Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment55.lean",
+2026-12-14T09:38:33.2187734Z       "sha256": "f8b99c233613ba562f64ea8a088268e6746354e09a40e97803ca0f878e4db186"
+2026-12-14T09:38:33.2188045Z     },
+2026-12-14T09:38:33.2188240Z     {
+2026-12-14T09:38:33.2188427Z       "bytes": 804,
+2026-12-14T09:38:33.2188757Z       "git_blob": "57379a0beb0f309a1a419740af1dfe76237baf27",
+2026-12-14T09:38:33.2189089Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment56.lean",
+2026-12-14T09:38:33.2189464Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment56.lean",
+2026-12-14T09:38:33.2189852Z       "sha256": "77b95704324f5c5d1605bc7375f19c5638b3980aca11230a3ce0ed9c5eacbdef"
+2026-12-14T09:38:33.2190163Z     },
+2026-12-14T09:38:33.2190351Z     {
+2026-12-14T09:38:33.2190527Z       "bytes": 804,
+2026-12-14T09:38:33.2190794Z       "git_blob": "f2caafd603d8b45531b0af789440b20cb85ad708",
+2026-12-14T09:38:33.2191337Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment57.lean",
+2026-12-14T09:38:33.2191720Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment57.lean",
+2026-12-14T09:38:33.2192087Z       "sha256": "b35819098350eb5349fb937bee634544ec351bc39c5111ad55ed0f636e7862ab"
+2026-12-14T09:38:33.2192384Z     },
+2026-12-14T09:38:33.2192672Z     {
+2026-12-14T09:38:33.2192872Z       "bytes": 804,
+2026-12-14T09:38:33.2193111Z       "git_blob": "0da57e91d2ea056043d925ba208eeb7fde4fbb4e",
+2026-12-14T09:38:33.2193447Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment58.lean",
+2026-12-14T09:38:33.2193805Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment58.lean",
+2026-12-14T09:38:33.2194237Z       "sha256": "32a8b78441ba12c53aa7d63993c6809908e339de4dfdf4e1bc5f0e9ff5238137"
+2026-12-14T09:38:33.2194558Z     },
+2026-12-14T09:38:33.2194754Z     {
+2026-12-14T09:38:33.2194964Z       "bytes": 804,
+2026-12-14T09:38:33.2195221Z       "git_blob": "657b7c48e4d8edeb947cf4eb2312aeb84b8d2dea",
+2026-12-14T09:38:33.2195578Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment59.lean",
+2026-12-14T09:38:33.2195975Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment59.lean",
+2026-12-14T09:38:33.2196354Z       "sha256": "89817faa4c6969b48e111b5e15e6ead0d5f6c9525a5e270807b239bdab6f42d4"
+2026-12-14T09:38:33.2196731Z     },
+2026-12-14T09:38:33.2196919Z     {
+2026-12-14T09:38:33.2197143Z       "bytes": 804,
+2026-12-14T09:38:33.2197463Z       "git_blob": "086de4603e2cb1a2653a46f605d6395788362563",
+2026-12-14T09:38:33.2197810Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment60.lean",
+2026-12-14T09:38:33.2198612Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment60.lean",
+2026-12-14T09:38:33.2199001Z       "sha256": "971c8c917c402a68c2e1142e8652f9b1f74e9dba6a9cb484245b182d6a9a57bd"
+2026-12-14T09:38:33.2199356Z     },
+2026-12-14T09:38:33.2199548Z     {
+2026-12-14T09:38:33.2199771Z       "bytes": 804,
+2026-12-14T09:38:33.2200032Z       "git_blob": "42a660e701d162570452ee5b44a300ccc3e480b5",
+2026-12-14T09:38:33.2200376Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment61.lean",
+2026-12-14T09:38:33.2200785Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment61.lean",
+2026-12-14T09:38:33.2201320Z       "sha256": "93ebfbb9fec120d72cc6ce6770ac1c1e58d96d965ad18884c71bef2cfb2e8b92"
+2026-12-14T09:38:33.2201652Z     },
+2026-12-14T09:38:33.2201867Z     {
+2026-12-14T09:38:33.2202068Z       "bytes": 804,
+2026-12-14T09:38:33.2202337Z       "git_blob": "782a6f21b70676864e530df993b84ed486b3045c",
+2026-12-14T09:38:33.2202720Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment62.lean",
+2026-12-14T09:38:33.2203080Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment62.lean",
+2026-12-14T09:38:33.2203496Z       "sha256": "6f8e80f666e3c40b40eedffef22def1f6b793551f889db07d49167674042ec04"
+2026-12-14T09:38:33.2203826Z     },
+2026-12-14T09:38:33.2204032Z     {
+2026-12-14T09:38:33.2204235Z       "bytes": 804,
+2026-12-14T09:38:33.2204483Z       "git_blob": "78651d94d185d5c206d9c5448e08d8436795d075",
+2026-12-14T09:38:33.2204835Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment63.lean",
+2026-12-14T09:38:33.2205237Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment63.lean",
+2026-12-14T09:38:33.2205642Z       "sha256": "24d030b926e2e0d59c295c55f1fc71176a2ba1aa38371d3d8833713cf3a5c3c9"
+2026-12-14T09:38:33.2206051Z     },
+2026-12-14T09:38:33.2206245Z     {
+2026-12-14T09:38:33.2206451Z       "bytes": 804,
+2026-12-14T09:38:33.2206737Z       "git_blob": "11b9bfffb944d3b5eaa15f56e6a1c16dd071e5db",
+2026-12-14T09:38:33.2207104Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment64.lean",
+2026-12-14T09:38:33.2207509Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment64.lean",
+2026-12-14T09:38:33.2207896Z       "sha256": "718493d4ba98960327b12e99be0e3d3ee8c18b3c852fadf6b32763d85995a6f4"
+2026-12-14T09:38:33.2208335Z     },
+2026-12-14T09:38:33.2208525Z     {
+2026-12-14T09:38:33.2208727Z       "bytes": 804,
+2026-12-14T09:38:33.2209000Z       "git_blob": "2832899dd7363110c96e214fcb57331b01e3c702",
+2026-12-14T09:38:33.2209351Z       "local_path": "generated/lemmas/E1052Session941d/Row750/Segment65.lean",
+2026-12-14T09:38:33.2209724Z       "repository_path": "lemmas/E1052Session941d/Row750/Segment65.lean",
+2026-12-14T09:38:33.2210204Z       "sha256": "ee35bf5469513121454aae3fbf0e88b9098ab3f227a04d8f8e6608a5c67085b3"
+2026-12-14T09:38:33.2210535Z     },
+2026-12-14T09:38:33.2210766Z     {
+2026-12-14T09:38:33.2210970Z       "bytes": 10712,
+2026-12-14T09:38:33.2211392Z       "git_blob": "84d5f7d4d09933926712c81f82ae7c1e61b451ba",
+2026-12-14T09:38:33.2211799Z       "local_path": "publication/emitter.py",
+2026-12-14T09:38:33.2212209Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/generated/emitter.py",
+2026-12-14T09:38:33.2212760Z       "sha256": "90932fb2ff08184af096daa736ceb7f5cda0288ee9a296020dfc8e3c81879a1a"
+2026-12-14T09:38:33.2213095Z     },
+2026-12-14T09:38:33.2213274Z     {
+2026-12-14T09:38:33.2213522Z       "bytes": 127703,
+2026-12-14T09:38:33.2213811Z       "git_blob": "a9e56016ccc461ed03f08feee942e9f0c13a2b82",
+2026-12-14T09:38:33.2214138Z       "local_path": "publication/full-cursors.json",
+2026-12-14T09:38:33.2214568Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/generated/full-cursors.json",
+2026-12-14T09:38:33.2215042Z       "sha256": "dc64709ac7e6183b7b563e1417197b7f5fb16ae15a14c6b95e7b3a87aceb563e"
+2026-12-14T09:38:33.2215403Z     },
+2026-12-14T09:38:33.2215600Z     {
+2026-12-14T09:38:33.2215800Z       "bytes": 27643,
+2026-12-14T09:38:33.2216065Z       "git_blob": "e41b00327871764979af591be3d400202ad9dea6",
+2026-12-14T09:38:33.2216405Z       "local_path": "publication/generated-source-records.json",
+2026-12-14T09:38:33.2216945Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/generated/generated-source-records.json",
+2026-12-14T09:38:33.2217449Z       "sha256": "1fcb325012834ef7c13c815fa365619be2f4661d8bc306eaa3e4b00fca5f58c1"
+2026-12-14T09:38:33.2217779Z     },
+2026-12-14T09:38:33.2217981Z     {
+2026-12-14T09:38:33.2218181Z       "bytes": 3397,
+2026-12-14T09:38:33.2218471Z       "git_blob": "3643d8a308ce13e2d4d65a054f66dc2ec7478464",
+2026-12-14T09:38:33.2218777Z       "local_path": "publication/generator.lean",
+2026-12-14T09:38:33.2219178Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/generated/generator.lean",
+2026-12-14T09:38:33.2219702Z       "sha256": "a9e952210740472ee09a515b6fded853fc6c95f40257f5a02f55660c948364b7"
+2026-12-14T09:38:33.2220023Z     },
+2026-12-14T09:38:33.2220242Z     {
+2026-12-14T09:38:33.2220443Z       "bytes": 26215,
+2026-12-14T09:38:33.2220688Z       "git_blob": "8e397078a2117fcd278a9d79f4e01a5950778ae2",
+2026-12-14T09:38:33.2221068Z       "local_path": "publication/preliminary-source-manifest.json",
+2026-12-14T09:38:33.2221713Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/generated/preliminary-source-manifest.json",
+2026-12-14T09:38:33.2222259Z       "sha256": "b68f4fb3a937f1a079f5d9989fda82890858102e08833ebc16b3ccccf67a3236"
+2026-12-14T09:38:33.2222626Z     }
+2026-12-14T09:38:33.2222808Z   ],
+2026-12-14T09:38:33.2223040Z   "file_count": 74,
+2026-12-14T09:38:33.2223264Z   "kind": "candidate",
+2026-12-14T09:38:33.2223519Z   "manifest_bytes": 20120,
+2026-12-14T09:38:33.2223948Z   "manifest_sha256": "ab257347c6d4816db9bc593045fbf8e5332dbde28725e9883a5a2e67d4b33330",
+2026-12-14T09:38:33.2224308Z   "mode": "persisted",
+2026-12-14T09:38:33.2224594Z   "observed_head": "11bded2b107067b124526e66dfc242b339e68feb",
+2026-12-14T09:38:33.2226088Z   "parent": "0bae8f53f1d653f32901affe8322a1ec30c20873",
+2026-12-14T09:38:33.2226531Z   "publisher_sha256": "5140a246333af0d359b2e5e1ec4b71a36f4a4b43854060b93c87d48acda504b2",
+2026-12-14T09:38:33.2226940Z   "ref": "refs/heads/swarm/problem-Erdos1052.erdos_1052",
+2026-12-14T09:38:33.2227241Z   "repository": "tharunekam/math-work",
+2026-12-14T09:38:33.2227505Z   "row": 750,
+2026-12-14T09:38:33.2227763Z   "schema_version": 1,
+2026-12-14T09:38:33.2228069Z   "scope": "candidate byte persistence only; no proof acceptance inferred",
+2026-12-14T09:38:33.2228435Z   "session_id": "sess-20261214-0559-941d",
+2026-12-14T09:38:33.2228733Z   "source_commit": "11bded2b107067b124526e66dfc242b339e68feb",
+2026-12-14T09:38:33.2229176Z   "total_bytes": 401875
+2026-12-14T09:38:33.2229557Z }
+2026-12-14T09:38:33.2261494Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py verify --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work" --publication "$RUNNER_TEMP/candidate-publication.json" --output "$RUNNER_TEMP/verification-evidence"
+2026-12-14T09:38:33.2262991Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py verify --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work" --publication "$RUNNER_TEMP/candidate-publication.json" --output "$RUNNER_TEMP/verification-evidence"[0m
+2026-12-14T09:38:33.2282267Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:38:33.2282544Z ##[endgroup]
+2026-12-14T09:38:33.7370275Z From https://github.com/tharunekam/math-work
+2026-12-14T09:38:33.7370785Z  * branch            11bded2b107067b124526e66dfc242b339e68feb -> FETCH_HEAD
+2026-12-14T09:38:48.7760702Z [000] compiler-version
+2026-12-14T09:38:48.9866532Z [001] compile-PureNumericDefault
+2026-12-14T09:38:59.7603276Z [002] kernel-PureNumericDefault
+2026-12-14T09:39:03.8443366Z [003] compile-lemmas.H3ResidualF2f3.Composition
+2026-12-14T09:39:04.4597603Z [004] kernel-lemmas.H3ResidualF2f3.Composition
+2026-12-14T09:39:04.8701462Z [005] compile-lemmas.H3SegmentedF2f3.Adapter
+2026-12-14T09:39:05.2825954Z [006] kernel-lemmas.H3SegmentedF2f3.Adapter
+2026-12-14T09:39:05.6955526Z [007] compile-lemmas.E1052Session941d.Row750.Cursors
+2026-12-14T09:39:08.1445615Z [008] kernel-lemmas.E1052Session941d.Row750.Cursors
+2026-12-14T09:39:08.5564221Z [009] compile-lemmas.E1052Session941d.Row750.Segment00
+2026-12-14T09:39:09.3728480Z [010] kernel-lemmas.E1052Session941d.Row750.Segment00
+2026-12-14T09:39:10.3944195Z [011] compile-lemmas.E1052Session941d.Row750.Segment01
+2026-12-14T09:39:11.4189381Z [012] kernel-lemmas.E1052Session941d.Row750.Segment01
+2026-12-14T09:39:12.4398847Z [013] compile-lemmas.E1052Session941d.Row750.Segment02
+2026-12-14T09:39:13.4599986Z [014] kernel-lemmas.E1052Session941d.Row750.Segment02
+2026-12-14T09:39:14.4812962Z [015] compile-lemmas.E1052Session941d.Row750.Segment03
+2026-12-14T09:39:15.2985395Z [016] kernel-lemmas.E1052Session941d.Row750.Segment03
+2026-12-14T09:39:16.3200767Z [017] compile-lemmas.E1052Session941d.Row750.Segment04
+2026-12-14T09:39:17.3414076Z [018] kernel-lemmas.E1052Session941d.Row750.Segment04
+2026-12-14T09:39:18.3618716Z [019] compile-lemmas.E1052Session941d.Row750.Segment05
+2026-12-14T09:39:19.3915801Z [020] kernel-lemmas.E1052Session941d.Row750.Segment05
+2026-12-14T09:39:20.6176410Z [021] compile-lemmas.E1052Session941d.Row750.Segment06
+2026-12-14T09:39:21.6434525Z [022] kernel-lemmas.E1052Session941d.Row750.Segment06
+2026-12-14T09:39:22.8684352Z [023] compile-lemmas.E1052Session941d.Row750.Segment07
+2026-12-14T09:39:23.8904572Z [024] kernel-lemmas.E1052Session941d.Row750.Segment07
+2026-12-14T09:39:24.9118441Z [025] compile-lemmas.E1052Session941d.Row750.Segment08
+2026-12-14T09:39:25.9367893Z [026] kernel-lemmas.E1052Session941d.Row750.Segment08
+2026-12-14T09:39:26.9576338Z [027] compile-lemmas.E1052Session941d.Row750.Segment09
+2026-12-14T09:39:27.9772035Z [028] kernel-lemmas.E1052Session941d.Row750.Segment09
+2026-12-14T09:39:28.9975713Z [029] compile-lemmas.E1052Session941d.Row750.Segment10
+2026-12-14T09:39:30.0176592Z [030] kernel-lemmas.E1052Session941d.Row750.Segment10
+2026-12-14T09:39:31.0418463Z [031] compile-lemmas.E1052Session941d.Row750.Segment11
+2026-12-14T09:39:32.0664148Z [032] kernel-lemmas.E1052Session941d.Row750.Segment11
+2026-12-14T09:39:33.0888092Z [033] compile-lemmas.E1052Session941d.Row750.Segment12
+2026-12-14T09:39:34.1090756Z [034] kernel-lemmas.E1052Session941d.Row750.Segment12
+2026-12-14T09:39:35.1290396Z [035] compile-lemmas.E1052Session941d.Row750.Segment13
+2026-12-14T09:39:36.1528151Z [036] kernel-lemmas.E1052Session941d.Row750.Segment13
+2026-12-14T09:39:37.1728457Z [037] compile-lemmas.E1052Session941d.Row750.Segment14
+2026-12-14T09:39:38.1919844Z [038] kernel-lemmas.E1052Session941d.Row750.Segment14
+2026-12-14T09:39:39.2147116Z [039] compile-lemmas.E1052Session941d.Row750.Segment15
+2026-12-14T09:39:40.2388791Z [040] kernel-lemmas.E1052Session941d.Row750.Segment15
+2026-12-14T09:39:41.2620227Z [041] compile-lemmas.E1052Session941d.Row750.Segment16
+2026-12-14T09:39:42.8998392Z [042] kernel-lemmas.E1052Session941d.Row750.Segment16
+2026-12-14T09:39:44.5370065Z [043] compile-lemmas.E1052Session941d.Row750.Segment17
+2026-12-14T09:39:45.7657634Z [044] kernel-lemmas.E1052Session941d.Row750.Segment17
+2026-12-14T09:39:46.9938518Z [045] compile-lemmas.E1052Session941d.Row750.Segment18
+2026-12-14T09:39:48.2175752Z [046] kernel-lemmas.E1052Session941d.Row750.Segment18
+2026-12-14T09:39:49.4410203Z [047] compile-lemmas.E1052Session941d.Row750.Segment19
+2026-12-14T09:39:50.6693331Z [048] kernel-lemmas.E1052Session941d.Row750.Segment19
+2026-12-14T09:39:51.8971498Z [049] compile-lemmas.E1052Session941d.Row750.Segment20
+2026-12-14T09:39:53.1250241Z [050] kernel-lemmas.E1052Session941d.Row750.Segment20
+2026-12-14T09:39:54.5542757Z [051] compile-lemmas.E1052Session941d.Row750.Segment21
+2026-12-14T09:39:56.1902960Z [052] kernel-lemmas.E1052Session941d.Row750.Segment21
+2026-12-14T09:39:57.8198849Z [053] compile-lemmas.E1052Session941d.Row750.Segment22
+2026-12-14T09:39:59.8660418Z [054] kernel-lemmas.E1052Session941d.Row750.Segment22
+2026-12-14T09:40:01.7006867Z [055] compile-lemmas.E1052Session941d.Row750.Segment23
+2026-12-14T09:40:03.3357957Z [056] kernel-lemmas.E1052Session941d.Row750.Segment23
+2026-12-14T09:40:05.1687066Z [057] compile-lemmas.E1052Session941d.Row750.Segment24
+2026-12-14T09:40:06.3967539Z [058] kernel-lemmas.E1052Session941d.Row750.Segment24
+2026-12-14T09:40:07.8297089Z [059] compile-lemmas.E1052Session941d.Row750.Segment25
+2026-12-14T09:40:09.6640840Z [060] kernel-lemmas.E1052Session941d.Row750.Segment25
+2026-12-14T09:40:11.4977325Z [061] compile-lemmas.E1052Session941d.Row750.Segment26
+2026-12-14T09:40:13.1265059Z [062] kernel-lemmas.E1052Session941d.Row750.Segment26
+2026-12-14T09:40:14.7621257Z [063] compile-lemmas.E1052Session941d.Row750.Segment27
+2026-12-14T09:40:16.3995820Z [064] kernel-lemmas.E1052Session941d.Row750.Segment27
+2026-12-14T09:40:18.0302194Z [065] compile-lemmas.E1052Session941d.Row750.Segment28
+2026-12-14T09:40:19.4553589Z [066] kernel-lemmas.E1052Session941d.Row750.Segment28
+2026-12-14T09:40:20.8869334Z [067] compile-lemmas.E1052Session941d.Row750.Segment29
+2026-12-14T09:40:21.9073019Z [068] kernel-lemmas.E1052Session941d.Row750.Segment29
+2026-12-14T09:40:22.9326484Z [069] compile-lemmas.E1052Session941d.Row750.Segment30
+2026-12-14T09:40:23.9526125Z [070] kernel-lemmas.E1052Session941d.Row750.Segment30
+2026-12-14T09:40:24.9765575Z [071] compile-lemmas.E1052Session941d.Row750.Segment31
+2026-12-14T09:40:26.4076736Z [072] kernel-lemmas.E1052Session941d.Row750.Segment31
+2026-12-14T09:40:27.8422869Z [073] compile-lemmas.E1052Session941d.Row750.Segment32
+2026-12-14T09:40:28.8671670Z [074] kernel-lemmas.E1052Session941d.Row750.Segment32
+2026-12-14T09:40:29.8920813Z [075] compile-lemmas.E1052Session941d.Row750.Segment33
+2026-12-14T09:40:30.9119038Z [076] kernel-lemmas.E1052Session941d.Row750.Segment33
+2026-12-14T09:40:31.9337686Z [077] compile-lemmas.E1052Session941d.Row750.Segment34
+2026-12-14T09:40:33.3684415Z [078] kernel-lemmas.E1052Session941d.Row750.Segment34
+2026-12-14T09:40:34.7968400Z [079] compile-lemmas.E1052Session941d.Row750.Segment35
+2026-12-14T09:40:36.4280751Z [080] kernel-lemmas.E1052Session941d.Row750.Segment35
+2026-12-14T09:40:38.0573647Z [081] compile-lemmas.E1052Session941d.Row750.Segment36
+2026-12-14T09:40:39.2821383Z [082] kernel-lemmas.E1052Session941d.Row750.Segment36
+2026-12-14T09:40:40.7174797Z [083] compile-lemmas.E1052Session941d.Row750.Segment37
+2026-12-14T09:40:41.9425263Z [084] kernel-lemmas.E1052Session941d.Row750.Segment37
+2026-12-14T09:40:43.3725975Z [085] compile-lemmas.E1052Session941d.Row750.Segment38
+2026-12-14T09:40:44.5968872Z [086] kernel-lemmas.E1052Session941d.Row750.Segment38
+2026-12-14T09:40:45.8226389Z [087] compile-lemmas.E1052Session941d.Row750.Segment39
+2026-12-14T09:40:46.8444564Z [088] kernel-lemmas.E1052Session941d.Row750.Segment39
+2026-12-14T09:40:48.0683712Z [089] compile-lemmas.E1052Session941d.Row750.Segment40
+2026-12-14T09:40:49.2958561Z [090] kernel-lemmas.E1052Session941d.Row750.Segment40
+2026-12-14T09:40:50.5193928Z [091] compile-lemmas.E1052Session941d.Row750.Segment41
+2026-12-14T09:40:51.5436691Z [092] kernel-lemmas.E1052Session941d.Row750.Segment41
+2026-12-14T09:40:52.7680627Z [093] compile-lemmas.E1052Session941d.Row750.Segment42
+2026-12-14T09:40:53.7892138Z [094] kernel-lemmas.E1052Session941d.Row750.Segment42
+2026-12-14T09:40:54.8145164Z [095] compile-lemmas.E1052Session941d.Row750.Segment43
+2026-12-14T09:40:55.8359447Z [096] kernel-lemmas.E1052Session941d.Row750.Segment43
+2026-12-14T09:40:56.8567781Z [097] compile-lemmas.E1052Session941d.Row750.Segment44
+2026-12-14T09:40:57.8834958Z [098] kernel-lemmas.E1052Session941d.Row750.Segment44
+2026-12-14T09:40:58.9043814Z [099] compile-lemmas.E1052Session941d.Row750.Segment45
+2026-12-14T09:40:59.7228616Z [100] kernel-lemmas.E1052Session941d.Row750.Segment45
+2026-12-14T09:41:00.5409870Z [101] compile-lemmas.E1052Session941d.Row750.Segment46
+2026-12-14T09:41:01.5624025Z [102] kernel-lemmas.E1052Session941d.Row750.Segment46
+2026-12-14T09:41:02.5826912Z [103] compile-lemmas.E1052Session941d.Row750.Segment47
+2026-12-14T09:41:03.6073542Z [104] kernel-lemmas.E1052Session941d.Row750.Segment47
+2026-12-14T09:41:04.8307288Z [105] compile-lemmas.E1052Session941d.Row750.Segment48
+2026-12-14T09:41:05.8566908Z [106] kernel-lemmas.E1052Session941d.Row750.Segment48
+2026-12-14T09:41:06.8818343Z [107] compile-lemmas.E1052Session941d.Row750.Segment49
+2026-12-14T09:41:07.9046171Z [108] kernel-lemmas.E1052Session941d.Row750.Segment49
+2026-12-14T09:41:09.1350300Z [109] compile-lemmas.E1052Session941d.Row750.Segment50
+2026-12-14T09:41:10.3598982Z [110] kernel-lemmas.E1052Session941d.Row750.Segment50
+2026-12-14T09:41:11.5840381Z [111] compile-lemmas.E1052Session941d.Row750.Segment51
+2026-12-14T09:41:12.6040290Z [112] kernel-lemmas.E1052Session941d.Row750.Segment51
+2026-12-14T09:41:13.8341550Z [113] compile-lemmas.E1052Session941d.Row750.Segment52
+2026-12-14T09:41:14.8594263Z [114] kernel-lemmas.E1052Session941d.Row750.Segment52
+2026-12-14T09:41:15.9113585Z [115] compile-lemmas.E1052Session941d.Row750.Segment53
+2026-12-14T09:41:16.9328336Z [116] kernel-lemmas.E1052Session941d.Row750.Segment53
+2026-12-14T09:41:17.9552779Z [117] compile-lemmas.E1052Session941d.Row750.Segment54
+2026-12-14T09:41:19.1859552Z [118] kernel-lemmas.E1052Session941d.Row750.Segment54
+2026-12-14T09:41:20.4117620Z [119] compile-lemmas.E1052Session941d.Row750.Segment55
+2026-12-14T09:41:21.4369623Z [120] kernel-lemmas.E1052Session941d.Row750.Segment55
+2026-12-14T09:41:22.4624790Z [121] compile-lemmas.E1052Session941d.Row750.Segment56
+2026-12-14T09:41:23.2845055Z [122] kernel-lemmas.E1052Session941d.Row750.Segment56
+2026-12-14T09:41:24.6740415Z [123] compile-lemmas.E1052Session941d.Row750.Segment57
+2026-12-14T09:41:25.4954688Z [124] kernel-lemmas.E1052Session941d.Row750.Segment57
+2026-12-14T09:41:26.5180022Z [125] compile-lemmas.E1052Session941d.Row750.Segment58
+2026-12-14T09:41:27.7424115Z [126] kernel-lemmas.E1052Session941d.Row750.Segment58
+2026-12-14T09:41:28.9659340Z [127] compile-lemmas.E1052Session941d.Row750.Segment59
+2026-12-14T09:41:29.7871519Z [128] kernel-lemmas.E1052Session941d.Row750.Segment59
+2026-12-14T09:41:30.8131617Z [129] compile-lemmas.E1052Session941d.Row750.Segment60
+2026-12-14T09:41:31.6325420Z [130] kernel-lemmas.E1052Session941d.Row750.Segment60
+2026-12-14T09:41:32.4505568Z [131] compile-lemmas.E1052Session941d.Row750.Segment61
+2026-12-14T09:41:33.2687434Z [132] kernel-lemmas.E1052Session941d.Row750.Segment61
+2026-12-14T09:41:34.2893579Z [133] compile-lemmas.E1052Session941d.Row750.Segment62
+2026-12-14T09:41:35.7244478Z [134] kernel-lemmas.E1052Session941d.Row750.Segment62
+2026-12-14T09:41:37.1522876Z [135] compile-lemmas.E1052Session941d.Row750.Segment63
+2026-12-14T09:41:38.1788632Z [136] kernel-lemmas.E1052Session941d.Row750.Segment63
+2026-12-14T09:41:39.2046918Z [137] compile-lemmas.E1052Session941d.Row750.Segment64
+2026-12-14T09:41:40.2267458Z [138] kernel-lemmas.E1052Session941d.Row750.Segment64
+2026-12-14T09:41:41.4568132Z [139] compile-lemmas.E1052Session941d.Row750.Segment65
+2026-12-14T09:41:41.8701937Z [140] kernel-lemmas.E1052Session941d.Row750.Segment65
+2026-12-14T09:41:42.4881842Z [141] compile-lemmas.E1052Session941d.Row750.Final
+2026-12-14T09:41:43.1064969Z [142] kernel-lemmas.E1052Session941d.Row750.Final
+2026-12-14T09:41:43.7242698Z [143] compile-lemmas.E1052Session941d.Row750.Literal
+2026-12-14T09:41:43.9335460Z [144] kernel-lemmas.E1052Session941d.Row750.Literal
+2026-12-14T09:41:44.3493505Z [145] compile-axiom-audit
+2026-12-14T09:41:44.5598980Z [146] kernel-axiom-audit
+2026-12-14T09:41:48.3352663Z {"status": "passed", "receipt": "/home/runner/work/_temp/verification-evidence/result.json", "failure": null}
+2026-12-14T09:41:48.3617404Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py evidence --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work" --output "$RUNNER_TEMP/verification-evidence"
+2026-12-14T09:41:48.3618639Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/pipeline.py evidence --row 750 --repository control --toolchain "$RUNNER_TEMP/row-runtime" --work "$RUNNER_TEMP/row-work" --output "$RUNNER_TEMP/verification-evidence"[0m
+2026-12-14T09:41:48.3636860Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:41:48.3637215Z ##[endgroup]
+2026-12-14T09:41:52.6731782Z ##[group]Run python3 control/verification/erdos1052/session-941d/rows748-751/harness/publish.py --row 750 --manifest "$RUNNER_TEMP/row-work/publish-evidence.json" --root "$RUNNER_TEMP/row-work" --publish --output "$RUNNER_TEMP/evidence-publication.json"
+2026-12-14T09:41:52.6733197Z [36;1mpython3 control/verification/erdos1052/session-941d/rows748-751/harness/publish.py --row 750 --manifest "$RUNNER_TEMP/row-work/publish-evidence.json" --root "$RUNNER_TEMP/row-work" --publish --output "$RUNNER_TEMP/evidence-publication.json"[0m
+2026-12-14T09:41:52.6751840Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:41:52.6752224Z env:
+2026-12-14T09:41:52.6754536Z   GH_TOKEN: ***
+2026-12-14T09:41:52.6754820Z ##[endgroup]
+2026-12-14T09:42:01.7437622Z {
+2026-12-14T09:42:01.7438246Z   "acceptance": "not_inferred",
+2026-12-14T09:42:01.7438719Z   "attempted_commit": "ff9c055e885802a437d645947f51f52b6b40fa9a",
+2026-12-14T09:42:01.7439119Z   "attempted_commit_is_observed_head": true,
+2026-12-14T09:42:01.7439682Z   "attempts": 1,
+2026-12-14T09:42:01.7439954Z   "bindings": [
+2026-12-14T09:42:01.7440231Z     {
+2026-12-14T09:42:01.7440498Z       "bytes": 76301,
+2026-12-14T09:42:01.7440885Z       "git_blob": "8b6816ae935ac2bc0ac3bec72487f293d914bf4a",
+2026-12-14T09:42:01.7441460Z       "local_path": "evidence-export-SHA256SUMS",
+2026-12-14T09:42:01.7442157Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/receipts/run-49256093884-attempt-1/SHA256SUMS",
+2026-12-14T09:42:01.7442856Z       "sha256": "b39844794c2d05b5991cfe3fcdd3ff9d0c83b0097f1da9e2990164cd6efb3082"
+2026-12-14T09:42:01.7443697Z     },
+2026-12-14T09:42:01.7443954Z     {
+2026-12-14T09:42:01.7444209Z       "bytes": 273172,
+2026-12-14T09:42:01.7444543Z       "git_blob": "8a8bdadbdff88db03290a4d0bfb6321caedee962",
+2026-12-14T09:42:01.7444935Z       "local_path": "evidence-export-commands.json",
+2026-12-14T09:42:01.7445490Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/receipts/run-49256093884-attempt-1/commands.json",
+2026-12-14T09:42:01.7446184Z       "sha256": "1e14b4eabb9256587b076d8f772631733aaf5bf1b21cad5f60593dc8231a77b5"
+2026-12-14T09:42:01.7446598Z     },
+2026-12-14T09:42:01.7446871Z     {
+2026-12-14T09:42:01.7447090Z       "bytes": 151516,
+2026-12-14T09:42:01.7447395Z       "git_blob": "62a7e4101c5d803a5192eda215f1aa50ee2a829e",
+2026-12-14T09:42:01.7447757Z       "local_path": "evidence-export-result.json",
+2026-12-14T09:42:01.7448492Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/receipts/run-49256093884-attempt-1/result.json",
+2026-12-14T09:42:01.7449036Z       "sha256": "5faf9efbeff6b53319a5cd812cbe761e9fa88e191b9e57dbcf2affad9834c775"
+2026-12-14T09:42:01.7449391Z     },
+2026-12-14T09:42:01.7449608Z     {
+2026-12-14T09:42:01.7449839Z       "bytes": 5148879,
+2026-12-14T09:42:01.7450125Z       "git_blob": "1a279e8f3557b9c7125ee66061f9f8bc28eba901",
+2026-12-14T09:42:01.7450525Z       "local_path": "evidence-export-run-49256093884-attempt-1-complete.tar.gz",
+2026-12-14T09:42:01.7451370Z       "repository_path": "verification/erdos1052/session-941d/rows748-751/row750/receipts/run-49256093884-attempt-1/run-49256093884-attempt-1-complete.tar.gz",
+2026-12-14T09:42:01.7451984Z       "sha256": "ddf4e552db1835683f401b9656684e2d789576caf6ac7a6807705e490c25b0e1"
+2026-12-14T09:42:01.7452328Z     }
+2026-12-14T09:42:01.7452550Z   ],
+2026-12-14T09:42:01.7452826Z   "file_count": 4,
+2026-12-14T09:42:01.7453075Z   "kind": "evidence",
+2026-12-14T09:42:01.7453305Z   "manifest_bytes": 1386,
+2026-12-14T09:42:01.7453665Z   "manifest_sha256": "cd13449be4ed539dc88f42f6d10fbc18950a274f384e35932fa0f9d293860ab3",
+2026-12-14T09:42:01.7454052Z   "mode": "persisted",
+2026-12-14T09:42:01.7454318Z   "observed_head": "ff9c055e885802a437d645947f51f52b6b40fa9a",
+2026-12-14T09:42:01.7454675Z   "parent": "1ac5f5e09bca76a4b2416e78765851d963cdf014",
+2026-12-14T09:42:01.7455067Z   "publisher_sha256": "5140a246333af0d359b2e5e1ec4b71a36f4a4b43854060b93c87d48acda504b2",
+2026-12-14T09:42:01.7455722Z   "ref": "refs/heads/swarm/problem-Erdos1052.erdos_1052",
+2026-12-14T09:42:01.7456186Z   "repository": "tharunekam/math-work",
+2026-12-14T09:42:01.7456472Z   "row": 750,
+2026-12-14T09:42:01.7456754Z   "schema_version": 1,
+2026-12-14T09:42:01.7457129Z   "scope": "evidence byte persistence only; no proof acceptance inferred",
+2026-12-14T09:42:01.7457583Z   "session_id": "sess-20261214-0559-941d",
+2026-12-14T09:42:01.7457977Z   "source_commit": "ff9c055e885802a437d645947f51f52b6b40fa9a",
+2026-12-14T09:42:01.7458356Z   "total_bytes": 5649868
+2026-12-14T09:42:01.7458657Z }
+2026-12-14T09:42:01.7645992Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T09:42:01.7646389Z with:
+2026-12-14T09:42:01.7646596Z   name: e1052-941d-row750-49256093884-1
+2026-12-14T09:42:01.7647304Z   path: /home/runner/work/_temp/runtime-evidence
+/home/runner/work/_temp/row-work
+/home/runner/work/_temp/verification-evidence
+/home/runner/work/_temp/candidate-publication.json
+/home/runner/work/_temp/evidence-publication.json
+2026-12-14T09:42:01.7647988Z   if-no-files-found: warn
+2026-12-14T09:42:01.7648244Z   retention-days: 90
+2026-12-14T09:42:01.7648482Z   include-hidden-files: true
+2026-12-14T09:42:01.7648728Z   compression-level: 6
+2026-12-14T09:42:01.7649033Z   overwrite: false
+2026-12-14T09:42:01.7649258Z ##[endgroup]
+2026-12-14T09:42:01.8869236Z (node:6296) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T09:42:01.8870268Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T09:42:01.9725813Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-14T09:42:01.9726733Z The least common ancestor is /home/runner/work/_temp. This will be the root directory of the artifact
+2026-12-14T09:42:01.9727087Z With the provided path, there will be 861 files uploaded
+2026-12-14T09:42:01.9727405Z Artifact name is valid!
+2026-12-14T09:42:01.9727578Z Root directory input is valid!
+2026-12-14T09:42:02.2469775Z Beginning upload of artifact content to blob storage
+2026-12-14T09:42:02.7520791Z (node:6296) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T09:42:03.3449192Z Uploaded bytes 8388608
+2026-12-14T09:42:03.6161838Z Uploaded bytes 16777216
+2026-12-14T09:42:03.7328669Z Uploaded bytes 19309102
+2026-12-14T09:42:03.7820142Z Finished uploading artifact content to blob storage!
+2026-12-14T09:42:03.7822740Z SHA256 digest of uploaded artifact zip is 5ef80292883057a3cf655bab6c601abdf64681a5a58cdd646f96bc1bb1637de3
+2026-12-14T09:42:03.7823978Z Finalizing artifact upload
+2026-12-14T09:42:04.3071014Z Artifact e1052-941d-row750-49256093884-1.zip successfully finalized. Artifact ID 16734969712
+2026-12-14T09:42:04.3072157Z Artifact e1052-941d-row750-49256093884-1 has been successfully uploaded! Final size is 19309102 bytes. Artifact ID is 16734969712
+2026-12-14T09:42:04.3079090Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49256093884/artifacts/16734969712
+2026-12-14T09:42:04.3271585Z Post job cleanup.
+2026-12-14T09:42:04.3969657Z [command]/usr/bin/git version
+2026-12-14T09:42:04.3998667Z git version 2.56.1
+2026-12-14T09:42:04.4023598Z Temporarily overriding HOME='/home/runner/work/_temp/e0e92e17-bf16-4cae-b35e-d8722555178a' before making global git config changes
+2026-12-14T09:42:04.4024662Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T09:42:04.4027980Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T09:42:04.4055343Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:42:04.4080032Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:42:04.4315789Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:42:04.4339032Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:42:04.4575808Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:42:04.4599427Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:42:04.4977434Z Cleaning up orphan processes
+2026-12-14T09:42:04.5257178Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
