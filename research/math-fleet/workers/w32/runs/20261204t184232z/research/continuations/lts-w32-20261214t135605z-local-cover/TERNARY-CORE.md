@@ -24,6 +24,18 @@ Summing over the actual distinct labels at the pin proves
   K ≥ (1/M) Σ_{b∈B} 2^{−|C(a)\C(b)|}.
 This weighted result retains the benefit of shared cores; merely counting all core primes of the pin can give a weaker cap. For instance if the mean of |C(a)\C(b)| over all mixed edges is at most T, Jensen for x↦2^(−x) and averaging over pins give K≥N 2^(−T)/M (N=|B|). No independence of prime-core memberships is used. Also if (m+n)≥δ·2^k M, a pin in one color has 2^c≤1/δ by the capacity constraint, yielding K≥δ min(m,n)/M. Thus with fixed δ and M≤C√log N, this excludes the required accuracy-dependent epsilon/H improvement uniformly at m=floor(N/H), for large N, using min(m,n)≥N/(2H). This is a restricted-density or overlap condition, not a universal planar bound.
 
+## Core-independent small-radius consequence
+
+There is an exact identity between mandatory valuation rate and nondividing rate:
+  c_A+c_B+a_1 b_1+a_2 b_2 = 1−θ+c_A c_B.
+Indeed 1−θ consists of same-arm, one-core and two-core pairs; the two-core pairs contribute one extra mandatory valuation. Put U=Σ_p c_{A,p}c_{B,p} log p and W=Σ_p θ_p log p. Then E≥S−W+U. The fixed-subset average inequality therefore implies
+  K/N · (S+log(1+N/K)) ≥ W−E/4 ≥ S+U−5E/4 ≥ S+U−(5/4)log D.
+Here D=4R². This eliminates any tag-balance assumption for a small-radius obstruction. If log D≤(4/5−η)S for fixed η>0, and log(1+N)≤C₀ S, then
+  K ≥ 5η N/[4(1+C₀)].
+The conclusion is uniform in the smaller color and permits arbitrary correlations and core fractions. More generally any root-scale small-palette sequence in this family with log(1+N)=O(S) must have E≥(4/5)(S+U)−o(S). This is an actual mean split-valuation requirement, not a sufficient arithmetic condition or a root theorem. The final matched experiments deliberately have D>P, so the simple 4/5-radius corollary does not apply to them.
+
+Two elementary real-algebra interfaces are separately staged in TernaryCore.lean; not part of the running 1379-declaration aggregate yet.
+
 ## Actual radius-matched experiments and controls
 
 We generated affine ternary CRT classes of index P·D_C for exact core set C. A core prime fixes both coordinates modulo p; an arm fixes one. A reduced 2D lattice basis and finite coefficient search give actual candidate points inside the same physical radius as each prior exclusive mask. All prior points were found; completeness of the candidate universe is not claimed. All searches preserve disjoint balanced colors, but may change binary-tag quotas. The first comparison against per-word-quota exclusive masks therefore conflated the benefit of added core points with the benefit of relaxing quotas: 8 of 12 pure union runs improve, and some masks have nonprimitive spectra.
