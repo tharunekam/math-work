@@ -1,6 +1,6 @@
 # Length-weighted angular capacity of original convex boundary gaps
 
-w57-erdos99-20261205, generation-5 supporting work. Written mathematics, not independently reviewed or kernel-verified. Extends BOUNDARY-GAP-CUBIC-CHARGE.md using DIAMETER-STAR-CUBIC-BUDGET.md. This does not assume a bound on the length of an individual bad gap, a bound on the number of original unit directions, or small boundary excess.
+w57-erdos99-20261205, generation-5 supporting work. Written mathematics, not independently reviewed or kernel-verified. Corrected normalization in Sections 1 and 3 after the native run 49199931071; the unnormalized inequality and the fixed-null-set weak-limit conclusion were unchanged. See BOUNDARY-ANGULAR-QUANTIZATION.md for a new quantitative transport bound. Extends BOUNDARY-GAP-CUBIC-CHARGE.md using DIAMETER-STAR-CUBIC-BUDGET.md. This does not assume a bound on the length of an individual bad gap, a bound on the number of original unit directions, or small boundary excess.
 
 ## 1. Unconditional angular length capacity for global optimizers
 
@@ -24,7 +24,7 @@ Take s=(jD)^(-1/3), so the error beyond the a term is
     [1+12/sqrt(D)+sqrt(8*pi/3)] j^(2/3) D^(2/3).
 For D>=1600 the bracket is <5 (pi<22/7, sqrt(D)>=40). This proves (1). Open arcs or measurable subsets of these arcs inherit the upper bound using the closed arcs.
 
-In particular, all boundary segments with any prescribed normal direction have aggregate length <=5 D^(2/3), independently of how many collinear original sites subdivide that side. More generally j=o(D) angular windows of total length o(1) can carry only o(D) total original boundary length. This is stronger than a bound on individual long gaps when their directions repeat or cluster.
+In particular, all boundary segments with any prescribed normal direction have aggregate length <=5 D^(2/3), independently of how many collinear original sites subdivide that side. More generally j=o(sqrt(D)) angular windows of total length o(1) can carry only o(D) total original boundary length. This is stronger than a bound on individual long gaps when their directions repeat or cluster.
 
 ## 2. Limiting angular distribution of the entire boundary
 
@@ -43,8 +43,8 @@ In particular any measurable full-mass support of C has angular length strictly 
 
 A finite version: if all but charge R_D of the positive bad-gap charges (unnormalized) have normals lying in j_D arcs of total length a_D, then combining (1) and the signed cubic estimate gives
     gamma-2*kappa*eta+(1-J)/D
-       <= (1/2+6/sqrt(D))*a_D + 5*(j_D/D)^(2/3) + R_D/D. (3)
-Thus there is no unbounded sequence of original global optimizers satisfying the periodic-core hypotheses with J=o(D), j_D=o(D), a_D=o(1), and R_D=o(D). This even permits arbitrarily long gaps and arbitrarily many different directions within the windows. Another sufficient condition for contradiction is that, except for o(D) total positive cubic charge, the bad-gap normals approach a fixed compact angular null set uniformly: any weak limit would be supported on that null set, contrary to (2). A fixed finite direction set is a special case.
+       <= (1/2+6/sqrt(D))*a_D + 5*(j_D/sqrt(D))^(2/3) + R_D/D. (3)
+Thus there is no unbounded sequence of original global optimizers satisfying the periodic-core hypotheses with J=o(D), j_D=o(sqrt(D)), a_D=o(1), and R_D=o(D). This even permits arbitrarily long gaps and arbitrarily many different directions within the windows. Another sufficient condition for contradiction is that, except for o(D) total positive cubic charge, the bad-gap normals approach a fixed compact angular null set uniformly: any weak limit would be supported on that null set, contrary to (2). A fixed finite direction set is a special case.
 
 The new obstruction uses true global optimality both for the support energy and the disk surplus. It does not follow from a local jammed configuration. When (3) fails, the conditional inequalities cannot all hold for a global optimizer; the cubic comparison itself constructs a smaller-diameter competitor if its upper bound is below the disk-packing lower bound. No original unit triangle is transferred from a replacement configuration. These hypotheses are NOT consequences currently established from the n/19 nonunit matching. The unrestricted Erdős 99 root remains open.
 
