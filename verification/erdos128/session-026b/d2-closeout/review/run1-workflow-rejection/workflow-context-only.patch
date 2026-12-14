@@ -1,0 +1,37 @@
+--- prepared-workflow-rejected.yml
++++ prepared-workflow.yml
+@@ -23,8 +23,6 @@
+       SOURCE_PACKET_COMMIT: '@@SOURCE_PACKET_COMMIT@@'
+       SOURCE_MANIFEST_SHA256: '@@SOURCE_MANIFEST_SHA256@@'
+       PACKET: verification/erdos128/session-026b/d2-closeout
+-      AUDIT_OUTPUT: ${{ runner.temp }}/e128-d2-audit-output
+-      AUDIT_WORK: ${{ runner.temp }}/e128-d2-audit-work
+       PYTHONDONTWRITEBYTECODE: '1'
+     steps:
+       - name: Check out exact audit activation with no persisted credentials
+@@ -91,6 +89,8 @@
+         shell: bash
+         env:
+           GH_TOKEN: ${{ github.token }}
++          AUDIT_OUTPUT: ${{ runner.temp }}/e128-d2-audit-output
++          AUDIT_WORK: ${{ runner.temp }}/e128-d2-audit-work
+         run: |
+           set -euo pipefail
+           python3 -I "$PACKET/controls/run_receipt_audit.py" \
+@@ -107,6 +107,7 @@
+         env:
+           SOURCE_GUARD_OUTCOME: ${{ steps.source_guard.outcome }}
+           RECEIPT_AUDIT_OUTCOME: ${{ steps.receipt_audit.outcome }}
++          AUDIT_OUTPUT: ${{ runner.temp }}/e128-d2-audit-output
+         run: |
+           set -euo pipefail
+           python3 -I - <<'PY'
+@@ -159,7 +160,7 @@
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+           name: e128-d2-receipt-audit-session-026b-${{ github.run_id }}-${{ github.run_attempt }}
+-          path: ${{ env.AUDIT_OUTPUT }}
++          path: ${{ runner.temp }}/e128-d2-audit-output
+           if-no-files-found: error
+           include-hidden-files: true
+           compression-level: 6

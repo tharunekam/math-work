@@ -1,0 +1,166 @@
+name: E128 original D2 receipt closeout 026b
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos128.erdos_128
+    paths:
+      - .github/workflows/erdos128-d2-receipt-closeout-session-026b.yml
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: e128-d2-receipt-closeout-026b
+  cancel-in-progress: false
+
+jobs:
+  receipt-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SOURCE_PACKET_COMMIT: '@@SOURCE_PACKET_COMMIT@@'
+      SOURCE_MANIFEST_SHA256: '@@SOURCE_MANIFEST_SHA256@@'
+      PACKET: verification/erdos128/session-026b/d2-closeout
+      AUDIT_OUTPUT: ${{ runner.temp }}/e128-d2-audit-output
+      AUDIT_WORK: ${{ runner.temp }}/e128-d2-audit-work
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Check out exact audit activation with no persisted credentials
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos128/session-026b/d2-closeout/
+            /.github/workflows/erdos128-d2-receipt-closeout-session-026b.yml
+            /SWARM_STATE.md
+
+      - name: Verify the reviewed manifest and coordinator before execution
+        id: source_guard
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, re, stat
+          base = pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          packet = base / os.environ['PACKET']
+          manifest = packet / 'source-control-manifest.json'
+          expected = os.environ['SOURCE_MANIFEST_SHA256']
+          source = os.environ['SOURCE_PACKET_COMMIT']
+          if not re.fullmatch(r'[a-f0-9]{64}', expected) or not re.fullmatch(r'[a-f0-9]{40}', source):
+              raise ValueError('Inactive or invalid frozen-source placeholders')
+          for p in (manifest, *manifest.parents):
+              if p.is_symlink():
+                  raise ValueError('Symlink in manifest path')
+          raw = manifest.read_bytes()
+          if hashlib.sha256(raw).hexdigest() != expected:
+              raise ValueError('Source manifest digest mismatch')
+          def unique(items):
+              result = {}
+              for key, value in items:
+                  if key in result:
+                      raise ValueError('Duplicate manifest key')
+                  result[key] = value
+              return result
+          plan = json.loads(raw, object_pairs_hook=unique)
+          rows = [x for x in plan['source_files'] if x['role'] == 'driver']
+          if len(rows) != 1 or rows[0]['path'] != os.environ['PACKET'] + '/controls/run_receipt_audit.py':
+              raise ValueError('Exact reviewed coordinator path required')
+          row = rows[0]
+          p = base / row['path']
+          for part in (p, *p.parents):
+              if part.is_symlink():
+                  raise ValueError('Symlink in coordinator path')
+          if not stat.S_ISREG(p.stat().st_mode):
+              raise ValueError('Coordinator must be a regular file')
+          body = p.read_bytes()
+          actual = {'bytes': len(body), 'sha256': hashlib.sha256(body).hexdigest(),
+                    'git_blob': hashlib.sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()}
+          if actual != {k: row[k] for k in actual}:
+              raise ValueError('Coordinator differs from reviewed immutable bytes')
+          print('Reviewed manifest and coordinator bytes authenticated; no proof or receipt result inferred.')
+          PY
+
+      - name: Authenticate the original 25 receipts without Lean or Git writes
+        id: receipt_audit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I "$PACKET/controls/run_receipt_audit.py" \
+            --repository "$GITHUB_WORKSPACE" \
+            --manifest "$GITHUB_WORKSPACE/$PACKET/source-control-manifest.json" \
+            --manifest-sha256 "$SOURCE_MANIFEST_SHA256" \
+            --source-commit "$SOURCE_PACKET_COMMIT" \
+            --work "$AUDIT_WORK" \
+            --output "$AUDIT_OUTPUT"
+
+      - name: Preserve setup or interrupted-coordinator failure prefixes
+        if: always()
+        shell: bash
+        env:
+          SOURCE_GUARD_OUTCOME: ${{ steps.source_guard.outcome }}
+          RECEIPT_AUDIT_OUTCOME: ${{ steps.receipt_audit.outcome }}
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, stat
+          if os.environ['SOURCE_GUARD_OUTCOME'] == os.environ['RECEIPT_AUDIT_OUTCOME'] == 'success':
+              raise SystemExit(0)
+          output = pathlib.Path(os.environ['AUDIT_OUTPUT'])
+          for path in (output, *output.parents):
+              if path.is_symlink():
+                  raise ValueError('Unsafe failure-output path')
+          output.mkdir(parents=True, exist_ok=True)
+          base = {'schema_version': 1, 'session_id': 'sess-20261214-0607-026b',
+                  'scope': 'd2_full_receipt_closeout_026b',
+                  'claim_commit': '2de3d8d7b2eaa1249388c9ccea257d42fa765ad0',
+                  'audit_activation_commit': os.environ['GITHUB_SHA'],
+                  'status': 'FAILED_ORIGINAL_D2_RECEIPT_AUDIT', 'complete': False}
+          failure = dict(base, source_guard_outcome=os.environ['SOURCE_GUARD_OUTCOME'],
+                         receipt_audit_outcome=os.environ['RECEIPT_AUDIT_OUTCOME'],
+                         new_lean_or_kernel_execution=False, archive_code_executed=False,
+                         object_body_reauthentication_performed_locally=False)
+          def save_new(path, value):
+              with path.open('x') as f:
+                  f.write(json.dumps(value, indent=2, sort_keys=True) + '\n')
+          save_new(output / 'workflow-failure.json', failure)
+          if not (output / 'failure.json').exists():
+              save_new(output / 'failure.json', failure)
+          if not (output / 'audit-summary.json').exists():
+              save_new(output / 'audit-summary.json', failure)
+          old = output / 'AUDIT_OUTPUT_MANIFEST.json'
+          if old.exists():
+              old.rename(output / 'coordinator-output-manifest-before-workflow-failure.json')
+          files = []
+          for path in sorted(output.rglob('*')):
+              if path.is_symlink():
+                  raise ValueError('Symlink in failure output')
+              if path.is_dir():
+                  continue
+              if not stat.S_ISREG(path.stat().st_mode):
+                  raise ValueError('Special failure-output file')
+              raw = path.read_bytes()
+              files.append({'path': path.relative_to(output).as_posix(), 'bytes': len(raw),
+                            'sha256': hashlib.sha256(raw).hexdigest(),
+                            'git_blob': hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()})
+          save_new(old, dict(base, files=files))
+          print('Failure prefix retained; the job remains failed and no completion is inferred.')
+          PY
+
+      - name: Preserve every new audit report and failure prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e128-d2-receipt-audit-session-026b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.AUDIT_OUTPUT }}
+          if-no-files-found: error
+          include-hidden-files: true
+          compression-level: 6
+          retention-days: 90
