@@ -3,7 +3,7 @@
   "enabled": true,
   "mode": "SOURCE_CLEAN",
   "session": "sess-20261214-0558-5a57",
-  "source_commit": "36a545961473a2ea6411429deccce58acc5893db",
+  "source_commit": "541929eeab6ce488446aca730aa0093d5c7c83c8",
   "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
   "runtime": {
     "repository": "google-deepmind/formal-conjectures",
@@ -34,15 +34,15 @@
     ],
     "source_cap_bytes": 524288
   },
-  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged. A second explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 by removing only the compiler-reported unused Bool.xor_assoc argument; the full strict policy remains unchanged.",
+  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged. A second explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 by removing only the compiler-reported unused Bool.xor_assoc argument; the full strict policy remains unchanged. A third explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1 using only explicit clearing of two redundant proof assumptions before the unchanged projection proofs, and the supported push Not syntax; every declaration signature and strict gate remains unchanged.",
   "quadrant": 3,
   "scope": "e107_third_quadrant_integration_5a57",
   "theorem": "E107Quadrant3_5a57.closed",
   "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
   "workflow_path": ".github/workflows/e107-quadrant3-5a57.yml",
   "source_map": {
-    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant3-source-map.json",
-    "git_blob": "3b5dd5f68b270ff36ba6b23b0f2d20d1d1396583",
+    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant3-source-map.json",
+    "git_blob": "c2aec2a112db83d872f9eac60bb504176ad5df83",
     "location": "Integration controls commit; source_checkpoint independently pins every mapped Lean source"
   },
   "modules": [
@@ -154,11 +154,11 @@
     },
     {
       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
-      "repository": "lefttosolve2/open-math-agents",
-      "source_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
-      "bytes": 31796,
-      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
-      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7",
+      "repository": "tharunekam/math-work",
+      "source_path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+      "bytes": 31836,
+      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+      "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba",
       "imports": [
         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1"
       ]
@@ -534,6 +534,56 @@
       },
       "strict_policy_unchanged": true,
       "source_checkpoint": "36a545961473a2ea6411429deccce58acc5893db"
+    },
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+      "scope": "owned proof-body-only third canonical compatibility copy",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+        "bytes": 31796,
+        "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+        "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+        "bytes": 31836,
+        "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+        "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+      },
+      "changes": [
+        {
+          "original_start_line": 51,
+          "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+          "after": "    h a b c = u := by\n  clear h3\n  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+          "reason": "Explicitly discard the redundant h3 assumption while preserving the exact private theorem signature and original projection proof term."
+        },
+        {
+          "original_start_line": 61,
+          "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+          "after": "    h b c d = v := by\n  clear h1\n  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+          "reason": "Explicitly discard the redundant h1 assumption while preserving the exact private theorem signature and original projection proof term."
+        },
+        {
+          "original_start_line": 207,
+          "before": "      push_neg at hne\n",
+          "after": "      push Not at hne\n",
+          "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+        }
+      ],
+      "exact_inverse_restores_original_bytes": true,
+      "unchanged_complete_declaration_prefixes": 15,
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2.json",
+        "bytes": 8018,
+        "sha256": "93d727bbc7a05f2d72bd3bae41ced4a79a0096065336cfe1742768bb18f225a2",
+        "git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8"
     }
   ]
 }

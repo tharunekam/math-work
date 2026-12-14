@@ -1,0 +1,22 @@
+{
+  "schema": "e107-v5-activation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "timestamp": "2026-12-14 08:28:31 UTC",
+  "source_commit": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+  "review": "da37d3e061f5edcaab8874bd1ce99f60ac596f72",
+  "packet": "5d73b5014dbb6ebc233476f64999abe783c09f5a",
+  "native_sync": {
+    "stage": "e107-v5-activation-native-pull",
+    "exit_code": 0,
+    "head": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+    "ledger": "3b4e921dea9ce752bbd16c7390681b8d4d14bb02",
+    "clean": true
+  },
+  "native_command": "timeout 60s git -C \"$swarm_e1052_dir\" fetch --quiet origin \"$swarm_e1052_branch\"\ngit -C \"$swarm_e1052_dir\" merge-base --is-ancestor 818ec0894a7cd0922444250c1bd141036ea29dea FETCH_HEAD\npython3 -c 'import json,os,subprocess; p=os.environ[\"SWARM_E1052_SYNC_DIR\"]; g=lambda *a:subprocess.check_output([\"git\",\"-C\",p,*a],text=True).strip(); print(json.dumps({\"stage\":\"row699-auth-native-post-fetch\",\"exit_code\":0,\"remote_head\":g(\"rev-parse\",\"FETCH_HEAD\"),\"contains_activation\":True}))'\ntimeout 60s git -C \"$swarm_e107_dir\" pull --rebase --no-stat --quiet origin \"$swarm_e107_branch\"\npython3 -c 'import json,os,subprocess; p=os.environ[\"SWARM_E107_SYNC_DIR\"]; g=lambda *a:subprocess.check_output([\"git\",\"-C\",p,*a],text=True).strip(); print(json.dumps({\"stage\":\"e107-v5-activation-native-pull\",\"exit_code\":0,\"head\":g(\"rev-parse\",\"HEAD\"),\"ledger\":g(\"rev-parse\",\"HEAD:SWARM_STATE.md\"),\"clean\":g(\"status\",\"--porcelain\")==\"\"}))'\n",
+  "api_parent": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+  "root_driver_only_source_pin_delta": true,
+  "root_reader_only_pin_table_delta": true,
+  "accepted_native_quadrant": false,
+  "official_stock_accepted": false,
+  "publication_performed": false
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "e107-source-clean-proof-step-compatibility-packet/v3",
+  "session": "sess-20261214-0558-5a57",
+  "revision": "compatibility-v5",
+  "status": "INDEPENDENT_STATIC_REVIEW_PASSED_REQUIRES_ACTUAL_STRICT_EXECUTION",
+  "source_commit": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+  "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+  "current_repair": {
+    "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+    "scope": "owned proof-body-only third canonical compatibility copy",
+    "original": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 31796,
+      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+    },
+    "derived": {
+      "repository": "tharunekam/math-work",
+      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+      "bytes": 31836,
+      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+      "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+    },
+    "changes": [
+      {
+        "original_start_line": 51,
+        "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+        "after": "    h a b c = u := by\n  clear h3\n  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+        "reason": "Explicitly discard the redundant h3 assumption while preserving the exact private theorem signature and original projection proof term."
+      },
+      {
+        "original_start_line": 61,
+        "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+        "after": "    h b c d = v := by\n  clear h1\n  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+        "reason": "Explicitly discard the redundant h1 assumption while preserving the exact private theorem signature and original projection proof term."
+      },
+      {
+        "original_start_line": 207,
+        "before": "      push_neg at hne\n",
+        "after": "      push Not at hne\n",
+        "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+      }
+    ],
+    "exact_inverse_restores_original_bytes": true,
+    "unchanged_complete_declaration_prefixes": 15,
+    "metadata": {
+      "repository": "tharunekam/math-work",
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2.json",
+      "bytes": 8018,
+      "sha256": "93d727bbc7a05f2d72bd3bae41ced4a79a0096065336cfe1742768bb18f225a2",
+      "git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c"
+    },
+    "strict_policy_unchanged": true,
+    "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8"
+  },
+  "previous_two_repairs_preserved": [
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+      "scope": "owned proof-body-only compatibility copy for source-clean integration",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+        "bytes": 31046,
+        "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+        "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+        "bytes": 31042,
+        "sha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
+        "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
+      },
+      "change": {
+        "line": 302,
+        "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
+        "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
+        "changed_lines": [
+          302
+        ],
+        "line_count_before": 682,
+        "line_count_after": 682,
+        "inverse_restores_exact_original_utf8_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json",
+        "git_blob": "b575464b9bda1c04b4084a6d45ca28133147a937"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7"
+    },
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+      "scope": "owned proof-body-only second canonical compatibility copy",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+        "bytes": 4329,
+        "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+        "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+        "bytes": 4314,
+        "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+        "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+      },
+      "change": {
+        "line": 31,
+        "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+        "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+        "removed_text": "Bool.xor_assoc,",
+        "changed_lines": [
+          31
+        ],
+        "exact_inverse_restores_original_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2.json",
+        "git_blob": "70851a740cf5c39d8095f1a2da875374f48e2079"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "36a545961473a2ea6411429deccce58acc5893db"
+    }
+  ],
+  "files": [
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/check.py",
+      "role": "active_control_after_parent_activation",
+      "bytes": 22594,
+      "sha256": "84b02854e43c5655aac931875be488eabd9c1b4173c9d29fdad4a29cdfa4c3e7",
+      "git_blob": "e19a127f450467b6e595888085683830ee124fee"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/check.py",
+      "role": "immutable_reviewed_template",
+      "bytes": 22594,
+      "sha256": "84b02854e43c5655aac931875be488eabd9c1b4173c9d29fdad4a29cdfa4c3e7",
+      "git_blob": "e19a127f450467b6e595888085683830ee124fee"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/audit_artifact.py",
+      "role": "active_control_after_parent_activation",
+      "bytes": 27297,
+      "sha256": "f450be219502c2f7d5a20c6a67fec6c0f1bd378a355e15ea575ea89d49b2baf6",
+      "git_blob": "c9f256da2b80ba290c209dc8c41870de822c86ba"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/audit_artifact.py",
+      "role": "immutable_reviewed_template",
+      "bytes": 27297,
+      "sha256": "f450be219502c2f7d5a20c6a67fec6c0f1bd378a355e15ea575ea89d49b2baf6",
+      "git_blob": "c9f256da2b80ba290c209dc8c41870de822c86ba"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant3-source-map.json",
+      "role": "versioned_source_map",
+      "bytes": 44843,
+      "sha256": "276fddcb0b3a40cd2aeb039229dd44b00de9f2730172c63afbfd5d0005abba61",
+      "git_blob": "c2aec2a112db83d872f9eac60bb504176ad5df83"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant3.request.json",
+      "role": "disabled_reviewed_request",
+      "bytes": 27267,
+      "sha256": "7f105f428deea87f839b07fa62cdb7bfd3adb4cfb4e271a38fecd5b5dcfd1ebe",
+      "git_blob": "c14b90365bb8b5eaf21a7fad59dbe7c1af143bc9"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/quadrant3.request.json",
+      "role": "enabled_activation_request",
+      "bytes": 27266,
+      "sha256": "04adbcf8bc533db43a545c01d98dee9174ab3ca074b19c6bf0c21e040fd37703",
+      "git_blob": "d019a8e27c43182d2d1a8a4e0bfdcc7ebcd1461f"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/workflow-quadrant3.yml",
+      "role": "immutable_reviewed_template",
+      "bytes": 7885,
+      "sha256": "2aa9a34ac4c710447a395851ecde7132bb4fe44901d0165199c7dbdcb6c959c6",
+      "git_blob": "4badb16abe284441b2793c259774063fc195f4e1"
+    },
+    {
+      "path": ".github/workflows/e107-quadrant3-5a57.yml",
+      "role": "active_workflow_after_parent_activation",
+      "bytes": 7885,
+      "sha256": "2aa9a34ac4c710447a395851ecde7132bb4fe44901d0165199c7dbdcb6c959c6",
+      "git_blob": "4badb16abe284441b2793c259774063fc195f4e1"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant4-source-map.json",
+      "role": "versioned_source_map",
+      "bytes": 28893,
+      "sha256": "2715b07dcf654670d77f013f32efbfa807bf4569d331f7491a2fb3c9a516d618",
+      "git_blob": "7d6d0534ed250381d6ee4720498d6dbf035c94f9"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant4.request.json",
+      "role": "disabled_reviewed_request",
+      "bytes": 23357,
+      "sha256": "6aab40db354046d967d0783b9f0022081e31405e249aaa3faf35f4d57e39ac92",
+      "git_blob": "eaae004f89fcae82af8bd0f468408b43717d7cee"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/quadrant4.request.json",
+      "role": "enabled_activation_request",
+      "bytes": 23356,
+      "sha256": "3a027538c74dcf35d00e21f92f695ac75f07825893f8983eb25497791328dfa8",
+      "git_blob": "1cb45072fecffd7e68187de1ab74dbe16921b7ee"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/workflow-quadrant4.yml",
+      "role": "immutable_reviewed_template",
+      "bytes": 7319,
+      "sha256": "7f9beb3356f89a24988ed6347b06bc80c7b940d214bd340d7526fe87dbea36a2",
+      "git_blob": "18a22653a13fb1e82d8b4afcc4e904762ba7bdbb"
+    },
+    {
+      "path": ".github/workflows/e107-quadrant4-5a57.yml",
+      "role": "active_workflow_after_parent_activation",
+      "bytes": 7319,
+      "sha256": "7f9beb3356f89a24988ed6347b06bc80c7b940d214bd340d7526fe87dbea36a2",
+      "git_blob": "18a22653a13fb1e82d8b4afcc4e904762ba7bdbb"
+    }
+  ],
+  "semantic_request_sha256": {
+    "q3": "bc49a9a5e4f25a90883fc9c5f77f7cd9c06692b1d4db5ecb0428208a1f444e46",
+    "q4": "52f882fd525f0f3f4325581b01b9b1aaeb53f3b7e36722738998bb3ce2712081"
+  },
+  "actual_static_checks": {
+    "driver_only_source_commit_constant_delta": true,
+    "reader_only_pin_table_delta": true,
+    "changed_request_module_indices": [
+      3
+    ],
+    "prior_compatibility_module_indices1_and2_unchanged": true,
+    "request_runtime_execution_audit_target_theorem_identical": true,
+    "workflow_changes_only_source_ref_and_two_new_owned_sparse_paths": true,
+    "source_changes_only_exact_two_clear_projection_bodies_and_push_Not_syntax": true,
+    "source_exact_inverse_restores_original_bytes": true,
+    "source_complete15_declaration_prefixes_imports_signatures_hypotheses_credit_options_unchanged": true,
+    "enabled_variants_only_boolean_delta": true,
+    "graph_counts": {
+      "q3": 27,
+      "q4": 20,
+      "union": 40,
+      "math_work": 37,
+      "retained_upstream": 3
+    },
+    "unchanged_execution_counts": {
+      "q3": 55,
+      "q4": 41
+    },
+    "unchanged_literal_examples_and_axiom_reports": {
+      "q3": 5,
+      "q4": 4
+    },
+    "hash_computation": "Actual functions.exec UTF-8/SHA256/Git-SHA1 checked against native Python hashes and each GitHub create_blob response. Both previous normalized request hashes revalidated before computing new semantic pins.",
+    "native_third_source_inverse_hash_check_exit_code": 0,
+    "new_Lean_execution": false
+  },
+  "source_readback": {
+    "parent_verified36_prior_math_work_sources": true,
+    "independent_reviewer_verified37_sources_and3_provenance_records_at_actual_source_commit": true
+  },
+  "independent_source_review": {
+    "git_blob": "13151fd3b4cee48b155bc7c2caddc5c8369cdf1f",
+    "bytes": 17479,
+    "sha256": "f3ee986a2e5c1f121c87296300e0a1d25fb921646452d05618965a066c5fc623"
+  },
+  "original_failure_evidence": {
+    "revision": "v4",
+    "activation": "7ab8552340062b221711447ac7407db1af87e358",
+    "index": {
+      "bytes": 8614,
+      "sha256": "4e06cbac896fb4e1571582d63cf3e3e996e7cf3019bb74072318ab962bf9b8d6",
+      "git_blob": "c3428e05fd7df2d44921ac71cee4288087fa666f"
+    },
+    "exporter": {
+      "bytes": 5363,
+      "sha256": "bd42c2aa8f42275c8954209112807f76224faccfb10932efb287e0a1252cc8d8",
+      "git_blob": "87d396f0369180888193ba1d3adafd7c99478e3e"
+    },
+    "exporter_review_git_blob": "1abf7eac1dded0c72e335aac67a51fc8382f3008",
+    "all90_original_text_members_independently_rehashed": true,
+    "unchanged_original_success_reader_rejected_both_failed_runs": true
+  },
+  "source_map_availability": "Versioned maps are frozen with the integration controls and need not exist in SOURCE_COMMIT. The driver stages and verifies every exact source from the complete modules array embedded in the request.",
+  "owned_native_scope_only": true,
+  "strict_policy_changed": false,
+  "warning_or_linter_options_changed": false,
+  "accepted_native_quadrant": false,
+  "official_stock_acceptance": false,
+  "registered_root_acceptance": false,
+  "publication": false,
+  "ref_mutation_by_subagent": false,
+  "independent_final_control_review": {
+    "git_blob": "da37d3e061f5edcaab8874bd1ce99f60ac596f72",
+    "bytes": 26147,
+    "sha256": "e82bb945b3cd657531c9e35f2759a02d74a9744d1f544ea9c9460e009949dcd8"
+  }
+}
