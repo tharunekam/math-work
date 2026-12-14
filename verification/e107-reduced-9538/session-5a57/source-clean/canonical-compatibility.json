@@ -1,0 +1,106 @@
+{
+  "schema": "e107-canonical-compatible-source-derivation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "status": "PREPARED_UNCOMPILED",
+  "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+  "source_path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+  "derived": {
+    "bytes": 31042,
+    "sha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
+    "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
+  },
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+    "bytes": 31046,
+    "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+    "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+  },
+  "change": {
+    "line": 302,
+    "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
+    "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
+    "changed_lines": [
+      302
+    ],
+    "line_count_before": 682,
+    "line_count_after": 682,
+    "inverse_restores_exact_original_utf8_bytes": true
+  },
+  "enclosing_declaration_signature": "theorem convexIndep_of_four (S : Finset ℝ²) (gp : NonTrilinear (S : Set ℝ²))\n    (four : ∀ Q ⊆ S, Q.card = 4 → ConvexIndep (Q : Set ℝ²)) :\n    ConvexIndep (S : Set ℝ²) := by",
+  "source_signatures_imports_definitions_options_credits_unchanged": true,
+  "reason": "The original strict compiler failed solely on linter.unnecessarySimpa at this exact immutable canonical proof step. The owned copy uses the linter-suggested contradiction simplification in the same local hypothesis.",
+  "proof_explanation": "After rewriting T to the empty finset, the unchanged inHull hypothesis says p belongs to the convex hull of the empty set. The same three simp lemmas reduce this hypothesis to False; simp at inHull closes the branch. No declaration signature, definition, import, option, author credit, hypothesis or external source changes.",
+  "imports_before": [
+    "OMAReductions.R_Erdos107_erdos_107_R1"
+  ],
+  "imports_after": [
+    "OMAReductions.R_Erdos107_erdos_107_R1"
+  ],
+  "verification": {
+    "method": "Actual JavaScript UTF-8/SHA256/SHA1 computation in functions.exec; standard empty/abc vectors, original canonical fingerprints and previously Python-verified reader fingerprint all matched.",
+    "hash_validation": {
+      "tests": [
+        {
+          "label": "sha256 abc",
+          "actual": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "pass": true
+        },
+        {
+          "label": "sha256 empty",
+          "actual": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "pass": true
+        },
+        {
+          "label": "sha1 abc",
+          "actual": "a9993e364706816aba3e25717850c26c9cd0d89d",
+          "pass": true
+        },
+        {
+          "label": "sha1 empty",
+          "actual": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+          "pass": true
+        },
+        {
+          "label": "canonical SHA256",
+          "actual": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+          "pass": true
+        },
+        {
+          "label": "canonical Git blob",
+          "actual": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58",
+          "pass": true
+        },
+        {
+          "label": "reviewed reader SHA256",
+          "actual": "615cc1234b242a26767e1425bed0bcaf08c62276264f1e39e8357782a0ccc602",
+          "pass": true
+        }
+      ],
+      "original": {
+        "bytes": 31046,
+        "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+        "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+      },
+      "reader": {
+        "bytes": 27297,
+        "sha256": "615cc1234b242a26767e1425bed0bcaf08c62276264f1e39e8357782a0ccc602",
+        "git_blob": "0cfcc493a37c2d4430ce7a169f3691f9bf7dd6a0"
+      }
+    },
+    "full_strict_graph_required": true,
+    "strict_compiler_flags_changed": false,
+    "kernel_checks_changed": false,
+    "axiom_policy_changed": false,
+    "literal_type_audits_changed": false,
+    "lean_run": false,
+    "proof_accepted": false
+  },
+  "provenance": {
+    "original_failure_q3": "8c8749b591ccfa124bc27dfc4f8b0eca96cae24b",
+    "original_failure_q4": "dda3b24f9f3ee64716159b53160d19818da0bd1e",
+    "inspection_metadata": "6c955d65b3bcf82aec454cf028788e8f8c162428"
+  },
+  "scope": "Owned compatibility copy for native Q3/Q4 integration only. Original upstream and peer sources stay unchanged. Final registered-root ownership remains 1754; official stock acceptance is separate."
+}
