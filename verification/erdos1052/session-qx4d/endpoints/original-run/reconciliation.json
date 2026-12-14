@@ -1,0 +1,365 @@
+{
+  "schema": "e1052-original-endpoints-historical-failure-reconciliation-qx4d-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "observed_utc": "2026-12-14 06:11:56 UTC",
+  "reviewer": "/root/audit_swarm",
+  "claim_base": "f9e761f24fb881b32a888ba094808a19ce88dacd",
+  "outcome": "CONFIRMED_HISTORICAL_FAILURE_FIRST_FRESH_KERNEL_TIMEOUT",
+  "original": {
+    "repository": "tharunekam/math-work",
+    "branch": "swarm/problem-Erdos1052.erdos_1052",
+    "source_commit": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+    "run_id": 48915267162,
+    "run_attempt": 1,
+    "job_id": 150440574150,
+    "workflow_path": ".github/workflows/erdos1052-endpoint-a0bd.yml",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/48915267162",
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/48915267162/job/150440574150",
+    "conclusion": "failure",
+    "job_completed_at": "2026-12-12T02:46:36Z"
+  },
+  "artifact": {
+    "id": 16593351015,
+    "name": "erdos1052-endpoints-a0bd-48915267162-1",
+    "bytes": 70270189,
+    "digest_from_github": "sha256:230f2dbed513305097df03b4cf71f586c06c7ba3df196e72466ee8b4aa6a7609",
+    "expired": false,
+    "created_at": "2026-12-12T02:46:33Z",
+    "expires_at": "2027-01-11T02:46:29Z",
+    "upload_log_file_count": 106,
+    "upload_log_digest_matches_api": true,
+    "artifact_downloaded_or_extracted": false,
+    "zip_bytes_independently_hashed": false,
+    "native_object_bytes_independently_hashed": false
+  },
+  "gate": {
+    "required_commands": 34,
+    "observed_log_command_records": 33,
+    "completed_zero_exit_prefix_commands": 32,
+    "successful_prefix_elapsed_seconds": 1453.665,
+    "original_build_target": "FormalConjectures.ErdosProblems.«1052»",
+    "source_modules": 30,
+    "strict_modules": 18,
+    "inherited_default_policy_modules": 12,
+    "original_audits": [
+      "UnitaryEndpointExclusions.endpoint18_absent",
+      "UnitaryEndpointExclusions.endpoint24_absent",
+      "UnitaryEndpointExclusions.excluded18",
+      "UnitaryEndpointExclusions.excluded24",
+      "UnitaryEndpointExclusions.multiplier18",
+      "UnitaryEndpointExclusions.multiplier24",
+      "UnitaryNextSeedBounds.lower18",
+      "UnitaryNextSeedBounds.lower24"
+    ],
+    "required_fresh_kernel_modules": [
+      "UnitaryEndpointExclusions",
+      "UnitaryNextSeedBounds"
+    ],
+    "all_observed_argv_match_original_request": true,
+    "failed_command_ordinal": 33,
+    "failed_command": {
+      "label": "kernel-UnitaryEndpointExclusions",
+      "argv": [
+        "lake",
+        "env",
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+        "--fresh",
+        "-v",
+        "UnitaryEndpointExclusions"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/formal",
+      "exit_code": -9,
+      "elapsed_seconds": 1800.033,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": true,
+      "timeout_seconds": 1800,
+      "timeout_cleanup": {
+        "process_group": 8498,
+        "requested_signal": "SIGKILL",
+        "signal_sent": true
+      }
+    },
+    "unreached_command_ordinal": 34,
+    "unreached_kernel_module": "UnitaryNextSeedBounds",
+    "fresh_kernel_success_observed": false,
+    "full_original_gate_passed": false
+  },
+  "runtime": {
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "canonical_commit": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+    "formal_source": {
+      "path": "FormalConjectures/ErdosProblems/1052.lean",
+      "git_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0",
+      "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4"
+    }
+  },
+  "source_controls": {
+    "source_commit": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+    "manifest_file": "controls.json",
+    "request_sha256": "57548c34698cbe6b87e2f628ea5e03e2a7de5ae014b07e0ef88ca133c36b5c22",
+    "inventory_sha256": "9f96c80f6d5b3efda5a1904c20ecc7605b49ff714e6d7bfe3bce7c132bf4fef5",
+    "expected_type_source_sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+    "controls_fetched_and_utf8_sha256_recomputed": true
+  },
+  "producer_archive_inventory": {
+    "provenance": "Original check.py and actual decoded job log; not ZIP-content inspection",
+    "sources": "All30 requested source modules, EndpointAuditA0bd.lean and formal-1052.lean",
+    "setup": "setup.log, setup.exit, lean-version.txt, cache.log, package-pins.tsv",
+    "command_streams": 66,
+    "receipt_and_request": true,
+    "native_archive": "native-objects.tar.gz",
+    "native_object_count_reported_in_job_log": 62,
+    "native_object_scope": "30 requested modules and generated .olean.private/.olean.server companions; not the external Mathlib/Init/FC import closure",
+    "important_import_all_companion": "SuccessorExclusions.olean.private",
+    "observed_failed_final_summary": {
+      "status": "failed",
+      "success": false,
+      "commands": 33,
+      "objects": 62
+    }
+  },
+  "historical_comparison": {
+    "prior_failed_run": 48908295749,
+    "prior_failed_source": "c53b13c5ec962c95b566b3cf26dac09b2c7ce75a",
+    "prior_command_manifest": "verification/erdos1052/session-a0bd/endpoints/full-replay-timeout/command-authentication.json",
+    "method": "Compare current job-log reported stream SHA256 values with previously committed authenticated command manifest; no new artifact bytes inspected",
+    "compiler_and_type_audit_stream_hash_pairs_equal": 31,
+    "original_build_stdout_hash_differs": true,
+    "comparison": [
+      {
+        "ordinal": 1,
+        "label": "build-original-1052",
+        "stdout_reported_hash_equal": false,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 2,
+        "label": "compile-DirectReturnBounds",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 3,
+        "label": "compile-EndpointSieve",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 4,
+        "label": "compile-PowerResidues",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 5,
+        "label": "compile-FiniteCapacity",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 6,
+        "label": "compile-DyadicOrder",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 7,
+        "label": "compile-EndpointDyadicPrimes",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 8,
+        "label": "compile-ReturnPower",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 9,
+        "label": "compile-ReturnTimes",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 10,
+        "label": "compile-OrderDivisors",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 11,
+        "label": "compile-SeedReturns",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 12,
+        "label": "compile-IntermediatePrimes",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 13,
+        "label": "compile-SuccessorExclusions",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 14,
+        "label": "compile-FactoredUnitary",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 15,
+        "label": "compile-SecondPrimes",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 16,
+        "label": "compile-SurvivingBounds",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 17,
+        "label": "compile-NextSeedBounds",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 18,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 19,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 20,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 21,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 22,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 23,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 24,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 25,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 26,
+        "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 27,
+        "label": "compile-Repeated53Levels",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 28,
+        "label": "compile-UnitaryOrdinaryPaths",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 29,
+        "label": "compile-Unitary53OddPaths",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 30,
+        "label": "compile-UnitaryEndpointExclusions",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 31,
+        "label": "compile-UnitaryNextSeedBounds",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      },
+      {
+        "ordinal": 32,
+        "label": "fresh-type-and-axiom-audit",
+        "stdout_reported_hash_equal": true,
+        "stderr_reported_hash_equal": true
+      }
+    ]
+  },
+  "raw_evidence": [
+    {
+      "file": "original-run.json",
+      "source": "https://api.github.com/repos/tharunekam/math-work/actions/runs/48915267162",
+      "format": "Complete response text returned by GitHub connector",
+      "bytes": 12563,
+      "sha256": "6ca268c0c1479b021beb3f24df6236c88a399c8187519619abed231169d5d743"
+    },
+    {
+      "file": "original-jobs.json",
+      "source": "https://api.github.com/repos/tharunekam/math-work/actions/runs/48915267162/jobs?per_page=100",
+      "format": "Complete response text returned by GitHub connector;total_count1",
+      "bytes": 2968,
+      "sha256": "15329a3bf132ceeb2ab889d962121d4e6ead3ddcba3d3b760b425cab2e493ba0"
+    },
+    {
+      "file": "original-artifacts.json",
+      "source": "https://api.github.com/repos/tharunekam/math-work/actions/runs/48915267162/artifacts?per_page=100",
+      "format": "Complete response text returned by GitHub connector;total_count1",
+      "bytes": 770,
+      "sha256": "f293787a8390da0a07eed091bd9466c1e77f3306f99cf53d416a76b633568621"
+    },
+    {
+      "file": "original-job.log",
+      "source": "https://github.com/tharunekam/math-work/actions/runs/48915267162/job/150440574150",
+      "format": "Complete decoded job log returned by GitHub connector",
+      "bytes": 59705,
+      "sha256": "654f0999a4ee60c175ade4747e596c32f2d7fedea6f98e1081b9648cfcb00719"
+    }
+  ],
+  "limitations": [
+    "The local executor is unavailable. This reconciliation reads GitHub metadata, complete decoded logs and exact committed source/control text only.",
+    "The106-file ZIP and its62 native objects have not been downloaded, extracted or independently rehashed in this audit.",
+    "Successful prefix exit codes and output digests are authenticated to the original job log; raw command-stream bytes in the new ZIP were not independently examined.",
+    "The original run remains failed. Its success-only authenticator remains unchanged and must reject it.",
+    "No new Lean/kernel run, repaired-proof acceptance, registered parent/root theorem, upstream filing or merge is claimed.",
+    "Only this isolated historical evidence directory is written. The shared ledger, original sources and workflows are unchanged."
+  ]
+}

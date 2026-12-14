@@ -1,0 +1,55 @@
+{
+  "schema": "e1052-endpoint-minimal-dependency-static-review-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "observed_utc": "2026-12-14 06:11:56 UTC",
+  "review_status": "STATIC_SOURCE_DEPENDENCY_REVIEW_ONLY",
+  "lean_run": false,
+  "kernel_run": false,
+  "original_source_commit": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+  "inputs": [
+    {
+      "role": "original ordinary-path module",
+      "path": "lemmas/UnitaryEndpointA0bd/UnitaryOrdinaryPaths.lean",
+      "git_blob": "855c2f0c7be3cdf31ec796dff1ef3de647ed7880",
+      "bytes": 4222,
+      "sha256": "240e13a05ca3823f1951a4aba758e0fa7d8601b39d53655bc3123c904fb47b30"
+    },
+    {
+      "role": "original next-seed application",
+      "path": "lemmas/UnitaryEndpointA0bd/UnitaryNextSeedBounds.lean",
+      "git_blob": "ee989a7f93dd06c6cfbd785da2371e82ccba428d",
+      "bytes": 1903,
+      "sha256": "295a1dd27ca1b1426afdd3c8c96fd6c37867ce608f1a1a88b469971fdb37d445"
+    },
+    {
+      "role": "original deepest ancestor preserved from exact canonical source",
+      "path": "verification/erdos1052/session-a0bd/endpoints/full-replay-timeout/artifact/sources/OMAReductions/R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H2_R1_H4_R1_H4_R1_H2_R1_H2_R3_H4_R1.lean",
+      "git_blob": "d4d484f850bae90c8f1949b38ccec57ce7ac4281",
+      "bytes": 13752,
+      "sha256": "42baaaef6cc3a98e6ff7efa13841f7fbad99334218e13a8222084dd77ffcde96"
+    },
+    {
+      "role": "original root R1 preserved from exact canonical source",
+      "path": "verification/erdos1052/session-a0bd/endpoints/full-replay-timeout/artifact/sources/OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
+      "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+      "bytes": 16852,
+      "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0"
+    }
+  ],
+  "findings": [
+    "UnitaryOrdinaryPaths imports Repeated53Levels but does not refer to its declarations in any remaining source text.",
+    "The four explicitly opened deepest-ancestor declarations are mem_pf, odd_dvd, single_dvd and pair_dvd.",
+    "mem_pf is a direct application of Nat.mem_primeFactors.mpr with the original nonzero, primality and divisibility hypotheses.",
+    "odd_dvd is a direct coprime divisibility cancellation.",
+    "single_dvd and pair_dvd use only Mathlib finite-product divisibility and OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul.",
+    "R1 imports the actual FormalConjectures.ErdosProblems.«1052» module. Its balance theorem is proved from the original unitary-perfect predicate.",
+    "UnitaryNextSeedBounds directly opens the deepest namespace for mem_pf and single_dvd; its bridge reference also must be updated in any minimal import refactor.",
+    "No helper here requires the deepest reduction's registered H1/H2 propositions, numerical sieve declarations or intermediate certificate enumeration."
+  ],
+  "constraints": [
+    "Retain all original theorem hypotheses, the genuine Erdos1052.IsUnitaryPerfect predicate and full unique-53 biconditional.",
+    "Preserve original source attribution; source refactoring is not new authorship of the four canonical lemmas.",
+    "A fresh complete compiler/type/axiom/kernel gate is still required for a refactored source closure.",
+    "No measured resource improvement, accepted minimal refactor, root proof or publication is asserted by static inspection."
+  ]
+}
