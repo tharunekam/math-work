@@ -26,3 +26,12 @@ The batch checker can evaluate the existing file even when GitHub shows a merge 
 The latest operations snapshot (revision 6865), legacy registry, existing PR metadata/comments and branch inventory contain no competing exact repair claim. The broader Yang–Mills root task remains unchanged.
 
 Remaining source placeholders: 0 in the original submitted proof. Current exact upstream re-verification: PENDING. No new proof obligation has been claimed.
+
+
+## Clean fork and current stock gate — sess-20261214-0559-b74a
+
+The actual clean verification fork is `7abe78a596bee65781c95404ca83c6fc4aaeb474`, sole parent `24fedec82bc020201fea87c8e85c475297c4132f`, Git tree `70f06a596594bb456cafe3e9858db690e8b2753c`. Branch `verify/yang-mills-trace-sess-20261214-0559-b74a` was immediately re-read at that exact commit. Its sole source change replaces the incumbent with the unchanged original shorter proof. An earlier direct ref update returned UNKNOWN and left the branch at its base; the standard contents update succeeded, with no duplicate PR or existing-PR mutation.
+
+The independent source review is committed at `51360670241d352fe6191809a4a89113e1fbeb6a`. The exact prepared workflow at `094307318eecd5230a59a08e1eab5cffb4f63956`, SHA-256 `e871954faf9abb1392c2b98a5e1655fb3b1c708ff3ee8c0955f44b33de25311d`, was independently approved after YAML, shell and Python syntax checks plus a review of every source/parent/shortening/stock/signature/axiom gate.
+
+Install only those reviewed bytes at `.github/workflows/yang-mills-trace-b74a.yml` with this immutable request. The full stock check requires the complete Mathlib import, exceeding this local command environment's 5.2 GB filesystem quota; the hosted runner uses the exact original checker and released Lean. No local or hosted acceptance is inferred from setup. Both owned scopes remain CLAIMED until the actual verdict and existing-PR disposition are recorded. No GPath or other peer ownership is affected.

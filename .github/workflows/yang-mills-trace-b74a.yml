@@ -1,0 +1,148 @@
+name: Yang–Mills trace — current stock verification
+on:
+  push:
+    branches: [swarm/problem-wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H2.R1.H2]
+    paths:
+      - 'verification/session-b74a/hosted/request.json'
+      - '.github/workflows/yang-mills-trace-b74a.yml'
+permissions:
+  contents: read
+env:
+  PROBLEM: wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H2.R1.H2
+  EXPECTED_PROOF_BLOB: 2d35d2e45a6c1823e8cd2c5335c9e56e06d94fc2
+  EXPECTED_PROOF_SHA256: 4d37ca92af769846b03fb42bb937bbafb93576c032f817e1f976ce0329cb7c6c
+jobs:
+  stock:
+    name: Check the unchanged shorter trace proof
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            verification/session-b74a
+      - name: Read the immutable fork and canonical base
+        id: request
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, re
+          r=json.load(open("evidence/verification/session-b74a/hosted/request.json"))
+          for k in ("fork_commit","canonical_base"):
+              assert re.fullmatch("[0-9a-f]{40}",r[k])
+              with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+                  f.write(k+"="+r[k]+"\n")
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.request.outputs.fork_commit }}
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the clean fork, source, prerequisite and shortening
+        working-directory: checker
+        env:
+          CANONICAL_BASE: ${{ steps.request.outputs.canonical_base }}
+          FORK_COMMIT: ${{ steps.request.outputs.fork_commit }}
+        run: |
+          set -euo pipefail
+          mkdir -p ../results proofs
+          git rev-parse HEAD | tee ../results/tested-commit
+          test "$(git rev-parse HEAD)" = "$FORK_COMMIT"
+          test "$(git show -s --format=%P HEAD)" = "$CANONICAL_BASE"
+          printf '%s\n' "$CANONICAL_BASE" > ../results/upstream-base
+          git -C ../evidence rev-parse HEAD > ../results/evidence-commit
+          git rev-parse HEAD^{tree} > ../results/tested-tree
+          target="proofs/$PROBLEM.lean"
+          prerequisite="reductions/${PROBLEM%.H2}.lean"
+          git rev-parse "HEAD:$prerequisite" > ../results/prerequisite-blob
+          grep -Fx d973c30f7d4007e4150d03ee913bea04f5fb2d12 ../results/prerequisite-blob
+          test "$(git rev-parse "HEAD^:$target")" = 4f546ddd81d7fde0defb2d37234e38937df1816f
+          git diff-tree --no-commit-id --name-status -r HEAD > ../results/clean-diff
+          test "$(cat ../results/clean-diff)" = "$(printf 'M\t%s' "$target")"
+          git show "HEAD:$target" > "$target"
+          test "$(git rev-parse "HEAD:$target")" = "$EXPECTED_PROOF_BLOB"
+          printf '%s  %s\n' "$EXPECTED_PROOF_SHA256" "$target" | sha256sum -c -
+          cmp "$target" ../evidence/verification/session-b74a/submission.lean
+          cp "$target" ../results/submission.lean
+          git show "HEAD^:$target" > ../results/incumbent.lean
+          sha256sum ../results/submission.lean ../results/incumbent.lean > ../results/source-sha256
+          python3 -I tools/prooflen.py ../results/incumbent.lean "$target" > ../results/prooflen.stdout 2> ../results/prooflen.stderr
+          printf '0\n' > ../results/prooflen.exit
+          grep -Fx 'shorter 967 1201' ../results/prooflen.stdout
+          test ! -s ../results/prooflen.stderr
+          sha256sum tools/check.sh tools/lint.py tools/prooflen.py tools/proof_checkout.py tools/oma_guard.lean tools/oma_stage.lean data/catalog.json > ../results/trusted-input-sha256
+          python3 -I tools/proof_checkout.py "$target" > ../results/checkout.stdout 2> ../results/checkout.stderr
+          python3 -I tools/lint.py "$target" data/catalog.json > ../results/lint.json
+          test "$(git -C ../formal rev-parse HEAD)" = "$(python3 -c 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')"
+          cp ../evidence/verification/session-b74a/hosted/request.json ../results/request.json
+      - name: Install the exact released Lean toolchain and Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version
+          lake --version > ../results/lake-version
+          lake exe cache get > ../results/cache.stdout 2> ../results/cache.stderr
+      - name: Run the unchanged upstream checker, signature guard and axiom audit
+        working-directory: checker
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          OMA_FC: ${{ github.workspace }}/formal
+        run: |
+          set -euo pipefail
+          target="proofs/$PROBLEM.lean"
+          printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s bash tools/check.sh %s ../results/verdict.json\n' "$OMA_FC" "$target" > ../results/check.command
+          rc=0
+          bash tools/check.sh "$target" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr
+          if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          v=json.load(open("../results/verdict.json"))
+          expected="OMA.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1_H3_R1_H2_R1.H2"
+          assert v["ok"] and v["verdict"]=="accepted" and v["polarity"]=="proof"
+          assert v["target"]==expected and v["file"]=="proofs/"+os.environ["PROBLEM"]+".lean"
+          assert "OMA guard: ok" in v["log"]
+          reports=re.findall(r"'OMA\.solution' depends on axioms: \[([^\]]*)\]",v["log"])
+          assert len(reports)==1, reports
+          axioms={x.strip() for x in reports[0].split(",")}
+          assert axioms <= {"propext","Classical.choice","Quot.sound"}, axioms
+          assert "sorryAx" not in v["log"]
+          Path("../results/acceptance.json").write_text(json.dumps({
+              "accepted":True,"exact_target":expected,"axioms":sorted(axioms),
+              "proof_unchanged":True,"new_first_solution":False
+          },indent=2)+"\n")
+          PY
+      - name: Archive all actual results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yang-mills-trace-b74a-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 60
