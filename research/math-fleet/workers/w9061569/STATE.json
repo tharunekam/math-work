@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Read agent-operations revision 6853, G26 original designated run_id still live until 2026-12-14T05:18:18.484369Z. Worker base 47bc18a3a09265c26e537143e3f11596496a99c6. Legacy math-fleet-control revision 1792 contains no matching assignment. No competing lease; guarded integration and stock planner renewal next.",
+  "coordination": "First stock-planner run 49215355470 succeeded; agent-operations revision 6854 confirmed G26 checkpoint b62812af and expiry 2026-12-14T06:23:05.076505Z. Second verification branch base e31b1804e0654c1b6cacccbdc52a289be9ed5fc5. Honor live G26 label; no competing lease.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4730,6 +4730,24 @@
       "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/reflection-paths-and-g16-receipts.json",
       "accepted_declarations": 12,
       "scope": "All actual C4-free min-degree graphs at every fixed Ramsey offset; arbitrary submultiset of nonprincipal spectrum, incl selected mixed-sign irreducible factors. Two exact reflection matchings mu↦-mu,-mu-1 unite in alternating paths; complete square gives cubic length energy, discrete affine supports and weighted nearest-band endpoint debit. For limiting submultiset density b, unmatched fractions s0,s1 and mean surplus alpha, B_m(s0+s1)/2 >= m(m+1)b-sigma+2alpha with B_m=2m(m+1)(2m+1)/3, and (44/5)s0+10s1>=6b-sigma+2alpha. If b>0, (s0+s1)/2 >= b^(3/2)/sqrt(12(sigma-2alpha)+4b). Full nearest bands max(s0,s1)>=45/188; total>=9/20. Positive-density collections cannot be asymptotically closed under both reflections, no restriction on factor degree or low-energy hypothesis. Separate G25 signed moment results retained. Twelve finite scalar/finite-sum Lean declarations kernel accepted first attempts. Graph transfer mathematical; full prize root open."
+    },
+    "g26_reflection_central": {
+      "proof": "e933124ef61a333bec249ef3f49ad27877dac091",
+      "proof_path": "research/math-fleet/workers/w9061569/reflection_central.md",
+      "verification_branch": "verification/w9061569-g26-sharp-reflection-20261214",
+      "module": {
+        "source": "ReflectionCentral.lean",
+        "source_commit": "2452367b07b550cf4c2e85cc317f0bea0664a2d2",
+        "run": 49215623213,
+        "job": 151405263737,
+        "blob": "a895a0a10514f0f9f0bfb1821db222f022b8be5f",
+        "sha256": "32d855488d5e9f9eb405393da622b47dae123c69899922e0a87e9894f08ef44c",
+        "declarations": 5,
+        "exit_code": 0
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json",
+      "receipt_commit": "8c1dfb04fc48af5516a286ba02a7047b24637f38",
+      "scope": "Sharp central support strengthens G26 reflection path theorem. For m>=1, D=(4m³+2m)/3, U=D/2-m, V=D/2. Finite raw deviation energy E>=m² n-U S0-V S1. At any fixed Ramsey offset, for arbitrary submultiset density b of actual nonprincipal spectrum and mean surplus alpha, U s0+V s1>=m² b-sigma+2alpha; max >= (m² b-sigma+2alpha)_+ / ((4m³-m)/3). Nearest full spectra max>=1/4+alpha/5, superseding 45/188 while retaining earlier asymmetric bounds. Abstract multiset sharp at each m; four mixed-sign irreducible integer quadratics at d=n²+1 yield exact raw energy average 3/2+1/(2d), both unmatched fractions 1/4, so conjugacy + raw energy alone cannot improve the constant (trace -2, not graph spectrum). 5 additional scalar and finite sum Lean declarations verified on first attempt. 17 new declarations this run, original ten revalidated. Full graph transfer mathematical, root open."
     }
   },
   "results": [
@@ -4786,7 +4804,8 @@
     "Wider regime E1<=21/100 forces at least 1/4 nonintegral roots, all integer degree sequences and every fixed offset. Consequently asymptotically integral spectra cannot attain this regime. No unconditional improvement of unsigned universal bound or root proof.",
     "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical.",
     "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open.",
-    "G26 alternating reflection-path energy: unconditional positive-density double-reflection closure obstruction; nearest bands max unmatched >=45/188, 12 finite declarations verified."
+    "G26 alternating reflection-path energy: unconditional positive-density double-reflection closure obstruction; nearest bands max unmatched >=45/188, 12 finite declarations verified.",
+    "G26 sharp central reflection support: unconditional nearest-band max unmatched >=1/4+alpha/5, sharp even on abstract full mixed-sign conjugate sets; five further kernel-accepted declarations."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -5359,9 +5378,20 @@
       ],
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-paths-and-g16-receipts.json",
       "original_ten_revalidated": true
+    },
+    "g26_reflection_central": {
+      "source": "ReflectionCentral.lean",
+      "source_commit": "2452367b07b550cf4c2e85cc317f0bea0664a2d2",
+      "run": 49215623213,
+      "job": 151405263737,
+      "blob": "a895a0a10514f0f9f0bfb1821db222f022b8be5f",
+      "sha256": "32d855488d5e9f9eb405393da622b47dae123c69899922e0a87e9894f08ef44c",
+      "declarations": 5,
+      "exit_code": 0,
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
     }
   },
-  "next_action": "Combine alternating reflection-path energy with signed graph moment constraints and mixed-sign factor multiplicities to seek an unrestricted contradiction. Do not submit partial prize theorem. Respect current ownership and existing signed receipts.",
+  "next_action": "Use additional actual graph signed moments and incidence constraints to rule out or restrict balanced alternating reflection paths. The sharp algebraic controls prove raw energy and full conjugacy alone are insufficient at nearest-band 1/4 boundary. Seek universal forbidden orders, not mere constant optimization. No partial prize filing.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5671,17 +5701,17 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "All actual C4-free min-degree graphs at every fixed Ramsey offset; arbitrary submultiset of nonprincipal spectrum, incl selected mixed-sign irreducible factors. Two exact reflection matchings mu↦-mu,-mu-1 unite in alternating paths; complete square gives cubic length energy, discrete affine supports and weighted nearest-band endpoint debit. For limiting submultiset density b, unmatched fractions s0,s1 and mean surplus alpha, B_m(s0+s1)/2 >= m(m+1)b-sigma+2alpha with B_m=2m(m+1)(2m+1)/3, and (44/5)s0+10s1>=6b-sigma+2alpha. If b>0, (s0+s1)/2 >= b^(3/2)/sqrt(12(sigma-2alpha)+4b). Full nearest bands max(s0,s1)>=45/188; total>=9/20. Positive-density collections cannot be asymptotically closed under both reflections, no restriction on factor degree or low-energy hypothesis. Separate G25 signed moment results retained. Twelve finite scalar/finite-sum Lean declarations kernel accepted first attempts. Graph transfer mathematical; full prize root open.",
+  "current_scope": "Sharp central support strengthens G26 reflection path theorem. For m>=1, D=(4m³+2m)/3, U=D/2-m, V=D/2. Finite raw deviation energy E>=m² n-U S0-V S1. At any fixed Ramsey offset, for arbitrary submultiset density b of actual nonprincipal spectrum and mean surplus alpha, U s0+V s1>=m² b-sigma+2alpha; max >= (m² b-sigma+2alpha)_+ / ((4m³-m)/3). Nearest full spectra max>=1/4+alpha/5, superseding 45/188 while retaining earlier asymmetric bounds. Abstract multiset sharp at each m; four mixed-sign irreducible integer quadratics at d=n²+1 yield exact raw energy average 3/2+1/(2d), both unmatched fractions 1/4, so conjugacy + raw energy alone cannot improve the constant (trace -2, not graph spectrum). 5 additional scalar and finite sum Lean declarations verified on first attempt. 17 new declarations this run, original ten revalidated. Full graph transfer mathematical, root open.",
   "most_recent_pinned_check": {
-    "source": "ReflectionWeighted.lean",
-    "source_commit": "baab7ea559d73c9d717f2e63761c73398211f4c9",
-    "run": 49214825174,
-    "job": 151402702834,
-    "blob": "270a9eb73511cd57e35911af7f5090c8fe2439c3",
-    "sha256": "6fb1fab5460a9e211da31676c21bf3a83c5b5118eda765ee6d6890cfa006f1eb",
+    "source": "ReflectionCentral.lean",
+    "source_commit": "2452367b07b550cf4c2e85cc317f0bea0664a2d2",
+    "run": 49215623213,
+    "job": 151405263737,
+    "blob": "a895a0a10514f0f9f0bfb1821db222f022b8be5f",
+    "sha256": "32d855488d5e9f9eb405393da622b47dae123c69899922e0a87e9894f08ef44c",
     "declarations": 5,
     "exit_code": 0,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-paths-and-g16-receipts.json"
+    "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -7278,6 +7308,22 @@
       "repeat_byte_identical": true,
       "archive_blobs_match_local": true,
       "scope": "Genuine small atlas graphs plus low-minimum-degree disjoint-star positive controls; exact polynomial gcd and Sturm counts, not large near-band witnesses. Synthetic path multisets not graph realizations."
+    },
+    "g26_reflection_central": {
+      "source_commit": "5ec97f0b7636006324a16183b4f8bec3fbdb3dbc",
+      "result_commit": "c73dcb235575e1e2d26c0d5a6814002322d0eb00",
+      "source_blob": "e395773e849c3c4d4c87c980afb608b6bf5eb212",
+      "result_blob": "de8f4e2c05e087649d50b8b7efd1d03adb62db9a",
+      "source_sha256": "87c40b3a8717d08243ce215cc00c182de9d22cc126119ca54d67bc1809b22a01",
+      "result_sha256": "a4db581a6d409560a0d0afe478eb330d5da214c938c7b2430ece99ae24fb6b90",
+      "central_even": 12880,
+      "central_alt": 12880,
+      "central_odd": 12880,
+      "sharp_multisets": 80,
+      "algebraic_sharp_controls": 100,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true,
+      "scope": "Exact rational and integer polynomial controls, not graph realizations. Initial audit expected gcd degree four instead of six; corrected to count six matched copies (two unmatched of eight). Both final runs passed."
     }
   },
   "computational_audits": {
