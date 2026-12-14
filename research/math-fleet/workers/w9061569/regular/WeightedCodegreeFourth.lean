@@ -79,7 +79,7 @@ theorem weighted_codegree_fourth {ι : Type*} [Fintype ι] [DecidableEq ι]
       intro i _
       exact Finset.sum_congr rfl (fun k _ => hpoint i k)
     _ = (∑ i, ∑ k, ∑ j, (B i j)^2 * (B k j)^2) +
-        (∑ i, (row i)^2 - ∑ j, (B i j)^4) := by
+        (∑ i, ((row i)^2 - (∑ j, (B i j)^4))) := by
       simp [Finset.sum_add_distrib]
     _ = _ := by
       rw [hthird, Finset.sum_sub_distrib]
