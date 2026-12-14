@@ -15,7 +15,7 @@ theorem norm_conj (a b : ℤ) : en (a-b) (-b) = en a b := by
 
 theorem equal_norm_rotation (a b c d x y : ℤ) (h : en a b = en c d) :
     en (a*x-b*y) (a*y+b*x-b*y) = en (c*x-d*y) (c*y+d*x-d*y) := by
-  rw [norm_mul, norm_mul, h]
+  simp only [norm_mul, h]
 
 theorem shell_width (s r : ℝ) (hs : r ≤ s) (hr : 0 < r) :
     (s+r/4)^2-(s-r/4)^2 ≥ r^2 := by
