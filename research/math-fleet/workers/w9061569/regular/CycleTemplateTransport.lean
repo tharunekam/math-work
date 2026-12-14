@@ -29,7 +29,7 @@ private theorem cycle_pair_slack (a b x : ℝ)
     have h2 := mul_nonneg (sub_nonneg.mpr ha') (sub_nonneg.mpr hb')
     nlinarith only [h1,h2]
 
-def cycleEdgeLedger (a b u v : ℝ) : ℝ :=
+noncomputable def cycleEdgeLedger (a b u v : ℝ) : ℝ :=
   (a^2-2*u*a+u+b^2-2*v*b+v)/2+2*a*b-2*(u*b+v*a)+u+v
 
 theorem cycle_edge_ledger_lower (a b u v : ℝ)
