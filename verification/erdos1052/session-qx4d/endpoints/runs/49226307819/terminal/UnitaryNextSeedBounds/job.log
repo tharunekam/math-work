@@ -1,0 +1,2505 @@
+﻿2026-12-14T06:21:15.4447489Z Current runner version: '2.338.2'
+2026-12-14T06:21:15.4465052Z ##[group]Runner Image Provisioner
+2026-12-14T06:21:15.4465999Z Hosted Compute Agent
+2026-12-14T06:21:15.4466633Z Version: 20261111.635
+2026-12-14T06:21:15.4467094Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T06:21:15.4467560Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T06:21:15.4467984Z Worker ID: {42d15762-bc8a-47ab-a919-11332331a89e}
+2026-12-14T06:21:15.4468532Z Region: centralus
+2026-12-14T06:21:15.4468887Z Cloud: Azure
+2026-12-14T06:21:15.4469252Z ##[endgroup]
+2026-12-14T06:21:15.4470298Z ##[group]Operating System
+2026-12-14T06:21:15.4470683Z Ubuntu
+2026-12-14T06:21:15.4471092Z 24.04.5
+2026-12-14T06:21:15.4471419Z LTS
+2026-12-14T06:21:15.4471737Z ##[endgroup]
+2026-12-14T06:21:15.4472124Z ##[group]Runner Image
+2026-12-14T06:21:15.4472538Z Image: ubuntu-24.04
+2026-12-14T06:21:15.4472956Z Version: 20261129.29.1
+2026-12-14T06:21:15.4473706Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-14T06:21:15.4474630Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-14T06:21:15.4475306Z ##[endgroup]
+2026-12-14T06:21:15.4476036Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T06:21:15.4477783Z Contents: read
+2026-12-14T06:21:15.4478209Z Metadata: read
+2026-12-14T06:21:15.4478564Z ##[endgroup]
+2026-12-14T06:21:15.4479938Z Secret source: Actions
+2026-12-14T06:21:15.4480623Z Cache mode: write
+2026-12-14T06:21:15.4481047Z Prepare workflow directory
+2026-12-14T06:21:15.4725653Z Prepare all required actions
+2026-12-14T06:21:15.4771174Z Getting action download info
+2026-12-14T06:21:15.8528039Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T06:21:15.9638569Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T06:21:16.1715929Z Complete job name: verify (UnitaryNextSeedBounds)
+2026-12-14T06:21:16.2253238Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T06:21:16.2253752Z with:
+2026-12-14T06:21:16.2254016Z   ref: 7c834556234896b3bf9144da82a187afb7f37d5a
+2026-12-14T06:21:16.2254335Z   path: evidence
+2026-12-14T06:21:16.2254594Z   persist-credentials: false
+2026-12-14T06:21:16.2254886Z   sparse-checkout-cone-mode: false
+2026-12-14T06:21:16.2255815Z   sparse-checkout: /lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean
+/lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean
+/lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean
+/verification/erdos1052/session-qx4d/endpoints/gate/
+
+2026-12-14T06:21:16.2256890Z   repository: tharunekam/math-work
+2026-12-14T06:21:16.2259160Z   token: ***
+2026-12-14T06:21:16.2259397Z   ssh-strict: true
+2026-12-14T06:21:16.2259639Z   ssh-user: git
+2026-12-14T06:21:16.2259873Z   clean: true
+2026-12-14T06:21:16.2260119Z   fetch-depth: 1
+2026-12-14T06:21:16.2260358Z   fetch-tags: false
+2026-12-14T06:21:16.2260645Z   show-progress: true
+2026-12-14T06:21:16.2260896Z   lfs: false
+2026-12-14T06:21:16.2261126Z   submodules: false
+2026-12-14T06:21:16.2261375Z   set-safe-directory: true
+2026-12-14T06:21:16.2261660Z   allow-unsafe-pr-checkout: false
+2026-12-14T06:21:16.2262312Z ##[endgroup]
+2026-12-14T06:21:16.4516135Z Syncing repository: tharunekam/math-work
+2026-12-14T06:21:16.4517644Z ##[group]Getting Git version info
+2026-12-14T06:21:16.4518065Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-14T06:21:16.4518638Z [command]/usr/bin/git version
+2026-12-14T06:21:16.4606908Z git version 2.56.1
+2026-12-14T06:21:16.4619018Z ##[endgroup]
+2026-12-14T06:21:16.4627570Z Temporarily overriding HOME='/home/runner/work/_temp/b8ac0fff-2275-4f5b-a99a-1b2004f859bb' before making global git config changes
+2026-12-14T06:21:16.4628350Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:21:16.4630250Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-14T06:21:16.4676155Z ##[group]Initializing the repository
+2026-12-14T06:21:16.4678974Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-14T06:21:16.4779155Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T06:21:16.4780283Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T06:21:16.4781250Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T06:21:16.4782033Z hint: call:
+2026-12-14T06:21:16.4782476Z hint:
+2026-12-14T06:21:16.4783018Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T06:21:16.4783651Z hint:
+2026-12-14T06:21:16.4784266Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T06:21:16.4785205Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T06:21:16.4785969Z hint:
+2026-12-14T06:21:16.4786619Z hint: 	git branch -m <name>
+2026-12-14T06:21:16.4787179Z hint:
+2026-12-14T06:21:16.4787843Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T06:21:16.4788964Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-14T06:21:16.4796765Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T06:21:16.4840969Z ##[endgroup]
+2026-12-14T06:21:16.4841646Z ##[group]Disabling automatic garbage collection
+2026-12-14T06:21:16.4842987Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T06:21:16.4871714Z ##[endgroup]
+2026-12-14T06:21:16.4872119Z ##[group]Setting up auth
+2026-12-14T06:21:16.4878324Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:16.4910831Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:16.5228515Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:16.5254333Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:16.5428218Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:16.5453466Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:16.5621613Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T06:21:16.5651664Z ##[endgroup]
+2026-12-14T06:21:16.5652185Z ##[group]Fetching the repository
+2026-12-14T06:21:16.5660241Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 7c834556234896b3bf9144da82a187afb7f37d5a
+2026-12-14T06:21:17.0582176Z From https://github.com/tharunekam/math-work
+2026-12-14T06:21:17.0582993Z  * branch            7c834556234896b3bf9144da82a187afb7f37d5a -> FETCH_HEAD
+2026-12-14T06:21:17.0585273Z ##[endgroup]
+2026-12-14T06:21:17.0585854Z ##[group]Determining the checkout info
+2026-12-14T06:21:17.0587677Z ##[endgroup]
+2026-12-14T06:21:17.0653942Z ##[group]Setting up sparse checkout
+2026-12-14T06:21:17.0668880Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-14T06:21:17.0670160Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T06:21:17.0670602Z .git/info/sparse-checkout
+2026-12-14T06:21:17.0671470Z ##[endgroup]
+2026-12-14T06:21:17.0671886Z ##[group]Checking out the ref
+2026-12-14T06:21:17.0672373Z [command]/usr/bin/git checkout --progress --force 7c834556234896b3bf9144da82a187afb7f37d5a
+2026-12-14T06:21:17.3862920Z Note: switching to '7c834556234896b3bf9144da82a187afb7f37d5a'.
+2026-12-14T06:21:17.3863815Z 
+2026-12-14T06:21:17.3864580Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T06:21:17.3865846Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T06:21:17.3867245Z state without impacting any branches by switching back to a branch.
+2026-12-14T06:21:17.3867958Z 
+2026-12-14T06:21:17.3868425Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T06:21:17.3869592Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T06:21:17.3870248Z 
+2026-12-14T06:21:17.3870565Z   git switch -c <new-branch-name>
+2026-12-14T06:21:17.3871119Z 
+2026-12-14T06:21:17.3871538Z Or undo this operation with:
+2026-12-14T06:21:17.3872040Z 
+2026-12-14T06:21:17.3872337Z   git switch -
+2026-12-14T06:21:17.3872745Z 
+2026-12-14T06:21:17.3873412Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T06:21:17.3874221Z 
+2026-12-14T06:21:17.3875820Z HEAD is now at 7c83455 [problem-Erdos1052][sess-20261214-0559-qx4d] checkpoint: activate exact independent endpoint gates | remaining sorrys: 0 in scoped sources; root unproved
+2026-12-14T06:21:17.3879348Z ##[endgroup]
+2026-12-14T06:21:17.3908157Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T06:21:17.3928453Z 7c834556234896b3bf9144da82a187afb7f37d5a
+2026-12-14T06:21:17.3936549Z ##[group]Removing auth
+2026-12-14T06:21:17.3939238Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:17.3963374Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:17.4156442Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:17.4176769Z http.https://github.com/.extraheader
+2026-12-14T06:21:17.4182422Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:21:17.4298782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:17.4486688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:17.4511447Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:17.4698413Z ##[endgroup]
+2026-12-14T06:21:17.4901073Z ##[group]Run set -euo pipefail
+2026-12-14T06:21:17.4901934Z [36;1mset -euo pipefail[0m
+2026-12-14T06:21:17.4903201Z [36;1mpython3 -m py_compile evidence/verification/erdos1052/session-qx4d/endpoints/gate/check.py[0m
+2026-12-14T06:21:17.4904558Z [36;1mpython3 - <<'PY'[0m
+2026-12-14T06:21:17.4905275Z [36;1mimport json, os, re[0m
+2026-12-14T06:21:17.4906015Z [36;1mfrom pathlib import Path[0m
+2026-12-14T06:21:17.4907462Z [36;1mpath = Path("evidence/verification/erdos1052/session-qx4d/endpoints/gate/request.json")[0m
+2026-12-14T06:21:17.4908877Z [36;1mrequest = json.loads(path.read_text())[0m
+2026-12-14T06:21:17.4909798Z [36;1massert request["state"] == "READY"[0m
+2026-12-14T06:21:17.4910791Z [36;1massert request["session"] == "sess-20261214-0559-qx4d"[0m
+2026-12-14T06:21:17.4912025Z [36;1massert re.fullmatch(r"[0-9a-f]{40}", request["canonical_commit"])[0m
+2026-12-14T06:21:17.4913286Z [36;1mwith open(os.environ["GITHUB_OUTPUT"], "a") as output:[0m
+2026-12-14T06:21:17.4914626Z [36;1m    output.write("canonical_commit=" + request["canonical_commit"] + "\n")[0m
+2026-12-14T06:21:17.4915736Z [36;1mPY[0m
+2026-12-14T06:21:17.4954171Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T06:21:17.4955073Z ##[endgroup]
+2026-12-14T06:21:17.5625391Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T06:21:17.5626442Z with:
+2026-12-14T06:21:17.5627017Z   ref: 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+2026-12-14T06:21:17.5627904Z   path: original
+2026-12-14T06:21:17.5628481Z   persist-credentials: false
+2026-12-14T06:21:17.5629166Z   sparse-checkout-cone-mode: false
+2026-12-14T06:21:17.5631519Z   sparse-checkout: /lemmas/UnitaryEndpointA0bd/
+/verification/erdos1052/session-a0bd/endpoints/request.json
+/verification/erdos1052/session-a0bd/endpoints/type-audit.lean
+/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+
+2026-12-14T06:21:17.5633914Z   repository: tharunekam/math-work
+2026-12-14T06:21:17.5639686Z   token: ***
+2026-12-14T06:21:17.5640226Z   ssh-strict: true
+2026-12-14T06:21:17.5640825Z   ssh-user: git
+2026-12-14T06:21:17.5641358Z   clean: true
+2026-12-14T06:21:17.5641881Z   fetch-depth: 1
+2026-12-14T06:21:17.5642430Z   fetch-tags: false
+2026-12-14T06:21:17.5643024Z   show-progress: true
+2026-12-14T06:21:17.5643592Z   lfs: false
+2026-12-14T06:21:17.5644112Z   submodules: false
+2026-12-14T06:21:17.5644678Z   set-safe-directory: true
+2026-12-14T06:21:17.5645326Z   allow-unsafe-pr-checkout: false
+2026-12-14T06:21:17.5646016Z ##[endgroup]
+2026-12-14T06:21:17.6209787Z Syncing repository: tharunekam/math-work
+2026-12-14T06:21:17.6211938Z ##[group]Getting Git version info
+2026-12-14T06:21:17.6212921Z Working directory is '/home/runner/work/math-work/math-work/original'
+2026-12-14T06:21:17.6230008Z [command]/usr/bin/git version
+2026-12-14T06:21:17.6259643Z git version 2.56.1
+2026-12-14T06:21:17.6270946Z ##[endgroup]
+2026-12-14T06:21:17.6278744Z Temporarily overriding HOME='/home/runner/work/_temp/6b74188d-989b-4a71-837a-7fe135152b52' before making global git config changes
+2026-12-14T06:21:17.6282096Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:21:17.6284302Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/original
+2026-12-14T06:21:17.6309395Z ##[group]Initializing the repository
+2026-12-14T06:21:17.6312517Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/original
+2026-12-14T06:21:17.6359229Z Initialized empty Git repository in /home/runner/work/math-work/math-work/original/.git/
+2026-12-14T06:21:17.6361446Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T06:21:17.6363409Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T06:21:17.6365342Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T06:21:17.6366991Z hint: call:
+2026-12-14T06:21:17.6367742Z hint:
+2026-12-14T06:21:17.6368658Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T06:21:17.6369795Z hint:
+2026-12-14T06:21:17.6370956Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T06:21:17.6372591Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T06:21:17.6373531Z hint:
+2026-12-14T06:21:17.6374065Z hint: 	git branch -m <name>
+2026-12-14T06:21:17.6374664Z hint:
+2026-12-14T06:21:17.6375485Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T06:21:17.6378378Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T06:21:17.6394413Z ##[endgroup]
+2026-12-14T06:21:17.6395846Z ##[group]Disabling automatic garbage collection
+2026-12-14T06:21:17.6397031Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T06:21:17.6423453Z ##[endgroup]
+2026-12-14T06:21:17.6424812Z ##[group]Setting up auth
+2026-12-14T06:21:17.6427811Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:17.6453497Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:17.6629744Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:17.6655090Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:17.6831025Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:17.6856156Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:17.7031021Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T06:21:17.7062175Z ##[endgroup]
+2026-12-14T06:21:17.7063515Z ##[group]Fetching the repository
+2026-12-14T06:21:17.7068580Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+2026-12-14T06:21:18.0964747Z From https://github.com/tharunekam/math-work
+2026-12-14T06:21:18.0965653Z  * branch            799c7dd7f2886677f1eb020a5b80d16c00c88f06 -> FETCH_HEAD
+2026-12-14T06:21:18.0968830Z ##[endgroup]
+2026-12-14T06:21:18.0969265Z ##[group]Determining the checkout info
+2026-12-14T06:21:18.0970669Z ##[endgroup]
+2026-12-14T06:21:18.0971098Z ##[group]Setting up sparse checkout
+2026-12-14T06:21:18.0975404Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-14T06:21:18.1006638Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T06:21:18.1025607Z .git/info/sparse-checkout
+2026-12-14T06:21:18.1038778Z ##[endgroup]
+2026-12-14T06:21:18.1039171Z ##[group]Checking out the ref
+2026-12-14T06:21:18.1042104Z [command]/usr/bin/git checkout --progress --force 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+2026-12-14T06:21:18.3975676Z Note: switching to '799c7dd7f2886677f1eb020a5b80d16c00c88f06'.
+2026-12-14T06:21:18.3976552Z 
+2026-12-14T06:21:18.3977045Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T06:21:18.3977837Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T06:21:18.3978439Z state without impacting any branches by switching back to a branch.
+2026-12-14T06:21:18.3978728Z 
+2026-12-14T06:21:18.3978913Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T06:21:18.3979329Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T06:21:18.3979566Z 
+2026-12-14T06:21:18.3979670Z   git switch -c <new-branch-name>
+2026-12-14T06:21:18.3979827Z 
+2026-12-14T06:21:18.3979956Z Or undo this operation with:
+2026-12-14T06:21:18.3980099Z 
+2026-12-14T06:21:18.3980182Z   git switch -
+2026-12-14T06:21:18.3980291Z 
+2026-12-14T06:21:18.3980477Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T06:21:18.3980774Z 
+2026-12-14T06:21:18.3981327Z HEAD is now at 799c7dd [problem-Erdos1052.erdos_1052][sess-20261211-2244-a0bd] checkpoint: preserve kernel timeout and full replay retry | remaining sorrys: 0 textual; kernel gate pending
+2026-12-14T06:21:18.3987847Z ##[endgroup]
+2026-12-14T06:21:18.4026106Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T06:21:18.4048065Z 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+2026-12-14T06:21:18.4056639Z ##[group]Removing auth
+2026-12-14T06:21:18.4060565Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:18.4087839Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:18.4307787Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:18.4328906Z http.https://github.com/.extraheader
+2026-12-14T06:21:18.4337894Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:21:18.4365644Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:18.4564518Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:18.4591887Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:18.4782288Z ##[endgroup]
+2026-12-14T06:21:18.4933968Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T06:21:18.4934191Z with:
+2026-12-14T06:21:18.4934338Z   repository: google-deepmind/formal-conjectures
+2026-12-14T06:21:18.4934537Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-14T06:21:18.4934697Z   path: formal
+2026-12-14T06:21:18.4934822Z   persist-credentials: false
+2026-12-14T06:21:18.4936506Z   token: ***
+2026-12-14T06:21:18.4936626Z   ssh-strict: true
+2026-12-14T06:21:18.4936743Z   ssh-user: git
+2026-12-14T06:21:18.4936859Z   clean: true
+2026-12-14T06:21:18.4936985Z   sparse-checkout-cone-mode: true
+2026-12-14T06:21:18.4937133Z   fetch-depth: 1
+2026-12-14T06:21:18.4937250Z   fetch-tags: false
+2026-12-14T06:21:18.4937388Z   show-progress: true
+2026-12-14T06:21:18.4937509Z   lfs: false
+2026-12-14T06:21:18.4937620Z   submodules: false
+2026-12-14T06:21:18.4937742Z   set-safe-directory: true
+2026-12-14T06:21:18.4937887Z   allow-unsafe-pr-checkout: false
+2026-12-14T06:21:18.4938060Z ##[endgroup]
+2026-12-14T06:21:18.5508557Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-14T06:21:18.5510893Z ##[group]Getting Git version info
+2026-12-14T06:21:18.5511252Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-14T06:21:18.5531114Z [command]/usr/bin/git version
+2026-12-14T06:21:18.5562189Z git version 2.56.1
+2026-12-14T06:21:18.5573907Z ##[endgroup]
+2026-12-14T06:21:18.5582544Z Temporarily overriding HOME='/home/runner/work/_temp/14edee46-600c-4266-852f-87a99ab25ec5' before making global git config changes
+2026-12-14T06:21:18.5583205Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:21:18.5585822Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-14T06:21:18.5617075Z ##[group]Initializing the repository
+2026-12-14T06:21:18.5620410Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-14T06:21:18.5668209Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-14T06:21:18.5668787Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T06:21:18.5669239Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T06:21:18.5669670Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T06:21:18.5670004Z hint: call:
+2026-12-14T06:21:18.5670177Z hint:
+2026-12-14T06:21:18.5670413Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T06:21:18.5670690Z hint:
+2026-12-14T06:21:18.5670952Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T06:21:18.5671385Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T06:21:18.5671730Z hint:
+2026-12-14T06:21:18.5671907Z hint: 	git branch -m <name>
+2026-12-14T06:21:18.5672106Z hint:
+2026-12-14T06:21:18.5672395Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T06:21:18.5675716Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-14T06:21:18.5704283Z ##[endgroup]
+2026-12-14T06:21:18.5704650Z ##[group]Disabling automatic garbage collection
+2026-12-14T06:21:18.5707740Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T06:21:18.5733564Z ##[endgroup]
+2026-12-14T06:21:18.5733870Z ##[group]Setting up auth
+2026-12-14T06:21:18.5738070Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:18.5764169Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:18.5949683Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:18.5978372Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:18.6160537Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:18.6187490Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:18.6368548Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T06:21:18.6402333Z ##[endgroup]
+2026-12-14T06:21:18.6419204Z ##[group]Fetching the repository
+2026-12-14T06:21:18.6419855Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-14T06:21:19.0771053Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-14T06:21:19.0771541Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-14T06:21:19.0784198Z ##[endgroup]
+2026-12-14T06:21:19.0784606Z ##[group]Determining the checkout info
+2026-12-14T06:21:19.0784976Z ##[endgroup]
+2026-12-14T06:21:19.0785208Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T06:21:19.0829113Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T06:21:19.0857385Z ##[group]Checking out the ref
+2026-12-14T06:21:19.0860314Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-14T06:21:19.1923744Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-14T06:21:19.1924001Z 
+2026-12-14T06:21:19.1924193Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T06:21:19.1924588Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T06:21:19.1924997Z state without impacting any branches by switching back to a branch.
+2026-12-14T06:21:19.1925219Z 
+2026-12-14T06:21:19.1925375Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T06:21:19.1925751Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T06:21:19.1925960Z 
+2026-12-14T06:21:19.1926052Z   git switch -c <new-branch-name>
+2026-12-14T06:21:19.1926200Z 
+2026-12-14T06:21:19.1926436Z Or undo this operation with:
+2026-12-14T06:21:19.1926571Z 
+2026-12-14T06:21:19.1926648Z   git switch -
+2026-12-14T06:21:19.1926746Z 
+2026-12-14T06:21:19.1926921Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T06:21:19.1927168Z 
+2026-12-14T06:21:19.1927443Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-14T06:21:19.1932799Z ##[endgroup]
+2026-12-14T06:21:19.1970144Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T06:21:19.1990972Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-14T06:21:19.1997952Z ##[group]Removing auth
+2026-12-14T06:21:19.2000137Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:19.2024540Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:19.2205492Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:19.2223443Z http.https://github.com/.extraheader
+2026-12-14T06:21:19.2228460Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:21:19.2253121Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:19.2429589Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:19.2452747Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:19.2622974Z ##[endgroup]
+2026-12-14T06:21:19.2751705Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T06:21:19.2751908Z with:
+2026-12-14T06:21:19.2752036Z   repository: lefttosolve2/open-math-agents
+2026-12-14T06:21:19.2752208Z   ref: c73ac2880df97f53198524ada47b44565d33a98e
+2026-12-14T06:21:19.2752360Z   path: canonical
+2026-12-14T06:21:19.2752482Z   persist-credentials: false
+2026-12-14T06:21:19.2752626Z   sparse-checkout-cone-mode: false
+2026-12-14T06:21:19.2752810Z   sparse-checkout: /reductions/Erdos1052.erdos_1052.R1.lean
+
+2026-12-14T06:21:19.2754243Z   token: ***
+2026-12-14T06:21:19.2754354Z   ssh-strict: true
+2026-12-14T06:21:19.2754466Z   ssh-user: git
+2026-12-14T06:21:19.2754586Z   clean: true
+2026-12-14T06:21:19.2754693Z   fetch-depth: 1
+2026-12-14T06:21:19.2754805Z   fetch-tags: false
+2026-12-14T06:21:19.2754922Z   show-progress: true
+2026-12-14T06:21:19.2755038Z   lfs: false
+2026-12-14T06:21:19.2755142Z   submodules: false
+2026-12-14T06:21:19.2755259Z   set-safe-directory: true
+2026-12-14T06:21:19.2755420Z   allow-unsafe-pr-checkout: false
+2026-12-14T06:21:19.2755563Z ##[endgroup]
+2026-12-14T06:21:19.3295983Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-14T06:21:19.3299094Z ##[group]Getting Git version info
+2026-12-14T06:21:19.3299368Z Working directory is '/home/runner/work/math-work/math-work/canonical'
+2026-12-14T06:21:19.3318377Z [command]/usr/bin/git version
+2026-12-14T06:21:19.3347414Z git version 2.56.1
+2026-12-14T06:21:19.3358549Z ##[endgroup]
+2026-12-14T06:21:19.3366043Z Temporarily overriding HOME='/home/runner/work/_temp/bdeb0fde-8644-4faf-a2c6-298d060e0eca' before making global git config changes
+2026-12-14T06:21:19.3366603Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:21:19.3368910Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-14T06:21:19.3395599Z ##[group]Initializing the repository
+2026-12-14T06:21:19.3398176Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/canonical
+2026-12-14T06:21:19.3432050Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T06:21:19.3432486Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T06:21:19.3432888Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T06:21:19.3433191Z hint: call:
+2026-12-14T06:21:19.3433346Z hint:
+2026-12-14T06:21:19.3433550Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T06:21:19.3433791Z hint:
+2026-12-14T06:21:19.3434032Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T06:21:19.3434444Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T06:21:19.3434749Z hint:
+2026-12-14T06:21:19.3434910Z hint: 	git branch -m <name>
+2026-12-14T06:21:19.3435100Z hint:
+2026-12-14T06:21:19.3435350Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T06:21:19.3435805Z Initialized empty Git repository in /home/runner/work/math-work/math-work/canonical/.git/
+2026-12-14T06:21:19.3440052Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-14T06:21:19.3498565Z ##[endgroup]
+2026-12-14T06:21:19.3498784Z ##[group]Disabling automatic garbage collection
+2026-12-14T06:21:19.3500996Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T06:21:19.3524845Z ##[endgroup]
+2026-12-14T06:21:19.3525041Z ##[group]Setting up auth
+2026-12-14T06:21:19.3529468Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:21:19.3553709Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:21:19.3727610Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:21:19.3750495Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:21:19.3925809Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:21:19.3952989Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:21:19.4140590Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T06:21:19.4173047Z ##[endgroup]
+2026-12-14T06:21:19.4173392Z ##[group]Fetching the repository
+2026-12-14T06:21:19.4179345Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin c73ac2880df97f53198524ada47b44565d33a98e
+2026-12-14T06:21:20.6272262Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-14T06:21:20.6272834Z  * branch            c73ac2880df97f53198524ada47b44565d33a98e -> FETCH_HEAD
+2026-12-14T06:21:20.6277697Z ##[endgroup]
+2026-12-14T06:21:20.6278067Z ##[group]Determining the checkout info
+2026-12-14T06:21:20.6279846Z ##[endgroup]
+2026-12-14T06:21:20.6280147Z ##[group]Setting up sparse checkout
+2026-12-14T06:21:20.6285249Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-14T06:21:20.6317348Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T06:21:20.6339804Z .git/info/sparse-checkout
+2026-12-14T06:21:20.6344961Z ##[endgroup]
+2026-12-14T06:21:20.6345305Z ##[group]Checking out the ref
+2026-12-14T06:21:20.6347594Z [command]/usr/bin/git checkout --progress --force c73ac2880df97f53198524ada47b44565d33a98e
+2026-12-14T06:23:20.1322260Z Updating files: 100% (1/1)
+2026-12-14T06:23:20.1322508Z Updating files: 100% (1/1), done.
+2026-12-14T06:23:20.2191845Z Note: switching to 'c73ac2880df97f53198524ada47b44565d33a98e'.
+2026-12-14T06:23:20.2192064Z 
+2026-12-14T06:23:20.2192223Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-14T06:23:20.2192499Z changes and commit them, and you can discard any commits you make in this
+2026-12-14T06:23:20.2192764Z state without impacting any branches by switching back to a branch.
+2026-12-14T06:23:20.2192928Z 
+2026-12-14T06:23:20.2193270Z If you want to create a new branch to retain commits you create, you may
+2026-12-14T06:23:20.2193690Z do so (now or later) by using -c with the switch command. Example:
+2026-12-14T06:23:20.2193927Z 
+2026-12-14T06:23:20.2196118Z   git switch -c <new-branch-name>
+2026-12-14T06:23:20.2196747Z 
+2026-12-14T06:23:20.2196838Z Or undo this operation with:
+2026-12-14T06:23:20.2196979Z 
+2026-12-14T06:23:20.2197074Z   git switch -
+2026-12-14T06:23:20.2197176Z 
+2026-12-14T06:23:20.2197357Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-14T06:23:20.2197523Z 
+2026-12-14T06:23:20.2197696Z HEAD is now at c73ac28 Mathoverflow339137.mathoverflow_339137.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1.R1 (#279292)
+2026-12-14T06:23:20.2225827Z ##[endgroup]
+2026-12-14T06:23:20.2264400Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T06:23:20.2286067Z c73ac2880df97f53198524ada47b44565d33a98e
+2026-12-14T06:23:20.2294535Z ##[group]Removing auth
+2026-12-14T06:23:20.2297390Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:23:20.2323076Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:23:20.2648012Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:23:20.2673747Z http.https://github.com/.extraheader
+2026-12-14T06:23:20.2680607Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T06:23:20.2712517Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:23:20.3035292Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:23:20.3065233Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:23:20.3374916Z ##[endgroup]
+2026-12-14T06:23:20.3503326Z ##[group]Run set -euo pipefail
+2026-12-14T06:23:20.3503530Z [36;1mset -euo pipefail[0m
+2026-12-14T06:23:20.3503669Z [36;1mmkdir -p results[0m
+2026-12-14T06:23:20.3503817Z [36;1mexec > >(tee results/setup.log) 2>&1[0m
+2026-12-14T06:23:20.3504037Z [36;1mtrap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT[0m
+2026-12-14T06:23:20.3504280Z [36;1mtest "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"[0m
+2026-12-14T06:23:20.3504552Z [36;1mtest "$(git -C original rev-parse HEAD)" = 799c7dd7f2886677f1eb020a5b80d16c00c88f06[0m
+2026-12-14T06:23:20.3504858Z [36;1mtest "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-14T06:23:20.3505164Z [36;1mtest "$(git -C canonical rev-parse HEAD)" = 'c73ac2880df97f53198524ada47b44565d33a98e'[0m
+2026-12-14T06:23:20.3505684Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 original/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum --check[0m
+2026-12-14T06:23:20.3506442Z [36;1mprintf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check[0m
+2026-12-14T06:23:20.3506837Z [36;1mtest "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-14T06:23:20.3507220Z [36;1mbash original/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none[0m
+2026-12-14T06:23:20.3507563Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-14T06:23:20.3507740Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-14T06:23:20.3507932Z [36;1melan toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-14T06:23:20.3508154Z [36;1m(cd formal && lean --version) | tee results/lean-version.txt[0m
+2026-12-14T06:23:20.3508439Z [36;1mgrep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt[0m
+2026-12-14T06:23:20.3508720Z [36;1m(cd formal && lake exe cache get) > results/cache.log 2>&1[0m
+2026-12-14T06:23:20.3509005Z [36;1mjq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv[0m
+2026-12-14T06:23:20.3509262Z [36;1mwhile read -r package revision; do[0m
+2026-12-14T06:23:20.3509497Z [36;1m  test "$(git -C "formal/.lake/packages/$package" rev-parse HEAD)" = "$revision"[0m
+2026-12-14T06:23:20.3509733Z [36;1mdone < results/package-pins.tsv[0m
+2026-12-14T06:23:20.3510006Z [36;1mtest "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474[0m
+2026-12-14T06:23:20.3545146Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T06:23:20.3545338Z ##[endgroup]
+2026-12-14T06:23:20.3680965Z original/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-14T06:23:20.3694152Z formal/lake-manifest.json: OK
+2026-12-14T06:23:20.3803582Z info: downloading installer
+2026-12-14T06:23:21.1230053Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-14T06:23:25.7080345Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-14T06:23:31.8892097Z 
+2026-12-14T06:23:31.9201052Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-14T06:23:31.9201671Z 
+2026-12-14T06:23:32.0609136Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-14T06:23:32.0656927Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-14T06:24:47.7534013Z ##[group]Run set -euo pipefail
+2026-12-14T06:24:47.7534214Z [36;1mset -euo pipefail[0m
+2026-12-14T06:24:47.7534465Z [36;1mpython3 -I evidence/verification/erdos1052/session-qx4d/endpoints/gate/check.py \[0m
+2026-12-14T06:24:47.7534775Z [36;1m  --evidence evidence --original original --formal formal \[0m
+2026-12-14T06:24:47.7535003Z [36;1m  --canonical canonical --results results \[0m
+2026-12-14T06:24:47.7535196Z [36;1m  --module 'UnitaryNextSeedBounds'[0m
+2026-12-14T06:24:47.7573578Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-14T06:24:47.7573782Z ##[endgroup]
+2026-12-14T06:24:48.6177898Z {"label": "lean-version", "argv": ["lake", "env", "lean", "--version"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.816, "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:49.6134540Z {"label": "build-original-1052", "argv": ["lake", "build", "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 120.907, "stdout_sha256": "21cec6b38f8a2ff51be10eb2564e83265f8c8913263767be569da783b068a2b0", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:50.4795696Z {"label": "compile-DirectReturnBounds", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/DirectReturnBounds.olean", "DirectReturnBounds.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.865, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:51.3466746Z {"label": "compile-EndpointSieve", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointSieve.olean", "EndpointSieve.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.865, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:52.2141895Z {"label": "compile-PowerResidues", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/PowerResidues.olean", "PowerResidues.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.866, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:53.1315827Z {"label": "compile-FiniteCapacity", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FiniteCapacity.olean", "FiniteCapacity.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.916, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:53.9990113Z {"label": "compile-DyadicOrder", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/DyadicOrder.olean", "DyadicOrder.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.866, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:54.8663764Z {"label": "compile-EndpointDyadicPrimes", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointDyadicPrimes.olean", "EndpointDyadicPrimes.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.865, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:55.7339417Z {"label": "compile-ReturnPower", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/ReturnPower.olean", "ReturnPower.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.866, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:56.6013550Z {"label": "compile-ReturnTimes", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/ReturnTimes.olean", "ReturnTimes.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.865, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:57.8710419Z {"label": "compile-OrderDivisors", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/OrderDivisors.olean", "OrderDivisors.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 1.267, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:26:58.7399778Z {"label": "compile-SeedReturns", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SeedReturns.olean", "SeedReturns.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.866, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:00.5086966Z {"label": "compile-IntermediatePrimes", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/IntermediatePrimes.olean", "IntermediatePrimes.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 1.767, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:01.3262576Z {"label": "compile-SuccessorExclusions", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SuccessorExclusions.olean", "SuccessorExclusions.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.815, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:02.2522005Z {"label": "compile-FactoredUnitary", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FactoredUnitary.olean", "FactoredUnitary.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.916, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:03.2200810Z {"label": "compile-SecondPrimes", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SecondPrimes.olean", "SecondPrimes.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.966, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:04.0875161Z {"label": "compile-SurvivingBounds", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SurvivingBounds.olean", "SurvivingBounds.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 0.865, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:05.1054492Z {"label": "compile-NextSeedBounds", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/NextSeedBounds.olean", "NextSeedBounds.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 1.016, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:10.6337662Z {"label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1.olean", "OMAReductions/R_Erdos1052_erdos_1052_R1.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 5.526, "stdout_sha256": "18cc840701e75ea137052cbf141596653bb3ce4e26311c5b152e6fbb41f468ea", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:14.9582630Z {"label": "compile-EndpointFoundationQx4d", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointFoundationQx4d.olean", "EndpointFoundationQx4d.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 4.322, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:19.4331323Z {"label": "compile-UnitaryOrdinaryPaths", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryOrdinaryPaths.olean", "UnitaryOrdinaryPaths.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 4.473, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:24.5088821Z {"label": "compile-Unitary53OddPaths", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/Unitary53OddPaths.olean", "Unitary53OddPaths.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 5.074, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:30.7384998Z {"label": "compile-UnitaryEndpointExclusions", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryEndpointExclusions.olean", "UnitaryEndpointExclusions.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 6.227, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:35.8146487Z {"label": "compile-UnitaryNextSeedBounds", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "--json", "-DwarningAsError=true", "-o", "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryNextSeedBounds.olean", "UnitaryNextSeedBounds.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 5.074, "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:27:40.1900969Z {"label": "fresh-type-and-axiom-audit", "argv": ["lake", "env", "lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "--json", "EndpointAuditA0bd.lean"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 4.373, "stdout_sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 600, "timed_out": false}
+2026-12-14T06:50:45.5299922Z {"label": "kernel-UnitaryNextSeedBounds", "argv": ["lake", "env", "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker", "--fresh", "-v", "UnitaryNextSeedBounds"], "cwd": "/home/runner/work/math-work/math-work/formal", "exit_code": 0, "elapsed_seconds": 1385.338, "stdout_sha256": "59f31f3657608048c91c97b72d22c3f1d89caa351d7aec091ea065195ba9336c", "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855", "timeout_seconds": 7200, "timed_out": false}
+2026-12-14T06:50:46.7219702Z {"status": "passed", "module": "UnitaryNextSeedBounds", "commands": 26, "objects": 54, "complete_two_module_gate": false}
+2026-12-14T06:50:46.7220822Z QX4D_TEXT_BINDINGS {"receipt_bytes": 66670, "receipt_sha256": "9620ed2bc971fcbd113ca320121e72832bdf784b4ba6691bea2a6099efe92b6b", "audit_stdout_bytes": 6315, "audit_stdout_sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c"}
+2026-12-14T06:50:46.7221975Z QX4D_RECEIPT_JSON_BEGIN
+2026-12-14T06:50:46.7222330Z {
+2026-12-14T06:50:46.7222512Z   "schema": "e1052-endpoint-minimal-qx4d-lane-v1",
+2026-12-14T06:50:46.7222711Z   "session": "sess-20261214-0559-qx4d",
+2026-12-14T06:50:46.7223192Z   "scope": "Original-predicate endpoint applications; not the registered parent",
+2026-12-14T06:50:46.7223435Z   "module": "UnitaryNextSeedBounds",
+2026-12-14T06:50:46.7223598Z   "required_kernel_modules": [
+2026-12-14T06:50:46.7223753Z     "UnitaryEndpointExclusions",
+2026-12-14T06:50:46.7223908Z     "UnitaryNextSeedBounds"
+2026-12-14T06:50:46.7224053Z   ],
+2026-12-14T06:50:46.7224172Z   "status": "passed",
+2026-12-14T06:50:46.7224309Z   "success": true,
+2026-12-14T06:50:46.7224435Z   "errors": [],
+2026-12-14T06:50:46.7224744Z   "request_sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125",
+2026-12-14T06:50:46.7225239Z   "request_git_blob": "bcb6c5f7c0249feb4352cf0c3c8a675d88905e58",
+2026-12-14T06:50:46.7225553Z   "sources": [
+2026-12-14T06:50:46.7225725Z     {
+2026-12-14T06:50:46.7225909Z       "module": "DirectReturnBounds",
+2026-12-14T06:50:46.7226173Z       "repository": "original",
+2026-12-14T06:50:46.7226647Z       "path": "lemmas/UnitaryEndpointA0bd/DirectReturnBounds.lean",
+2026-12-14T06:50:46.7227080Z       "git_blob": "6041b33eac975a7176ca3e715b20ff3b517043aa",
+2026-12-14T06:50:46.7227474Z       "sha256": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+2026-12-14T06:50:46.7227810Z       "strict": true,
+2026-12-14T06:50:46.7227995Z       "bytes": 3816
+2026-12-14T06:50:46.7228163Z     },
+2026-12-14T06:50:46.7228351Z     {
+2026-12-14T06:50:46.7228521Z       "module": "EndpointSieve",
+2026-12-14T06:50:46.7228767Z       "repository": "original",
+2026-12-14T06:50:46.7229114Z       "path": "lemmas/UnitaryEndpointA0bd/EndpointSieve.lean",
+2026-12-14T06:50:46.7229466Z       "git_blob": "abcab8b9e25c365c6da0abb8529aa77747e8dda9",
+2026-12-14T06:50:46.7229850Z       "sha256": "41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e",
+2026-12-14T06:50:46.7230083Z       "strict": true,
+2026-12-14T06:50:46.7230202Z       "bytes": 2266
+2026-12-14T06:50:46.7230313Z     },
+2026-12-14T06:50:46.7230606Z     {
+2026-12-14T06:50:46.7230736Z       "module": "PowerResidues",
+2026-12-14T06:50:46.7230912Z       "repository": "original",
+2026-12-14T06:50:46.7231117Z       "path": "lemmas/UnitaryEndpointA0bd/PowerResidues.lean",
+2026-12-14T06:50:46.7231337Z       "git_blob": "f516effab79295357be172acd0237446736160c0",
+2026-12-14T06:50:46.7231577Z       "sha256": "06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f",
+2026-12-14T06:50:46.7231787Z       "strict": true,
+2026-12-14T06:50:46.7231901Z       "bytes": 2401
+2026-12-14T06:50:46.7232010Z     },
+2026-12-14T06:50:46.7232109Z     {
+2026-12-14T06:50:46.7232224Z       "module": "FiniteCapacity",
+2026-12-14T06:50:46.7232367Z       "repository": "original",
+2026-12-14T06:50:46.7232537Z       "path": "lemmas/UnitaryEndpointA0bd/FiniteCapacity.lean",
+2026-12-14T06:50:46.7232761Z       "git_blob": "17f40dde5054ba0e1200a950344d986668467f75",
+2026-12-14T06:50:46.7233061Z       "sha256": "a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b",
+2026-12-14T06:50:46.7233298Z       "strict": true,
+2026-12-14T06:50:46.7233416Z       "bytes": 1659
+2026-12-14T06:50:46.7233524Z     },
+2026-12-14T06:50:46.7233622Z     {
+2026-12-14T06:50:46.7233729Z       "module": "DyadicOrder",
+2026-12-14T06:50:46.7233865Z       "repository": "original",
+2026-12-14T06:50:46.7234037Z       "path": "lemmas/UnitaryEndpointA0bd/DyadicOrder.lean",
+2026-12-14T06:50:46.7234243Z       "git_blob": "239b0ece634a29edd7999fd0f4a6c4618cffa728",
+2026-12-14T06:50:46.7234489Z       "sha256": "da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073",
+2026-12-14T06:50:46.7234708Z       "strict": true,
+2026-12-14T06:50:46.7234824Z       "bytes": 2322
+2026-12-14T06:50:46.7234936Z     },
+2026-12-14T06:50:46.7235042Z     {
+2026-12-14T06:50:46.7235168Z       "module": "EndpointDyadicPrimes",
+2026-12-14T06:50:46.7236792Z       "repository": "original",
+2026-12-14T06:50:46.7237048Z       "path": "lemmas/UnitaryEndpointA0bd/EndpointDyadicPrimes.lean",
+2026-12-14T06:50:46.7237327Z       "git_blob": "69d69075cb39b1e0d426000252dbb917dc42e10b",
+2026-12-14T06:50:46.7237660Z       "sha256": "e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918",
+2026-12-14T06:50:46.7237897Z       "strict": true,
+2026-12-14T06:50:46.7238015Z       "bytes": 2792
+2026-12-14T06:50:46.7238126Z     },
+2026-12-14T06:50:46.7238229Z     {
+2026-12-14T06:50:46.7238339Z       "module": "ReturnPower",
+2026-12-14T06:50:46.7238483Z       "repository": "original",
+2026-12-14T06:50:46.7238669Z       "path": "lemmas/UnitaryEndpointA0bd/ReturnPower.lean",
+2026-12-14T06:50:46.7238895Z       "git_blob": "e7b937a84ecbfeb6f9837fd4fa95325835590ce4",
+2026-12-14T06:50:46.7239152Z       "sha256": "7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8",
+2026-12-14T06:50:46.7239368Z       "strict": true,
+2026-12-14T06:50:46.7239503Z       "bytes": 1590
+2026-12-14T06:50:46.7239612Z     },
+2026-12-14T06:50:46.7239713Z     {
+2026-12-14T06:50:46.7239820Z       "module": "ReturnTimes",
+2026-12-14T06:50:46.7239955Z       "repository": "original",
+2026-12-14T06:50:46.7240128Z       "path": "lemmas/UnitaryEndpointA0bd/ReturnTimes.lean",
+2026-12-14T06:50:46.7240333Z       "git_blob": "20de2d87e12aa19120cc58ed28d5b759f110778e",
+2026-12-14T06:50:46.7240573Z       "sha256": "b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf",
+2026-12-14T06:50:46.7240795Z       "strict": true,
+2026-12-14T06:50:46.7240945Z       "bytes": 3385
+2026-12-14T06:50:46.7241081Z     },
+2026-12-14T06:50:46.7241199Z     {
+2026-12-14T06:50:46.7241330Z       "module": "OrderDivisors",
+2026-12-14T06:50:46.7241482Z       "repository": "original",
+2026-12-14T06:50:46.7241656Z       "path": "lemmas/UnitaryEndpointA0bd/OrderDivisors.lean",
+2026-12-14T06:50:46.7241865Z       "git_blob": "8216a011cde0e0d458ba320fbbd998cc51438622",
+2026-12-14T06:50:46.7242109Z       "sha256": "c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0",
+2026-12-14T06:50:46.7242325Z       "strict": true,
+2026-12-14T06:50:46.7242443Z       "bytes": 3899
+2026-12-14T06:50:46.7242557Z     },
+2026-12-14T06:50:46.7242657Z     {
+2026-12-14T06:50:46.7242772Z       "module": "SeedReturns",
+2026-12-14T06:50:46.7242939Z       "repository": "original",
+2026-12-14T06:50:46.7243132Z       "path": "lemmas/UnitaryEndpointA0bd/SeedReturns.lean",
+2026-12-14T06:50:46.7243367Z       "git_blob": "66e64d8c83fab811faa34b281342d52dc3f6584b",
+2026-12-14T06:50:46.7243620Z       "sha256": "805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735",
+2026-12-14T06:50:46.7243835Z       "strict": true,
+2026-12-14T06:50:46.7243951Z       "bytes": 2685
+2026-12-14T06:50:46.7244061Z     },
+2026-12-14T06:50:46.7244162Z     {
+2026-12-14T06:50:46.7244277Z       "module": "IntermediatePrimes",
+2026-12-14T06:50:46.7244429Z       "repository": "original",
+2026-12-14T06:50:46.7244610Z       "path": "lemmas/UnitaryEndpointA0bd/IntermediatePrimes.lean",
+2026-12-14T06:50:46.7244830Z       "git_blob": "f0100cf2038e2df77fc21b357b511adcbc8ba87d",
+2026-12-14T06:50:46.7245071Z       "sha256": "5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b",
+2026-12-14T06:50:46.7245334Z       "strict": true,
+2026-12-14T06:50:46.7245499Z       "bytes": 18225
+2026-12-14T06:50:46.7246815Z     },
+2026-12-14T06:50:46.7247139Z     {
+2026-12-14T06:50:46.7247293Z       "module": "SuccessorExclusions",
+2026-12-14T06:50:46.7247500Z       "repository": "original",
+2026-12-14T06:50:46.7247751Z       "path": "lemmas/UnitaryEndpointA0bd/SuccessorExclusions.lean",
+2026-12-14T06:50:46.7248070Z       "git_blob": "416311177f343b42957250bf832d57b63dcd2699",
+2026-12-14T06:50:46.7248454Z       "sha256": "94180995af389b68bbce9e30e8780a0529b14dc26f46afb603c8b97b19803b47",
+2026-12-14T06:50:46.7248787Z       "strict": true,
+2026-12-14T06:50:46.7249947Z       "bytes": 4227
+2026-12-14T06:50:46.7250187Z     },
+2026-12-14T06:50:46.7250450Z     {
+2026-12-14T06:50:46.7251345Z       "module": "FactoredUnitary",
+2026-12-14T06:50:46.7251531Z       "repository": "original",
+2026-12-14T06:50:46.7251877Z       "path": "lemmas/UnitaryEndpointA0bd/FactoredUnitary.lean",
+2026-12-14T06:50:46.7252853Z       "git_blob": "26c12b73b7678ae08abbdeece211fdd0d5da8b78",
+2026-12-14T06:50:46.7253187Z       "sha256": "b5cd84c23e7ae45b00e3f724aa000ad03e039282728cc0fcef64f2ec5c1f3bf8",
+2026-12-14T06:50:46.7253422Z       "strict": true,
+2026-12-14T06:50:46.7253542Z       "bytes": 8483
+2026-12-14T06:50:46.7254573Z     },
+2026-12-14T06:50:46.7255596Z     {
+2026-12-14T06:50:46.7255756Z       "module": "SecondPrimes",
+2026-12-14T06:50:46.7256019Z       "repository": "original",
+2026-12-14T06:50:46.7257459Z       "path": "lemmas/UnitaryEndpointA0bd/SecondPrimes.lean",
+2026-12-14T06:50:46.7258560Z       "git_blob": "0d1cd23e589ba2dac306f79a8f55395c39e01527",
+2026-12-14T06:50:46.7259908Z       "sha256": "073b8abcee0f53c642a1843262f37ba6f407f13407e13067129c699552a9244b",
+2026-12-14T06:50:46.7261191Z       "strict": true,
+2026-12-14T06:50:46.7261311Z       "bytes": 4229
+2026-12-14T06:50:46.7261424Z     },
+2026-12-14T06:50:46.7261533Z     {
+2026-12-14T06:50:46.7261647Z       "module": "SurvivingBounds",
+2026-12-14T06:50:46.7261793Z       "repository": "original",
+2026-12-14T06:50:46.7261970Z       "path": "lemmas/UnitaryEndpointA0bd/SurvivingBounds.lean",
+2026-12-14T06:50:46.7262188Z       "git_blob": "a7e571038bbdfc93365ec740c039a80b9653c2e1",
+2026-12-14T06:50:46.7262481Z       "sha256": "97d40b521c1e0e74382e1d107337380ef2a68397c0ca40dc0c528e1f5a7d9aa1",
+2026-12-14T06:50:46.7262792Z       "strict": true,
+2026-12-14T06:50:46.7262942Z       "bytes": 4152
+2026-12-14T06:50:46.7263055Z     },
+2026-12-14T06:50:46.7263153Z     {
+2026-12-14T06:50:46.7263263Z       "module": "NextSeedBounds",
+2026-12-14T06:50:46.7263407Z       "repository": "original",
+2026-12-14T06:50:46.7263584Z       "path": "lemmas/UnitaryEndpointA0bd/NextSeedBounds.lean",
+2026-12-14T06:50:46.7263795Z       "git_blob": "74243dee742e5ded4f7e0d7b90de8cbfbd743981",
+2026-12-14T06:50:46.7264034Z       "sha256": "66bc58a118f57cdefc192b03189c3618d58204398b4774cc8b94ac87166ef8cb",
+2026-12-14T06:50:46.7264245Z       "strict": true,
+2026-12-14T06:50:46.7264366Z       "bytes": 5477
+2026-12-14T06:50:46.7264490Z     },
+2026-12-14T06:50:46.7264636Z     {
+2026-12-14T06:50:46.7264814Z       "module": "OMAReductions.R_Erdos1052_erdos_1052_R1",
+2026-12-14T06:50:46.7265040Z       "repository": "canonical",
+2026-12-14T06:50:46.7265209Z       "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+2026-12-14T06:50:46.7265407Z       "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189",
+2026-12-14T06:50:46.7265636Z       "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+2026-12-14T06:50:46.7265843Z       "strict": false,
+2026-12-14T06:50:46.7265988Z       "bytes": 16852
+2026-12-14T06:50:46.7266111Z     },
+2026-12-14T06:50:46.7266213Z     {
+2026-12-14T06:50:46.7266495Z       "module": "EndpointFoundationQx4d",
+2026-12-14T06:50:46.7266715Z       "repository": "evidence",
+2026-12-14T06:50:46.7266952Z       "path": "lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean",
+2026-12-14T06:50:46.7267212Z       "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5",
+2026-12-14T06:50:46.7267464Z       "sha256": "c34816fba1b47af0f71a0d4d7cc048049f279c4e2668fabac87893cff5e19fed",
+2026-12-14T06:50:46.7267679Z       "strict": true,
+2026-12-14T06:50:46.7267890Z       "bytes": 2012
+2026-12-14T06:50:46.7268127Z     },
+2026-12-14T06:50:46.7268560Z     {
+2026-12-14T06:50:46.7268770Z       "module": "UnitaryOrdinaryPaths",
+2026-12-14T06:50:46.7269117Z       "repository": "evidence",
+2026-12-14T06:50:46.7269425Z       "path": "lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean",
+2026-12-14T06:50:46.7302762Z       "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f",
+2026-12-14T06:50:46.7303166Z       "sha256": "bc8f511975b1b0562af2c0832d8655333746f6ef65a53d0fcca14bb483b452e6",
+2026-12-14T06:50:46.7303499Z       "strict": false,
+2026-12-14T06:50:46.7303849Z       "bytes": 4083
+2026-12-14T06:50:46.7303964Z     },
+2026-12-14T06:50:46.7304070Z     {
+2026-12-14T06:50:46.7304189Z       "module": "Unitary53OddPaths",
+2026-12-14T06:50:46.7304346Z       "repository": "original",
+2026-12-14T06:50:46.7304617Z       "path": "lemmas/UnitaryEndpointA0bd/Unitary53OddPaths.lean",
+2026-12-14T06:50:46.7304842Z       "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b",
+2026-12-14T06:50:46.7305090Z       "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+2026-12-14T06:50:46.7305306Z       "strict": false,
+2026-12-14T06:50:46.7305427Z       "bytes": 2075
+2026-12-14T06:50:46.7305539Z     },
+2026-12-14T06:50:46.7305640Z     {
+2026-12-14T06:50:46.7305779Z       "module": "UnitaryEndpointExclusions",
+2026-12-14T06:50:46.7305958Z       "repository": "original",
+2026-12-14T06:50:46.7306178Z       "path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
+2026-12-14T06:50:46.7306597Z       "git_blob": "7232db9c699541cef63601445c3e895c3544f562",
+2026-12-14T06:50:46.7306846Z       "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+2026-12-14T06:50:46.7307064Z       "strict": true,
+2026-12-14T06:50:46.7307187Z       "bytes": 4376
+2026-12-14T06:50:46.7307301Z     },
+2026-12-14T06:50:46.7307402Z     {
+2026-12-14T06:50:46.7307526Z       "module": "UnitaryNextSeedBounds",
+2026-12-14T06:50:46.7307714Z       "repository": "evidence",
+2026-12-14T06:50:46.7307933Z       "path": "lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean",
+2026-12-14T06:50:46.7308187Z       "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3",
+2026-12-14T06:50:46.7308428Z       "sha256": "98b33469ffac1c5f99908e6112d0e2e5ec1bc6050b0ac104a31723e5b5fc4a4e",
+2026-12-14T06:50:46.7308644Z       "strict": true,
+2026-12-14T06:50:46.7308763Z       "bytes": 1853
+2026-12-14T06:50:46.7308877Z     }
+2026-12-14T06:50:46.7308978Z   ],
+2026-12-14T06:50:46.7309084Z   "commands": [
+2026-12-14T06:50:46.7309195Z     {
+2026-12-14T06:50:46.7309309Z       "label": "lean-version",
+2026-12-14T06:50:46.7309445Z       "argv": [
+2026-12-14T06:50:46.7309556Z         "lake",
+2026-12-14T06:50:46.7309669Z         "env",
+2026-12-14T06:50:46.7309803Z         "lean",
+2026-12-14T06:50:46.7309918Z         "--version"
+2026-12-14T06:50:46.7310030Z       ],
+2026-12-14T06:50:46.7310176Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7310351Z       "exit_code": 0,
+2026-12-14T06:50:46.7310479Z       "elapsed_seconds": 0.816,
+2026-12-14T06:50:46.7310703Z       "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+2026-12-14T06:50:46.7311017Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7311285Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7311459Z       "timed_out": false
+2026-12-14T06:50:46.7311606Z     },
+2026-12-14T06:50:46.7311721Z     {
+2026-12-14T06:50:46.7311838Z       "label": "build-original-1052",
+2026-12-14T06:50:46.7311988Z       "argv": [
+2026-12-14T06:50:46.7312103Z         "lake",
+2026-12-14T06:50:46.7312215Z         "build",
+2026-12-14T06:50:46.7312368Z         "FormalConjectures.ErdosProblems.\u00ab1052\u00bb"
+2026-12-14T06:50:46.7312543Z       ],
+2026-12-14T06:50:46.7312684Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7312861Z       "exit_code": 0,
+2026-12-14T06:50:46.7312992Z       "elapsed_seconds": 120.907,
+2026-12-14T06:50:46.7313239Z       "stdout_sha256": "21cec6b38f8a2ff51be10eb2564e83265f8c8913263767be569da783b068a2b0",
+2026-12-14T06:50:46.7313569Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7313801Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7313937Z       "timed_out": false
+2026-12-14T06:50:46.7314059Z     },
+2026-12-14T06:50:46.7314163Z     {
+2026-12-14T06:50:46.7314287Z       "label": "compile-DirectReturnBounds",
+2026-12-14T06:50:46.7314445Z       "argv": [
+2026-12-14T06:50:46.7314556Z         "lake",
+2026-12-14T06:50:46.7314767Z         "env",
+2026-12-14T06:50:46.7314877Z         "lean",
+2026-12-14T06:50:46.7314992Z         "-j1",
+2026-12-14T06:50:46.7315120Z         "-DElab.async=false",
+2026-12-14T06:50:46.7315265Z         "--json",
+2026-12-14T06:50:46.7315393Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7315539Z         "-o",
+2026-12-14T06:50:46.7315845Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/DirectReturnBounds.olean",
+2026-12-14T06:50:46.7316114Z         "DirectReturnBounds.lean"
+2026-12-14T06:50:46.7316377Z       ],
+2026-12-14T06:50:46.7316573Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7316748Z       "exit_code": 0,
+2026-12-14T06:50:46.7316877Z       "elapsed_seconds": 0.865,
+2026-12-14T06:50:46.7317123Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7317448Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7317684Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7317819Z       "timed_out": false
+2026-12-14T06:50:46.7317943Z     },
+2026-12-14T06:50:46.7318044Z     {
+2026-12-14T06:50:46.7318164Z       "label": "compile-EndpointSieve",
+2026-12-14T06:50:46.7318313Z       "argv": [
+2026-12-14T06:50:46.7318425Z         "lake",
+2026-12-14T06:50:46.7318540Z         "env",
+2026-12-14T06:50:46.7318651Z         "lean",
+2026-12-14T06:50:46.7318765Z         "-j1",
+2026-12-14T06:50:46.7318885Z         "-DElab.async=false",
+2026-12-14T06:50:46.7319029Z         "--json",
+2026-12-14T06:50:46.7319164Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7319308Z         "-o",
+2026-12-14T06:50:46.7319521Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointSieve.olean",
+2026-12-14T06:50:46.7319768Z         "EndpointSieve.lean"
+2026-12-14T06:50:46.7319899Z       ],
+2026-12-14T06:50:46.7320035Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7320208Z       "exit_code": 0,
+2026-12-14T06:50:46.7320338Z       "elapsed_seconds": 0.865,
+2026-12-14T06:50:46.7320557Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7320864Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7321098Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7321249Z       "timed_out": false
+2026-12-14T06:50:46.7322480Z     },
+2026-12-14T06:50:46.7322583Z     {
+2026-12-14T06:50:46.7323079Z       "label": "compile-PowerResidues",
+2026-12-14T06:50:46.7323280Z       "argv": [
+2026-12-14T06:50:46.7323428Z         "lake",
+2026-12-14T06:50:46.7323574Z         "env",
+2026-12-14T06:50:46.7323707Z         "lean",
+2026-12-14T06:50:46.7323822Z         "-j1",
+2026-12-14T06:50:46.7323942Z         "-DElab.async=false",
+2026-12-14T06:50:46.7324074Z         "--json",
+2026-12-14T06:50:46.7324197Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7324334Z         "-o",
+2026-12-14T06:50:46.7324765Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/PowerResidues.olean",
+2026-12-14T06:50:46.7325152Z         "PowerResidues.lean"
+2026-12-14T06:50:46.7325351Z       ],
+2026-12-14T06:50:46.7325556Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7325822Z       "exit_code": 0,
+2026-12-14T06:50:46.7325959Z       "elapsed_seconds": 0.866,
+2026-12-14T06:50:46.7326370Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7326899Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7327255Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7327398Z       "timed_out": false
+2026-12-14T06:50:46.7327522Z     },
+2026-12-14T06:50:46.7327624Z     {
+2026-12-14T06:50:46.7327741Z       "label": "compile-FiniteCapacity",
+2026-12-14T06:50:46.7327892Z       "argv": [
+2026-12-14T06:50:46.7327999Z         "lake",
+2026-12-14T06:50:46.7328105Z         "env",
+2026-12-14T06:50:46.7328311Z         "lean",
+2026-12-14T06:50:46.7328416Z         "-j1",
+2026-12-14T06:50:46.7328534Z         "-DElab.async=false",
+2026-12-14T06:50:46.7328668Z         "--json",
+2026-12-14T06:50:46.7328797Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7328937Z         "-o",
+2026-12-14T06:50:46.7329236Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FiniteCapacity.olean",
+2026-12-14T06:50:46.7329483Z         "FiniteCapacity.lean"
+2026-12-14T06:50:46.7329612Z       ],
+2026-12-14T06:50:46.7329749Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7329918Z       "exit_code": 0,
+2026-12-14T06:50:46.7330043Z       "elapsed_seconds": 0.916,
+2026-12-14T06:50:46.7330260Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7330577Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7330818Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7330958Z       "timed_out": false
+2026-12-14T06:50:46.7331079Z     },
+2026-12-14T06:50:46.7331178Z     {
+2026-12-14T06:50:46.7331291Z       "label": "compile-DyadicOrder",
+2026-12-14T06:50:46.7331433Z       "argv": [
+2026-12-14T06:50:46.7331541Z         "lake",
+2026-12-14T06:50:46.7331649Z         "env",
+2026-12-14T06:50:46.7331760Z         "lean",
+2026-12-14T06:50:46.7331866Z         "-j1",
+2026-12-14T06:50:46.7331981Z         "-DElab.async=false",
+2026-12-14T06:50:46.7332112Z         "--json",
+2026-12-14T06:50:46.7332231Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7332363Z         "-o",
+2026-12-14T06:50:46.7332569Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/DyadicOrder.olean",
+2026-12-14T06:50:46.7332811Z         "DyadicOrder.lean"
+2026-12-14T06:50:46.7332934Z       ],
+2026-12-14T06:50:46.7333068Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7333237Z       "exit_code": 0,
+2026-12-14T06:50:46.7333362Z       "elapsed_seconds": 0.866,
+2026-12-14T06:50:46.7333581Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7333884Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7334114Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7334250Z       "timed_out": false
+2026-12-14T06:50:46.7334370Z     },
+2026-12-14T06:50:46.7334469Z     {
+2026-12-14T06:50:46.7334596Z       "label": "compile-EndpointDyadicPrimes",
+2026-12-14T06:50:46.7334758Z       "argv": [
+2026-12-14T06:50:46.7334866Z         "lake",
+2026-12-14T06:50:46.7334974Z         "env",
+2026-12-14T06:50:46.7335082Z         "lean",
+2026-12-14T06:50:46.7335191Z         "-j1",
+2026-12-14T06:50:46.7335306Z         "-DElab.async=false",
+2026-12-14T06:50:46.7335436Z         "--json",
+2026-12-14T06:50:46.7335556Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7335688Z         "-o",
+2026-12-14T06:50:46.7335910Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointDyadicPrimes.olean",
+2026-12-14T06:50:46.7336181Z         "EndpointDyadicPrimes.lean"
+2026-12-14T06:50:46.7336506Z       ],
+2026-12-14T06:50:46.7336654Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7336824Z       "exit_code": 0,
+2026-12-14T06:50:46.7336955Z       "elapsed_seconds": 0.865,
+2026-12-14T06:50:46.7337173Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7337477Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7337706Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7337842Z       "timed_out": false
+2026-12-14T06:50:46.7337962Z     },
+2026-12-14T06:50:46.7338065Z     {
+2026-12-14T06:50:46.7338181Z       "label": "compile-ReturnPower",
+2026-12-14T06:50:46.7338325Z       "argv": [
+2026-12-14T06:50:46.7338432Z         "lake",
+2026-12-14T06:50:46.7338589Z         "env",
+2026-12-14T06:50:46.7338700Z         "lean",
+2026-12-14T06:50:46.7338913Z         "-j1",
+2026-12-14T06:50:46.7339029Z         "-DElab.async=false",
+2026-12-14T06:50:46.7339160Z         "--json",
+2026-12-14T06:50:46.7339280Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7339417Z         "-o",
+2026-12-14T06:50:46.7339705Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/ReturnPower.olean",
+2026-12-14T06:50:46.7339946Z         "ReturnPower.lean"
+2026-12-14T06:50:46.7340074Z       ],
+2026-12-14T06:50:46.7340211Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7340384Z       "exit_code": 0,
+2026-12-14T06:50:46.7340512Z       "elapsed_seconds": 0.866,
+2026-12-14T06:50:46.7340725Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7341027Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7341255Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7341434Z       "timed_out": false
+2026-12-14T06:50:46.7341617Z     },
+2026-12-14T06:50:46.7341725Z     {
+2026-12-14T06:50:46.7341841Z       "label": "compile-ReturnTimes",
+2026-12-14T06:50:46.7341990Z       "argv": [
+2026-12-14T06:50:46.7342104Z         "lake",
+2026-12-14T06:50:46.7342214Z         "env",
+2026-12-14T06:50:46.7342330Z         "lean",
+2026-12-14T06:50:46.7342438Z         "-j1",
+2026-12-14T06:50:46.7342554Z         "-DElab.async=false",
+2026-12-14T06:50:46.7342684Z         "--json",
+2026-12-14T06:50:46.7342826Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7342961Z         "-o",
+2026-12-14T06:50:46.7343159Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/ReturnTimes.olean",
+2026-12-14T06:50:46.7343394Z         "ReturnTimes.lean"
+2026-12-14T06:50:46.7343518Z       ],
+2026-12-14T06:50:46.7343654Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7343824Z       "exit_code": 0,
+2026-12-14T06:50:46.7343951Z       "elapsed_seconds": 0.865,
+2026-12-14T06:50:46.7344168Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7344470Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7344701Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7344837Z       "timed_out": false
+2026-12-14T06:50:46.7344958Z     },
+2026-12-14T06:50:46.7345058Z     {
+2026-12-14T06:50:46.7345175Z       "label": "compile-OrderDivisors",
+2026-12-14T06:50:46.7345321Z       "argv": [
+2026-12-14T06:50:46.7345431Z         "lake",
+2026-12-14T06:50:46.7345539Z         "env",
+2026-12-14T06:50:46.7345650Z         "lean",
+2026-12-14T06:50:46.7345758Z         "-j1",
+2026-12-14T06:50:46.7345874Z         "-DElab.async=false",
+2026-12-14T06:50:46.7346006Z         "--json",
+2026-12-14T06:50:46.7346128Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7346422Z         "-o",
+2026-12-14T06:50:46.7346640Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/OrderDivisors.olean",
+2026-12-14T06:50:46.7346907Z         "OrderDivisors.lean"
+2026-12-14T06:50:46.7347046Z       ],
+2026-12-14T06:50:46.7347188Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7347362Z       "exit_code": 0,
+2026-12-14T06:50:46.7347490Z       "elapsed_seconds": 1.267,
+2026-12-14T06:50:46.7347707Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7348013Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7348244Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7348382Z       "timed_out": false
+2026-12-14T06:50:46.7348503Z     },
+2026-12-14T06:50:46.7348603Z     {
+2026-12-14T06:50:46.7348718Z       "label": "compile-SeedReturns",
+2026-12-14T06:50:46.7348861Z       "argv": [
+2026-12-14T06:50:46.7348970Z         "lake",
+2026-12-14T06:50:46.7349086Z         "env",
+2026-12-14T06:50:46.7349205Z         "lean",
+2026-12-14T06:50:46.7349323Z         "-j1",
+2026-12-14T06:50:46.7349548Z         "-DElab.async=false",
+2026-12-14T06:50:46.7349682Z         "--json",
+2026-12-14T06:50:46.7349805Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7349942Z         "-o",
+2026-12-14T06:50:46.7350227Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SeedReturns.olean",
+2026-12-14T06:50:46.7350465Z         "SeedReturns.lean"
+2026-12-14T06:50:46.7350591Z       ],
+2026-12-14T06:50:46.7350726Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7350902Z       "exit_code": 0,
+2026-12-14T06:50:46.7351030Z       "elapsed_seconds": 0.866,
+2026-12-14T06:50:46.7351267Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7351591Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7352836Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7352969Z       "timed_out": false
+2026-12-14T06:50:46.7353088Z     },
+2026-12-14T06:50:46.7353193Z     {
+2026-12-14T06:50:46.7353317Z       "label": "compile-IntermediatePrimes",
+2026-12-14T06:50:46.7354579Z       "argv": [
+2026-12-14T06:50:46.7354691Z         "lake",
+2026-12-14T06:50:46.7354801Z         "env",
+2026-12-14T06:50:46.7355236Z         "lean",
+2026-12-14T06:50:46.7355440Z         "-j1",
+2026-12-14T06:50:46.7355640Z         "-DElab.async=false",
+2026-12-14T06:50:46.7355796Z         "--json",
+2026-12-14T06:50:46.7355919Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7356056Z         "-o",
+2026-12-14T06:50:46.7356348Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/IntermediatePrimes.olean",
+2026-12-14T06:50:46.7356718Z         "IntermediatePrimes.lean"
+2026-12-14T06:50:46.7356862Z       ],
+2026-12-14T06:50:46.7357000Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7357172Z       "exit_code": 0,
+2026-12-14T06:50:46.7357301Z       "elapsed_seconds": 1.767,
+2026-12-14T06:50:46.7357516Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7357846Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7358188Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7358388Z       "timed_out": false
+2026-12-14T06:50:46.7358515Z     },
+2026-12-14T06:50:46.7358619Z     {
+2026-12-14T06:50:46.7358752Z       "label": "compile-SuccessorExclusions",
+2026-12-14T06:50:46.7358907Z       "argv": [
+2026-12-14T06:50:46.7359013Z         "lake",
+2026-12-14T06:50:46.7359121Z         "env",
+2026-12-14T06:50:46.7359227Z         "lean",
+2026-12-14T06:50:46.7359334Z         "-j1",
+2026-12-14T06:50:46.7359448Z         "-DElab.async=false",
+2026-12-14T06:50:46.7359575Z         "--json",
+2026-12-14T06:50:46.7359693Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7359826Z         "-o",
+2026-12-14T06:50:46.7360044Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SuccessorExclusions.olean",
+2026-12-14T06:50:46.7360310Z         "SuccessorExclusions.lean"
+2026-12-14T06:50:46.7360448Z       ],
+2026-12-14T06:50:46.7360582Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7360754Z       "exit_code": 0,
+2026-12-14T06:50:46.7360880Z       "elapsed_seconds": 0.815,
+2026-12-14T06:50:46.7361098Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7361404Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7361638Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7361773Z       "timed_out": false
+2026-12-14T06:50:46.7361897Z     },
+2026-12-14T06:50:46.7362000Z     {
+2026-12-14T06:50:46.7362121Z       "label": "compile-FactoredUnitary",
+2026-12-14T06:50:46.7362274Z       "argv": [
+2026-12-14T06:50:46.7362384Z         "lake",
+2026-12-14T06:50:46.7362494Z         "env",
+2026-12-14T06:50:46.7362603Z         "lean",
+2026-12-14T06:50:46.7362712Z         "-j1",
+2026-12-14T06:50:46.7362956Z         "-DElab.async=false",
+2026-12-14T06:50:46.7363086Z         "--json",
+2026-12-14T06:50:46.7363205Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7363338Z         "-o",
+2026-12-14T06:50:46.7363648Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FactoredUnitary.olean",
+2026-12-14T06:50:46.7363899Z         "FactoredUnitary.lean"
+2026-12-14T06:50:46.7364032Z       ],
+2026-12-14T06:50:46.7364167Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7364339Z       "exit_code": 0,
+2026-12-14T06:50:46.7364466Z       "elapsed_seconds": 0.916,
+2026-12-14T06:50:46.7364682Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7364987Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7365218Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7365352Z       "timed_out": false
+2026-12-14T06:50:46.7365475Z     },
+2026-12-14T06:50:46.7365581Z     {
+2026-12-14T06:50:46.7365698Z       "label": "compile-SecondPrimes",
+2026-12-14T06:50:46.7365845Z       "argv": [
+2026-12-14T06:50:46.7365955Z         "lake",
+2026-12-14T06:50:46.7366064Z         "env",
+2026-12-14T06:50:46.7366174Z         "lean",
+2026-12-14T06:50:46.7366443Z         "-j1",
+2026-12-14T06:50:46.7366572Z         "-DElab.async=false",
+2026-12-14T06:50:46.7366703Z         "--json",
+2026-12-14T06:50:46.7366824Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7366958Z         "-o",
+2026-12-14T06:50:46.7367165Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SecondPrimes.olean",
+2026-12-14T06:50:46.7367408Z         "SecondPrimes.lean"
+2026-12-14T06:50:46.7367538Z       ],
+2026-12-14T06:50:46.7367674Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7367846Z       "exit_code": 0,
+2026-12-14T06:50:46.7367973Z       "elapsed_seconds": 0.966,
+2026-12-14T06:50:46.7368189Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7368497Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7368728Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7368927Z       "timed_out": false
+2026-12-14T06:50:46.7369109Z     },
+2026-12-14T06:50:46.7369280Z     {
+2026-12-14T06:50:46.7369450Z       "label": "compile-SurvivingBounds",
+2026-12-14T06:50:46.7369603Z       "argv": [
+2026-12-14T06:50:46.7369713Z         "lake",
+2026-12-14T06:50:46.7369822Z         "env",
+2026-12-14T06:50:46.7369931Z         "lean",
+2026-12-14T06:50:46.7370040Z         "-j1",
+2026-12-14T06:50:46.7370156Z         "-DElab.async=false",
+2026-12-14T06:50:46.7370291Z         "--json",
+2026-12-14T06:50:46.7370411Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7370548Z         "-o",
+2026-12-14T06:50:46.7370756Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/SurvivingBounds.olean",
+2026-12-14T06:50:46.7371007Z         "SurvivingBounds.lean"
+2026-12-14T06:50:46.7371143Z       ],
+2026-12-14T06:50:46.7371281Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7371453Z       "exit_code": 0,
+2026-12-14T06:50:46.7371579Z       "elapsed_seconds": 0.865,
+2026-12-14T06:50:46.7371801Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7372106Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7372335Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7372475Z       "timed_out": false
+2026-12-14T06:50:46.7372596Z     },
+2026-12-14T06:50:46.7372697Z     {
+2026-12-14T06:50:46.7372815Z       "label": "compile-NextSeedBounds",
+2026-12-14T06:50:46.7372966Z       "argv": [
+2026-12-14T06:50:46.7373077Z         "lake",
+2026-12-14T06:50:46.7373185Z         "env",
+2026-12-14T06:50:46.7373293Z         "lean",
+2026-12-14T06:50:46.7373402Z         "-j1",
+2026-12-14T06:50:46.7373516Z         "-DElab.async=false",
+2026-12-14T06:50:46.7373754Z         "--json",
+2026-12-14T06:50:46.7373875Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7374015Z         "-o",
+2026-12-14T06:50:46.7374220Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/NextSeedBounds.olean",
+2026-12-14T06:50:46.7374548Z         "NextSeedBounds.lean"
+2026-12-14T06:50:46.7374679Z       ],
+2026-12-14T06:50:46.7374815Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7374986Z       "exit_code": 0,
+2026-12-14T06:50:46.7375112Z       "elapsed_seconds": 1.016,
+2026-12-14T06:50:46.7375328Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7375637Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7375868Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7376006Z       "timed_out": false
+2026-12-14T06:50:46.7376129Z     },
+2026-12-14T06:50:46.7376231Z     {
+2026-12-14T06:50:46.7376562Z       "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1",
+2026-12-14T06:50:46.7376746Z       "argv": [
+2026-12-14T06:50:46.7376856Z         "lake",
+2026-12-14T06:50:46.7376967Z         "env",
+2026-12-14T06:50:46.7377076Z         "lean",
+2026-12-14T06:50:46.7377184Z         "-j1",
+2026-12-14T06:50:46.7377307Z         "-DElab.async=false",
+2026-12-14T06:50:46.7377439Z         "--json",
+2026-12-14T06:50:46.7377550Z         "-o",
+2026-12-14T06:50:46.7377797Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/OMAReductions/R_Erdos1052_erdos_1052_R1.olean",
+2026-12-14T06:50:46.7378108Z         "OMAReductions/R_Erdos1052_erdos_1052_R1.lean"
+2026-12-14T06:50:46.7378270Z       ],
+2026-12-14T06:50:46.7378406Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7378578Z       "exit_code": 0,
+2026-12-14T06:50:46.7378706Z       "elapsed_seconds": 5.526,
+2026-12-14T06:50:46.7378923Z       "stdout_sha256": "18cc840701e75ea137052cbf141596653bb3ce4e26311c5b152e6fbb41f468ea",
+2026-12-14T06:50:46.7379235Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7379464Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7379601Z       "timed_out": false
+2026-12-14T06:50:46.7379723Z     },
+2026-12-14T06:50:46.7379828Z     {
+2026-12-14T06:50:46.7379959Z       "label": "compile-EndpointFoundationQx4d",
+2026-12-14T06:50:46.7380124Z       "argv": [
+2026-12-14T06:50:46.7380233Z         "lake",
+2026-12-14T06:50:46.7380343Z         "env",
+2026-12-14T06:50:46.7380452Z         "lean",
+2026-12-14T06:50:46.7380561Z         "-j1",
+2026-12-14T06:50:46.7380677Z         "-DElab.async=false",
+2026-12-14T06:50:46.7380809Z         "--json",
+2026-12-14T06:50:46.7380931Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7381068Z         "-o",
+2026-12-14T06:50:46.7381297Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/EndpointFoundationQx4d.olean",
+2026-12-14T06:50:46.7381568Z         "EndpointFoundationQx4d.lean"
+2026-12-14T06:50:46.7381716Z       ],
+2026-12-14T06:50:46.7381851Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7382024Z       "exit_code": 0,
+2026-12-14T06:50:46.7382152Z       "elapsed_seconds": 4.322,
+2026-12-14T06:50:46.7382370Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7382678Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7382912Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7383046Z       "timed_out": false
+2026-12-14T06:50:46.7383167Z     },
+2026-12-14T06:50:46.7383269Z     {
+2026-12-14T06:50:46.7383394Z       "label": "compile-UnitaryOrdinaryPaths",
+2026-12-14T06:50:46.7383555Z       "argv": [
+2026-12-14T06:50:46.7383663Z         "lake",
+2026-12-14T06:50:46.7383772Z         "env",
+2026-12-14T06:50:46.7383879Z         "lean",
+2026-12-14T06:50:46.7383987Z         "-j1",
+2026-12-14T06:50:46.7384102Z         "-DElab.async=false",
+2026-12-14T06:50:46.7384335Z         "--json",
+2026-12-14T06:50:46.7384448Z         "-o",
+2026-12-14T06:50:46.7384666Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryOrdinaryPaths.olean",
+2026-12-14T06:50:46.7384932Z         "UnitaryOrdinaryPaths.lean"
+2026-12-14T06:50:46.7385155Z       ],
+2026-12-14T06:50:46.7385295Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7385467Z       "exit_code": 0,
+2026-12-14T06:50:46.7385594Z       "elapsed_seconds": 4.473,
+2026-12-14T06:50:46.7385810Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7386116Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7386487Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7386623Z       "timed_out": false
+2026-12-14T06:50:46.7386745Z     },
+2026-12-14T06:50:46.7386847Z     {
+2026-12-14T06:50:46.7386968Z       "label": "compile-Unitary53OddPaths",
+2026-12-14T06:50:46.7387132Z       "argv": [
+2026-12-14T06:50:46.7387242Z         "lake",
+2026-12-14T06:50:46.7387355Z         "env",
+2026-12-14T06:50:46.7387462Z         "lean",
+2026-12-14T06:50:46.7387570Z         "-j1",
+2026-12-14T06:50:46.7387684Z         "-DElab.async=false",
+2026-12-14T06:50:46.7387818Z         "--json",
+2026-12-14T06:50:46.7387926Z         "-o",
+2026-12-14T06:50:46.7388143Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/Unitary53OddPaths.olean",
+2026-12-14T06:50:46.7388401Z         "Unitary53OddPaths.lean"
+2026-12-14T06:50:46.7388536Z       ],
+2026-12-14T06:50:46.7388669Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7388840Z       "exit_code": 0,
+2026-12-14T06:50:46.7388967Z       "elapsed_seconds": 5.074,
+2026-12-14T06:50:46.7389182Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7389487Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7389719Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7389854Z       "timed_out": false
+2026-12-14T06:50:46.7389975Z     },
+2026-12-14T06:50:46.7390073Z     {
+2026-12-14T06:50:46.7390207Z       "label": "compile-UnitaryEndpointExclusions",
+2026-12-14T06:50:46.7390380Z       "argv": [
+2026-12-14T06:50:46.7390489Z         "lake",
+2026-12-14T06:50:46.7390596Z         "env",
+2026-12-14T06:50:46.7390703Z         "lean",
+2026-12-14T06:50:46.7390811Z         "-j1",
+2026-12-14T06:50:46.7390925Z         "-DElab.async=false",
+2026-12-14T06:50:46.7391054Z         "--json",
+2026-12-14T06:50:46.7391173Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7391308Z         "-o",
+2026-12-14T06:50:46.7391538Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryEndpointExclusions.olean",
+2026-12-14T06:50:46.7391818Z         "UnitaryEndpointExclusions.lean"
+2026-12-14T06:50:46.7391968Z       ],
+2026-12-14T06:50:46.7392104Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7392278Z       "exit_code": 0,
+2026-12-14T06:50:46.7392402Z       "elapsed_seconds": 6.227,
+2026-12-14T06:50:46.7392618Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7392925Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7393154Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7393291Z       "timed_out": false
+2026-12-14T06:50:46.7393411Z     },
+2026-12-14T06:50:46.7393512Z     {
+2026-12-14T06:50:46.7393642Z       "label": "compile-UnitaryNextSeedBounds",
+2026-12-14T06:50:46.7393803Z       "argv": [
+2026-12-14T06:50:46.7393912Z         "lake",
+2026-12-14T06:50:46.7394019Z         "env",
+2026-12-14T06:50:46.7394128Z         "lean",
+2026-12-14T06:50:46.7394237Z         "-j1",
+2026-12-14T06:50:46.7394353Z         "-DElab.async=false",
+2026-12-14T06:50:46.7394481Z         "--json",
+2026-12-14T06:50:46.7394823Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7394960Z         "-o",
+2026-12-14T06:50:46.7395179Z         "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/UnitaryNextSeedBounds.olean",
+2026-12-14T06:50:46.7395445Z         "UnitaryNextSeedBounds.lean"
+2026-12-14T06:50:46.7395589Z       ],
+2026-12-14T06:50:46.7395805Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7395976Z       "exit_code": 0,
+2026-12-14T06:50:46.7396103Z       "elapsed_seconds": 5.074,
+2026-12-14T06:50:46.7396397Z       "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7396703Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7396936Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7397069Z       "timed_out": false
+2026-12-14T06:50:46.7397190Z     },
+2026-12-14T06:50:46.7397290Z     {
+2026-12-14T06:50:46.7397413Z       "label": "fresh-type-and-axiom-audit",
+2026-12-14T06:50:46.7397573Z       "argv": [
+2026-12-14T06:50:46.7397681Z         "lake",
+2026-12-14T06:50:46.7397788Z         "env",
+2026-12-14T06:50:46.7397894Z         "lean",
+2026-12-14T06:50:46.7398001Z         "-j1",
+2026-12-14T06:50:46.7398116Z         "-DElab.async=false",
+2026-12-14T06:50:46.7398261Z         "-DwarningAsError=true",
+2026-12-14T06:50:46.7398402Z         "--json",
+2026-12-14T06:50:46.7398523Z         "EndpointAuditA0bd.lean"
+2026-12-14T06:50:46.7398657Z       ],
+2026-12-14T06:50:46.7398792Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7398964Z       "exit_code": 0,
+2026-12-14T06:50:46.7399090Z       "elapsed_seconds": 4.373,
+2026-12-14T06:50:46.7399305Z       "stdout_sha256": "ecc381de24cb5aff311398b51c11209d0778a826b54ecf4abdf674668ce7835c",
+2026-12-14T06:50:46.7399615Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7399847Z       "timeout_seconds": 600,
+2026-12-14T06:50:46.7399981Z       "timed_out": false
+2026-12-14T06:50:46.7400107Z     },
+2026-12-14T06:50:46.7400207Z     {
+2026-12-14T06:50:46.7400333Z       "label": "kernel-UnitaryNextSeedBounds",
+2026-12-14T06:50:46.7400491Z       "argv": [
+2026-12-14T06:50:46.7400601Z         "lake",
+2026-12-14T06:50:46.7400709Z         "env",
+2026-12-14T06:50:46.7400903Z         "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+2026-12-14T06:50:46.7401123Z         "--fresh",
+2026-12-14T06:50:46.7401237Z         "-v",
+2026-12-14T06:50:46.7401355Z         "UnitaryNextSeedBounds"
+2026-12-14T06:50:46.7401489Z       ],
+2026-12-14T06:50:46.7401624Z       "cwd": "/home/runner/work/math-work/math-work/formal",
+2026-12-14T06:50:46.7401797Z       "exit_code": 0,
+2026-12-14T06:50:46.7401926Z       "elapsed_seconds": 1385.338,
+2026-12-14T06:50:46.7402147Z       "stdout_sha256": "59f31f3657608048c91c97b72d22c3f1d89caa351d7aec091ea065195ba9336c",
+2026-12-14T06:50:46.7402449Z       "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+2026-12-14T06:50:46.7402680Z       "timeout_seconds": 7200,
+2026-12-14T06:50:46.7402817Z       "timed_out": false
+2026-12-14T06:50:46.7402937Z     }
+2026-12-14T06:50:46.7403038Z   ],
+2026-12-14T06:50:46.7403142Z   "objects": [
+2026-12-14T06:50:46.7403250Z     {
+2026-12-14T06:50:46.7403373Z       "path": "DirectReturnBounds.olean",
+2026-12-14T06:50:46.7403527Z       "bytes": 14496,
+2026-12-14T06:50:46.7403725Z       "sha256": "033d67faeb3ca6d1a21c8d0b2ea0589e2e47d04145d92eca6869d20b5c92db4c"
+2026-12-14T06:50:46.7403938Z     },
+2026-12-14T06:50:46.7404038Z     {
+2026-12-14T06:50:46.7404165Z       "path": "DirectReturnBounds.olean.private",
+2026-12-14T06:50:46.7404335Z       "bytes": 113224,
+2026-12-14T06:50:46.7404530Z       "sha256": "062aeffdea0498e51317727fdde7818e9ecbecc6ca92f50ae5b46d55cbe97612"
+2026-12-14T06:50:46.7404748Z     },
+2026-12-14T06:50:46.7404848Z     {
+2026-12-14T06:50:46.7404976Z       "path": "DirectReturnBounds.olean.server",
+2026-12-14T06:50:46.7405143Z       "bytes": 4440,
+2026-12-14T06:50:46.7405431Z       "sha256": "69d50229f3dcb13a0ec4305d77349c155e87db09df21d5cc4a3cd1c9bb71d3cd"
+2026-12-14T06:50:46.7405642Z     },
+2026-12-14T06:50:46.7405741Z     {
+2026-12-14T06:50:46.7405854Z       "path": "EndpointSieve.olean",
+2026-12-14T06:50:46.7405999Z       "bytes": 32648,
+2026-12-14T06:50:46.7406350Z       "sha256": "7ddf440bcd3aefbd245761fa6047696e83aea5fe9c274b3e4494003ae1991142"
+2026-12-14T06:50:46.7406562Z     },
+2026-12-14T06:50:46.7406660Z     {
+2026-12-14T06:50:46.7406785Z       "path": "EndpointSieve.olean.private",
+2026-12-14T06:50:46.7406944Z       "bytes": 158704,
+2026-12-14T06:50:46.7407136Z       "sha256": "35e990ed5b92dbfdcdf340cdd4656a4901669892d887e16a3d19ec5660b5917a"
+2026-12-14T06:50:46.7407345Z     },
+2026-12-14T06:50:46.7407444Z     {
+2026-12-14T06:50:46.7407565Z       "path": "EndpointSieve.olean.server",
+2026-12-14T06:50:46.7407720Z       "bytes": 2008,
+2026-12-14T06:50:46.7407910Z       "sha256": "9e2fa1f66b7e89be1d14ee35fdeae8fb8bddf044336bb829b412c2a68e9d2e91"
+2026-12-14T06:50:46.7408128Z     },
+2026-12-14T06:50:46.7408227Z     {
+2026-12-14T06:50:46.7408339Z       "path": "PowerResidues.olean",
+2026-12-14T06:50:46.7408486Z       "bytes": 32624,
+2026-12-14T06:50:46.7408675Z       "sha256": "1bb1f3a5a6fc2f971d8101f61cf469f52a2d2077495ca145f0493e778ac90618"
+2026-12-14T06:50:46.7408891Z     },
+2026-12-14T06:50:46.7408990Z     {
+2026-12-14T06:50:46.7409113Z       "path": "PowerResidues.olean.private",
+2026-12-14T06:50:46.7409268Z       "bytes": 144088,
+2026-12-14T06:50:46.7409459Z       "sha256": "b171b6f83e274bfca45ee00d0a35aca7fc841a8acc7b596dc6c774dff4de9d40"
+2026-12-14T06:50:46.7409669Z     },
+2026-12-14T06:50:46.7409767Z     {
+2026-12-14T06:50:46.7409886Z       "path": "PowerResidues.olean.server",
+2026-12-14T06:50:46.7410042Z       "bytes": 2312,
+2026-12-14T06:50:46.7410232Z       "sha256": "73e8161632e1ff6e371abebeb5c3cdfcb1a70e71a91fdbe8f92b9e3e5aea2a5d"
+2026-12-14T06:50:46.7410446Z     },
+2026-12-14T06:50:46.7410544Z     {
+2026-12-14T06:50:46.7410656Z       "path": "FiniteCapacity.olean",
+2026-12-14T06:50:46.7410804Z       "bytes": 6664,
+2026-12-14T06:50:46.7410992Z       "sha256": "3cfe5ee3dcb48990b48d4fb23b7c90b69650ba2dbda9ac5bcbf8d239104cdbc4"
+2026-12-14T06:50:46.7411200Z     },
+2026-12-14T06:50:46.7411295Z     {
+2026-12-14T06:50:46.7411426Z       "path": "FiniteCapacity.olean.private",
+2026-12-14T06:50:46.7411587Z       "bytes": 274200,
+2026-12-14T06:50:46.7411772Z       "sha256": "03c114a680c8663217ff1faf8c83688153bb02f6e47fd1a90f22bdee58551c7c"
+2026-12-14T06:50:46.7411978Z     },
+2026-12-14T06:50:46.7412080Z     {
+2026-12-14T06:50:46.7412201Z       "path": "FiniteCapacity.olean.server",
+2026-12-14T06:50:46.7412356Z       "bytes": 888,
+2026-12-14T06:50:46.7412543Z       "sha256": "fcac30ab5b2a0ccac57b40fa88d933b90b2d445c21e01507bd361d5f52857215"
+2026-12-14T06:50:46.7412755Z     },
+2026-12-14T06:50:46.7412855Z     {
+2026-12-14T06:50:46.7412965Z       "path": "DyadicOrder.olean",
+2026-12-14T06:50:46.7413107Z       "bytes": 9864,
+2026-12-14T06:50:46.7413304Z       "sha256": "16acdbbab6f07f3563c2ea9bd39a3d6ecd2af4d27622699d72e08d5e27d93e55"
+2026-12-14T06:50:46.7413517Z     },
+2026-12-14T06:50:46.7413616Z     {
+2026-12-14T06:50:46.7413784Z       "path": "DyadicOrder.olean.private",
+2026-12-14T06:50:46.7414149Z       "bytes": 107360,
+2026-12-14T06:50:46.7414439Z       "sha256": "263b81eea54ca5d5fb303d61a805c519aa5c34af6543cadc273fd963c761e5c6"
+2026-12-14T06:50:46.7414748Z     },
+2026-12-14T06:50:46.7415011Z     {
+2026-12-14T06:50:46.7422648Z       "path": "DyadicOrder.olean.server",
+2026-12-14T06:50:46.7422909Z       "bytes": 1976,
+2026-12-14T06:50:46.7423112Z       "sha256": "f1e0876bf19b2380ce42dd61f534afa47ea06a16b84fdcde4b2213eb84aea514"
+2026-12-14T06:50:46.7423327Z     },
+2026-12-14T06:50:46.7423426Z     {
+2026-12-14T06:50:46.7423552Z       "path": "EndpointDyadicPrimes.olean",
+2026-12-14T06:50:46.7423707Z       "bytes": 15016,
+2026-12-14T06:50:46.7423900Z       "sha256": "8916076850a94fbdb3cafa03d37b90dfd8dc1b8b30f6b9d52a5bacc5abf96981"
+2026-12-14T06:50:46.7424243Z     },
+2026-12-14T06:50:46.7424344Z     {
+2026-12-14T06:50:46.7424476Z       "path": "EndpointDyadicPrimes.olean.private",
+2026-12-14T06:50:46.7424646Z       "bytes": 121608,
+2026-12-14T06:50:46.7424837Z       "sha256": "d2880a40126a81ca4b8cf5b14bb39507be39b683047c67b18b5b6c824301914e"
+2026-12-14T06:50:46.7425124Z     },
+2026-12-14T06:50:46.7425224Z     {
+2026-12-14T06:50:46.7425353Z       "path": "EndpointDyadicPrimes.olean.server",
+2026-12-14T06:50:46.7425516Z       "bytes": 2712,
+2026-12-14T06:50:46.7425702Z       "sha256": "28ed00b9a4d505db22d0d2c4e5fa9700ac785677ee0ad319d7756ade148eacdd"
+2026-12-14T06:50:46.7425912Z     },
+2026-12-14T06:50:46.7426015Z     {
+2026-12-14T06:50:46.7426128Z       "path": "ReturnPower.olean",
+2026-12-14T06:50:46.7426403Z       "bytes": 33504,
+2026-12-14T06:50:46.7426617Z       "sha256": "5a628d581a08d38908a8d56479e687c622b658320406c5f721866654664047f0"
+2026-12-14T06:50:46.7426817Z     },
+2026-12-14T06:50:46.7426916Z     {
+2026-12-14T06:50:46.7427036Z       "path": "ReturnPower.olean.private",
+2026-12-14T06:50:46.7427198Z       "bytes": 100888,
+2026-12-14T06:50:46.7427385Z       "sha256": "589d75b96ee869cb7ac362a4643fda796475b3ff28fec5b84023f927e5a0bd2a"
+2026-12-14T06:50:46.7427589Z     },
+2026-12-14T06:50:46.7427688Z     {
+2026-12-14T06:50:46.7427811Z       "path": "ReturnPower.olean.server",
+2026-12-14T06:50:46.7427962Z       "bytes": 2352,
+2026-12-14T06:50:46.7428150Z       "sha256": "6afed3ea957e136af4ab44191fad49d5d30bbd1482734a137d639c211072478a"
+2026-12-14T06:50:46.7428358Z     },
+2026-12-14T06:50:46.7428457Z     {
+2026-12-14T06:50:46.7428569Z       "path": "ReturnTimes.olean",
+2026-12-14T06:50:46.7428712Z       "bytes": 19664,
+2026-12-14T06:50:46.7428894Z       "sha256": "0791703e859537e3b01a37c07d6405a10210d2f1b3dbc2ecba784943c9552ec4"
+2026-12-14T06:50:46.7429097Z     },
+2026-12-14T06:50:46.7429196Z     {
+2026-12-14T06:50:46.7429314Z       "path": "ReturnTimes.olean.private",
+2026-12-14T06:50:46.7429466Z       "bytes": 121096,
+2026-12-14T06:50:46.7429654Z       "sha256": "c5459c2411ccca9e0d3ea73488ca44c9bdb78063b35ba635b03c3ded16708c7e"
+2026-12-14T06:50:46.7429866Z     },
+2026-12-14T06:50:46.7429963Z     {
+2026-12-14T06:50:46.7430080Z       "path": "ReturnTimes.olean.server",
+2026-12-14T06:50:46.7430230Z       "bytes": 2768,
+2026-12-14T06:50:46.7430417Z       "sha256": "ff16d4527425c6ac8a018315b6228790ba46bbb41f3fc12b034d33531180a769"
+2026-12-14T06:50:46.7430621Z     },
+2026-12-14T06:50:46.7430717Z     {
+2026-12-14T06:50:46.7430830Z       "path": "OrderDivisors.olean",
+2026-12-14T06:50:46.7430972Z       "bytes": 12840,
+2026-12-14T06:50:46.7431159Z       "sha256": "54179fa2f0e5de580287d7e361fe5d998fc050431314fe971f14dee058f53451"
+2026-12-14T06:50:46.7431362Z     },
+2026-12-14T06:50:46.7431458Z     {
+2026-12-14T06:50:46.7431578Z       "path": "OrderDivisors.olean.private",
+2026-12-14T06:50:46.7431804Z       "bytes": 105824,
+2026-12-14T06:50:46.7431991Z       "sha256": "73616d5ad9edad8326b19db9f13b86d2b26c210dca9be898b1a566588e9afa0c"
+2026-12-14T06:50:46.7432201Z     },
+2026-12-14T06:50:46.7432300Z     {
+2026-12-14T06:50:46.7432420Z       "path": "OrderDivisors.olean.server",
+2026-12-14T06:50:46.7432573Z       "bytes": 3720,
+2026-12-14T06:50:46.7432769Z       "sha256": "2b06ddfaf934c5ca44caf14f2b3fd5c8d1ae89387aa50b7d9935f27c8bb9135a"
+2026-12-14T06:50:46.7432980Z     },
+2026-12-14T06:50:46.7433081Z     {
+2026-12-14T06:50:46.7433191Z       "path": "SeedReturns.olean",
+2026-12-14T06:50:46.7433331Z       "bytes": 14976,
+2026-12-14T06:50:46.7433522Z       "sha256": "14a6f8e031295d5a528eb81c8d979f761b34313c2e05c7dbf3d7ce5ec20f708a"
+2026-12-14T06:50:46.7433728Z     },
+2026-12-14T06:50:46.7433825Z     {
+2026-12-14T06:50:46.7433942Z       "path": "SeedReturns.olean.private",
+2026-12-14T06:50:46.7434093Z       "bytes": 34752,
+2026-12-14T06:50:46.7434281Z       "sha256": "55f5c8d7978cbfacc4358c096a051aa3f427afb9aee1c9b99037f3d57b65a1b5"
+2026-12-14T06:50:46.7434492Z     },
+2026-12-14T06:50:46.7434589Z     {
+2026-12-14T06:50:46.7434703Z       "path": "SeedReturns.olean.server",
+2026-12-14T06:50:46.7434953Z       "bytes": 3160,
+2026-12-14T06:50:46.7435132Z       "sha256": "8a3691884090d044a360148d2c87f84a218343a5c93214a970a9e8476a0fbf59"
+2026-12-14T06:50:46.7435336Z     },
+2026-12-14T06:50:46.7435432Z     {
+2026-12-14T06:50:46.7435546Z       "path": "IntermediatePrimes.olean",
+2026-12-14T06:50:46.7435773Z       "bytes": 5704,
+2026-12-14T06:50:46.7435954Z       "sha256": "0e0ff6141d8a69d10035917750fe1d8ea148b933d0f839db83d3d847977ed5b2"
+2026-12-14T06:50:46.7436159Z     },
+2026-12-14T06:50:46.7436394Z     {
+2026-12-14T06:50:46.7436536Z       "path": "IntermediatePrimes.olean.private",
+2026-12-14T06:50:46.7436705Z       "bytes": 176608,
+2026-12-14T06:50:46.7436887Z       "sha256": "17342fc9852b1006d33fab5173f19fc1237040033e35f180d6ff52ef408c11f2"
+2026-12-14T06:50:46.7437089Z     },
+2026-12-14T06:50:46.7437186Z     {
+2026-12-14T06:50:46.7437312Z       "path": "IntermediatePrimes.olean.server",
+2026-12-14T06:50:46.7437473Z       "bytes": 61064,
+2026-12-14T06:50:46.7437648Z       "sha256": "2a049801751535383149712a5bce7697541ce881489c456c166e0f404e1f508e"
+2026-12-14T06:50:46.7437853Z     },
+2026-12-14T06:50:46.7437951Z     {
+2026-12-14T06:50:46.7438067Z       "path": "SuccessorExclusions.olean",
+2026-12-14T06:50:46.7438215Z       "bytes": 18328,
+2026-12-14T06:50:46.7438406Z       "sha256": "1471601ff4290ab5a9dc2fa28147918d7c92f21c079e31cca1629de285e3c809"
+2026-12-14T06:50:46.7438611Z     },
+2026-12-14T06:50:46.7438709Z     {
+2026-12-14T06:50:46.7438836Z       "path": "SuccessorExclusions.olean.private",
+2026-12-14T06:50:46.7438997Z       "bytes": 42272,
+2026-12-14T06:50:46.7439181Z       "sha256": "60b84bb71e4a8dfb08047679f191b2692ebf31c7188c6135eff6451e9f2aaf6c"
+2026-12-14T06:50:46.7439384Z     },
+2026-12-14T06:50:46.7439481Z     {
+2026-12-14T06:50:46.7439609Z       "path": "SuccessorExclusions.olean.server",
+2026-12-14T06:50:46.7439771Z       "bytes": 4080,
+2026-12-14T06:50:46.7439951Z       "sha256": "d5c75948102816519b7f6192f125b74fe4f2229a159bb5d3f4bf2904d8656eff"
+2026-12-14T06:50:46.7440154Z     },
+2026-12-14T06:50:46.7440254Z     {
+2026-12-14T06:50:46.7440366Z       "path": "FactoredUnitary.olean",
+2026-12-14T06:50:46.7440510Z       "bytes": 64032,
+2026-12-14T06:50:46.7440698Z       "sha256": "0cb1efdd2d9df804dd6f5487fa1c042ad463ded04dbb1cc1ac138065ec0bf643"
+2026-12-14T06:50:46.7440909Z     },
+2026-12-14T06:50:46.7441008Z     {
+2026-12-14T06:50:46.7441132Z       "path": "FactoredUnitary.olean.private",
+2026-12-14T06:50:46.7441294Z       "bytes": 125312,
+2026-12-14T06:50:46.7441475Z       "sha256": "fa292031e405b4651fd1478981d9b00112d507cb5ad97891c642d19e140dd2b8"
+2026-12-14T06:50:46.7441677Z     },
+2026-12-14T06:50:46.7441777Z     {
+2026-12-14T06:50:46.7441898Z       "path": "FactoredUnitary.olean.server",
+2026-12-14T06:50:46.7442055Z       "bytes": 7960,
+2026-12-14T06:50:46.7442240Z       "sha256": "b744a945f4fe70317e4915ac774ebddf6bdaebb938aa561ba765df52bacc0f57"
+2026-12-14T06:50:46.7442451Z     },
+2026-12-14T06:50:46.7442549Z     {
+2026-12-14T06:50:46.7442660Z       "path": "SecondPrimes.olean",
+2026-12-14T06:50:46.7442806Z       "bytes": 19520,
+2026-12-14T06:50:46.7442990Z       "sha256": "0d588ee92a749b427ef81377bd0e8b9413f37aa3af07295d0810a1b4088fd8b1"
+2026-12-14T06:50:46.7443196Z     },
+2026-12-14T06:50:46.7443293Z     {
+2026-12-14T06:50:46.7443412Z       "path": "SecondPrimes.olean.private",
+2026-12-14T06:50:46.7443567Z       "bytes": 146768,
+2026-12-14T06:50:46.7443754Z       "sha256": "76a8164ea195e8ac9b8cab43970eec9e0c746ac6f9508699c427fa5310ae3454"
+2026-12-14T06:50:46.7443959Z     },
+2026-12-14T06:50:46.7444055Z     {
+2026-12-14T06:50:46.7444170Z       "path": "SecondPrimes.olean.server",
+2026-12-14T06:50:46.7444319Z       "bytes": 3920,
+2026-12-14T06:50:46.7444500Z       "sha256": "e29eca2519d3612cb05fe3a810691cc60274708145a43b1c315e4d04f0a1bfa5"
+2026-12-14T06:50:46.7444707Z     },
+2026-12-14T06:50:46.7444804Z     {
+2026-12-14T06:50:46.7444917Z       "path": "SurvivingBounds.olean",
+2026-12-14T06:50:46.7445064Z       "bytes": 18288,
+2026-12-14T06:50:46.7445248Z       "sha256": "96967315eec25030da321f8141bcac2084e1dba7f1273729d7674e66523351cc"
+2026-12-14T06:50:46.7445562Z     },
+2026-12-14T06:50:46.7445657Z     {
+2026-12-14T06:50:46.7445779Z       "path": "SurvivingBounds.olean.private",
+2026-12-14T06:50:46.7445936Z       "bytes": 161056,
+2026-12-14T06:50:46.7446208Z       "sha256": "7aef1b0300a332b1dadb4f6eb912eb64ffdcbf7f9fdf131bab72448baf3c61b6"
+2026-12-14T06:50:46.7446572Z     },
+2026-12-14T06:50:46.7446667Z     {
+2026-12-14T06:50:46.7446787Z       "path": "SurvivingBounds.olean.server",
+2026-12-14T06:50:46.7446940Z       "bytes": 3456,
+2026-12-14T06:50:46.7447120Z       "sha256": "240858c2e0626790071ac99d6f4a82a2d42ffede21cbb7f7e4f2fee1053064b0"
+2026-12-14T06:50:46.7447329Z     },
+2026-12-14T06:50:46.7447425Z     {
+2026-12-14T06:50:46.7447534Z       "path": "NextSeedBounds.olean",
+2026-12-14T06:50:46.7447676Z       "bytes": 22968,
+2026-12-14T06:50:46.7447859Z       "sha256": "71644da212464bfb7207229ad25dd7ee436bc72bbcd0ca08e6982799cb07e88c"
+2026-12-14T06:50:46.7448061Z     },
+2026-12-14T06:50:46.7448162Z     {
+2026-12-14T06:50:46.7448281Z       "path": "NextSeedBounds.olean.private",
+2026-12-14T06:50:46.7448433Z       "bytes": 368888,
+2026-12-14T06:50:46.7448620Z       "sha256": "d6bb1239bebbdeb095b6c92c66e2f133a0242dd21effd99a1490f008f8a23081"
+2026-12-14T06:50:46.7448827Z     },
+2026-12-14T06:50:46.7448929Z     {
+2026-12-14T06:50:46.7449046Z       "path": "NextSeedBounds.olean.server",
+2026-12-14T06:50:46.7449201Z       "bytes": 4680,
+2026-12-14T06:50:46.7449382Z       "sha256": "99cb3f91e097bad3c19f8905338c53831bd092fbf3049e72d884e7b66985ad0a"
+2026-12-14T06:50:46.7449586Z     },
+2026-12-14T06:50:46.7449680Z     {
+2026-12-14T06:50:46.7449817Z       "path": "OMAReductions/R_Erdos1052_erdos_1052_R1.olean",
+2026-12-14T06:50:46.7449993Z       "bytes": 548960,
+2026-12-14T06:50:46.7450177Z       "sha256": "4cb068a33a10f714c2c222c1b56eaf4dadee6f0f44904f54dece188957ef5ed0"
+2026-12-14T06:50:46.7450381Z     },
+2026-12-14T06:50:46.7450475Z     {
+2026-12-14T06:50:46.7450596Z       "path": "EndpointFoundationQx4d.olean",
+2026-12-14T06:50:46.7450751Z       "bytes": 40904,
+2026-12-14T06:50:46.7450935Z       "sha256": "31bfba1e4a5be22f72e9b19761b49b973a5ccc354c3c984a7f916c4422b9f480"
+2026-12-14T06:50:46.7451146Z     },
+2026-12-14T06:50:46.7451242Z     {
+2026-12-14T06:50:46.7451357Z       "path": "UnitaryOrdinaryPaths.olean",
+2026-12-14T06:50:46.7451510Z       "bytes": 185008,
+2026-12-14T06:50:46.7451694Z       "sha256": "3ab0fc91bf675510c135d2141b2db6efda01b2659c2d74dad5df462f57119a97"
+2026-12-14T06:50:46.7451899Z     },
+2026-12-14T06:50:46.7451943Z     {
+2026-12-14T06:50:46.7452001Z       "path": "Unitary53OddPaths.olean",
+2026-12-14T06:50:46.7452050Z       "bytes": 46272,
+2026-12-14T06:50:46.7452162Z       "sha256": "77a3415a029ecdc278afc17d5394d44128bdc3fb713181e76821c0f6b653efa1"
+2026-12-14T06:50:46.7452204Z     },
+2026-12-14T06:50:46.7452247Z     {
+2026-12-14T06:50:46.7452319Z       "path": "UnitaryEndpointExclusions.olean",
+2026-12-14T06:50:46.7452366Z       "bytes": 113584,
+2026-12-14T06:50:46.7452475Z       "sha256": "d0ead90504e5252c512797a040aa161d50f858a6a67448e727596a6a9cbd50a8"
+2026-12-14T06:50:46.7452520Z     },
+2026-12-14T06:50:46.7452562Z     {
+2026-12-14T06:50:46.7452629Z       "path": "UnitaryNextSeedBounds.olean",
+2026-12-14T06:50:46.7452676Z       "bytes": 82176,
+2026-12-14T06:50:46.7452792Z       "sha256": "0032c1db54697b3242146cf139a20b669dc2baf5286c9bdaabfe82995a4bc860"
+2026-12-14T06:50:46.7452835Z     }
+2026-12-14T06:50:46.7452876Z   ],
+2026-12-14T06:50:46.7452924Z   "axioms": {
+2026-12-14T06:50:46.7453009Z     "UnitaryEndpointExclusions.endpoint18_absent": [
+2026-12-14T06:50:46.7453065Z       "Classical.choice",
+2026-12-14T06:50:46.7453111Z       "Quot.sound",
+2026-12-14T06:50:46.7453158Z       "propext"
+2026-12-14T06:50:46.7453202Z     ],
+2026-12-14T06:50:46.7453282Z     "UnitaryEndpointExclusions.endpoint24_absent": [
+2026-12-14T06:50:46.7453335Z       "Classical.choice",
+2026-12-14T06:50:46.7453380Z       "Quot.sound",
+2026-12-14T06:50:46.7453426Z       "propext"
+2026-12-14T06:50:46.7453568Z     ],
+2026-12-14T06:50:46.7453641Z     "UnitaryEndpointExclusions.excluded18": [
+2026-12-14T06:50:46.7453691Z       "Classical.choice",
+2026-12-14T06:50:46.7453736Z       "Quot.sound",
+2026-12-14T06:50:46.7453780Z       "propext"
+2026-12-14T06:50:46.7453821Z     ],
+2026-12-14T06:50:46.7453972Z     "UnitaryEndpointExclusions.excluded24": [
+2026-12-14T06:50:46.7454022Z       "Classical.choice",
+2026-12-14T06:50:46.7454068Z       "Quot.sound",
+2026-12-14T06:50:46.7454111Z       "propext"
+2026-12-14T06:50:46.7454154Z     ],
+2026-12-14T06:50:46.7454229Z     "UnitaryEndpointExclusions.multiplier18": [
+2026-12-14T06:50:46.7454279Z       "Classical.choice",
+2026-12-14T06:50:46.7454326Z       "Quot.sound",
+2026-12-14T06:50:46.7454369Z       "propext"
+2026-12-14T06:50:46.7454412Z     ],
+2026-12-14T06:50:46.7454483Z     "UnitaryEndpointExclusions.multiplier24": [
+2026-12-14T06:50:46.7454537Z       "Classical.choice",
+2026-12-14T06:50:46.7454583Z       "Quot.sound",
+2026-12-14T06:50:46.7454628Z       "propext"
+2026-12-14T06:50:46.7454673Z     ],
+2026-12-14T06:50:46.7454738Z     "UnitaryNextSeedBounds.lower18": [
+2026-12-14T06:50:46.7454789Z       "Classical.choice",
+2026-12-14T06:50:46.7454833Z       "Quot.sound",
+2026-12-14T06:50:46.7454877Z       "propext"
+2026-12-14T06:50:46.7454918Z     ],
+2026-12-14T06:50:46.7454981Z     "UnitaryNextSeedBounds.lower24": [
+2026-12-14T06:50:46.7455031Z       "Classical.choice",
+2026-12-14T06:50:46.7455076Z       "Quot.sound",
+2026-12-14T06:50:46.7455122Z       "propext"
+2026-12-14T06:50:46.7455163Z     ]
+2026-12-14T06:50:46.7455206Z   },
+2026-12-14T06:50:46.7455261Z   "inherited_diagnostics": [
+2026-12-14T06:50:46.7455342Z     {
+2026-12-14T06:50:46.7455730Z       "label": "compile-OMAReductions.R_Erdos1052_erdos_1052_R1",
+2026-12-14T06:50:46.7455952Z       "warnings": [
+2026-12-14T06:50:46.7456071Z         {
+2026-12-14T06:50:46.7456154Z           "caption": "",
+2026-12-14T06:50:46.7457428Z           "data": "This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`",
+2026-12-14T06:50:46.7457786Z           "endPos": {
+2026-12-14T06:50:46.7457988Z             "column": 39,
+2026-12-14T06:50:46.7458053Z             "line": 31
+2026-12-14T06:50:46.7458154Z           },
+2026-12-14T06:50:46.7458274Z           "fileName": "OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
+2026-12-14T06:50:46.7458328Z           "isSilent": false,
+2026-12-14T06:50:46.7458387Z           "keepFullRange": false,
+2026-12-14T06:50:46.7458462Z           "kind": "linter.style.moduleDocstring",
+2026-12-14T06:50:46.7458509Z           "pos": {
+2026-12-14T06:50:46.7458557Z             "column": 0,
+2026-12-14T06:50:46.7458604Z             "line": 31
+2026-12-14T06:50:46.7458646Z           },
+2026-12-14T06:50:46.7458698Z           "severity": "warning"
+2026-12-14T06:50:46.7458739Z         }
+2026-12-14T06:50:46.7458783Z       ]
+2026-12-14T06:50:46.7458826Z     }
+2026-12-14T06:50:46.7458867Z   ],
+2026-12-14T06:50:46.7458926Z   "passed_kernel_modules": [
+2026-12-14T06:50:46.7458982Z     "UnitaryNextSeedBounds"
+2026-12-14T06:50:46.7459024Z   ],
+2026-12-14T06:50:46.7459549Z   "official_stock_verdict": null,
+2026-12-14T06:50:46.7459906Z   "complete_two_module_gate": false,
+2026-12-14T06:50:46.7460049Z   "old_native_objects_reused": false,
+2026-12-14T06:50:46.7460266Z   "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+2026-12-14T06:50:46.7460319Z   "bindings_before": {
+2026-12-14T06:50:46.7460363Z     "heads": {
+2026-12-14T06:50:46.7460448Z       "evidence": "7c834556234896b3bf9144da82a187afb7f37d5a",
+2026-12-14T06:50:46.7460530Z       "original": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+2026-12-14T06:50:46.7460614Z       "canonical": "c73ac2880df97f53198524ada47b44565d33a98e",
+2026-12-14T06:50:46.7460690Z       "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-14T06:50:46.7460965Z       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+2026-12-14T06:50:46.7461411Z     },
+2026-12-14T06:50:46.7461582Z     "package_pins": {
+2026-12-14T06:50:46.7461696Z       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-14T06:50:46.7461780Z       "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+2026-12-14T06:50:46.7461963Z       "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+2026-12-14T06:50:46.7462050Z       "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+2026-12-14T06:50:46.7462143Z       "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+2026-12-14T06:50:46.7462222Z       "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+2026-12-14T06:50:46.7462300Z       "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+2026-12-14T06:50:46.7463182Z       "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+2026-12-14T06:50:46.7463278Z       "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+2026-12-14T06:50:46.7463337Z     },
+2026-12-14T06:50:46.7463384Z     "files": [
+2026-12-14T06:50:46.7463432Z       {
+2026-12-14T06:50:46.7463487Z         "repository": "evidence",
+2026-12-14T06:50:46.7463601Z         "path": "verification/erdos1052/session-qx4d/endpoints/gate/check.py",
+2026-12-14T06:50:46.7463651Z         "bytes": 18974,
+2026-12-14T06:50:46.7463779Z         "sha256": "c4afe528f671b373bdd6ce13635d366d6e5797b75016b04f6e5a1e8d2102e1f1",
+2026-12-14T06:50:46.7463859Z         "git_blob": "349fef9ebd7807561ac31d792603cb8e75307f69"
+2026-12-14T06:50:46.7463902Z       },
+2026-12-14T06:50:46.7463945Z       {
+2026-12-14T06:50:46.7464211Z         "repository": "evidence",
+2026-12-14T06:50:46.7464688Z         "path": "verification/erdos1052/session-qx4d/endpoints/gate/request.json",
+2026-12-14T06:50:46.7464926Z         "bytes": 8474,
+2026-12-14T06:50:46.7465059Z         "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125",
+2026-12-14T06:50:46.7465139Z         "git_blob": "bcb6c5f7c0249feb4352cf0c3c8a675d88905e58"
+2026-12-14T06:50:46.7465182Z       },
+2026-12-14T06:50:46.7465228Z       {
+2026-12-14T06:50:46.7465280Z         "repository": "original",
+2026-12-14T06:50:46.7465387Z         "path": "verification/erdos1052/session-a0bd/endpoints/request.json",
+2026-12-14T06:50:46.7465436Z         "bytes": 11433,
+2026-12-14T06:50:46.7465559Z         "sha256": "57548c34698cbe6b87e2f628ea5e03e2a7de5ae014b07e0ef88ca133c36b5c22",
+2026-12-14T06:50:46.7466037Z         "git_blob": "9fcdfefdba9bd877892af0b4428ef52fff0257f3"
+2026-12-14T06:50:46.7466133Z       },
+2026-12-14T06:50:46.7466566Z       {
+2026-12-14T06:50:46.7466623Z         "repository": "original",
+2026-12-14T06:50:46.7466747Z         "path": "verification/erdos1052/session-a0bd/endpoints/type-audit.lean",
+2026-12-14T06:50:46.7466796Z         "bytes": 2984,
+2026-12-14T06:50:46.7466915Z         "sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+2026-12-14T06:50:46.7466995Z         "git_blob": "d42f43505f749baf4b6fda39cdc56ba6b1a70007"
+2026-12-14T06:50:46.7467037Z       },
+2026-12-14T06:50:46.7467080Z       {
+2026-12-14T06:50:46.7467136Z         "repository": "formal",
+2026-12-14T06:50:46.7467700Z         "path": "FormalConjectures/ErdosProblems/1052.lean",
+2026-12-14T06:50:46.7467794Z         "bytes": 2842,
+2026-12-14T06:50:46.7468085Z         "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+2026-12-14T06:50:46.7468178Z         "git_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0"
+2026-12-14T06:50:46.7468220Z       },
+2026-12-14T06:50:46.7468263Z       {
+2026-12-14T06:50:46.7468314Z         "repository": "formal",
+2026-12-14T06:50:46.7468373Z         "path": "lake-manifest.json",
+2026-12-14T06:50:46.7468418Z         "bytes": 3152,
+2026-12-14T06:50:46.7468535Z         "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+2026-12-14T06:50:46.7468613Z         "git_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6"
+2026-12-14T06:50:46.7468655Z       },
+2026-12-14T06:50:46.7468697Z       {
+2026-12-14T06:50:46.7468747Z         "repository": "formal",
+2026-12-14T06:50:46.7468898Z         "path": "lean-toolchain",
+2026-12-14T06:50:46.7468944Z         "bytes": 25,
+2026-12-14T06:50:46.7469065Z         "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+2026-12-14T06:50:46.7469141Z         "git_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473"
+2026-12-14T06:50:46.7469268Z       },
+2026-12-14T06:50:46.7469312Z       {
+2026-12-14T06:50:46.7469365Z         "repository": "original",
+2026-12-14T06:50:46.7469482Z         "path": "lemmas/UnitaryEndpointA0bd/DirectReturnBounds.lean",
+2026-12-14T06:50:46.7469529Z         "bytes": 3816,
+2026-12-14T06:50:46.7469645Z         "sha256": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+2026-12-14T06:50:46.7469719Z         "git_blob": "6041b33eac975a7176ca3e715b20ff3b517043aa"
+2026-12-14T06:50:46.7469764Z       },
+2026-12-14T06:50:46.7469806Z       {
+2026-12-14T06:50:46.7469857Z         "repository": "original",
+2026-12-14T06:50:46.7469948Z         "path": "lemmas/UnitaryEndpointA0bd/EndpointSieve.lean",
+2026-12-14T06:50:46.7469997Z         "bytes": 2266,
+2026-12-14T06:50:46.7470113Z         "sha256": "41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e",
+2026-12-14T06:50:46.7470209Z         "git_blob": "abcab8b9e25c365c6da0abb8529aa77747e8dda9"
+2026-12-14T06:50:46.7470253Z       },
+2026-12-14T06:50:46.7470298Z       {
+2026-12-14T06:50:46.7470351Z         "repository": "original",
+2026-12-14T06:50:46.7470440Z         "path": "lemmas/UnitaryEndpointA0bd/PowerResidues.lean",
+2026-12-14T06:50:46.7470486Z         "bytes": 2401,
+2026-12-14T06:50:46.7470617Z         "sha256": "06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f",
+2026-12-14T06:50:46.7470692Z         "git_blob": "f516effab79295357be172acd0237446736160c0"
+2026-12-14T06:50:46.7470734Z       },
+2026-12-14T06:50:46.7470777Z       {
+2026-12-14T06:50:46.7470829Z         "repository": "original",
+2026-12-14T06:50:46.7470919Z         "path": "lemmas/UnitaryEndpointA0bd/FiniteCapacity.lean",
+2026-12-14T06:50:46.7470965Z         "bytes": 1659,
+2026-12-14T06:50:46.7471084Z         "sha256": "a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b",
+2026-12-14T06:50:46.7471160Z         "git_blob": "17f40dde5054ba0e1200a950344d986668467f75"
+2026-12-14T06:50:46.7471208Z       },
+2026-12-14T06:50:46.7471252Z       {
+2026-12-14T06:50:46.7471310Z         "repository": "original",
+2026-12-14T06:50:46.7471394Z         "path": "lemmas/UnitaryEndpointA0bd/DyadicOrder.lean",
+2026-12-14T06:50:46.7471439Z         "bytes": 2322,
+2026-12-14T06:50:46.7471580Z         "sha256": "da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073",
+2026-12-14T06:50:46.7471656Z         "git_blob": "239b0ece634a29edd7999fd0f4a6c4618cffa728"
+2026-12-14T06:50:46.7471699Z       },
+2026-12-14T06:50:46.7471739Z       {
+2026-12-14T06:50:46.7472034Z         "repository": "original",
+2026-12-14T06:50:46.7472433Z         "path": "lemmas/UnitaryEndpointA0bd/EndpointDyadicPrimes.lean",
+2026-12-14T06:50:46.7472977Z         "bytes": 2792,
+2026-12-14T06:50:46.7473100Z         "sha256": "e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918",
+2026-12-14T06:50:46.7473172Z         "git_blob": "69d69075cb39b1e0d426000252dbb917dc42e10b"
+2026-12-14T06:50:46.7473215Z       },
+2026-12-14T06:50:46.7473256Z       {
+2026-12-14T06:50:46.7473310Z         "repository": "original",
+2026-12-14T06:50:46.7473391Z         "path": "lemmas/UnitaryEndpointA0bd/ReturnPower.lean",
+2026-12-14T06:50:46.7473438Z         "bytes": 1590,
+2026-12-14T06:50:46.7473555Z         "sha256": "7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8",
+2026-12-14T06:50:46.7473630Z         "git_blob": "e7b937a84ecbfeb6f9837fd4fa95325835590ce4"
+2026-12-14T06:50:46.7473672Z       },
+2026-12-14T06:50:46.7473713Z       {
+2026-12-14T06:50:46.7473765Z         "repository": "original",
+2026-12-14T06:50:46.7473845Z         "path": "lemmas/UnitaryEndpointA0bd/ReturnTimes.lean",
+2026-12-14T06:50:46.7473892Z         "bytes": 3385,
+2026-12-14T06:50:46.7474011Z         "sha256": "b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf",
+2026-12-14T06:50:46.7474188Z         "git_blob": "20de2d87e12aa19120cc58ed28d5b759f110778e"
+2026-12-14T06:50:46.7474231Z       },
+2026-12-14T06:50:46.7474273Z       {
+2026-12-14T06:50:46.7474326Z         "repository": "original",
+2026-12-14T06:50:46.7474469Z         "path": "lemmas/UnitaryEndpointA0bd/OrderDivisors.lean",
+2026-12-14T06:50:46.7474517Z         "bytes": 3899,
+2026-12-14T06:50:46.7474733Z         "sha256": "c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0",
+2026-12-14T06:50:46.7474810Z         "git_blob": "8216a011cde0e0d458ba320fbbd998cc51438622"
+2026-12-14T06:50:46.7474853Z       },
+2026-12-14T06:50:46.7474894Z       {
+2026-12-14T06:50:46.7474946Z         "repository": "original",
+2026-12-14T06:50:46.7475026Z         "path": "lemmas/UnitaryEndpointA0bd/SeedReturns.lean",
+2026-12-14T06:50:46.7475072Z         "bytes": 2685,
+2026-12-14T06:50:46.7475190Z         "sha256": "805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735",
+2026-12-14T06:50:46.7475267Z         "git_blob": "66e64d8c83fab811faa34b281342d52dc3f6584b"
+2026-12-14T06:50:46.7475310Z       },
+2026-12-14T06:50:46.7475351Z       {
+2026-12-14T06:50:46.7475402Z         "repository": "original",
+2026-12-14T06:50:46.7475498Z         "path": "lemmas/UnitaryEndpointA0bd/IntermediatePrimes.lean",
+2026-12-14T06:50:46.7475546Z         "bytes": 18225,
+2026-12-14T06:50:46.7475659Z         "sha256": "5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b",
+2026-12-14T06:50:46.7475737Z         "git_blob": "f0100cf2038e2df77fc21b357b511adcbc8ba87d"
+2026-12-14T06:50:46.7475782Z       },
+2026-12-14T06:50:46.7475824Z       {
+2026-12-14T06:50:46.7475878Z         "repository": "original",
+2026-12-14T06:50:46.7475974Z         "path": "lemmas/UnitaryEndpointA0bd/SuccessorExclusions.lean",
+2026-12-14T06:50:46.7476031Z         "bytes": 4227,
+2026-12-14T06:50:46.7476149Z         "sha256": "94180995af389b68bbce9e30e8780a0529b14dc26f46afb603c8b97b19803b47",
+2026-12-14T06:50:46.7476224Z         "git_blob": "416311177f343b42957250bf832d57b63dcd2699"
+2026-12-14T06:50:46.7476339Z       },
+2026-12-14T06:50:46.7476381Z       {
+2026-12-14T06:50:46.7476433Z         "repository": "original",
+2026-12-14T06:50:46.7476522Z         "path": "lemmas/UnitaryEndpointA0bd/FactoredUnitary.lean",
+2026-12-14T06:50:46.7476574Z         "bytes": 8483,
+2026-12-14T06:50:46.7476689Z         "sha256": "b5cd84c23e7ae45b00e3f724aa000ad03e039282728cc0fcef64f2ec5c1f3bf8",
+2026-12-14T06:50:46.7476785Z         "git_blob": "26c12b73b7678ae08abbdeece211fdd0d5da8b78"
+2026-12-14T06:50:46.7476827Z       },
+2026-12-14T06:50:46.7476870Z       {
+2026-12-14T06:50:46.7476936Z         "repository": "original",
+2026-12-14T06:50:46.7477037Z         "path": "lemmas/UnitaryEndpointA0bd/SecondPrimes.lean",
+2026-12-14T06:50:46.7477084Z         "bytes": 4229,
+2026-12-14T06:50:46.7477214Z         "sha256": "073b8abcee0f53c642a1843262f37ba6f407f13407e13067129c699552a9244b",
+2026-12-14T06:50:46.7477308Z         "git_blob": "0d1cd23e589ba2dac306f79a8f55395c39e01527"
+2026-12-14T06:50:46.7477352Z       },
+2026-12-14T06:50:46.7477409Z       {
+2026-12-14T06:50:46.7477463Z         "repository": "original",
+2026-12-14T06:50:46.7477552Z         "path": "lemmas/UnitaryEndpointA0bd/SurvivingBounds.lean",
+2026-12-14T06:50:46.7477599Z         "bytes": 4152,
+2026-12-14T06:50:46.7477712Z         "sha256": "97d40b521c1e0e74382e1d107337380ef2a68397c0ca40dc0c528e1f5a7d9aa1",
+2026-12-14T06:50:46.7477787Z         "git_blob": "a7e571038bbdfc93365ec740c039a80b9653c2e1"
+2026-12-14T06:50:46.7477829Z       },
+2026-12-14T06:50:46.7477871Z       {
+2026-12-14T06:50:46.7477923Z         "repository": "original",
+2026-12-14T06:50:46.7478015Z         "path": "lemmas/UnitaryEndpointA0bd/NextSeedBounds.lean",
+2026-12-14T06:50:46.7478064Z         "bytes": 5477,
+2026-12-14T06:50:46.7478179Z         "sha256": "66bc58a118f57cdefc192b03189c3618d58204398b4774cc8b94ac87166ef8cb",
+2026-12-14T06:50:46.7478260Z         "git_blob": "74243dee742e5ded4f7e0d7b90de8cbfbd743981"
+2026-12-14T06:50:46.7478400Z       },
+2026-12-14T06:50:46.7478442Z       {
+2026-12-14T06:50:46.7478498Z         "repository": "canonical",
+2026-12-14T06:50:46.7478572Z         "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+2026-12-14T06:50:46.7478621Z         "bytes": 16852,
+2026-12-14T06:50:46.7478809Z         "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+2026-12-14T06:50:46.7478885Z         "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+2026-12-14T06:50:46.7478926Z       },
+2026-12-14T06:50:46.7478970Z       {
+2026-12-14T06:50:46.7479021Z         "repository": "evidence",
+2026-12-14T06:50:46.7479119Z         "path": "lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean",
+2026-12-14T06:50:46.7479169Z         "bytes": 2012,
+2026-12-14T06:50:46.7479284Z         "sha256": "c34816fba1b47af0f71a0d4d7cc048049f279c4e2668fabac87893cff5e19fed",
+2026-12-14T06:50:46.7479361Z         "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5"
+2026-12-14T06:50:46.7479404Z       },
+2026-12-14T06:50:46.7479453Z       {
+2026-12-14T06:50:46.7479505Z         "repository": "evidence",
+2026-12-14T06:50:46.7479600Z         "path": "lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean",
+2026-12-14T06:50:46.7480308Z         "bytes": 4083,
+2026-12-14T06:50:46.7480725Z         "sha256": "bc8f511975b1b0562af2c0832d8655333746f6ef65a53d0fcca14bb483b452e6",
+2026-12-14T06:50:46.7480801Z         "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f"
+2026-12-14T06:50:46.7480843Z       },
+2026-12-14T06:50:46.7480887Z       {
+2026-12-14T06:50:46.7480938Z         "repository": "original",
+2026-12-14T06:50:46.7481039Z         "path": "lemmas/UnitaryEndpointA0bd/Unitary53OddPaths.lean",
+2026-12-14T06:50:46.7481089Z         "bytes": 2075,
+2026-12-14T06:50:46.7481215Z         "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+2026-12-14T06:50:46.7481994Z         "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b"
+2026-12-14T06:50:46.7482255Z       },
+2026-12-14T06:50:46.7482319Z       {
+2026-12-14T06:50:46.7482418Z         "repository": "original",
+2026-12-14T06:50:46.7482589Z         "path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
+2026-12-14T06:50:46.7482661Z         "bytes": 4376,
+2026-12-14T06:50:46.7482831Z         "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+2026-12-14T06:50:46.7483841Z         "git_blob": "7232db9c699541cef63601445c3e895c3544f562"
+2026-12-14T06:50:46.7483962Z       },
+2026-12-14T06:50:46.7484027Z       {
+2026-12-14T06:50:46.7484101Z         "repository": "evidence",
+2026-12-14T06:50:46.7484237Z         "path": "lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean",
+2026-12-14T06:50:46.7484305Z         "bytes": 1853,
+2026-12-14T06:50:46.7484931Z         "sha256": "98b33469ffac1c5f99908e6112d0e2e5ec1bc6050b0ac104a31723e5b5fc4a4e",
+2026-12-14T06:50:46.7485536Z         "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3"
+2026-12-14T06:50:46.7485606Z       }
+2026-12-14T06:50:46.7485673Z     ],
+2026-12-14T06:50:46.7485743Z     "binaries": {
+2026-12-14T06:50:46.7485817Z       "lean": {
+2026-12-14T06:50:46.7485995Z         "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-14T06:50:46.7487286Z         "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+2026-12-14T06:50:46.7487350Z       },
+2026-12-14T06:50:46.7487427Z       "leanchecker": {
+2026-12-14T06:50:46.7488122Z         "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+2026-12-14T06:50:46.7488410Z         "sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+2026-12-14T06:50:46.7488652Z       }
+2026-12-14T06:50:46.7488717Z     }
+2026-12-14T06:50:46.7488786Z   },
+2026-12-14T06:50:46.7488871Z   "staged_sources_before": [
+2026-12-14T06:50:46.7488941Z     {
+2026-12-14T06:50:46.7489041Z       "path": "DirectReturnBounds.lean",
+2026-12-14T06:50:46.7489116Z       "bytes": 3816,
+2026-12-14T06:50:46.7489967Z       "sha256": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+2026-12-14T06:50:46.7490521Z       "git_blob": "6041b33eac975a7176ca3e715b20ff3b517043aa"
+2026-12-14T06:50:46.7490604Z     },
+2026-12-14T06:50:46.7490680Z     {
+2026-12-14T06:50:46.7490804Z       "path": "EndpointSieve.lean",
+2026-12-14T06:50:46.7490876Z       "bytes": 2266,
+2026-12-14T06:50:46.7491152Z       "sha256": "41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e",
+2026-12-14T06:50:46.7491602Z       "git_blob": "abcab8b9e25c365c6da0abb8529aa77747e8dda9"
+2026-12-14T06:50:46.7491676Z     },
+2026-12-14T06:50:46.7491747Z     {
+2026-12-14T06:50:46.7491832Z       "path": "PowerResidues.lean",
+2026-12-14T06:50:46.7491901Z       "bytes": 2401,
+2026-12-14T06:50:46.7492079Z       "sha256": "06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f",
+2026-12-14T06:50:46.7492195Z       "git_blob": "f516effab79295357be172acd0237446736160c0"
+2026-12-14T06:50:46.7492263Z     },
+2026-12-14T06:50:46.7492332Z     {
+2026-12-14T06:50:46.7492423Z       "path": "FiniteCapacity.lean",
+2026-12-14T06:50:46.7492498Z       "bytes": 1659,
+2026-12-14T06:50:46.7492676Z       "sha256": "a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b",
+2026-12-14T06:50:46.7492786Z       "git_blob": "17f40dde5054ba0e1200a950344d986668467f75"
+2026-12-14T06:50:46.7492856Z     },
+2026-12-14T06:50:46.7492921Z     {
+2026-12-14T06:50:46.7493014Z       "path": "DyadicOrder.lean",
+2026-12-14T06:50:46.7493116Z       "bytes": 2322,
+2026-12-14T06:50:46.7493307Z       "sha256": "da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073",
+2026-12-14T06:50:46.7493455Z       "git_blob": "239b0ece634a29edd7999fd0f4a6c4618cffa728"
+2026-12-14T06:50:46.7493522Z     },
+2026-12-14T06:50:46.7493591Z     {
+2026-12-14T06:50:46.7493713Z       "path": "EndpointDyadicPrimes.lean",
+2026-12-14T06:50:46.7493787Z       "bytes": 2792,
+2026-12-14T06:50:46.7493971Z       "sha256": "e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918",
+2026-12-14T06:50:46.7494107Z       "git_blob": "69d69075cb39b1e0d426000252dbb917dc42e10b"
+2026-12-14T06:50:46.7494180Z     },
+2026-12-14T06:50:46.7494246Z     {
+2026-12-14T06:50:46.7494745Z       "path": "ReturnPower.lean",
+2026-12-14T06:50:46.7495259Z       "bytes": 1590,
+2026-12-14T06:50:46.7495581Z       "sha256": "7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8",
+2026-12-14T06:50:46.7495699Z       "git_blob": "e7b937a84ecbfeb6f9837fd4fa95325835590ce4"
+2026-12-14T06:50:46.7495767Z     },
+2026-12-14T06:50:46.7495836Z     {
+2026-12-14T06:50:46.7495917Z       "path": "ReturnTimes.lean",
+2026-12-14T06:50:46.7495990Z       "bytes": 3385,
+2026-12-14T06:50:46.7496169Z       "sha256": "b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf",
+2026-12-14T06:50:46.7496398Z       "git_blob": "20de2d87e12aa19120cc58ed28d5b759f110778e"
+2026-12-14T06:50:46.7496465Z     },
+2026-12-14T06:50:46.7496534Z     {
+2026-12-14T06:50:46.7496629Z       "path": "OrderDivisors.lean",
+2026-12-14T06:50:46.7496704Z       "bytes": 3899,
+2026-12-14T06:50:46.7496892Z       "sha256": "c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0",
+2026-12-14T06:50:46.7497009Z       "git_blob": "8216a011cde0e0d458ba320fbbd998cc51438622"
+2026-12-14T06:50:46.7497077Z     },
+2026-12-14T06:50:46.7497142Z     {
+2026-12-14T06:50:46.7497228Z       "path": "SeedReturns.lean",
+2026-12-14T06:50:46.7497300Z       "bytes": 2685,
+2026-12-14T06:50:46.7497481Z       "sha256": "805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735",
+2026-12-14T06:50:46.7497597Z       "git_blob": "66e64d8c83fab811faa34b281342d52dc3f6584b"
+2026-12-14T06:50:46.7497662Z     },
+2026-12-14T06:50:46.7497729Z     {
+2026-12-14T06:50:46.7497821Z       "path": "IntermediatePrimes.lean",
+2026-12-14T06:50:46.7497894Z       "bytes": 18225,
+2026-12-14T06:50:46.7498067Z       "sha256": "5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b",
+2026-12-14T06:50:46.7498184Z       "git_blob": "f0100cf2038e2df77fc21b357b511adcbc8ba87d"
+2026-12-14T06:50:46.7498249Z     },
+2026-12-14T06:50:46.7498317Z     {
+2026-12-14T06:50:46.7498528Z       "path": "SuccessorExclusions.lean",
+2026-12-14T06:50:46.7498599Z       "bytes": 4227,
+2026-12-14T06:50:46.7498776Z       "sha256": "94180995af389b68bbce9e30e8780a0529b14dc26f46afb603c8b97b19803b47",
+2026-12-14T06:50:46.7498882Z       "git_blob": "416311177f343b42957250bf832d57b63dcd2699"
+2026-12-14T06:50:46.7499039Z     },
+2026-12-14T06:50:46.7499105Z     {
+2026-12-14T06:50:46.7499195Z       "path": "FactoredUnitary.lean",
+2026-12-14T06:50:46.7499265Z       "bytes": 8483,
+2026-12-14T06:50:46.7499447Z       "sha256": "b5cd84c23e7ae45b00e3f724aa000ad03e039282728cc0fcef64f2ec5c1f3bf8",
+2026-12-14T06:50:46.7499564Z       "git_blob": "26c12b73b7678ae08abbdeece211fdd0d5da8b78"
+2026-12-14T06:50:46.7499630Z     },
+2026-12-14T06:50:46.7499695Z     {
+2026-12-14T06:50:46.7499782Z       "path": "SecondPrimes.lean",
+2026-12-14T06:50:46.7499854Z       "bytes": 4229,
+2026-12-14T06:50:46.7500027Z       "sha256": "073b8abcee0f53c642a1843262f37ba6f407f13407e13067129c699552a9244b",
+2026-12-14T06:50:46.7500143Z       "git_blob": "0d1cd23e589ba2dac306f79a8f55395c39e01527"
+2026-12-14T06:50:46.7500214Z     },
+2026-12-14T06:50:46.7500278Z     {
+2026-12-14T06:50:46.7500367Z       "path": "SurvivingBounds.lean",
+2026-12-14T06:50:46.7500445Z       "bytes": 4152,
+2026-12-14T06:50:46.7500631Z       "sha256": "97d40b521c1e0e74382e1d107337380ef2a68397c0ca40dc0c528e1f5a7d9aa1",
+2026-12-14T06:50:46.7500742Z       "git_blob": "a7e571038bbdfc93365ec740c039a80b9653c2e1"
+2026-12-14T06:50:46.7500811Z     },
+2026-12-14T06:50:46.7500879Z     {
+2026-12-14T06:50:46.7500965Z       "path": "NextSeedBounds.lean",
+2026-12-14T06:50:46.7501036Z       "bytes": 5477,
+2026-12-14T06:50:46.7501206Z       "sha256": "66bc58a118f57cdefc192b03189c3618d58204398b4774cc8b94ac87166ef8cb",
+2026-12-14T06:50:46.7501321Z       "git_blob": "74243dee742e5ded4f7e0d7b90de8cbfbd743981"
+2026-12-14T06:50:46.7501387Z     },
+2026-12-14T06:50:46.7501452Z     {
+2026-12-14T06:50:46.7501568Z       "path": "OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
+2026-12-14T06:50:46.7501641Z       "bytes": 16852,
+2026-12-14T06:50:46.7501802Z       "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+2026-12-14T06:50:46.7501908Z       "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+2026-12-14T06:50:46.7501973Z     },
+2026-12-14T06:50:46.7502035Z     {
+2026-12-14T06:50:46.7502136Z       "path": "EndpointFoundationQx4d.lean",
+2026-12-14T06:50:46.7502204Z       "bytes": 2012,
+2026-12-14T06:50:46.7502381Z       "sha256": "c34816fba1b47af0f71a0d4d7cc048049f279c4e2668fabac87893cff5e19fed",
+2026-12-14T06:50:46.7502493Z       "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5"
+2026-12-14T06:50:46.7502556Z     },
+2026-12-14T06:50:46.7502622Z     {
+2026-12-14T06:50:46.7502713Z       "path": "UnitaryOrdinaryPaths.lean",
+2026-12-14T06:50:46.7502782Z       "bytes": 4083,
+2026-12-14T06:50:46.7502950Z       "sha256": "bc8f511975b1b0562af2c0832d8655333746f6ef65a53d0fcca14bb483b452e6",
+2026-12-14T06:50:46.7503056Z       "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f"
+2026-12-14T06:50:46.7503123Z     },
+2026-12-14T06:50:46.7503190Z     {
+2026-12-14T06:50:46.7503280Z       "path": "Unitary53OddPaths.lean",
+2026-12-14T06:50:46.7503347Z       "bytes": 2075,
+2026-12-14T06:50:46.7503519Z       "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+2026-12-14T06:50:46.7503631Z       "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b"
+2026-12-14T06:50:46.7503696Z     },
+2026-12-14T06:50:46.7503758Z     {
+2026-12-14T06:50:46.7503862Z       "path": "UnitaryEndpointExclusions.lean",
+2026-12-14T06:50:46.7503933Z       "bytes": 4376,
+2026-12-14T06:50:46.7504112Z       "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+2026-12-14T06:50:46.7504222Z       "git_blob": "7232db9c699541cef63601445c3e895c3544f562"
+2026-12-14T06:50:46.7504287Z     },
+2026-12-14T06:50:46.7504353Z     {
+2026-12-14T06:50:46.7504447Z       "path": "UnitaryNextSeedBounds.lean",
+2026-12-14T06:50:46.7504516Z       "bytes": 1853,
+2026-12-14T06:50:46.7504687Z       "sha256": "98b33469ffac1c5f99908e6112d0e2e5ec1bc6050b0ac104a31723e5b5fc4a4e",
+2026-12-14T06:50:46.7504882Z       "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3"
+2026-12-14T06:50:46.7504949Z     },
+2026-12-14T06:50:46.7505012Z     {
+2026-12-14T06:50:46.7505101Z       "path": "EndpointAuditA0bd.lean",
+2026-12-14T06:50:46.7505240Z       "bytes": 2984,
+2026-12-14T06:50:46.7505411Z       "sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+2026-12-14T06:50:46.7505521Z       "git_blob": "d42f43505f749baf4b6fda39cdc56ba6b1a70007"
+2026-12-14T06:50:46.7505586Z     }
+2026-12-14T06:50:46.7505650Z   ],
+2026-12-14T06:50:46.7505721Z   "bindings_after": {
+2026-12-14T06:50:46.7505790Z     "heads": {
+2026-12-14T06:50:46.7505908Z       "evidence": "7c834556234896b3bf9144da82a187afb7f37d5a",
+2026-12-14T06:50:46.7506024Z       "original": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+2026-12-14T06:50:46.7506139Z       "canonical": "c73ac2880df97f53198524ada47b44565d33a98e",
+2026-12-14T06:50:46.7506365Z       "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+2026-12-14T06:50:46.7506482Z       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+2026-12-14T06:50:46.7506550Z     },
+2026-12-14T06:50:46.7506627Z     "package_pins": {
+2026-12-14T06:50:46.7506741Z       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+2026-12-14T06:50:46.7506873Z       "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+2026-12-14T06:50:46.7507018Z       "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+2026-12-14T06:50:46.7507145Z       "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+2026-12-14T06:50:46.7507277Z       "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+2026-12-14T06:50:46.7507389Z       "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+2026-12-14T06:50:46.7507500Z       "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+2026-12-14T06:50:46.7507616Z       "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+2026-12-14T06:50:46.7507717Z       "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+2026-12-14T06:50:46.7507786Z     },
+2026-12-14T06:50:46.7507855Z     "files": [
+2026-12-14T06:50:46.7507921Z       {
+2026-12-14T06:50:46.7508006Z         "repository": "evidence",
+2026-12-14T06:50:46.7508178Z         "path": "verification/erdos1052/session-qx4d/endpoints/gate/check.py",
+2026-12-14T06:50:46.7508252Z         "bytes": 18974,
+2026-12-14T06:50:46.7508434Z         "sha256": "c4afe528f671b373bdd6ce13635d366d6e5797b75016b04f6e5a1e8d2102e1f1",
+2026-12-14T06:50:46.7508546Z         "git_blob": "349fef9ebd7807561ac31d792603cb8e75307f69"
+2026-12-14T06:50:46.7508615Z       },
+2026-12-14T06:50:46.7508681Z       {
+2026-12-14T06:50:46.7508764Z         "repository": "evidence",
+2026-12-14T06:50:46.7508941Z         "path": "verification/erdos1052/session-qx4d/endpoints/gate/request.json",
+2026-12-14T06:50:46.7509011Z         "bytes": 8474,
+2026-12-14T06:50:46.7509199Z         "sha256": "a3e55a5e3899a95c3d9171c2abedecb38ceedbe1d813f297c635f76bbd587125",
+2026-12-14T06:50:46.7509320Z         "git_blob": "bcb6c5f7c0249feb4352cf0c3c8a675d88905e58"
+2026-12-14T06:50:46.7509387Z       },
+2026-12-14T06:50:46.7509453Z       {
+2026-12-14T06:50:46.7509536Z         "repository": "original",
+2026-12-14T06:50:46.7509697Z         "path": "verification/erdos1052/session-a0bd/endpoints/request.json",
+2026-12-14T06:50:46.7509776Z         "bytes": 11433,
+2026-12-14T06:50:46.7509962Z         "sha256": "57548c34698cbe6b87e2f628ea5e03e2a7de5ae014b07e0ef88ca133c36b5c22",
+2026-12-14T06:50:46.7510083Z         "git_blob": "9fcdfefdba9bd877892af0b4428ef52fff0257f3"
+2026-12-14T06:50:46.7510150Z       },
+2026-12-14T06:50:46.7510216Z       {
+2026-12-14T06:50:46.7510300Z         "repository": "original",
+2026-12-14T06:50:46.7510471Z         "path": "verification/erdos1052/session-a0bd/endpoints/type-audit.lean",
+2026-12-14T06:50:46.7510545Z         "bytes": 2984,
+2026-12-14T06:50:46.7510724Z         "sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+2026-12-14T06:50:46.7510839Z         "git_blob": "d42f43505f749baf4b6fda39cdc56ba6b1a70007"
+2026-12-14T06:50:46.7511024Z       },
+2026-12-14T06:50:46.7511090Z       {
+2026-12-14T06:50:46.7511171Z         "repository": "formal",
+2026-12-14T06:50:46.7511291Z         "path": "FormalConjectures/ErdosProblems/1052.lean",
+2026-12-14T06:50:46.7511456Z         "bytes": 2842,
+2026-12-14T06:50:46.7511639Z         "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+2026-12-14T06:50:46.7511752Z         "git_blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0"
+2026-12-14T06:50:46.7511820Z       },
+2026-12-14T06:50:46.7511881Z       {
+2026-12-14T06:50:46.7511959Z         "repository": "formal",
+2026-12-14T06:50:46.7512042Z         "path": "lake-manifest.json",
+2026-12-14T06:50:46.7512112Z         "bytes": 3152,
+2026-12-14T06:50:46.7512287Z         "sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+2026-12-14T06:50:46.7512404Z         "git_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6"
+2026-12-14T06:50:46.7512477Z       },
+2026-12-14T06:50:46.7512542Z       {
+2026-12-14T06:50:46.7512622Z         "repository": "formal",
+2026-12-14T06:50:46.7512702Z         "path": "lean-toolchain",
+2026-12-14T06:50:46.7512774Z         "bytes": 25,
+2026-12-14T06:50:46.7512962Z         "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+2026-12-14T06:50:46.7513082Z         "git_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473"
+2026-12-14T06:50:46.7513149Z       },
+2026-12-14T06:50:46.7513211Z       {
+2026-12-14T06:50:46.7513288Z         "repository": "original",
+2026-12-14T06:50:46.7513430Z         "path": "lemmas/UnitaryEndpointA0bd/DirectReturnBounds.lean",
+2026-12-14T06:50:46.7513502Z         "bytes": 3816,
+2026-12-14T06:50:46.7513682Z         "sha256": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+2026-12-14T06:50:46.7513804Z         "git_blob": "6041b33eac975a7176ca3e715b20ff3b517043aa"
+2026-12-14T06:50:46.7513865Z       },
+2026-12-14T06:50:46.7513928Z       {
+2026-12-14T06:50:46.7514014Z         "repository": "original",
+2026-12-14T06:50:46.7514141Z         "path": "lemmas/UnitaryEndpointA0bd/EndpointSieve.lean",
+2026-12-14T06:50:46.7514211Z         "bytes": 2266,
+2026-12-14T06:50:46.7514387Z         "sha256": "41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e",
+2026-12-14T06:50:46.7514477Z         "git_blob": "abcab8b9e25c365c6da0abb8529aa77747e8dda9"
+2026-12-14T06:50:46.7514519Z       },
+2026-12-14T06:50:46.7514564Z       {
+2026-12-14T06:50:46.7514617Z         "repository": "original",
+2026-12-14T06:50:46.7514704Z         "path": "lemmas/UnitaryEndpointA0bd/PowerResidues.lean",
+2026-12-14T06:50:46.7514753Z         "bytes": 2401,
+2026-12-14T06:50:46.7514867Z         "sha256": "06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f",
+2026-12-14T06:50:46.7514945Z         "git_blob": "f516effab79295357be172acd0237446736160c0"
+2026-12-14T06:50:46.7514987Z       },
+2026-12-14T06:50:46.7515031Z       {
+2026-12-14T06:50:46.7515084Z         "repository": "original",
+2026-12-14T06:50:46.7515174Z         "path": "lemmas/UnitaryEndpointA0bd/FiniteCapacity.lean",
+2026-12-14T06:50:46.7515223Z         "bytes": 1659,
+2026-12-14T06:50:46.7515335Z         "sha256": "a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b",
+2026-12-14T06:50:46.7515413Z         "git_blob": "17f40dde5054ba0e1200a950344d986668467f75"
+2026-12-14T06:50:46.7515455Z       },
+2026-12-14T06:50:46.7515499Z       {
+2026-12-14T06:50:46.7515549Z         "repository": "original",
+2026-12-14T06:50:46.7515635Z         "path": "lemmas/UnitaryEndpointA0bd/DyadicOrder.lean",
+2026-12-14T06:50:46.7515683Z         "bytes": 2322,
+2026-12-14T06:50:46.7515805Z         "sha256": "da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073",
+2026-12-14T06:50:46.7515883Z         "git_blob": "239b0ece634a29edd7999fd0f4a6c4618cffa728"
+2026-12-14T06:50:46.7515925Z       },
+2026-12-14T06:50:46.7515975Z       {
+2026-12-14T06:50:46.7516033Z         "repository": "original",
+2026-12-14T06:50:46.7516139Z         "path": "lemmas/UnitaryEndpointA0bd/EndpointDyadicPrimes.lean",
+2026-12-14T06:50:46.7516424Z         "bytes": 2792,
+2026-12-14T06:50:46.7516567Z         "sha256": "e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918",
+2026-12-14T06:50:46.7516648Z         "git_blob": "69d69075cb39b1e0d426000252dbb917dc42e10b"
+2026-12-14T06:50:46.7516783Z       },
+2026-12-14T06:50:46.7516829Z       {
+2026-12-14T06:50:46.7516882Z         "repository": "original",
+2026-12-14T06:50:46.7516967Z         "path": "lemmas/UnitaryEndpointA0bd/ReturnPower.lean",
+2026-12-14T06:50:46.7517016Z         "bytes": 1590,
+2026-12-14T06:50:46.7517134Z         "sha256": "7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8",
+2026-12-14T06:50:46.7517213Z         "git_blob": "e7b937a84ecbfeb6f9837fd4fa95325835590ce4"
+2026-12-14T06:50:46.7517256Z       },
+2026-12-14T06:50:46.7517302Z       {
+2026-12-14T06:50:46.7517831Z         "repository": "original",
+2026-12-14T06:50:46.7518361Z         "path": "lemmas/UnitaryEndpointA0bd/ReturnTimes.lean",
+2026-12-14T06:50:46.7518413Z         "bytes": 3385,
+2026-12-14T06:50:46.7518534Z         "sha256": "b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf",
+2026-12-14T06:50:46.7518612Z         "git_blob": "20de2d87e12aa19120cc58ed28d5b759f110778e"
+2026-12-14T06:50:46.7518654Z       },
+2026-12-14T06:50:46.7518702Z       {
+2026-12-14T06:50:46.7518754Z         "repository": "original",
+2026-12-14T06:50:46.7518842Z         "path": "lemmas/UnitaryEndpointA0bd/OrderDivisors.lean",
+2026-12-14T06:50:46.7518889Z         "bytes": 3899,
+2026-12-14T06:50:46.7519009Z         "sha256": "c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0",
+2026-12-14T06:50:46.7519088Z         "git_blob": "8216a011cde0e0d458ba320fbbd998cc51438622"
+2026-12-14T06:50:46.7519130Z       },
+2026-12-14T06:50:46.7519176Z       {
+2026-12-14T06:50:46.7519227Z         "repository": "original",
+2026-12-14T06:50:46.7519309Z         "path": "lemmas/UnitaryEndpointA0bd/SeedReturns.lean",
+2026-12-14T06:50:46.7519357Z         "bytes": 2685,
+2026-12-14T06:50:46.7519482Z         "sha256": "805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735",
+2026-12-14T06:50:46.7519563Z         "git_blob": "66e64d8c83fab811faa34b281342d52dc3f6584b"
+2026-12-14T06:50:46.7519605Z       },
+2026-12-14T06:50:46.7519651Z       {
+2026-12-14T06:50:46.7519706Z         "repository": "original",
+2026-12-14T06:50:46.7519802Z         "path": "lemmas/UnitaryEndpointA0bd/IntermediatePrimes.lean",
+2026-12-14T06:50:46.7519851Z         "bytes": 18225,
+2026-12-14T06:50:46.7519970Z         "sha256": "5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b",
+2026-12-14T06:50:46.7520046Z         "git_blob": "f0100cf2038e2df77fc21b357b511adcbc8ba87d"
+2026-12-14T06:50:46.7520091Z       },
+2026-12-14T06:50:46.7520137Z       {
+2026-12-14T06:50:46.7520188Z         "repository": "original",
+2026-12-14T06:50:46.7520287Z         "path": "lemmas/UnitaryEndpointA0bd/SuccessorExclusions.lean",
+2026-12-14T06:50:46.7520334Z         "bytes": 4227,
+2026-12-14T06:50:46.7520452Z         "sha256": "94180995af389b68bbce9e30e8780a0529b14dc26f46afb603c8b97b19803b47",
+2026-12-14T06:50:46.7520523Z         "git_blob": "416311177f343b42957250bf832d57b63dcd2699"
+2026-12-14T06:50:46.7520569Z       },
+2026-12-14T06:50:46.7520614Z       {
+2026-12-14T06:50:46.7520669Z         "repository": "original",
+2026-12-14T06:50:46.7520761Z         "path": "lemmas/UnitaryEndpointA0bd/FactoredUnitary.lean",
+2026-12-14T06:50:46.7520808Z         "bytes": 8483,
+2026-12-14T06:50:46.7520926Z         "sha256": "b5cd84c23e7ae45b00e3f724aa000ad03e039282728cc0fcef64f2ec5c1f3bf8",
+2026-12-14T06:50:46.7521004Z         "git_blob": "26c12b73b7678ae08abbdeece211fdd0d5da8b78"
+2026-12-14T06:50:46.7521049Z       },
+2026-12-14T06:50:46.7521094Z       {
+2026-12-14T06:50:46.7521147Z         "repository": "original",
+2026-12-14T06:50:46.7521979Z         "path": "lemmas/UnitaryEndpointA0bd/SecondPrimes.lean",
+2026-12-14T06:50:46.7522234Z         "bytes": 4229,
+2026-12-14T06:50:46.7522373Z         "sha256": "073b8abcee0f53c642a1843262f37ba6f407f13407e13067129c699552a9244b",
+2026-12-14T06:50:46.7522629Z         "git_blob": "0d1cd23e589ba2dac306f79a8f55395c39e01527"
+2026-12-14T06:50:46.7522675Z       },
+2026-12-14T06:50:46.7522718Z       {
+2026-12-14T06:50:46.7522774Z         "repository": "original",
+2026-12-14T06:50:46.7523467Z         "path": "lemmas/UnitaryEndpointA0bd/SurvivingBounds.lean",
+2026-12-14T06:50:46.7523949Z         "bytes": 4152,
+2026-12-14T06:50:46.7524069Z         "sha256": "97d40b521c1e0e74382e1d107337380ef2a68397c0ca40dc0c528e1f5a7d9aa1",
+2026-12-14T06:50:46.7524144Z         "git_blob": "a7e571038bbdfc93365ec740c039a80b9653c2e1"
+2026-12-14T06:50:46.7524189Z       },
+2026-12-14T06:50:46.7524232Z       {
+2026-12-14T06:50:46.7524287Z         "repository": "original",
+2026-12-14T06:50:46.7524376Z         "path": "lemmas/UnitaryEndpointA0bd/NextSeedBounds.lean",
+2026-12-14T06:50:46.7525121Z         "bytes": 5477,
+2026-12-14T06:50:46.7525285Z         "sha256": "66bc58a118f57cdefc192b03189c3618d58204398b4774cc8b94ac87166ef8cb",
+2026-12-14T06:50:46.7525396Z         "git_blob": "74243dee742e5ded4f7e0d7b90de8cbfbd743981"
+2026-12-14T06:50:46.7525458Z       },
+2026-12-14T06:50:46.7525504Z       {
+2026-12-14T06:50:46.7525562Z         "repository": "canonical",
+2026-12-14T06:50:46.7525641Z         "path": "reductions/Erdos1052.erdos_1052.R1.lean",
+2026-12-14T06:50:46.7525692Z         "bytes": 16852,
+2026-12-14T06:50:46.7525801Z         "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+2026-12-14T06:50:46.7525876Z         "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+2026-12-14T06:50:46.7525922Z       },
+2026-12-14T06:50:46.7525965Z       {
+2026-12-14T06:50:46.7526020Z         "repository": "evidence",
+2026-12-14T06:50:46.7527222Z         "path": "lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean",
+2026-12-14T06:50:46.7527293Z         "bytes": 2012,
+2026-12-14T06:50:46.7527457Z         "sha256": "c34816fba1b47af0f71a0d4d7cc048049f279c4e2668fabac87893cff5e19fed",
+2026-12-14T06:50:46.7527561Z         "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5"
+2026-12-14T06:50:46.7528403Z       },
+2026-12-14T06:50:46.7528637Z       {
+2026-12-14T06:50:46.7528696Z         "repository": "evidence",
+2026-12-14T06:50:46.7528788Z         "path": "lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean",
+2026-12-14T06:50:46.7528841Z         "bytes": 4083,
+2026-12-14T06:50:46.7528958Z         "sha256": "bc8f511975b1b0562af2c0832d8655333746f6ef65a53d0fcca14bb483b452e6",
+2026-12-14T06:50:46.7529031Z         "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f"
+2026-12-14T06:50:46.7529076Z       },
+2026-12-14T06:50:46.7529119Z       {
+2026-12-14T06:50:46.7530157Z         "repository": "original",
+2026-12-14T06:50:46.7530283Z         "path": "lemmas/UnitaryEndpointA0bd/Unitary53OddPaths.lean",
+2026-12-14T06:50:46.7530340Z         "bytes": 2075,
+2026-12-14T06:50:46.7530455Z         "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+2026-12-14T06:50:46.7530537Z         "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b"
+2026-12-14T06:50:46.7530586Z       },
+2026-12-14T06:50:46.7530628Z       {
+2026-12-14T06:50:46.7530682Z         "repository": "original",
+2026-12-14T06:50:46.7531355Z         "path": "lemmas/UnitaryEndpointA0bd/UnitaryEndpointExclusions.lean",
+2026-12-14T06:50:46.7531839Z         "bytes": 4376,
+2026-12-14T06:50:46.7531958Z         "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+2026-12-14T06:50:46.7532034Z         "git_blob": "7232db9c699541cef63601445c3e895c3544f562"
+2026-12-14T06:50:46.7532079Z       },
+2026-12-14T06:50:46.7532121Z       {
+2026-12-14T06:50:46.7532176Z         "repository": "evidence",
+2026-12-14T06:50:46.7532269Z         "path": "lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean",
+2026-12-14T06:50:46.7532319Z         "bytes": 1853,
+2026-12-14T06:50:46.7533238Z         "sha256": "98b33469ffac1c5f99908e6112d0e2e5ec1bc6050b0ac104a31723e5b5fc4a4e",
+2026-12-14T06:50:46.7533505Z         "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3"
+2026-12-14T06:50:46.7533683Z       }
+2026-12-14T06:50:46.7533726Z     ],
+2026-12-14T06:50:46.7533775Z     "binaries": {
+2026-12-14T06:50:46.7533822Z       "lean": {
+2026-12-14T06:50:46.7533947Z         "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+2026-12-14T06:50:46.7534145Z         "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+2026-12-14T06:50:46.7534192Z       },
+2026-12-14T06:50:46.7534240Z       "leanchecker": {
+2026-12-14T06:50:46.7534376Z         "path": "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+2026-12-14T06:50:46.7534501Z         "sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+2026-12-14T06:50:46.7534544Z       }
+2026-12-14T06:50:46.7534590Z     }
+2026-12-14T06:50:46.7534633Z   },
+2026-12-14T06:50:46.7534690Z   "staged_sources_after": [
+2026-12-14T06:50:46.7534734Z     {
+2026-12-14T06:50:46.7534799Z       "path": "DirectReturnBounds.lean",
+2026-12-14T06:50:46.7534852Z       "bytes": 3816,
+2026-12-14T06:50:46.7534968Z       "sha256": "868c2bb3f48946f01359e756ae17043b311c6f0dd067d8ab236aa53bbbf164ef",
+2026-12-14T06:50:46.7535825Z       "git_blob": "6041b33eac975a7176ca3e715b20ff3b517043aa"
+2026-12-14T06:50:46.7536108Z     },
+2026-12-14T06:50:46.7536173Z     {
+2026-12-14T06:50:46.7536237Z       "path": "EndpointSieve.lean",
+2026-12-14T06:50:46.7536363Z       "bytes": 2266,
+2026-12-14T06:50:46.7536481Z       "sha256": "41782f05fd8c9cac0f3ef969b01fdf0f1adc69965901e52c663c551e1716d90e",
+2026-12-14T06:50:46.7536567Z       "git_blob": "abcab8b9e25c365c6da0abb8529aa77747e8dda9"
+2026-12-14T06:50:46.7536616Z     },
+2026-12-14T06:50:46.7536889Z     {
+2026-12-14T06:50:46.7537775Z       "path": "PowerResidues.lean",
+2026-12-14T06:50:46.7537828Z       "bytes": 2401,
+2026-12-14T06:50:46.7537951Z       "sha256": "06d68e6417246ab0a12f92ec988cc4a6936090afbada65d8137807b1a7ad3e1f",
+2026-12-14T06:50:46.7538025Z       "git_blob": "f516effab79295357be172acd0237446736160c0"
+2026-12-14T06:50:46.7538074Z     },
+2026-12-14T06:50:46.7538118Z     {
+2026-12-14T06:50:46.7538175Z       "path": "FiniteCapacity.lean",
+2026-12-14T06:50:46.7538224Z       "bytes": 1659,
+2026-12-14T06:50:46.7538989Z       "sha256": "a87a089bea8453c26cd259e9de2173fc2c82487b63f7d7672be4086f83198d4b",
+2026-12-14T06:50:46.7539417Z       "git_blob": "17f40dde5054ba0e1200a950344d986668467f75"
+2026-12-14T06:50:46.7539460Z     },
+2026-12-14T06:50:46.7539505Z     {
+2026-12-14T06:50:46.7539560Z       "path": "DyadicOrder.lean",
+2026-12-14T06:50:46.7539609Z       "bytes": 2322,
+2026-12-14T06:50:46.7539733Z       "sha256": "da594933cb8dddfe8a9aa75b04d7c03cd9b7d2de0fa96b0a6e9ca4fe22f68073",
+2026-12-14T06:50:46.7539808Z       "git_blob": "239b0ece634a29edd7999fd0f4a6c4618cffa728"
+2026-12-14T06:50:46.7540522Z     },
+2026-12-14T06:50:46.7540887Z     {
+2026-12-14T06:50:46.7540978Z       "path": "EndpointDyadicPrimes.lean",
+2026-12-14T06:50:46.7541041Z       "bytes": 2792,
+2026-12-14T06:50:46.7541167Z       "sha256": "e7ec28e61507ac7fc23a59a4cb346b2b293bbc9aaf4c9f83f108ca717a19e918",
+2026-12-14T06:50:46.7541247Z       "git_blob": "69d69075cb39b1e0d426000252dbb917dc42e10b"
+2026-12-14T06:50:46.7541290Z     },
+2026-12-14T06:50:46.7541336Z     {
+2026-12-14T06:50:46.7541390Z       "path": "ReturnPower.lean",
+2026-12-14T06:50:46.7541439Z       "bytes": 1590,
+2026-12-14T06:50:46.7542561Z       "sha256": "7c180b83cabd25baccb63e4657ceefa5bc572fd3ec6743403814069d5659e4f8",
+2026-12-14T06:50:46.7542653Z       "git_blob": "e7b937a84ecbfeb6f9837fd4fa95325835590ce4"
+2026-12-14T06:50:46.7542703Z     },
+2026-12-14T06:50:46.7542755Z     {
+2026-12-14T06:50:46.7542819Z       "path": "ReturnTimes.lean",
+2026-12-14T06:50:46.7542867Z       "bytes": 3385,
+2026-12-14T06:50:46.7542988Z       "sha256": "b201df4a0b0aad0c2e6e5e152ab814d92b683d0467e128e70b10f4b2f276eebf",
+2026-12-14T06:50:46.7543207Z       "git_blob": "20de2d87e12aa19120cc58ed28d5b759f110778e"
+2026-12-14T06:50:46.7544034Z     },
+2026-12-14T06:50:46.7544077Z     {
+2026-12-14T06:50:46.7544137Z       "path": "OrderDivisors.lean",
+2026-12-14T06:50:46.7544279Z       "bytes": 3899,
+2026-12-14T06:50:46.7544397Z       "sha256": "c5a8c8c61c9a61c5aaedd963e93a2f8e29118e51eb2edae46717f3fc357fa8a0",
+2026-12-14T06:50:46.7544477Z       "git_blob": "8216a011cde0e0d458ba320fbbd998cc51438622"
+2026-12-14T06:50:46.7544519Z     },
+2026-12-14T06:50:46.7545211Z     {
+2026-12-14T06:50:46.7545613Z       "path": "SeedReturns.lean",
+2026-12-14T06:50:46.7545663Z       "bytes": 2685,
+2026-12-14T06:50:46.7545779Z       "sha256": "805e0f2b3f5569c86eadb44fd549afaa6635b8c3e523c2d28f1d819d103af735",
+2026-12-14T06:50:46.7545855Z       "git_blob": "66e64d8c83fab811faa34b281342d52dc3f6584b"
+2026-12-14T06:50:46.7545901Z     },
+2026-12-14T06:50:46.7545943Z     {
+2026-12-14T06:50:46.7546007Z       "path": "IntermediatePrimes.lean",
+2026-12-14T06:50:46.7546054Z       "bytes": 18225,
+2026-12-14T06:50:46.7547371Z       "sha256": "5508acd97be37560228fe0ac534dee83b13f0613126f61ab88012c8e4518e72b",
+2026-12-14T06:50:46.7547449Z       "git_blob": "f0100cf2038e2df77fc21b357b511adcbc8ba87d"
+2026-12-14T06:50:46.7547498Z     },
+2026-12-14T06:50:46.7547545Z     {
+2026-12-14T06:50:46.7547608Z       "path": "SuccessorExclusions.lean",
+2026-12-14T06:50:46.7547657Z       "bytes": 4227,
+2026-12-14T06:50:46.7547774Z       "sha256": "94180995af389b68bbce9e30e8780a0529b14dc26f46afb603c8b97b19803b47",
+2026-12-14T06:50:46.7547847Z       "git_blob": "416311177f343b42957250bf832d57b63dcd2699"
+2026-12-14T06:50:46.7548892Z     },
+2026-12-14T06:50:46.7548961Z     {
+2026-12-14T06:50:46.7549021Z       "path": "FactoredUnitary.lean",
+2026-12-14T06:50:46.7549070Z       "bytes": 8483,
+2026-12-14T06:50:46.7549188Z       "sha256": "b5cd84c23e7ae45b00e3f724aa000ad03e039282728cc0fcef64f2ec5c1f3bf8",
+2026-12-14T06:50:46.7549264Z       "git_blob": "26c12b73b7678ae08abbdeece211fdd0d5da8b78"
+2026-12-14T06:50:46.7549308Z     },
+2026-12-14T06:50:46.7549351Z     {
+2026-12-14T06:50:46.7549410Z       "path": "SecondPrimes.lean",
+2026-12-14T06:50:46.7549455Z       "bytes": 4229,
+2026-12-14T06:50:46.7550420Z       "sha256": "073b8abcee0f53c642a1843262f37ba6f407f13407e13067129c699552a9244b",
+2026-12-14T06:50:46.7550604Z       "git_blob": "0d1cd23e589ba2dac306f79a8f55395c39e01527"
+2026-12-14T06:50:46.7550647Z     },
+2026-12-14T06:50:46.7550692Z     {
+2026-12-14T06:50:46.7550750Z       "path": "SurvivingBounds.lean",
+2026-12-14T06:50:46.7550800Z       "bytes": 4152,
+2026-12-14T06:50:46.7550911Z       "sha256": "97d40b521c1e0e74382e1d107337380ef2a68397c0ca40dc0c528e1f5a7d9aa1",
+2026-12-14T06:50:46.7550988Z       "git_blob": "a7e571038bbdfc93365ec740c039a80b9653c2e1"
+2026-12-14T06:50:46.7551030Z     },
+2026-12-14T06:50:46.7551075Z     {
+2026-12-14T06:50:46.7551135Z       "path": "NextSeedBounds.lean",
+2026-12-14T06:50:46.7551181Z       "bytes": 5477,
+2026-12-14T06:50:46.7552356Z       "sha256": "66bc58a118f57cdefc192b03189c3618d58204398b4774cc8b94ac87166ef8cb",
+2026-12-14T06:50:46.7552435Z       "git_blob": "74243dee742e5ded4f7e0d7b90de8cbfbd743981"
+2026-12-14T06:50:46.7552481Z     },
+2026-12-14T06:50:46.7552528Z     {
+2026-12-14T06:50:46.7552613Z       "path": "OMAReductions/R_Erdos1052_erdos_1052_R1.lean",
+2026-12-14T06:50:46.7552663Z       "bytes": 16852,
+2026-12-14T06:50:46.7552771Z       "sha256": "d32512613466869404a92c13482c3df7e30637e52f843218c38d5f8631c901d0",
+2026-12-14T06:50:46.7553885Z       "git_blob": "10c01c7ff558c9e08596993653aaa0a764ad4189"
+2026-12-14T06:50:46.7554057Z     },
+2026-12-14T06:50:46.7554103Z     {
+2026-12-14T06:50:46.7554169Z       "path": "EndpointFoundationQx4d.lean",
+2026-12-14T06:50:46.7554218Z       "bytes": 2012,
+2026-12-14T06:50:46.7554332Z       "sha256": "c34816fba1b47af0f71a0d4d7cc048049f279c4e2668fabac87893cff5e19fed",
+2026-12-14T06:50:46.7554408Z       "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5"
+2026-12-14T06:50:46.7554640Z     },
+2026-12-14T06:50:46.7554864Z     {
+2026-12-14T06:50:46.7555492Z       "path": "UnitaryOrdinaryPaths.lean",
+2026-12-14T06:50:46.7555552Z       "bytes": 4083,
+2026-12-14T06:50:46.7555667Z       "sha256": "bc8f511975b1b0562af2c0832d8655333746f6ef65a53d0fcca14bb483b452e6",
+2026-12-14T06:50:46.7555835Z       "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f"
+2026-12-14T06:50:46.7555880Z     },
+2026-12-14T06:50:46.7555925Z     {
+2026-12-14T06:50:46.7555984Z       "path": "Unitary53OddPaths.lean",
+2026-12-14T06:50:46.7557107Z       "bytes": 2075,
+2026-12-14T06:50:46.7557320Z       "sha256": "074e27bbb48e0c41e716af6574b634b4c22d840b7d356b06bfd596049b28dbae",
+2026-12-14T06:50:46.7557400Z       "git_blob": "4a71bdadf27bfcc00e11ef37cb21642f421c043b"
+2026-12-14T06:50:46.7557443Z     },
+2026-12-14T06:50:46.7557489Z     {
+2026-12-14T06:50:46.7557560Z       "path": "UnitaryEndpointExclusions.lean",
+2026-12-14T06:50:46.7557609Z       "bytes": 4376,
+2026-12-14T06:50:46.7558684Z       "sha256": "b1128dc5ef0f53eb7a7d5731aaf344c3b6eb49e28a384c7c9ce61343d32c0449",
+2026-12-14T06:50:46.7558759Z       "git_blob": "7232db9c699541cef63601445c3e895c3544f562"
+2026-12-14T06:50:46.7558808Z     },
+2026-12-14T06:50:46.7558870Z     {
+2026-12-14T06:50:46.7558941Z       "path": "UnitaryNextSeedBounds.lean",
+2026-12-14T06:50:46.7558995Z       "bytes": 1853,
+2026-12-14T06:50:46.7559116Z       "sha256": "98b33469ffac1c5f99908e6112d0e2e5ec1bc6050b0ac104a31723e5b5fc4a4e",
+2026-12-14T06:50:46.7559192Z       "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3"
+2026-12-14T06:50:46.7559237Z     },
+2026-12-14T06:50:46.7559283Z     {
+2026-12-14T06:50:46.7560093Z       "path": "EndpointAuditA0bd.lean",
+2026-12-14T06:50:46.7560397Z       "bytes": 2984,
+2026-12-14T06:50:46.7560520Z       "sha256": "64c5677632c705ab078c8ed1d8e226b654613a8bd50c3a9e738b5e4fcd6ea22b",
+2026-12-14T06:50:46.7560615Z       "git_blob": "d42f43505f749baf4b6fda39cdc56ba6b1a70007"
+2026-12-14T06:50:46.7560658Z     }
+2026-12-14T06:50:46.7560702Z   ],
+2026-12-14T06:50:46.7560753Z   "object_archive": {
+2026-12-14T06:50:46.7560811Z     "path": "native-objects.tar.gz",
+2026-12-14T06:50:46.7560861Z     "bytes": 1211745,
+2026-12-14T06:50:46.7560975Z     "sha256": "57751f62a426f2c613dd9a4c4db532351b71c077f60c0b0785a40846a9eab0e7"
+2026-12-14T06:50:46.7561024Z   }
+2026-12-14T06:50:46.7561458Z }
+2026-12-14T06:50:46.7562137Z QX4D_RECEIPT_JSON_END
+2026-12-14T06:50:46.7562198Z QX4D_TYPE_AXIOM_STDOUT_BEGIN
+2026-12-14T06:50:46.7563341Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.endpoint18_absent : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n → (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) → ¬210817253377 ∣ n","endPos":{"column":6,"line":12},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":12},"severity":"information"}
+2026-12-14T06:50:46.7564826Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.endpoint24_absent : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n → (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) → ¬3453757685761 ∣ n","endPos":{"column":6,"line":17},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":17},"severity":"information"}
+2026-12-14T06:50:46.7566469Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.excluded18 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      n.factorization 53 % (2 * (2 ^ 18 * 201051)) ≠ 2 ^ 18 * 201051","endPos":{"column":6,"line":22},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":22},"severity":"information"}
+2026-12-14T06:50:46.7567993Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.excluded24 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) → n.factorization 53 % (2 * (2 ^ 24 * 17155)) ≠ 2 ^ 24 * 17155","endPos":{"column":6,"line":27},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":27},"severity":"information"}
+2026-12-14T06:50:46.7569290Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.multiplier18 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      ∀ {t : ℕ}, Odd t → n.factorization 53 = 2 ^ 18 * t → ¬201051 ∣ t","endPos":{"column":6,"line":32},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":32},"severity":"information"}
+2026-12-14T06:50:46.7571344Z {"caption":"","data":"fun {n} =>\n  UnitaryEndpointExclusions.multiplier24 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      ∀ {t : ℕ}, Odd t → n.factorization 53 = 2 ^ 24 * t → ¬17155 ∣ t","endPos":{"column":6,"line":38},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":38},"severity":"information"}
+2026-12-14T06:50:46.7573102Z {"caption":"","data":"fun {n} =>\n  UnitaryNextSeedBounds.lower18 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      ∀ {t q : ℕ},\n        n.factorization 53 = 2 ^ 18 * t →\n          Odd t →\n            Nat.Prime q → q % (3 * 2 ^ (18 + 2)) = 1 → 53 ^ 2 ∣ q + 1 → q ∣ 53 ^ (2 ^ 18 * t) + 1 → 308017102849 ≤ q","endPos":{"column":6,"line":44},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":44},"severity":"information"}
+2026-12-14T06:50:46.7574686Z {"caption":"","data":"fun {n} =>\n  UnitaryNextSeedBounds.lower24 : ∀ {n : ℕ},\n  Erdos1052.IsUnitaryPerfect n →\n    (∀ (p : ℕ), Nat.Prime p ∧ p ≠ 2 ∧ p ^ 2 ∣ n ↔ p = 53) →\n      ∀ {t q : ℕ},\n        n.factorization 53 = 2 ^ 24 * t →\n          Odd t →\n            Nat.Prime q → q % (3 * 2 ^ (24 + 2)) = 1 → 53 ^ 2 ∣ q + 1 → q ∣ 53 ^ (2 ^ 24 * t) + 1 → 49261395836929 ≤ q","endPos":{"column":6,"line":51},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":51},"severity":"information"}
+2026-12-14T06:50:46.7575198Z {"caption":"","data":"'UnitaryEndpointExclusions.endpoint18_absent' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":58},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":58},"severity":"information"}
+2026-12-14T06:50:46.7576697Z {"caption":"","data":"'UnitaryEndpointExclusions.endpoint24_absent' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":59},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":59},"severity":"information"}
+2026-12-14T06:50:46.7577188Z {"caption":"","data":"'UnitaryEndpointExclusions.excluded18' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":60},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":60},"severity":"information"}
+2026-12-14T06:50:46.7577671Z {"caption":"","data":"'UnitaryEndpointExclusions.excluded24' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":61},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":61},"severity":"information"}
+2026-12-14T06:50:46.7578873Z {"caption":"","data":"'UnitaryEndpointExclusions.multiplier18' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":62},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":62},"severity":"information"}
+2026-12-14T06:50:46.7579463Z {"caption":"","data":"'UnitaryEndpointExclusions.multiplier24' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":63},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":63},"severity":"information"}
+2026-12-14T06:50:46.7580653Z {"caption":"","data":"'UnitaryNextSeedBounds.lower18' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":64},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":64},"severity":"information"}
+2026-12-14T06:50:46.7581369Z {"caption":"","data":"'UnitaryNextSeedBounds.lower24' depends on axioms: [propext, Classical.choice, Quot.sound]","endPos":{"column":6,"line":65},"fileName":"EndpointAuditA0bd.lean","isSilent":false,"keepFullRange":false,"kind":"[anonymous]","pos":{"column":0,"line":65},"severity":"information"}
+2026-12-14T06:50:46.7582348Z QX4D_TYPE_AXIOM_STDOUT_END
+2026-12-14T06:50:46.7739336Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T06:50:46.7740405Z with:
+2026-12-14T06:50:46.7740633Z   name: e1052-endpoints-qx4d-UnitaryNextSeedBounds-49226307819-1
+2026-12-14T06:50:46.7740891Z   path: results/
+2026-12-14T06:50:46.7741429Z   if-no-files-found: warn
+2026-12-14T06:50:46.7743616Z   retention-days: 30
+2026-12-14T06:50:46.7743750Z   compression-level: 6
+2026-12-14T06:50:46.7743873Z   overwrite: false
+2026-12-14T06:50:46.7743996Z   include-hidden-files: false
+2026-12-14T06:50:46.7744136Z ##[endgroup]
+2026-12-14T06:50:46.9434293Z (node:7697) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T06:50:46.9435021Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T06:50:46.9615396Z With the provided path, there will be 84 files uploaded
+2026-12-14T06:50:46.9615869Z Artifact name is valid!
+2026-12-14T06:50:46.9616160Z Root directory input is valid!
+2026-12-14T06:50:47.2663620Z Beginning upload of artifact content to blob storage
+2026-12-14T06:50:47.3436819Z (node:7697) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T06:50:47.6779797Z Uploaded bytes 1273145
+2026-12-14T06:50:47.7630372Z Finished uploading artifact content to blob storage!
+2026-12-14T06:50:47.7630924Z SHA256 digest of uploaded artifact zip is 95f0766947f17dce3c0ace5b3bcd9d864b60cb2a0b47cf3387fb475ea830c3a4
+2026-12-14T06:50:47.7631975Z Finalizing artifact upload
+2026-12-14T06:50:48.1192277Z Artifact e1052-endpoints-qx4d-UnitaryNextSeedBounds-49226307819-1.zip successfully finalized. Artifact ID 16725245271
+2026-12-14T06:50:48.1192951Z Artifact e1052-endpoints-qx4d-UnitaryNextSeedBounds-49226307819-1 has been successfully uploaded! Final size is 1273145 bytes. Artifact ID is 16725245271
+2026-12-14T06:50:48.1198279Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49226307819/artifacts/16725245271
+2026-12-14T06:50:48.1388879Z Post job cleanup.
+2026-12-14T06:50:48.1972973Z [command]/usr/bin/git version
+2026-12-14T06:50:48.2003497Z git version 2.56.1
+2026-12-14T06:50:48.2025940Z Temporarily overriding HOME='/home/runner/work/_temp/fcfbbde8-9e83-41ba-b57e-b9f6aa089c8e' before making global git config changes
+2026-12-14T06:50:48.2026837Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:50:48.2029756Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/canonical
+2026-12-14T06:50:48.2059731Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:50:48.2086921Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:50:48.2595932Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:50:48.2628340Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:50:48.2944142Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:50:48.2974791Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:50:48.3428373Z Post job cleanup.
+2026-12-14T06:50:48.4040952Z [command]/usr/bin/git version
+2026-12-14T06:50:48.4072613Z git version 2.56.1
+2026-12-14T06:50:48.4095583Z Temporarily overriding HOME='/home/runner/work/_temp/6b13c38b-d88d-4031-9678-17089972a74c' before making global git config changes
+2026-12-14T06:50:48.4096222Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:50:48.4098930Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-14T06:50:48.4131508Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:50:48.4159450Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:50:48.4357376Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:50:48.4385127Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:50:48.4591915Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:50:48.4619625Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:50:48.4998135Z Post job cleanup.
+2026-12-14T06:50:48.5577076Z [command]/usr/bin/git version
+2026-12-14T06:50:48.5607582Z git version 2.56.1
+2026-12-14T06:50:48.5631217Z Temporarily overriding HOME='/home/runner/work/_temp/b6b71006-97a3-49c2-98cb-05ef59b41ce6' before making global git config changes
+2026-12-14T06:50:48.5631920Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:50:48.5634937Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/original
+2026-12-14T06:50:48.5666719Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:50:48.5694471Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:50:48.5921649Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:50:48.5948782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:50:48.6147092Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:50:48.6174600Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:50:48.6564740Z Post job cleanup.
+2026-12-14T06:50:48.7137337Z [command]/usr/bin/git version
+2026-12-14T06:50:48.7168709Z git version 2.56.1
+2026-12-14T06:50:48.7191122Z Temporarily overriding HOME='/home/runner/work/_temp/fdc8aef9-a036-4df6-b175-2552e3afb2bd' before making global git config changes
+2026-12-14T06:50:48.7191669Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T06:50:48.7194063Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-14T06:50:48.7228193Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T06:50:48.7257385Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T06:50:48.7520683Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T06:50:48.7547930Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T06:50:48.7746081Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T06:50:48.7771048Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T06:50:48.8090530Z Cleaning up orphan processes
+2026-12-14T06:50:48.8511947Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
