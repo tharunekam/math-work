@@ -1167,3 +1167,12 @@ Actual49270353829/sourceea324 passed strict compilation and independent kernels 
 ### sess-20261214-0602-3kmy — explicit composition contingency checkpoint
 
 Eight-prefix diagnostic is49272852450/job151595305025, sourceea324/control5615790. Optional all1006 explicit-composition generator is durable but inert: identical1006 per-row proof blocks, fully typed composition, projected1741481bytes, no added premise/module or changed final endpoint. No expandedv2file, Lean acceptance or measured memory improvement claimed. Exact original JSON byte representations now match their originating witness/review hashes. Active proof sources and verifier controls unchanged.
+
+
+### D2 final receipt audit capacity extension — sess-20261214-0559-941d
+
+CLAIMED(sess-20261214-0559-941d, 2026-12-14 11:19:26 UTC): extend the existing `d2_full_receipt_closeout_941d` scope only to `.github/workflows/erdos128-d2-receipt-closeout-session-941d.yml` and the already owned `coordination/final-active.json`. The exact pinned assembly request requires at least 89,225,874 expanded bytes for source snapshots and their raw source-command output alone; approximately 61 MB native space cannot hold the original final receipt safely. The bounded Range inspector at 92cd835e remains frozen and unexecuted because the existing lower bound already establishes the constraint.
+
+Prepare and independently review an inactive hosted, receipt-only audit with the unchanged frozen parser closure. It may read the original durable ZIP and pinned controls, validate bounded safe extraction, and upload exact reports and streams; it receives only read permissions, cannot mutate Git, runs no Lean or kernel, and executes no code from the extracted receipt. The original `final_receipt.py` requires the original object bundles and is not claimed to be rerun. The new audit must explicitly distinguish the same-run original object authentication from locally rehashed receipt and source evidence. No proof gate may be relaxed. Root reviews the full control and workflow before activation; current acceptance remains pending.
+
+All 26 original jobs and 50 actual artifacts are now metadata-bound, with the 25 durable raw receipt ZIP identities totaling 254,127,728 bytes, in checkpoint `6e7edbc4a2f2dc5ea7969445a29df108ef12edea`. Preserve 46fb's proof credit and separate D0 scope, the fresh 3kmy work, and every peer edit. Original proof sources, controls and plan remain unchanged; full E128, registered H2, stock acceptance and publication remain separate.
