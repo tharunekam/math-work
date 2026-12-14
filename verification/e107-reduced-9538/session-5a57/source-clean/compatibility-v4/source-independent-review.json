@@ -1,0 +1,132 @@
+{
+  "schema": "e107-second-canonical-compatibility-independent-source-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "status": "PASS_STATIC_SOURCE_REVIEW",
+  "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+    "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336",
+    "bytes": 4329,
+    "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97"
+  },
+  "derived": {
+    "repository": "tharunekam/math-work",
+    "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+    "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29",
+    "bytes": 4314,
+    "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590"
+  },
+  "provenance_blob": "70851a740cf5c39d8095f1a2da875374f48e2079",
+  "exact_change": {
+    "line": 31,
+    "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+    "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+    "removed": "Bool.xor_assoc,"
+  },
+  "independently_performed_source_checks": {
+    "originalBytes": 4329,
+    "originalSHA256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+    "derivedBytes": 4314,
+    "derivedSHA256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+    "oldOccurrences": 1,
+    "newOccurrences": 1,
+    "forwardExact": true,
+    "inverseExact": true,
+    "importsEqual": true,
+    "declarationPrefixInventoryEqual": true,
+    "enclosingSignatureEqual": true,
+    "signature": "private theorem five (p q r s t u a b c d : Bool) :\n    let xor4 (v w x y : Bool) := ((v.xor w).xor x).xor y\n    xor4 a b c d = xor4 (xor4 p q s a) (xor4 p r t b) (xor4 q r u c) (xor4 s t u d) := by"
+  },
+  "independently_rehashed_failure_exports": [
+    {
+      "quadrant": 3,
+      "fullExportFingerprint": true,
+      "originalArchive": {
+        "bytes": 934932,
+        "sha256": "cb90dc3a5e609ef9520380612b1edee968e74d05436abe0a49f6dc0aacf93124",
+        "git_blob": "2bfa5018102b51270a14c5bf033a008bf6112951"
+      },
+      "checkedTextFiles": 37,
+      "allExportedTextHashesMatch": true,
+      "failures": [],
+      "diagnostic": {
+        "bytes": 478,
+        "sha256": "f2515ba685b2c3cd2f1e85dbdfc4b0ccd869740b3b8308560dbec8dc47301a1a",
+        "identicalToIndex": true,
+        "records": 1,
+        "kind": "linter.unusedSimpArgs",
+        "line": 31
+      },
+      "compiler": {
+        "exit_code": 1,
+        "seconds": 5.315,
+        "stderrEmpty": true,
+        "sourceMatches": true
+      },
+      "acceptanceFalse": true,
+      "reader": {
+        "exit_code": 1,
+        "failure": "Original run did not succeed"
+      },
+      "leanReplayedByAuthenticator": false
+    },
+    {
+      "quadrant": 4,
+      "fullExportFingerprint": true,
+      "originalArchive": {
+        "bytes": 933446,
+        "sha256": "f60892b2c402b7a5939101a2f49e2750e2eb07d193ff7037a48f23af2f276706",
+        "git_blob": "a2ead6cf4c6d7b9e2d5dca04471cdb6930aef286"
+      },
+      "checkedTextFiles": 37,
+      "allExportedTextHashesMatch": true,
+      "failures": [],
+      "diagnostic": {
+        "bytes": 478,
+        "sha256": "f2515ba685b2c3cd2f1e85dbdfc4b0ccd869740b3b8308560dbec8dc47301a1a",
+        "identicalToIndex": true,
+        "records": 1,
+        "kind": "linter.unusedSimpArgs",
+        "line": 31
+      },
+      "compiler": {
+        "exit_code": 1,
+        "seconds": 5.474,
+        "stderrEmpty": true,
+        "sourceMatches": true
+      },
+      "acceptanceFalse": true,
+      "reader": {
+        "exit_code": 1,
+        "failure": "Original run did not succeed"
+      },
+      "leanReplayedByAuthenticator": false
+    }
+  ],
+  "failure_evidence_index": "2c4078021ac504bd74134c3ae949f2086c35fc94",
+  "original_failure_exports": {
+    "q3": "063668bee2d0909214ee6749aa04de8d3ee2ada6",
+    "q4": "92864407261d6b2038050ea8a14850b2de8fb3e4"
+  },
+  "reasoning": "The actual strict compiler identified exactly the unused Bool.xor_assoc argument. The owned copy removes precisely that argument, retaining both used commutativity arguments and the following cancellation tactic. Unique forward/inverse comparisons reproduce every other original UTF-8 byte, including all theorem binders and conclusions, H1/H2 definitions, imports, namespaces, options and author credits. No warning is suppressed and no compiler or kernel policy is relaxed.",
+  "preserved_scope": {
+    "first_compatibility_copy_unchanged": true,
+    "upstream_source_unmodified": true,
+    "peer_sources_unmodified": true,
+    "theorem_signatures_unchanged": true,
+    "custom_axioms_added": false,
+    "strict_gates_unchanged": true,
+    "original_failures_still_failures": true,
+    "no_Lean_execution_by_reviewer": true,
+    "no_ref_update_by_reviewer": true,
+    "native_quadrant_accepted": false,
+    "official_stock_accepted": false,
+    "registered_root_proved": false,
+    "publication_performed": false
+  },
+  "next_gate": "Parent may freeze this exact new owned source plus provenance and failure evidence. The forthcoming v4 controls must pin that immutable checkpoint and change only source/provenance/control bindings while preserving all 27/20 strict compiles and separate target kernel checks plus the 5/4 literal-type and named axiom audits. Final control review remains separate.",
+  "review_method": "Independent JavaScript byte comparisons, SHA256 computations, exact declaration/signature/import comparisons, and complete 74-text-member failure-export hash checks. The author also recorded actual Python source-diff checks in provenance70851a74. This review asserts no new native proof result."
+}

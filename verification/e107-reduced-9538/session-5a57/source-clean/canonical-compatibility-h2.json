@@ -1,0 +1,80 @@
+{
+  "schema": "e107-canonical-compatible-source-derivation/v2",
+  "session": "sess-20261214-0558-5a57",
+  "status": "PREPARED_UNCOMPILED",
+  "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+  "source_path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+  "derived": {
+    "bytes": 4314,
+    "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+    "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+  },
+  "original": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+    "bytes": 4329,
+    "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+    "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+  },
+  "change": {
+    "line": 31,
+    "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+    "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+    "removed_text": "Bool.xor_assoc,",
+    "changed_lines": [
+      31
+    ],
+    "exact_inverse_restores_original_bytes": true
+  },
+  "enclosing_declaration_signature": "private theorem five (p q r s t u a b c d : Bool) :\n    let xor4 (v w x y : Bool) := ((v.xor w).xor x).xor y\n    xor4 a b c d = xor4 (xor4 p q s a) (xor4 p r t b) (xor4 q r u c) (xor4 s t u d) := by",
+  "explanation": "The strict compiler reported Bool.xor_assoc unused in this simp-only invocation. Removing precisely that unused argument retains the same Boolean equality, all binders, the two used xor commutativity rules, and the subsequent cancellation step. No source outside the one argument is changed.",
+  "unchanged": {
+    "declarations": true,
+    "types": true,
+    "definitions": true,
+    "imports": true,
+    "author_credits": true,
+    "options": true,
+    "compiler_policy": true,
+    "axiom_policy": true,
+    "kernel_policy": true,
+    "previous_H1R1_compatibility_copy": true
+  },
+  "actual_static_check": {
+    "command": "Python hashlib, unique forward/inverse byte comparison, declaration/import/option prefix inventory and enclosing-signature comparison",
+    "exit_code": 0,
+    "result": {
+      "original": {
+        "bytes": 4329,
+        "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+        "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+      },
+      "derived": {
+        "bytes": 4314,
+        "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+        "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+      },
+      "changed_lines": [
+        31
+      ],
+      "line_count_before": 89,
+      "line_count_after": 89,
+      "exact_inverse": true,
+      "signature_unchanged": "private theorem five (p q r s t u a b c d : Bool) :\n    let xor4 (v w x y : Bool) := ((v.xor w).xor x).xor y\n    xor4 a b c d = xor4 (xor4 p q s a) (xor4 p r t b) (xor4 q r u c) (xor4 s t u d) := by",
+      "declaration_import_option_prefix_inventory_identical": true,
+      "lean_executed": false
+    }
+  },
+  "authenticated_failure_provenance": {
+    "q3_full_export": "063668bee2d0909214ee6749aa04de8d3ee2ada6",
+    "q4_full_export": "92864407261d6b2038050ea8a14850b2de8fb3e4",
+    "original_q3_archive_sha256": "cb90dc3a5e609ef9520380612b1edee968e74d05436abe0a49f6dc0aacf93124",
+    "original_q4_archive_sha256": "f60892b2c402b7a5939101a2f49e2750e2eb07d193ff7037a48f23af2f276706"
+  },
+  "lean_run": false,
+  "proof_accepted": false,
+  "upstream_modified": false,
+  "peer_files_modified": false,
+  "scope": "Owned second compatibility copy for unchanged strict Q3/Q4 native integration; final registered-root owner remains 1754 and official stock acceptance is separate."
+}
