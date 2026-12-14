@@ -22,7 +22,7 @@ theorem two_factor_gap (a b c d : ℚ) (hb : 0 ≤ b) (hb1 : b ≤ 1)
   calc
     |a*b-c*d| = |(a-c)*b+c*(b-d)| := by rw [show a*b-c*d=(a-c)*b+c*(b-d) by ring]
     _ ≤ |(a-c)*b|+|c*(b-d)| := abs_add_le _ _
-    _ = |a-c|*b+c*|b-d| := by rw [abs_mul,abs_mul,abs_of_nonneg hb,abs_of_nonneg hc]
+    _ = |a-c| * b + c * |b-d| := by rw [abs_mul, abs_mul, abs_of_nonneg hb, abs_of_nonneg hc]
     _ ≤ |a-c|+|b-d| :=
       add_le_add (mul_le_of_le_one_right (abs_nonneg _) hb1)
         (mul_le_of_le_one_left (abs_nonneg _) hc1)
