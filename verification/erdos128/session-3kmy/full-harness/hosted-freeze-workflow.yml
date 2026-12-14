@@ -90,6 +90,11 @@
           }
         },
         {
+          "name": "Expose original failed Lean diagnostics during executor outage",
+          "if": "failure()",
+          "run": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nroot = Path('e128-full-proof')\nverdict = root / 'verdict.json'\nif verdict.is_file():\n    data = json.loads(verdict.read_bytes())\n    print('Proof verdict:', data.get('status'), data.get('error', ''))\ncommands = root / 'commands.json'\nif commands.is_file():\n    for record in json.loads(commands.read_bytes()):\n        label = record.get('label', '')\n        if (label.startswith(('compile-', 'kernel-')) or label == 'named-axioms') and (record.get('exit_code') != 0 or record.get('timed_out')):\n            print('FAILED LEAN COMMAND:', label, 'exit=', record.get('exit_code'))\n            for stream in ('stdout', 'stderr'):\n                name = record[stream]['path']\n                if Path(name).name != name:\n                    raise ValueError('Non-flat diagnostic path')\n                raw = (root / name).read_bytes()\n                print(stream + ':')\n                print(raw.decode('utf-8', errors='replace')[:100000])\n                if len(raw) > 100000:\n                    print('Diagnostic display truncated; original bytes remain in the receipt artifact.')\nPY"
+        },
+        {
           "name": "Package raw receipts separately from new objects",
           "id": "bundle",
           "if": "always()",
@@ -191,6 +196,11 @@
           "env": {
             "GH_TOKEN": "${{ github.token }}"
           }
+        },
+        {
+          "name": "Expose original failed Lean diagnostics during executor outage",
+          "if": "failure()",
+          "run": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nroot = Path('e128-full-proof')\nverdict = root / 'verdict.json'\nif verdict.is_file():\n    data = json.loads(verdict.read_bytes())\n    print('Proof verdict:', data.get('status'), data.get('error', ''))\ncommands = root / 'commands.json'\nif commands.is_file():\n    for record in json.loads(commands.read_bytes()):\n        label = record.get('label', '')\n        if (label.startswith(('compile-', 'kernel-')) or label == 'named-axioms') and (record.get('exit_code') != 0 or record.get('timed_out')):\n            print('FAILED LEAN COMMAND:', label, 'exit=', record.get('exit_code'))\n            for stream in ('stdout', 'stderr'):\n                name = record[stream]['path']\n                if Path(name).name != name:\n                    raise ValueError('Non-flat diagnostic path')\n                raw = (root / name).read_bytes()\n                print(stream + ':')\n                print(raw.decode('utf-8', errors='replace')[:100000])\n                if len(raw) > 100000:\n                    print('Diagnostic display truncated; original bytes remain in the receipt artifact.')\nPY"
         },
         {
           "name": "Package raw receipts separately from new objects",
