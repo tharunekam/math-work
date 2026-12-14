@@ -1,0 +1,319 @@
+--- accepted-base-check.py
++++ regional-check.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Exact single-file conditional H3 prefix gate. No complete H3 verdict."""
++"""Exact regional H3 bridge gate. No row closures or complete H3 verdict."""
+ 
+ import hashlib
+ import json
+@@ -17,19 +17,14 @@
+ PACKAGE = Path(__file__).resolve().parent
+ MANIFEST = json.loads((PACKAGE / "gate-manifest.json").read_text())
+ HARNESS = ROOT / "harness"
+-ORIGINAL = ROOT / "original"
+-NUMERIC = ROOT / "numeric"
++VERIFIED_PREFIX = ROOT / "verified-prefix"
+ UPSTREAM = ROOT / "upstream"
+ FORMAL = ROOT / "formal"
+ RESULT = ROOT / "result"
+ MODULES = RESULT / "modules"
+ SESSION = "sess-20261214-0606-b3e8"
+-COMPILE_ORDER = ["H3ConditionalSuffixB3e8", "ConditionalSuffixContractB3e8"]
++COMPILE_ORDER = ['H3ConditionalSuffixB3e8', 'RegionBridgeB3e8', 'RegionBridgeTypeGuardB3e8']
+ ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+-TABLES = ["ordinary" + str(i) for i in range(22)] + ["sixHoles0", "sixHoles1"]
+-COUNTS = [40] * 21 + [9, 40, 33]
+-CONTRACT_NAMESPACE = "E1052H3B3e8.ConditionalSuffixContract"
+-CONTRACT_HEADER = "import H3ConditionalSuffixB3e8\n\n/-!\n# Original contracts for a conditional E1052 prefix\n\nThis verification module checks the canonical conditional H3 type, the original\nrow obligations and counts, and all original literal certificate tables.\nIt supplies no concrete row closures and does not assert a complete H3 proof.\n-/\n\nset_option autoImplicit false\nset_option maxRecDepth 100000\n\nnamespace E1052H3B3e8.ConditionalSuffixContract\n\ntheorem exact_registered_contract :\n    _root_.WitegRejectedCover.RowsClosed →\n      _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3 :=\n  @_root_.WitegRejectedCover.registered_of_rows\n\ntheorem rows_closed_definition : _root_.WitegRejectedCover.RowsClosed =\n    ((∀ w ∈ _root_.WitegRejectedCover.ordinaryRows,\n      (_root_.WitegForest.searchMode w 53 .ordinary).unresolved = 0) ∧\n     (∀ w ∈ _root_.WitegRejectedCover.sixHoleRows,\n      (_root_.WitegForest.searchMode w 53 .sixHoles).unresolved = 0)) := rfl\n\ntheorem original_row_counts :\n    _root_.WitegRejectedCover.ordinaryRows.length = 849 ∧\n    _root_.WitegRejectedCover.sixHoleRows.length = 73 :=\n  _root_.WitegRejectedCover.row_counts\n\n"
+ 
+ def need(condition, message):
+     if not condition:
+@@ -218,30 +213,7 @@
+     return {"git_blob": git_blob(path), **record(path)}
+ 
+ 
+-def literal_contract(original):
+-    need(hashlib.sha256(original).hexdigest() ==
+-         "7a964dc11f6f285a0a4060c638e2a57cf38cb782f1679dd48db62beef9d12613", "literal contract prefix pin")
+-    text = original.decode("utf-8")
+-    matches = list(re.finditer(
+-        r"(?m)^def (ordinary\d+|sixHoles\d+) : List Nat := \[([^\]]*)\]", text))
+-    need([m[1] for m in matches] == TABLES, "exact original table order")
+-    result = CONTRACT_HEADER
+-    records = []
+-    for match, count in zip(matches, COUNTS):
+-        literals = match[2].split(",\n")
+-        need(len(literals) == count and all(re.fullmatch(r"0x[0-9a-f]+", x) for x in literals),
+-             "original literal table body: " + match[1])
+-        result += ("theorem " + match[1] + "_literal :\n"
+-                   "    _root_.WitegNumericInstructions." + match[1] +
+-                   " = ([" + match[2] + "] : List Nat) := by\n  decide +kernel\n\n")
+-        records.append({"name": match[1], "length": count,
+-                        "literal_body_sha256": hashlib.sha256(match[2].encode()).hexdigest()})
+-    result += "end " + CONTRACT_NAMESPACE + "\n\n"
+-    names = ["exact_registered_contract", "rows_closed_definition", "original_row_counts"]
+-    names += [name + "_literal" for name in TABLES]
+-    result += "".join("#print axioms " + CONTRACT_NAMESPACE + "." + name + "\n" for name in names)
+-    need(sum(x["length"] for x in records) == 922, "922 original literal entries")
+-    return result.encode("utf-8"), records, [CONTRACT_NAMESPACE + "." + name for name in names]
++
+ 
+ 
+ def save_memory_policy():
+@@ -267,7 +239,7 @@
+ 
+ def source():
+     RESULT.mkdir(exist_ok=True)
+-    need(MANIFEST["schema"] == "e1052-conditional-suffix-gate-v1", "gate schema")
++    need(MANIFEST["schema"] == "e1052-region-bridge-gate-v1", "gate schema")
+     need(MANIFEST["session_id"] == SESSION, "session")
+     need(MANIFEST["repository"] == "tharunekam/math-work" and
+          os.environ.get("GITHUB_REPOSITORY") == MANIFEST["repository"], "event repository")
+@@ -276,8 +248,8 @@
+     need(PACKAGE == HARNESS / MANIFEST["package_path"], "package location")
+     head = git(HARNESS, "rev-parse", "HEAD")
+     need(head == os.environ.get("GITHUB_SHA"), "exact event commit")
+-    need(git(ORIGINAL, "rev-parse", "HEAD") == MANIFEST["prefix_commit"], "original prefix commit")
+-    need(git(NUMERIC, "rev-parse", "HEAD") == MANIFEST["numeric_commit"], "verified numeric input commit")
++    need(git(VERIFIED_PREFIX, "rev-parse", "HEAD") == MANIFEST["verified_prefix_commit"],
++         "previously verified prefix commit")
+     need(git(UPSTREAM, "rev-parse", "HEAD") == MANIFEST["upstream_commit"], "upstream commit")
+     need(git(FORMAL, "rev-parse", "HEAD") == MANIFEST["formal_commit"], "formal-conjectures commit")
+     owned = [PACKAGE / name for name in MANIFEST["package_files"]]
+@@ -285,8 +257,10 @@
+     for path in owned:
+         need(path.is_file() and not path.is_symlink(), "regular event input")
+         relative = str(path.relative_to(HARNESS))
+-        need(git_blob(path) == git(HARNESS, "rev-parse", "HEAD:" + relative), "modified checkout: " + relative)
+-    files = {name: bound(PACKAGE / name, binding) for name, binding in MANIFEST["package_files"].items()}
++        need(git_blob(path) == git(HARNESS, "rev-parse", "HEAD:" + relative),
++             "modified checkout: " + relative)
++    files = {name: bound(PACKAGE / name, binding)
++             for name, binding in MANIFEST["package_files"].items()}
+     need(sha(HARNESS / MANIFEST["workflow_path"]) == MANIFEST["workflow_sha256"], "workflow bytes")
+     need(MANIFEST["compile_order"] == COMPILE_ORDER, "exact compile order")
+     for module in COMPILE_ORDER:
+@@ -296,80 +270,67 @@
+         need(not re.search(r"(?m)^\s*(?:opaque|macro|elab|run_cmd|initialize)\b", content),
+              "unreviewed extension: " + module)
+         need(not re.search(r"\bOMA\.solution\b", content), "unexpected complete-solution declaration")
+-    prefix = ORIGINAL / MANIFEST["prefix_path"]
+-    numeric_root = NUMERIC / MANIFEST["numeric_path"]
+-    inputs = {"prefix": prefix, "core": numeric_root / "PureNumericDefault.lean",
+-              "helpers": numeric_root / "NumericSuffixB3e8.lean",
+-              "tables": numeric_root / "NumericSuffixTablesB3e8.lean"}
+-    input_records = {role: bound(path, MANIFEST["generation_inputs"][role])
+-                     for role, path in inputs.items()}
++    prefix = VERIFIED_PREFIX / MANIFEST["verified_prefix_path"]
++    prefix_record = bound(prefix, MANIFEST["package_files"]["H3ConditionalSuffixB3e8.lean"])
++    need(prefix.read_bytes() == (PACKAGE / "H3ConditionalSuffixB3e8.lean").read_bytes(),
++         "package prefix differs from previously verified immutable source")
+     canonical = []
+     for binding in MANIFEST["upstream_inputs"]:
+         path = UPSTREAM / binding["path"]
+         need(path.is_file() and not path.is_symlink(), "canonical source missing")
+         need(git_blob(path) == binding["git_blob"], "canonical source bytes: " + binding["path"])
+-        canonical.append({"repository_path": binding["path"], "git_blob": binding["git_blob"], **record(path)})
++        canonical.append({"repository_path": binding["path"],
++                          "git_blob": binding["git_blob"], **record(path)})
+     catalog = json.loads((UPSTREAM / "data/catalog.json").read_text())
+     need(catalog["meta"]["upstreamCommit"] == MANIFEST["formal_commit"], "catalog toolchain pin")
++    canonical_parent = UPSTREAM / MANIFEST["canonical_parent_path"]
++    parent_record = bound(canonical_parent, MANIFEST["canonical_parent_binding"])
+     generated = RESULT / "generated"
+     need(not generated.exists() and not MODULES.exists(), "fresh generated/module directories required")
+     generated.mkdir()
+-    source_path = generated / "H3ConditionalSuffixB3e8.lean"
+-    transform_manifest = generated / "manifest.json"
+-    argv = [sys.executable, "-I", PACKAGE / "generate.py"]
+-    for role in ["prefix", "core", "helpers", "tables"]:
+-        argv += ["--" + role, inputs[role]]
+-    argv += ["--output", source_path, "--manifest", transform_manifest]
+-    command("generate-source", argv, 120, cwd=ROOT)
+-    need(source_path.read_bytes() == (PACKAGE / source_path.name).read_bytes(), "regenerated conditional source")
+-    need(transform_manifest.read_bytes() == (PACKAGE / "manifest.json").read_bytes(), "reversible source manifest")
+-    transformed = json.loads(transform_manifest.read_text())
+-    need(transformed["reversibility"]["inverse"]["sha256"] ==
+-         MANIFEST["generation_inputs"]["prefix"]["sha256"] and
+-         transformed["reversibility"]["inverse_byte_identical_to_original"] is True and
+-         transformed["reversibility"]["every_original_byte_outside_24_table_bodies_preserved"] is True,
+-         "exact inverse of original source")
+-    contract, literal_tables, contract_audits = literal_contract(prefix.read_bytes())
+-    contract_path = generated / "ConditionalSuffixContractB3e8.lean"
+-    contract_path.write_bytes(contract)
+-    need(contract == (PACKAGE / contract_path.name).read_bytes(), "independent original-literal contract bytes")
+-    need(contract_audits == MANIFEST["required_axiom_reports"]["ConditionalSuffixContractB3e8"],
+-         "all 27 explicit independent contract audits")
++    generated_guard = generated / "RegionBridgeTypeGuardB3e8.lean"
++    generated_manifest = generated / "guard-source.json"
++    command("generate-canonical-guard", [sys.executable, "-I", PACKAGE / "build_guard.py",
++            "--canonical", canonical_parent, "--bridge", PACKAGE / "RegionBridgeB3e8.lean",
++            "--output", generated_guard, "--manifest", generated_manifest], 120, cwd=ROOT)
++    need(generated_guard.read_bytes() == (PACKAGE / generated_guard.name).read_bytes(),
++         "independent canonical inline type guard bytes")
++    need(generated_manifest.read_bytes() == (PACKAGE / "guard-source.json").read_bytes(),
++         "independent canonical inline derivation binding")
++    derived = json.loads(generated_manifest.read_text())
++    need(derived["required_axiom_reports"] ==
++         MANIFEST["required_axiom_reports"]["RegionBridgeTypeGuardB3e8"],
++         "all five original bridge declarations and six independent guards")
++    need(derived["both_bridge_inline_bodies_match"] is True and
++         derived["expanded_rejection_premise"] is True,
++         "complete original H3 bodies and expanded rejection premise")
+     MODULES.mkdir()
+     for module in COMPILE_ORDER:
+-        shutil.copyfile(generated / (module + ".lean"), MODULES / (module + ".lean"))
+-    for name in ["check.py", "gate-manifest.json", "generate.py", "manifest.json"]:
++        shutil.copyfile(PACKAGE / (module + ".lean"), MODULES / (module + ".lean"))
++    for name in ["check.py", "gate-manifest.json", "build_guard.py", "guard-source.json"]:
+         shutil.copyfile(PACKAGE / name, RESULT / name)
+     shutil.copyfile(HARNESS / MANIFEST["workflow_path"], RESULT / "workflow.yml")
+-    shutil.copyfile(prefix, RESULT / "inherited-H3Prefix0366.lean")
+-    shutil.copyfile(contract_path, RESULT / contract_path.name)
+-    shutil.copyfile(transform_manifest, RESULT / "source-transform.json")
+-    numeric_copy = RESULT / "numeric-inputs"
+-    numeric_copy.mkdir()
+-    for role in ["core", "helpers", "tables"]:
+-        shutil.copyfile(inputs[role], numeric_copy / inputs[role].name)
+-    write_json("literal-contract-source.json", {
+-        "original_prefix": input_records["prefix"], "contract": record(contract_path),
+-        "tables": literal_tables, "original_literal_count": 922, "table_count": 24,
+-        "exact_registered_H3_type": MANIFEST["required_type"],
+-        "required_audit_names": contract_audits, "scope": "Exact conditional type and original literal table targets.",
+-        "source_generation_only": True, "full_H3_proof": False, "stock_verdict": None})
++    shutil.copyfile(canonical_parent, RESULT / "canonical-parent.lean")
+     write_json("source-binding.json", {
+         "session_id": SESSION, "harness_commit": head,
+-        "github_run_id": os.environ.get("GITHUB_RUN_ID"), "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
++        "github_run_id": os.environ.get("GITHUB_RUN_ID"),
++        "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+         "github_workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF"),
+-        "driver_sha256": sha(PACKAGE / "check.py"), "gate_manifest_sha256": sha(PACKAGE / "gate-manifest.json"),
++        "driver_sha256": sha(PACKAGE / "check.py"),
++        "gate_manifest_sha256": sha(PACKAGE / "gate-manifest.json"),
+         "workflow_sha256": sha(HARNESS / MANIFEST["workflow_path"]),
+-        "package_files": files, "generation_inputs": input_records, "canonical_inputs": canonical,
+-        "catalog_meta": catalog["meta"], "literal_tables": literal_tables,
+-        "source_transform_sha256": sha(transform_manifest),
+-        "prefix_commit": MANIFEST["prefix_commit"], "numeric_commit": MANIFEST["numeric_commit"],
++        "package_files": files, "verified_prefix": prefix_record,
++        "canonical_parent": parent_record, "canonical_inputs": canonical,
++        "catalog_meta": catalog["meta"], "guard_source_sha256": sha(generated_manifest),
++        "verified_prefix_commit": MANIFEST["verified_prefix_commit"],
++        "verified_prefix_actual_gate": MANIFEST["verified_prefix_actual_gate"],
+         "upstream_commit": MANIFEST["upstream_commit"], "formal_commit": MANIFEST["formal_commit"],
+-        "source_reversal_verified": True, "original_mode_row_obligations": 922,
++        "exact_previously_verified_prefix_bytes": True,
++        "original_mode_row_obligations_in_exact_prefix": 922,
+         "concrete_row_closures_supplied": 0, "full_H3_proof": False, "stock_verdict": None})
+     save_memory_policy()
+-    write_json("status.json", {"status": "CONDITIONAL_SOURCE_BOUND_LEAN_PENDING",
+-               "session_id": SESSION, "conditional_prefix_compiled": False,
++    write_json("status.json", {"status": "REGIONAL_SOURCE_BOUND_LEAN_PENDING",
++               "session_id": SESSION, "regional_bridge_compiled": False,
+                "concrete_row_closures_supplied": 0, "full_H3_proof": False, "stock_verdict": None})
+ 
+ 
+@@ -418,31 +379,33 @@
+              "kernel replay marker")
+         need(sha(object_path) == before, "object changed during replay")
+         module_objects(module, True, True)
+-    need(len(audits) == 32, "five original and 27 independent named axiom reports")
++    need(len(audits) == 16, "five prefix, five bridge and six independent named reports")
+     commands = json.loads((RESULT / "commands.json").read_text())
+     required = {"compile-" + module for module in COMPILE_ORDER} | {"kernel-" + module for module in COMPILE_ORDER}
+     successful = {row["name"] for row in commands if row["exit_code"] == 0}
+-    need(required <= successful, "all four strict compile/replay commands")
++    need(required <= successful, "all six strict compile/replay commands")
+     write_json("status.json", {
+-        "status": "CONDITIONAL_PREFIX_VERIFIED", "session_id": SESSION,
++        "status": "REGIONAL_BRIDGE_CONDITIONAL_VERIFIED", "session_id": SESSION,
+         "source_binding_sha256": sha(RESULT / "source-binding.json"),
+-        "source_transform_sha256": sha(RESULT / "source-transform.json"),
+-        "literal_contract_source_sha256": sha(RESULT / "literal-contract-source.json"),
++        "guard_source_sha256": sha(RESULT / "guard-source.json"),
+         "dependency_pins_sha256": sha(RESULT / "dependency-pins.json"),
+         "native_imports_sha256": sha(RESULT / "native-imports.json"),
+         "memory_policy_sha256": sha(RESULT / "memory-policy.json"),
+         "commands_sha256_at_acceptance": sha(RESULT / "commands.json"),
+         "canonical_H3_type": MANIFEST["required_type"],
+-        "original_mode_row_obligations": 922, "original_literal_values": 922,
+-        "original_literal_table_equalities": 24, "exact_RowsClosed_definition_checked": True,
+-        "exact_registered_conditional_contract_checked": True,
+-        "original_rows": {"ordinary": 849, "six_holes": 73},
+-        "all_row_premises_remain_explicit": True, "strict_warning_check": True,
+-        "synchronous_elaboration": True, "single_thread": True,
++        "canonical_H3_definition_checked": True,
++        "expanded_rejection_premise_checked": True, "pointwise_row_cover_checked": True,
++        "both_original_inline_regional_H3_contracts_checked": True,
++        "original_mode_row_obligations_in_exact_prefix": 922,
++        "all_regional_row_premises_remain_explicit": True,
++        "bridge_declarations_audited": 5, "independent_guard_theorems": 6,
++        "strict_warning_check": True, "synchronous_elaboration": True, "single_thread": True,
+         "conditional_prefix_compiled": True, "conditional_prefix_kernel_replayed": True,
+-        "axiom_audits": audits, "objects": [record(p) for p in sorted(MODULES.glob("*.olean*"))],
++        "regional_bridge_compiled": True, "regional_bridge_kernel_replayed": True,
++        "type_guard_compiled": True, "type_guard_kernel_replayed": True,
++        "axiom_audits": audits,
++        "objects": [record(p) for p in sorted(MODULES.glob("*.olean*"))],
+         "compiled_prefix_bytes": (MODULES / "H3ConditionalSuffixB3e8.lean").stat().st_size,
+-        "net_original_source_saving_bytes": 12172,
+         "concrete_row_closures_supplied": 0, "full_H3_proof": False, "stock_verdict": None})
+     print((RESULT / "status.json").read_text(), flush=True)
+ 
+@@ -451,10 +414,11 @@
+     """Transport every selected exact text file in bounded, hash-indexed chunks."""
+     RESULT.mkdir(exist_ok=True)
+     selected = sorted(p for p in RESULT.iterdir() if p.is_file() and not p.is_symlink()
+-                      and p.suffix in {".json", ".stdout", ".stderr", ".resources", ".py", ".yml", ".toml"})
+-    contract = RESULT / "ConditionalSuffixContractB3e8.lean"
+-    if contract.is_file() and not contract.is_symlink():
+-        selected.append(contract)
++                      and p.suffix in {".json", ".stdout", ".stderr", ".resources", ".py", ".yml", ".toml", ".lean"})
++    selected += sorted(p for p in MODULES.glob("*.lean")
++                       if p.is_file() and not p.is_symlink())
++    selected += sorted(p for p in (RESULT / "canonical-sources").glob("*.lean")
++                       if p.is_file() and not p.is_symlink())
+     payload, index = {}, {}
+     transport_names = {"evidence-transport.json", "evidence-chunk-index.json"}
+     for path in selected:
+@@ -483,7 +447,7 @@
+     line_payload_limit_bytes = 1000000
+     total_payload_limit_bytes = 16000000
+     write_json("evidence-transport.json", {
+-        "schema": "e1052-conditional-suffix-text-evidence-v2", "files": index,
++        "schema": "e1052-region-bridge-text-evidence-v2", "files": index,
+         "file_count": len(payload), "validated_command_streams": checked,
+         "indexed_payload_bytes": len(canonical.encode("ascii")),
+         "indexed_payload_sha256": hashlib.sha256(canonical.encode("ascii")).hexdigest(),
+@@ -504,7 +468,7 @@
+         start = index * chunk_bytes
+         part = raw[start:start + chunk_bytes]
+         header = {
+-            "schema": "e1052-conditional-suffix-evidence-chunk-v1",
++            "schema": "e1052-region-bridge-evidence-chunk-v1",
+             "part_index": index, "part_count": count, "start_byte": start,
+             "chunk_bytes": len(part), "chunk_sha256": hashlib.sha256(part).hexdigest(),
+             "envelope_bytes": len(raw), "envelope_sha256": total_sha,
+@@ -516,7 +480,7 @@
+              "text evidence chunk exceeds line payload bound; full artifact retained")
+         emitted.append(record_text)
+     chunk_index = {
+-        "schema": "e1052-conditional-suffix-evidence-chunk-index-v1",
++        "schema": "e1052-region-bridge-evidence-chunk-index-v1",
+         "part_count": count, "parts": parts, "envelope_bytes": len(raw),
+         "envelope_sha256": total_sha, "chunk_text_limit_bytes": chunk_bytes,
+         "line_payload_limit_bytes": line_payload_limit_bytes,
+@@ -525,9 +489,9 @@
+     write_json("evidence-chunk-index.json", chunk_index)
+     index_text = json.dumps(chunk_index, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
+     need(len(index_text.encode("ascii")) <= line_payload_limit_bytes, "chunk index transport bound")
+-    print("H3_CONDITIONAL_SUFFIX_EVIDENCE_INDEX_JSON=" + index_text, flush=True)
++    print("H3_REGION_BRIDGE_EVIDENCE_INDEX_JSON=" + index_text, flush=True)
+     for item in emitted:
+-        print("H3_CONDITIONAL_SUFFIX_EVIDENCE_CHUNK_JSON=" + item, flush=True)
++        print("H3_REGION_BRIDGE_EVIDENCE_CHUNK_JSON=" + item, flush=True)
+ 
+ 
+ if __name__ == "__main__":
