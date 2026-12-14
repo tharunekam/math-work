@@ -1,0 +1,114 @@
+{
+  "schema": "e107-source-clean-original-artifact-reader-independent-review/v1",
+  "session": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "result": "PASS_STATIC_REVIEW",
+  "actual_artifact_accepted": false,
+  "lean_executed_by_reviewer": false,
+  "ref_mutation": false,
+  "reader": {
+    "git_blob": "0cfcc493a37c2d4430ce7a169f3691f9bf7dd6a0",
+    "bytes": 27297,
+    "sha256": "615cc1234b242a26767e1425bed0bcaf08c62276264f1e39e8357782a0ccc602"
+  },
+  "reviewed_predecessors": [
+    "64182d75c8423f10e4e81c7bcb381ac7201d0070",
+    "73af688d5b36160ddd98431afe1166e53b787137"
+  ],
+  "gate_controls": {
+    "driver": "d89ad11579089beeac85e81317aefc092800acd9",
+    "workflow3": "fa2da7c5fc707d4b1997b8561da7c6105a95c986",
+    "workflow4": "a99d559bc04ace80a9de70359255a8abf11eaf3e",
+    "active_request3": "0f6ba014a9a81c6513f3a9e3b8f5f76fa1fae944",
+    "active_request4": "350880400198055743c12262ce1170d8ca9c87cb"
+  },
+  "frozen_source_commit": "98dc8cfe302d3d23618fafee1f238fce143ad6f7",
+  "frozen_upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+  "verification_findings": [
+    {
+      "area": "Actual run identity",
+      "finding": "Requires separately frozen binding digest, exact repository/branch/head/run/attempt/job/workflow identities, direct API-origin fields, completed-success run and job, and successful compile and upload steps. It never uses a latest-pointer alias."
+    },
+    {
+      "area": "Original archive",
+      "finding": "Binds original ZIP size and SHA256 directly to supplied artifact API metadata, exact artifact name/run/head origin, and nonexpired identity before content acceptance."
+    },
+    {
+      "area": "Complete archive",
+      "finding": "Rejects duplicate names, path traversal, symlinks, special/encrypted/unsupported entries, file/directory collisions and nonempty directory payloads. Every ordinary archived file except SHA256SUMS itself must occur exactly once in the complete checksum inventory. All bytes are streamed and hashed."
+    },
+    {
+      "area": "Controls and source contract",
+      "finding": "Requires exact supplied and archived driver/request/workflow fingerprints, frozen binding equality, and corrected reviewed controls. Semantic request hashes normalize only enabled back to false; all source, type, runtime, scope and execution fields remain bound."
+    },
+    {
+      "area": "Native completeness",
+      "finding": "Requires 27 Q3 or 20 Q4 mapped modules and respectively 55 or 41 commands. Every module has an exact staged source fingerprint, direct import list, complete object family, source/objects record and linked strict compiler plus independent kernel command."
+    },
+    {
+      "area": "Command evidence",
+      "finding": "Checks exact ordered commands, SDK paths, build directory, strict flags, corrected literal numeric module name, timeout wrapper, completed/exit-0 state, monotone timestamps, raw record equality and stdout/stderr/resource hashes. GNU time output must independently report exit 0."
+    },
+    {
+      "area": "Fresh graph imports",
+      "finding": "Earlier candidate direct imports are reconstructed from the actual archived whole object families. The mapped topological inventory is complete, and extra candidate files are rejected."
+    },
+    {
+      "area": "Runtime",
+      "finding": "Binds exact archived Formal Conjectures configs, pinned runtime/version/package records and ordered allowlisted search roots. All three runtime boundary origins and their direct-import identity records must agree. Runtime object bytes are not archived and are explicitly not claimed to have been independently rehashed."
+    },
+    {
+      "area": "Exact type and axiom audit",
+      "finding": "Reconstructs actual source examples and directive positions, requires exactly five Q3 or four Q4 ordered reports, rejects extra diagnostics, wrong source positions, changed names/types and nonstandard recursive axioms."
+    },
+    {
+      "area": "Claim scope",
+      "finding": "Acceptance is only the exact owned native quadrant. Official stock acceptance, whole root completion and publication must remain false. Actual executing reader fingerprint is preserved in the output report."
+    }
+  ],
+  "independently_executed_checks": {
+    "command": "python3 -I via exec_command with workdir /; parsed/imported the exact reader and compared actual reviewed controls, requests and fresh primary-source runtime config bytes",
+    "exit_code": 0,
+    "reader_fingerprint": "MATCH",
+    "driver_fingerprint": "MATCH",
+    "both_workflow_fingerprints": "MATCH",
+    "both_normalized_request_digests": "MATCH",
+    "all_three_runtime_config_fingerprints": "MATCH",
+    "raw_tool_result": {
+      "chunk_id": "ecda75",
+      "wall_time_seconds": 0.000044402,
+      "exit_code": 0,
+      "original_token_count": 86,
+      "output": "{\"syntax\": \"PASS\", \"reader_identity\": {\"bytes\": 27297, \"sha256\": \"615cc1234b242a26767e1425bed0bcaf08c62276264f1e39e8357782a0ccc602\", \"git_blob\": \"0cfcc493a37c2d4430ce7a169f3691f9bf7dd6a0\"}, \"driver_and_workflow_pins\": \"MATCH\", \"both_semantic_request_pins\": \"MATCH\", \"all_three_runtime_config_pins\": \"MATCH\", \"compiled_or_executed_lean\": false}\n"
+    }
+  },
+  "runtime_config_primary_readback": {
+    "repository": "google-deepmind/formal-conjectures",
+    "commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "files": {
+      "lean-toolchain": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+      "lakefile.toml": "60747447a0d682d104038a393118e7d36d334199",
+      "lake-manifest.json": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6"
+    }
+  },
+  "author_evidence_reviewed": {
+    "test_script_blob": "e94aaccea0a26d29b9885c69e014dd30ca08f45f",
+    "execution_receipt_blob": "c71ff3bd51046318dc14a81862e128ee3fcab4bf",
+    "synthetic_cases_passed": 68,
+    "scope": "Synthetic parser fixtures; no Lean evidence. Private fixture namespace substitutes only its synthetic contract pins; production reader remains unchanged.",
+    "failed_run_cli_guard": {
+      "run_id": 49227056240,
+      "expected_exit_code": 1,
+      "reason": "Original run did not succeed",
+      "archive_opened": false,
+      "all_acceptance_flags": false
+    }
+  },
+  "limitations": [
+    "The caller must preserve direct original API downloads and obtain the required frozen binding SHA256 separately; the offline reader does not attest HTTP transport.",
+    "This static review and synthetic fixtures do not accept a real successful artifact or prove a theorem.",
+    "The initial failed runs cannot pass this reader and remain failed. A new successful run with new actual identity bindings and the repaired controls is required.",
+    "Any later driver/workflow/source/runtime/request changes require corresponding review and fixed-pin update; generic relaxation is outside this approval."
+  ],
+  "blocking_findings": []
+}
