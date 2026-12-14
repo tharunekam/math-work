@@ -1,0 +1,121 @@
+name: E1052 exact row682 segmented proof qx4d
+on:
+  push:
+    branches: ['swarm/problem-Erdos1052.erdos_1052']
+    paths:
+      - 'verification/erdos1052/session-qx4d/row682/request.json'
+      - '.github/workflows/e1052-row682-qx4d.yml'
+permissions:
+  contents: read
+concurrency:
+  group: e1052-row682-segmented-qx4d
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    env:
+      CONTROL: verification/erdos1052/session-qx4d/row682
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Check out exact owned controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-qx4d/row682/
+            /.github/workflows/e1052-row682-qx4d.yml
+      - name: Preserve request and parse all Python controls
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/result/setup"
+          cp "driver/$CONTROL/request.json" "$RUNNER_TEMP/result/setup/request.json"
+          cp driver/.github/workflows/e1052-row682-qx4d.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+          python3 -I -c 'import ast,json,pathlib,sys; p=pathlib.Path(sys.argv[1]); [ast.parse(x.read_text(), filename=str(x)) for x in p.rglob("*.py")]; r=json.loads((p/"request.json").read_text()); assert type(r["enabled"]) is bool; open(sys.argv[2],"a").write("enabled="+str(r["enabled"]).lower()+"\n")' "driver/$CONTROL" "$GITHUB_OUTPUT"
+          free -h > "$RUNNER_TEMP/result/setup/memory.txt"
+          df -h "$RUNNER_TEMP" > "$RUNNER_TEMP/result/setup/disk.txt"
+      - name: Check out four immutable original inputs
+        if: steps.request.outputs.enabled == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 7168ca0b692014490ba727e20b6c112b398f6fb8
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary16381.lean
+            /lemmas/H3ResidualF2f3/Composition.lean
+            /lemmas/H3SegmentedF2f3/Adapter.lean
+      - name: Check out independent original literal contract
+        if: steps.request.outputs.enabled == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 844b270e0d825cfff94f09a57b7a5082279b719a
+          path: contract-source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-qx4d/row682/independent-contract/Row682Contract.lean
+      - name: Authenticate exact Lean archive and retain Init runtime
+        if: steps.request.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=30s 600s python3 -I "driver/$CONTROL/setup_runtime.py" \
+            --destination "$RUNNER_TEMP/row682-sdk" --evidence "$RUNNER_TEMP/result/setup"
+      - name: Generate and freeze exact full-cursor obligations
+        if: steps.request.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=30s 1200s python3 -I "driver/$CONTROL/check.py" prepare \
+            --controls driver --source source --contract-source contract-source --runtime "$RUNNER_TEMP/row682-sdk" \
+            --output "$RUNNER_TEMP/result"
+      - name: Preserve generated sources before native verification
+        if: always() && steps.request.outputs.enabled == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row682-prepared-qx4d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Export exact prepared or failed source evidence
+        if: always() && steps.request.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$CONTROL/export.py" --output "$RUNNER_TEMP/result" --stage prepared
+      - name: Fresh strict compilation and independent kernel replay of every actual module
+        if: steps.request.outputs.enabled == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout --signal=TERM --kill-after=30s 5400s python3 -I "driver/$CONTROL/check.py" prove \
+            --controls driver --source source --contract-source contract-source --runtime "$RUNNER_TEMP/row682-sdk" \
+            --output "$RUNNER_TEMP/result"
+      - name: Export complete actual text receipts on success or failure
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$CONTROL/export.py" --output "$RUNNER_TEMP/result" --stage complete
+      - name: Preserve complete success or failure evidence and native objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row682-complete-qx4d-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
