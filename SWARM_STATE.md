@@ -10,8 +10,8 @@ Observed canonical base: `24fedec82bc020201fea87c8e85c475297c4132f`.
 
 | Work item | State | Deliverable |
 | --- | --- | --- |
-| `verify_existing_shortening_b74a` | CLAIMED(sess-20261214-0559-b74a, 2026-12-14T06:04:03Z) | Verify W9061587's unchanged 1366-byte proof against the exact current upstream statement/toolchain and current shortening rule; archive command, source hashes, raw verdict, axiom report and independent review. |
-| `repair_existing_pr_221058_b74a` | CLAIMED(sess-20261214-0559-b74a, 2026-12-14T06:04:03Z) | Reconcile current filing priority and remove the source conflict from the existing PR with a nonforced update only after acceptance; preserve original PR filing/authorship and report its actual disposition. |
+| `verify_existing_shortening_b74a` | PROVED(sess-20261214-0559-b74a) | Verify W9061587's unchanged 1366-byte proof against the exact current upstream statement/toolchain and current shortening rule; archive command, source hashes, raw verdict, axiom report and independent review. |
+| `repair_existing_pr_221058_b74a` | PUBLISHING(sess-20261214-0559-b74a, 2026-12-14T06:25:30Z) | Reconcile current filing priority and remove the source conflict from the existing PR with a nonforced update only after acceptance; preserve original PR filing/authorship and report its actual disposition. |
 
 Owned paths: `verification/session-b74a/` and this ledger only. Mathematical source remains W9061587's original proof. No ownership of the Yang–Mills root or other workers' lemmas is taken.
 
@@ -35,3 +35,10 @@ The actual clean verification fork is `7abe78a596bee65781c95404ca83c6fc4aaeb474`
 The independent source review is committed at `51360670241d352fe6191809a4a89113e1fbeb6a`. The exact prepared workflow at `094307318eecd5230a59a08e1eab5cffb4f63956`, SHA-256 `e871954faf9abb1392c2b98a5e1655fb3b1c708ff3ee8c0955f44b33de25311d`, was independently approved after YAML, shell and Python syntax checks plus a review of every source/parent/shortening/stock/signature/axiom gate.
 
 Install only those reviewed bytes at `.github/workflows/yang-mills-trace-b74a.yml` with this immutable request. The full stock check requires the complete Mathlib import, exceeding this local command environment's 5.2 GB filesystem quota; the hosted runner uses the exact original checker and released Lean. No local or hosted acceptance is inferred from setup. Both owned scopes remain CLAIMED until the actual verdict and existing-PR disposition are recorded. No GPath or other peer ownership is affected.
+
+
+## Current stock acceptance and existing-PR publishing claim — sess-20261214-0559-b74a
+
+PROVED(sess-20261214-0559-b74a) — `verify_existing_shortening_b74a` is complete. Actual run49225625586/job151437215824 accepted clean fork7abe78a596bee65781c95404ca83c6fc4aaeb474 with exact registered target, guard and only the three standard axioms. Stock exit0, empty stdout, timing-only stderr; original 1366-byte source and all earlier mathematical credit are unchanged. The full original artifact and all27 members, commands, hashes, toolchain, raw verdict and independent review are in `verification/session-b74a/hosted/accepted/`. Current main2c7498d1b0883f7ed84e574669756e58e53cd50f has byte-identical checker/catalog/prerequisite/incumbent inputs.
+
+PUBLISHING(sess-20261214-0559-b74a, 2026-12-14T06:25:30Z) — Own only the already-claimed existing PR221058 repair/update. Preserve its original filing date and use the accepted tree/source exactly. No duplicate PR is to be opened. Re-fetch before changing the existing head; preserve any newer peer update. Zero textual proof placeholders, zero custom axioms, and exact original signature are verified. The upcoming branch/description mutation and eventual canonical replacement remain unobserved. Release this final publishing claim after a confirmed update or concrete capability fallback.
