@@ -1,0 +1,113 @@
+{
+  "schema": "e1052-endpoint-dependency-bridge-qx4d-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "created_utc": "2026-12-14 06:10:28 UTC",
+  "status": "UNCOMPILED_CANDIDATE",
+  "support_branch": "verification/e1052-endpoints-qx4d-source",
+  "parent_commit": "f9e761f24fb881b32a888ba094808a19ce88dacd",
+  "scope": [
+    "original_endpoint_application_qx4d",
+    "original_next_seed_bound_application_qx4d"
+  ],
+  "source_snapshot": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+  "canonical_source": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "c402d45437f2f11cb720807e8a6cdc48af5c9553",
+    "path": "reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H4.R1.H4.R1.H2.R1.H2.R3.H4.R1.lean",
+    "git_blob": "d4d484f850bae90c8f1949b38ccec57ce7ac4281",
+    "copied_declarations": [
+      "single_dvd",
+      "pair_dvd",
+      "odd_dvd",
+      "mem_pf"
+    ],
+    "extraction": "Every copied theorem statement and proof body is identical text from the canonical source. Only the surrounding namespace and import change.",
+    "attribution": "Canonical reduction authors retained through this exact source reference. The retained root product identity is credited in R1 to @adammcarter and Subbarao-Warren."
+  },
+  "retained_original_predicate": "Erdos1052.IsUnitaryPerfect",
+  "retained_product_identity": "OMA.R_Erdos1052_erdos_1052_R1.prod_eq_two_mul",
+  "new_namespace": "E1052EndpointFoundationQx4d",
+  "candidate_files": [
+    {
+      "path": "lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean",
+      "git_blob": "cd9125c7101a683b9c2b3315b249526b4cd275b5"
+    },
+    {
+      "path": "lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean",
+      "git_blob": "d51e198561a18c4295695ecc1100a489d697f45f"
+    },
+    {
+      "path": "lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean",
+      "git_blob": "11d019a4eaf6a07ac19861d46e73d30f33acf5c3"
+    }
+  ],
+  "changes": [
+    {
+      "path": "lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean",
+      "change": "New module importing only canonical R1 and copying four exact canonical divisor lemmas."
+    },
+    {
+      "path": "lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean",
+      "original_path": "lemmas/UnitaryEndpointA0bd/UnitaryOrdinaryPaths.lean",
+      "original_git_blob": "855c2f0c7be3cdf31ec796dff1ef3de647ed7880",
+      "change": "Replace two imports with EndpointFoundationQx4d; replace opened canonical helper namespace with E1052EndpointFoundationQx4d. Every declaration statement and proof body is otherwise byte-identical."
+    },
+    {
+      "path": "lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean",
+      "original_path": "lemmas/UnitaryEndpointA0bd/UnitaryNextSeedBounds.lean",
+      "original_git_blob": "ee989a7f93dd06c6cfbd785da2371e82ccba428d",
+      "change": "Replace only the opened canonical helper namespace with E1052EndpointFoundationQx4d. Imports and every declaration statement and proof body remain byte-identical."
+    }
+  ],
+  "preserved_public_targets": [
+    "UnitaryEndpointExclusions.endpoint18_absent",
+    "UnitaryEndpointExclusions.endpoint24_absent",
+    "UnitaryEndpointExclusions.excluded18",
+    "UnitaryEndpointExclusions.excluded24",
+    "UnitaryEndpointExclusions.multiplier18",
+    "UnitaryEndpointExclusions.multiplier24",
+    "UnitaryNextSeedBounds.lower18",
+    "UnitaryNextSeedBounds.lower24"
+  ],
+  "removed_import_work": [
+    "Unused Repeated53Levels module",
+    "Eight canonical reduction ancestors after R1; only their four elementary helpers were needed, and these are now copied unchanged."
+  ],
+  "observed_original_run": {
+    "run_id": 48915267162,
+    "job_id": 150440574150,
+    "source_commit": "799c7dd7f2886677f1eb020a5b80d16c00c88f06",
+    "first_32_commands": "exit 0",
+    "endpoint_compile_seconds": 7.632,
+    "next_seed_compile_seconds": 5.776,
+    "type_and_axiom_audit_seconds": 4.974,
+    "removed_eight_ancestor_compile_seconds": 1214.306,
+    "removed_unused_Repeated53Levels_compile_seconds": 5.776,
+    "fresh_endpoint_replay": "Timed out after 1800.033 seconds; recorded SIGKILL exit -9; no kernel acceptance.",
+    "next_seed_replay": "Not reached"
+  },
+  "static_validation": {
+    "proof_tokens_absent": [
+      "sorry",
+      "admit",
+      "axiom",
+      "native_decide"
+    ],
+    "canonical_helper_statements_and_bodies_equal": true,
+    "ordinary_inverse_header_edit_reproduces_original": true,
+    "next_seed_inverse_open_edit_reproduces_original": true,
+    "original_sources_match_claimed_parent_and_frozen_snapshot": true
+  },
+  "gate_not_yet_run": {
+    "lean_compilation": false,
+    "exact_eight_statement_audit": false,
+    "allowed_axiom_audit": false,
+    "independent_fresh_kernel_replays": false,
+    "official_stock_checker": false
+  },
+  "performance_caveat": "Pinned LeanChecker --fresh replays all imported safe constants from an empty environment. The original Erdos1052 module still imports all Mathlib through FormalConjecturesUtil. This bridge removes unrelated reduction bodies but does not claim that the entire fresh import-closure replay fits the former deadline.",
+  "leanchecker_source": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/LeanChecker.lean",
+  "prohibited_changes_made": false,
+  "workflow_dispatched": false,
+  "shared_ledger_edited": false
+}
