@@ -1,0 +1,60 @@
+python - <<'PY'
+from pathlib import Path
+import json,ast,re,hashlib
+base=Path('h3-work/runtime_review/region10321')
+gate=base/'gate'
+m=json.loads((gate/'gate-manifest.json').read_bytes())
+def sha(b):return hashlib.sha256(b).hexdigest()
+def need(c,msg):
+    if not c:raise ValueError(msg)
+def strip(s):
+    out=[];i=0;depth=0
+    while i<len(s):
+        if depth:
+            if s.startswith('/-',i):depth+=1;out.extend('  ');i+=2
+            elif s.startswith('-/',i):depth-=1;out.extend('  ');i+=2
+            else:out.append('\n' if s[i]=='\n' else ' ');i+=1
+        elif s.startswith('/-',i):depth=1;out.extend('  ');i+=2
+        elif s.startswith('--',i):
+            j=s.find('\n',i)
+            if j<0:j=len(s)
+            out.extend(' '*(j-i));i=j
+        else:out.append(s[i]);i+=1
+    need(depth==0,'balanced comments')
+    return ''.join(out)
+audit_maps={}
+for module in m['compile_order']:
+    source=(gate/(module+'.lean')).read_bytes().decode('utf8')
+    stack=[];namespace='';reports=[]
+    for n,line in enumerate(strip(source).splitlines(),1):
+        if line.startswith('namespace '):
+            name=line[len('namespace '):].strip()
+            need(re.fullmatch('[A-Za-z0-9_.]+',name),'simple namespace')
+            stack.append(('namespace',namespace,name));namespace=(namespace+'.' if namespace else '')+name
+        elif re.fullmatch(r'(?:noncomputable )?section(?: [A-Za-z0-9_.]+)?',line):stack.append(('section',namespace,line))
+        elif re.fullmatch(r'end(?: [A-Za-z0-9_.]+)?',line):
+            need(bool(stack),'balanced command scopes')
+            kind,namespace,label=stack.pop()
+        elif line.startswith('#print axioms '):
+            token=line[len('#print axioms '):].strip()
+            full=token if '.' in token else (namespace+'.' if namespace else '')+token
+            reports.append({'name':full,'source_token':token,'source_line':n,'source_column':0})
+    need(not stack,'all scopes closed')
+    need(reports==m['audit_source_positions'][module],'independent namespace audit map '+module)
+    audit_maps[module]=reports
+for name,binding in m['package_files'].items():
+    path=base/name if name.startswith('inputs/') else gate/name
+    data=path.read_bytes()
+    need(len(data)==binding['bytes'] and sha(data)==binding['sha256'],'file bytes '+name)
+    need(hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()==binding['git_blob'],'git blob '+name)
+need(sha((gate/'workflow.yml').read_bytes())==m['workflow_sha256'],'workflow pin')
+tree=ast.parse((gate/'check.py').read_bytes())
+selected=[x for x in tree.body if isinstance(x,ast.FunctionDef) and x.name in ['need','canonical_contract']]
+ns={'hashlib':hashlib,'MANIFEST':m}
+exec(compile(ast.Module(body=selected,type_ignores=[]),'gate-constructor','exec'),ns)
+guard,typehash=ns['canonical_contract']((base/'inputs/canonical/canonical-parent.lean').read_bytes())
+need(guard==(gate/'Region10321ContractB3e8.lean').read_bytes(),'independent inline contract')
+result={'status':'SOURCE_AND_CONTROL_PREFLIGHT_PASSED','python_ast':True,'package_file_count':len(m['package_files']),'audit_report_counts':{k:len(v) for k,v in audit_maps.items()},'independent_namespace_audit_map':True,'independent_inline_contract_equal':True,'regional_type_sha256':typehash,'new_Lean_execution':False,'full_H3_proof':False}
+(base/'gate-preflight.json').write_bytes((json.dumps(result,sort_keys=True,indent=2)+'\n').encode())
+print(json.dumps(result,sort_keys=True))
+PY
