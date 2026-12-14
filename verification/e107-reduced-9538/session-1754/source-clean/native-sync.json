@@ -1,0 +1,101 @@
+{
+  "session": "sess-20261214-0557-1754",
+  "purpose": "Native pull before fresh-parent nonforced GitData checkpoint",
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "--depth=1",
+        "--single-branch",
+        "--branch",
+        "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+        "--no-checkout",
+        "https://github.com/tharunekam/math-work.git",
+        "/workspace/scratch/dd8908015711/coord-audit-1754"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/workspace/scratch/dd8908015711/coord-audit-1754'...\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/SWARM_STATE.md"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "checkout",
+        "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+      ],
+      "exit_code": 0,
+      "stdout": "Your branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\n",
+      "stderr": "Already on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "pull",
+        "--rebase"
+      ],
+      "exit_code": 0,
+      "stdout": "Already up to date.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "8794cced2f5dfef6bf88af35163cd574b9373927\n",
+      "stderr": ""
+    }
+  ],
+  "proof_command_invocations": 0,
+  "final_sync_commands": [
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "pull",
+        "--rebase"
+      ],
+      "exit_code": 0,
+      "stdout": "Updating 8794cce..8c1a613\nFast-forward\n SWARM_STATE.md                                     |    9 +\n .../source-clean/failed-first-run/REVIEW.json      | 1277 ++++++++++++++++++++\n .../source-clean/failed-first-run/native-sync.json |   21 +\n .../quadrant3/artifacts-final.json                 |    1 +\n .../failed-first-run/quadrant3/jobs-final.json     |    1 +\n .../failed-first-run/quadrant3/original.zip        |  Bin 0 -> 27136 bytes\n .../failed-first-run/quadrant3/run-final.json      |    1 +\n .../quadrant4/artifacts-final.json                 |    1 +\n .../failed-first-run/quadrant4/jobs-final.json     |    1 +\n .../failed-first-run/quadrant4/original.zip        |  Bin 0 -> 26258 bytes\n .../failed-first-run/quadrant4/run-final.json      |    1 +\n 11 files changed, 1313 insertions(+)\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/REVIEW.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/native-sync.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/artifacts-final.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/jobs-final.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/original.zip\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/run-final.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/artifacts-final.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/jobs-final.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/original.zip\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/run-final.json\n",
+      "stderr": "From https://github.com/tharunekam/math-work\n   8794cce..8c1a613  swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\nUpdating files: 100% (1/1)\nUpdating files: 100% (1/1), done.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/dd8908015711/coord-audit-1754",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "8c1a613eb9b530de9258c04d1709274711199621\n",
+      "stderr": ""
+    }
+  ],
+  "final_pulled_head": "8c1a613eb9b530de9258c04d1709274711199621"
+}
