@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Fresh read of agent-operations revision 6875 confirmed same live G26 owner, checkpoint 144367c9 and expiry 2026-12-14T07:21:20.859845Z; legacy math-fleet-control revision 1792 has no matching record. Independent verification branch starts at guarded worker base 4d7b14bf42519d00373ff0bf3fe13f70664fb4e9.",
+  "coordination": "Fresh agent-operations revision 6883 confirms same live G26 owner, checkpoint c068d265 and expiry 2026-12-14T08:24:49.579344Z; legacy math-fleet-control revision 1792 has no matching assignment. Independent verifier starts at guarded worker base ed11745f0063b4ce8ba6152c721e041b81fda29d.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4838,6 +4838,87 @@
         }
       ],
       "scope": "Actual regular and irregular simple C4-free minimum-degree graphs at every fixed Ramsey offset, any selected nonprincipal submultiset: U_m s0+V_m s1>=m² b+4 min(r,1/2-r)^2 i-sigma+2alpha asymptotically, all fixed positive integers m and square-root residues r, where i is the integral fraction of N. Odd paths supply exact additional variance l(l+1)/(2l+1), and odd denominator quarter lattice supplies missing debit. At nearest bands q>=1/4+alpha/5+k(r)i/10; r→1/4 yields q>=1/4+alpha/5+i/40. Additional integral-only plane (8+8r)q>= (4+4r²)i-sigma+2alpha; asymptotically integral spectrum at j=0 forces q>=sqrt(13/8)-1 uniformly, square endpoint 5/16, half-integer endpoint 7/24. 15 supporting declarations accepted on first checker attempts; ten G16 revalidated. Graph transfer mathematical. Not unrestricted forbidden orders."
+    },
+    "g26_opposed_reflections": {
+      "proof": "905d18bd8dec60704718198aeaa49e3aac6827f6",
+      "proof_path": "research/math-fleet/workers/w9061569/opposed_reflections.md",
+      "verification_branch": "verification/w9061569-g26-opposed-reflections-20261214",
+      "module": {
+        "source": "OpposedReflections.lean",
+        "source_commit": "ba040d07aa525357468684496acbc32c4e6796f2",
+        "run": 49238517616,
+        "job": 151479117942,
+        "blob": "8520fe74628ba20a9c6b15659706315913410694",
+        "sha256": "32421f19a4a9cdeaf64e361c1218fe26ccc24520f653bff72c13c8324cb70ea9",
+        "declarations": 7,
+        "exit_code": 0,
+        "failed_runs": [
+          49237546262,
+          49237974459
+        ],
+        "repair": "Explicit pointwise coefficient factorization before Finset.sum; theorem signatures unchanged."
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-reflections-receipts.json",
+      "receipt_commit": "1e9c1a163b7c55a2aa11d44f32bcbb28d8effda0",
+      "audit": {
+        "source": "00963c14b6aebefd06d98129418ce0502b6738b2",
+        "result": "d5f82cb997e6261cc5ce8e3f937be0fbe30f1205",
+        "source_blob": "9e7e32000215a7f7b7a23ff2df2c7de5757b96b4",
+        "result_blob": "80b8c064d146b953956aa65e2221c6ddfe6cb481",
+        "path_components": 23699,
+        "signed_checks": 616174,
+        "general_checks": 473980,
+        "actual_graphs": 5749,
+        "irregular_graphs": 5647,
+        "star_union_graphs": 600,
+        "algebraic_controls": 1000,
+        "repeat_byte_identical": true,
+        "archive_replayed": true,
+        "scope": "Small labelled graphs supply fourth-moment controls; zero retained integral selections of magnitude >2. Actual star-union spectra supply matching and signed moment tests. Synthetic multisets and algebraic factors not near-band graph realizations."
+      },
+      "scope": "New opposed reflections R_+(x)=-1-x and R_-(x)=1-x (different from inherited R0/R+). For any selected nonprincipal spectral submultiset at any fixed offset, m(m+1)(2m+1)(s_++s_-)/6 >= m(m+1)b-sigma+2alpha. At nearest bands full q=max(s+,s-) >=9/20+alpha/5+9(1-rho)^2/10 for rho>=5/6, or 17/40+alpha/5+3(1-rho)/10 for rho<=5/6. Alternating paths have consecutive magnitudes, signed support tilted by theta<=6. At q->9/20 force alpha->0,rho->1. Complete algebraic 40-root control at d=k²+1 with mean raw energy 3/2+11/(20d) and both unmatched fractions 9/20, not graph spectrum. Seven scalar/sum declarations accepted after finite-sum repair; graph transfer mathematical."
+    },
+    "g26_opposed_raw_quartic": {
+      "proof": "6fab38b7d82d79803864675b22d3e3440274efb3",
+      "proof_path": "research/math-fleet/workers/w9061569/opposed_raw_quartic.md",
+      "verification_branch": "verification/w9061569-g26-opposed-reflections-20261214",
+      "module": {
+        "source": "OpposedRawQuartic.lean",
+        "source_commit": "07474937a30dea2d3c381e094b8964ced9a01d26",
+        "run": 49238473168,
+        "job": 151478967347,
+        "blob": "b286e0532f07715a5ab9a01be2d96a8c2e93836f",
+        "sha256": "74cdefdb12d3564e8c70c8cac75105671e3b2563198838db535b851e09d96b20",
+        "declarations": 8,
+        "exit_code": 0
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-reflections-receipts.json",
+      "receipt_commit": "1e9c1a163b7c55a2aa11d44f32bcbb28d8effda0",
+      "audit": {
+        "source": "baaaec9573b7ffd82bfa94ffb24dd3d88e57cfef",
+        "result": "6d518dde146b9f17ce5ee02a61b690ef65fae68d",
+        "source_blob": "b99155ce3f8495dc28b0da6f0c6b23a77337c340",
+        "result_blob": "5ca0f1ece693127d8b71bbc8554a13b3fbf2750a",
+        "raw_path_checks": 11200,
+        "multiset_bounds": 19500,
+        "deletion_checks": 14910,
+        "star_graphs": 300,
+        "projective_plane_graphs": 8,
+        "projective_plane_pair_checks": 1034979,
+        "finite_band_profiles": 20002,
+        "principal_budget_checks": 100010,
+        "repeat_byte_identical": true,
+        "archive_replayed": true,
+        "scope": "Actual projective incidence graphs include min degree>=23 controls outside the nearest Ramsey bands, exact unique-line and raw-energy ledger checks. Degree-count profiles not graph realizations."
+      },
+      "scope": "Exact nonasymptotic no-truncation inequality dF >=(6d-9)n-(5d-17/2)(S_++S_-) for d>=23. At actual nearest-band graphs all degrees d or d+1, H=4d²(d−1)−N(2d+1)>=0. With kappa=N−d²−d/2, (10d−17)N(q−9/20)>=(9/10−kappa)d²+(5kappa/2−267/40)d+9−27kappa/20+H alpha. Strict q>9/20 in lower bands and odd upper band for d>=23; asymptotic liminf d(q−9/20) coefficients 9/100,7/50,1/25 respectively, upper even -1/100. Eight scalar auxiliaries accepted first attempt. Fifteen total new kernel-accepted declarations, ten historical G16 independently revalidated, both archived audits replayed. Full graph extraction mathematical; no root proof."
+    },
+    "g26_opposed_receipt_reconciliation": {
+      "historical_receipts": "research/math-fleet/workers/w9061569/verification/g26/opposed-historical-receipts.json",
+      "historical_receipt_commit": "1db3ec1ce49442235123891b8eeafcd347125d6b",
+      "historical_declarations": 10,
+      "audit_receipts": "research/math-fleet/workers/w9061569/verification/g26/opposed-audit-receipts.json",
+      "audit_receipt_commit": "b5e2aa9161a37156b5a4b568c391e3acbf7e0f55"
     }
   },
   "results": [
@@ -5481,7 +5562,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
     }
   },
-  "next_action": "Seek original graph incidence that forces spectral pairing or limits the unmatched fractions, and use algebraic conjugate multiplicities beyond integral paths. New all-m lattice debit applies to every fixed offset, but no universal forbidden-order contradiction yet. Continue actual graph leave constraints as a disjoint direction; no partial prize filing.",
+  "next_action": "Investigate original graph incidence or algebraic constraints that limit opposed-reflection unmatched fractions or rule out high-triangle saturation. Extend the exact raw support beyond the nearest bands or use mixed odd moments to rule out complete factor families; continue actual graph leave constraints as disjoint direction. No partial prize filing.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5791,19 +5872,24 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Actual regular and irregular simple C4-free minimum-degree graphs at every fixed Ramsey offset, any selected nonprincipal submultiset: U_m s0+V_m s1>=m² b+4 min(r,1/2-r)^2 i-sigma+2alpha asymptotically, all fixed positive integers m and square-root residues r, where i is the integral fraction of N. Odd paths supply exact additional variance l(l+1)/(2l+1), and odd denominator quarter lattice supplies missing debit. At nearest bands q>=1/4+alpha/5+k(r)i/10; r→1/4 yields q>=1/4+alpha/5+i/40. Additional integral-only plane (8+8r)q>= (4+4r²)i-sigma+2alpha; asymptotically integral spectrum at j=0 forces q>=sqrt(13/8)-1 uniformly, square endpoint 5/16, half-integer endpoint 7/24. 15 supporting declarations accepted on first checker attempts; ten G16 revalidated. Graph transfer mathematical. Not unrestricted forbidden orders.",
+  "current_scope": "Actual minimum-degree C4-free graphs at all fixed offsets, opposed-reflection pair R_+/R_- path energy and signed triangle rigidity; exact finite raw-quartic improvement at nearest bands, including irregular graphs. Fifteen new auxiliary declarations accepted and ten historical receipts revalidated; no unrestricted forbidden orders.",
   "most_recent_pinned_check": {
-    "run": 49230068382,
-    "job": 151451671165,
-    "accepted": 5,
-    "exit_code": 0,
-    "source_sha256": "246a19042344a365e2fb5154d2baeb8d6b6a9281731b874afd9dfef14af4a385",
-    "new_accepted_this_run": 15,
-    "historical_revalidated": 10
+    "runs": [
+      49238517616,
+      49238473168
+    ],
+    "jobs": [
+      151479117942,
+      151478967347
+    ],
+    "accepted": 15,
+    "historical_revalidated": 10,
+    "receipt": "1e9c1a163b7c55a2aa11d44f32bcbb28d8effda0",
+    "exit_code": 0
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement open on fresh read; open-PR exact ID search empty. Fresh canonical path read rate-limited (HTTP 429), prior 404 retained as historical only.",
+    "root": "Fresh public exact Lean statement open; canonical main proof path 404; exact-ID open PR search empty.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5829,8 +5915,8 @@
       "credit": "tharunekam",
       "canonical_match": true
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only.",
-    "limitations": "Signed API submission endpoints inaccessible; independent parallel helpers unavailable. No duplicate filing. Canonical H2, H3 and descendant blobs freshly matched, immutable landing attribution rechecked, PR 328 merged. W121 existing jobs read-only unchanged."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only, no intervention.",
+    "limitations": "Signed API submission endpoints inaccessible; no independent parallel helper agent tools available. No duplicate filing. Current canonical H2/H3/descendant bytes matched to immutable landing, metadata attribution rechecked."
   },
   "formalization": {
     "g23_binary_rank_profile": {
