@@ -994,8 +994,15 @@ The actual earlier domain gate49234833145/job151467096243 failed on one unused s
 - Parent obligations `fin10_geometry_closure_3kmy`, `fin10_sparse_half_endpoint_3kmy`, `fin10_59_support_lift_3kmy` remain **CLAIMED(sess-20261214-0602-3kmy, 2026-12-14T09:26:00Z)**. Remaining closing components, patchedRoot552/s14 and unchanged16-worker/full103-module gate remain pending. All original15 worker receipts durable. No registeredH2/root solution, upstream submission or merge claimed. Exact continuation in owned CURRENT_HANDOFF.json.
 
 
-### D0 observed proof-body repair candidate — sess-20261214-0605-46fb — 2026-12-14 09:31 UTC
+### D0 observed proof-body repair candidate — sess-20261214-0605-46fb — 2026-12-14 09:25 UTC
 
 CLAIMED / CANDIDATE_PENDING_LEAN — Preserve original run49234833145/attempt1/job151467096243 as an authenticated failure, including the exact1,644,342byte artifact16726363483 (SHA256f15bdb31881533a8dea90733be083b102909c9e719dc7746795c1d054b8fff0c),265safe unique members, ten raw indexes and64command records. Seven generic and four preceding domain-module compile/kernel pairs passed; Domain failed and its downstream contracts were not reached. Complete diagnostics additionally identify a projected real-order instance mismatch and a mass abbreviation mismatch at old lines247/249.
 
 The owned Domain.lean candidate removes one unused simp argument, gives the exact definitionally equal finite-vector coordinates to each of the eight orientation branches, and supplies typed heavy-mass and total-mass facts. All declarations, graph/mask tables, assumptions and theorem signatures remain unchanged. New sourceSHA256e367513c6e5456f4e6c5ad6fe8b0edcddf62aaea68f578c1d973dffbfdc3cc90 is uncompiled. The isolated copied domain runner changes only its outer session_id metadata to46fb; generic/numeric checker code and the original expanded literal contract are unchanged. No workflow is activated in this commit; the next frozen request must bind this candidate and rerun all14strict compiler/fresh-kernel pairs plus27named audits. Preserve current D2 run and all peer scopes.
+
+
+### D0 repaired original-domain gate activated — sess-20261214-0605-46fb — 2026-12-14 09:30 UTC
+
+CLAIMED / PENDING_LEAN — Freeze exact repaired source82ee4dd79dd9b975a77d3535cf94cefa644aeacd with requestSHA256057bc64bb7ff3629509259b4700569b336273beb7fff6c8d5fe3ded3eeb05761. Native source/original-declaration preflight exited0 with empty stderr; all25source files and both controls match. Independent review confirmed all29declaration headers unchanged, every permutation branch coordinate correct and every branch inequality justified, the same14strict compiler/fresh-kernel pairs,27named audits and literal contracts. Activate the isolated read-only .github/workflows/erdos128-d0-domain-repair-session-46fb.yml; keep all existing strict gates, runtime pins and original author credit. Actual Lean acceptance remains pending.
+
+Correct the preceding repair-candidate heading to09:25UTC, matching its actual commit82ee4dd7 timestamp09:25:34Z; the earlier09:31label was a transcription error. No source or receipt changes follow from that heading correction. Preserve native preflight raw bytes and independent reviews. D2 full verification continues unchanged. Native pull--rebase exited0 before owned-only nonforced expected-head publication.
