@@ -1,0 +1,121 @@
+import hashlib, io, json, re, tarfile, urllib.request
+from pathlib import PurePosixPath
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+def blob(data):
+    return hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()
+url = "https://raw.githubusercontent.com/tharunekam/math-work/79b827c16131bea8a843b5ed95090c91eb7d175f/verification/erdos1052/session-941d/rows670-671/row671/receipts/run-49234657136-attempt-1/run-49234657136-attempt-1-complete.tar.gz"
+with urllib.request.urlopen(url, timeout=60) as response:
+    raw = response.read(5101075)
+require(len(raw) == 5101074, "archive byte count")
+require(sha(raw) == "c377a63720860c9e63df9183509eaa155f8e58f44502d23c7553f5a7f1b11e92", "archive SHA256")
+require(blob(raw) == "68e56dc67c47d1df0e59a5d5e882380530e16f47", "archive Git blob")
+files = {}
+total = 0
+with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as archive:
+    members = archive.getmembers()
+    require(len(members) < 2000, "archive member bound")
+    for member in members:
+        path = PurePosixPath(member.name)
+        require(not path.is_absolute() and ".." not in path.parts, "archive path")
+        if member.isdir():
+            continue
+        require(member.isfile() and member.name not in files, "nonregular or duplicate member")
+        total += member.size
+        require(member.size <= 100000000 and total <= 512000000, "archive expansion bound")
+        data = archive.extractfile(member).read()
+        require(len(data) == member.size, "member size")
+        files[member.name] = data
+index_counts = {}
+for prefix in ("verification/", "generation/"):
+    index = files[prefix + "SHA256SUMS"].decode()
+    expected = {}
+    for line in index.splitlines():
+        match = re.fullmatch(r"([0-9a-f]{64})  (.+)", line)
+        require(match is not None, "checksum line")
+        digest, name = match.groups()
+        require(name not in expected, "duplicate checksum")
+        expected[name] = digest
+    actual = {n[len(prefix):] for n in files if n.startswith(prefix) and PurePosixPath(n).name != "SHA256SUMS"}
+    require(set(expected) == actual, "checksum member coverage: " + prefix)
+    for name, digest in expected.items():
+        require(sha(files[prefix + name]) == digest, "member digest: " + prefix + name)
+    index_counts[prefix] = len(expected)
+for name, expected in {
+    "result.json": "67c3001e0a2d1362a9d037fab051e00f443c4549bf1415f64222787581b94342",
+    "commands.json": "e770774e95d8f75be57bc78bc9071b1970eba9317ee4c4d11a62bc036ca0fd44",
+    "SHA256SUMS": "c362ba2373d070871c153e22f84706b593339e069157cc9dccd1d37cc98ac8ee"
+}.items():
+    require(sha(files["verification/" + name]) == expected, "exported receipt mismatch: " + name)
+result = json.loads(files["verification/result.json"])
+commands = json.loads(files["verification/commands.json"])
+manifest_raw = files["verification/source-manifest.json"]
+manifest = json.loads(manifest_raw)
+require(result["status"] == "passed" and result["commands_total"] == result["commands_passed"] == len(commands) == 65, "verifier verdict")
+require(result["source_commit"] == manifest["source_commit"] == "0dc4624c4014ba4022e0d67d66d4442ecc1938a3", "source commit")
+require(result["runner_sha256"] == sha(files["verification/verify.py"]) == "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044", "unchanged verifier")
+require(sha(manifest_raw) == result["source_manifest_sha256"] == "2d5d9767b550915b38a846674c6caf5f1b88fa2f8eefcbb963d295f800524111", "manifest digest")
+require(len(manifest["sources"]) == 31 and len(manifest["inputs"]) == 1 and len(manifest["axiom_targets"]) == 54, "source/target count")
+for item in manifest["sources"] + manifest["inputs"]:
+    data = files["verification/project/" + item["path"]]
+    require(len(data) == item["bytes"] and sha(data) == item["sha256"] and blob(data) == item["git_blob"], "source binding: " + item["path"])
+for item in result["objects"]:
+    data = files["verification/project/" + item["path"]]
+    require(len(data) == item["bytes"] and sha(data) == item["sha256"], "object binding: " + item["path"])
+for i, command in enumerate(commands):
+    require(command["index"] == i and command["status"] == "passed" and command["exit_code"] == 0 and command["failure_reason"] is None, "command status")
+    require(command["rss_limit_mib"] == 3500 and command["elapsed_seconds"] <= command["timeout_seconds"], "command resource limit")
+    require(set(command["environment"]) == {"PATH","LEAN_PATH","LANG","LC_ALL","TMPDIR"}, "command environment")
+    for stream in ("stdout", "stderr", "resources"):
+        spec = command[stream]
+        data = files["verification/" + spec["path"]]
+        require(len(data) == spec["bytes"] and sha(data) == spec["sha256"], "raw stream binding")
+    samples = [json.loads(line) for line in files["verification/" + command["resources"]["path"]].splitlines()]
+    peak = max(sample["rss_bytes"] for sample in samples)
+    require(peak == command["peak_sampled_group_rss_bytes"] and peak <= 3500 * 1048576, "raw sampled RSS")
+    require(command["stderr"]["bytes"] == 0, "stderr")
+for item in manifest["sources"]:
+    module = item["module"]
+    compiled = next(c for c in commands if c["label"] == "compile-" + module)
+    replay = next(c for c in commands if c["label"] == "kernel-" + module)
+    require(compiled["stdout"]["bytes"] == 0, "ordinary compile stdout")
+    require(compiled["argv"][1:6] == ["--trust=0","-j1","-DElab.async=false","-DwarningAsError=true","-M3500"], "strict compile flags")
+    require(compiled["timeout_seconds"] == replay["timeout_seconds"] == 300, "timeout gates")
+    require(replay["argv"][1:] == ["--verbose",module], "kernel replay command")
+    require(files["verification/" + replay["stdout"]["path"]].decode().strip() == "replaying " + module, "raw kernel replay confirmation")
+audit = next(c for c in commands if c["label"] == "compile-axiom-audit")
+text = files["verification/" + audit["stdout"]["path"]].decode()
+pattern = re.compile(r"'([^'\n]+)' depends on axioms:\s*\[([^\]]*)\]|'([^'\n]+)' does not depend on any axioms", re.MULTILINE)
+reports = {}
+for match in pattern.finditer(text):
+    name = match.group(1) or match.group(3)
+    require(name not in reports, "duplicate axiom declaration")
+    axioms = [x.strip() for x in (match.group(2) or "").split(",") if x.strip()]
+    require(set(axioms) <= {"propext","Classical.choice","Quot.sound"}, "unapproved axiom")
+    reports[name] = {"declaration": name, "axioms": axioms}
+require(set(reports) == set(manifest["axiom_targets"]) and "sorryAx" not in text, "axiom target set")
+require([reports[name] for name in manifest["axiom_targets"]] == result["axiom_reports"], "raw axiom receipt agreement")
+for side in ("runtime_before","runtime_after"):
+    require(result[side]["status"] == "passed", "runtime before/after")
+require(sha(files["verification/runtime-manifest.json"]) == result["runtime_manifest_sha256"], "runtime manifest bytes")
+generation = json.loads(files["generation/result.json"])
+require(generation["status"] == "generated_unverified" and generation["proof_acceptance"] is False and generation["row"] == 671 and generation["segment_count"] == 25, "generation boundary")
+peak_command = max(commands, key=lambda c: c["peak_sampled_group_rss_bytes"])
+print(json.dumps({
+    "status":"INDEPENDENT_ARCHIVE_BYTE_AUDIT_PASSED",
+    "scope":"Exact row671 source-bound compiler/kernel/axiom receipt authentication; no new Lean execution",
+    "archive_sha256":sha(raw),"archive_git_blob":blob(raw),"archive_bytes":len(raw),
+    "regular_members":len(files),"uncompressed_regular_bytes":total,"checksum_coverage":index_counts,
+    "source_modules":len(manifest["sources"]),"original_inputs":len(manifest["inputs"]),
+    "objects_authenticated":len(result["objects"]),"commands_authenticated":len(commands),
+    "raw_axiom_reports_authenticated":len(reports),
+    "max_sampled_rss_bytes":peak_command["peak_sampled_group_rss_bytes"],
+    "max_sampled_rss_mib":peak_command["peak_sampled_group_rss_bytes"]/1048576,
+    "max_rss_command":peak_command["label"],
+    "source_commit":result["source_commit"],"receipt_commit":"79b827c16131bea8a843b5ed95090c91eb7d175f",
+    "kernel_semantics":result["kernel_replay_semantics"],
+    "claim":"row671 position, original packed Boolean acceptance and semantic closure have passed the recorded exact pinned verifier"
+}, indent=2))
