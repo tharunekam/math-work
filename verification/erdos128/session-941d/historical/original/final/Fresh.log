@@ -1,0 +1,11 @@
+GPathReal.heavy_path_sparse_half (w : GPathReal.W) (hn : ∀ (i : Fin 11), 0 ≤ w i) (hm : GPathReal.mass w = 1)
+  (h165 : w 0 + w 2 + w 5 + w 7 ≤ 2 / 5) (h297 : w 0 + w 3 + w 5 + w 8 ≤ 2 / 5) (h330 : w 1 + w 3 + w 6 + w 8 ≤ 2 / 5)
+  (h360 : w 3 + w 5 + w 6 + w 8 ≤ 2 / 5) (h417 : w 0 + w 5 + w 7 + w 8 ≤ 2 / 5) (h594 : w 1 + w 4 + w 6 + w 9 ≤ 2 / 5)
+  (h660 : w 2 + w 4 + w 7 + w 9 ≤ 2 / 5) (h676 : w 2 + w 5 + w 7 + w 9 ≤ 2 / 5) (h720 : w 4 + w 6 + w 7 + w 9 ≤ 2 / 5)
+  (h834 : w 1 + w 6 + w 8 + w 9 ≤ 2 / 5) (h992 : w 5 + w 6 + w 7 + w 8 + w 9 ≤ 2 / 5) (h1029 : w 0 + w 2 + w 10 ≤ 2 / 5)
+  (h1033 : w 0 + w 3 + w 10 ≤ 2 / 5) (h1034 : w 1 + w 3 + w 10 ≤ 2 / 5) (h1042 : w 1 + w 4 + w 10 ≤ 2 / 5)
+  (h1044 : w 2 + w 4 + w 10 ≤ 2 / 5) (hh : 1 / 2 ≤ w 0 + w 1 + w 7 + w 9) :
+  ∃ h,
+    (∀ (i : Fin 11), 0 ≤ h i ∧ h i ≤ w i) ∧
+      GPathReal.mass h = 1 / 2 ∧ GPathReal.Extreme w h ∧ GPathReal.energy h ≤ 1 / 25
+'GPathReal.heavy_path_sparse_half' depends on axioms: [propext, Classical.choice, Quot.sound]
