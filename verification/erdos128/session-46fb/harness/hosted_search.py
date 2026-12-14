@@ -49,12 +49,19 @@ def main():
  venv=work/"venv";run(["python3","-m","venv",str(venv)],work)
  py=venv/"bin/python"
  print("Preparing pinned numerical dependencies",flush=True)
- run([str(py),"-m","pip","install","numpy==2.1.3","scipy==1.14.1","sympy==1.13.3"],work,1200)
+ run([str(py),"-m","pip","install","numpy==2.1.3","scipy==1.15.3","sympy==1.13.3"],work,1200)
  versions=run([str(py),"-m","pip","freeze"],work).decode()
+ smoke=("import sys; sys.path.insert(0,"+repr(str(work/"search/sos"))+"); "
+  "from scipy.optimize._highspy._core import _Highs; _Highs(); "
+  "import complete_candidates as c; e=c.Engine(c.args.alpha); "
+  "q=e.opt(c.np.zeros(c.n)); assert q is not None; print('PINNED_ENGINE_SMOKE_OK')")
+ smoke_cmd=[str(py),"-c",smoke,"--mask","24575","--heavy","0,1,2,3,4,5,6,7",
+  "--alpha","2/5","--order","0,5","--node-limit","1","--output",str(work/"smoke.json")]
+ smoke_output=run(smoke_cmd,work,180).decode()
  combined=work/"combined-nodes";combined.mkdir()
  saved=repo/PREFIX/"hosted-search"/runid;saved.mkdir(parents=True)
  write(saved/"source-bindings.json",{"session_id":SESSION,"search_source_commit":SOURCE,"sources":SOURCES,
-  "verifier_sha256":sha(data),"packages":versions,"control_commit":control,"Lean_acceptance":False})
+  "verifier_sha256":sha(data),"packages":versions,"control_commit":control,"engine_smoke_command":smoke_cmd,"engine_smoke_stdout":smoke_output,"Lean_acceptance":False})
  previous=0
  for block,budget in enumerate((200,400,600,800,1100,1500,2000,2600),1):
   output=work/"search"/("block-"+str(block)+".json");log=saved/("block-"+str(block)+".log")
@@ -73,10 +80,18 @@ def main():
    "elapsed":time.monotonic()-clock,"returncode":code,"timed_out":timedout,"budget":budget,
    "maximum_children_rss_kib":resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,"Lean_acceptance":False})
   nodes=output.parent/(output.stem+"-nodes")
+  quarantined=[]
   for p in nodes.glob("*.json"):
-   raw=p.read_bytes();json.loads(raw);target=combined/p.name
+   raw=p.read_bytes()
+   try:json.loads(raw)
+   except (json.JSONDecodeError,UnicodeDecodeError) as error:
+    bad=saved/("block-"+str(block)+"-"+p.name+".partial");bad.write_bytes(raw)
+    quarantined.append({"name":p.name,"bytes":len(raw),"sha256":sha(raw),"reason":str(error)})
+    continue
+   target=combined/p.name
    if target.exists() and target.read_bytes()!=raw:raise ValueError("conflicting cache record "+p.name)
    target.write_bytes(raw)
+  write(saved/("block-"+str(block)+"-quarantined.json"),quarantined)
   snapshot=checker_dir/("block-"+str(block)+"-snapshot")
   run([str(py),str(checker),"snapshot","--nodes",str(combined),"--output-directory",str(snapshot)],work)
   audit=checker_dir/("block-"+str(block)+"-audit.json")

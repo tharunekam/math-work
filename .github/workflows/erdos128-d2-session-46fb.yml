@@ -1,5 +1,5 @@
 {
-  "name": "E128 D2 session46fb: exact bounded support replay",
+  "name": "E128 D2 session46fb: exact proof and research runner",
   "on": {
     "push": {
       "branches": [
@@ -15,12 +15,12 @@
     "contents": "read"
   },
   "concurrency": {
-    "group": "e128-d2-session46fb-${{ github.ref }}",
+    "group": "e128-d2-session46fb-${{ github.sha }}",
     "cancel-in-progress": false
   },
   "jobs": {
     "support": {
-      "if": "github.repository == 'tharunekam/math-work'",
+      "if": "github.repository == 'tharunekam/math-work' && needs.route.outputs.action == 'verify'",
       "runs-on": "ubuntu-24.04",
       "timeout-minutes": 300,
       "steps": [
@@ -64,6 +64,116 @@
           "with": {
             "name": "e128-d2-session46fb-${{ github.run_id }}-${{ github.run_attempt }}",
             "path": "e128-environment\ne128-verification\ncontrol/verification/erdos128/session-46fb/harness/",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ],
+      "needs": "route"
+    },
+    "route": {
+      "if": "github.repository == 'tharunekam/math-work'",
+      "runs-on": "ubuntu-24.04",
+      "outputs": {
+        "action": "${{ steps.route.outputs.action }}"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-46fb/harness"
+          }
+        },
+        {
+          "id": "route",
+          "name": "Read the owned exact action",
+          "run": "python3 -I - <<'PY'\nfrom pathlib import Path\nimport json,os\np=Path('control/verification/erdos128/session-46fb/harness/active.json')\na=json.loads(p.read_text()).get('action','verify')\nassert a in {'verify','archive_search','freeze'}\nwith open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write('action='+a+'\\n')\nprint(a)\nPY"
+        }
+      ]
+    },
+    "remote": {
+      "needs": "route",
+      "if": "github.repository == 'tharunekam/math-work' && needs.route.outputs.action == 'archive_search'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 180,
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": true,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-46fb"
+          }
+        },
+        {
+          "name": "Parse the owned recovery and search drivers",
+          "run": "python3 -I -m py_compile control/verification/erdos128/session-46fb/harness/remote_publish.py control/verification/erdos128/session-46fb/harness/hosted_search.py"
+        },
+        {
+          "name": "Validate and publish the full accepted support artifact",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/remote_publish.py --repository control"
+        },
+        {
+          "name": "Bounded exact D2 search with independent matrix checkpoints",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/hosted_search.py --repository control"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-d2-hosted-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "control/verification/erdos128/session-46fb/hosted-search/\ncontrol/verification/erdos128/session-46fb/checks/run-49228965434/",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    },
+    "freeze": {
+      "needs": "route",
+      "if": "github.repository == 'tharunekam/math-work' && needs.route.outputs.action == 'freeze'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 20,
+      "permissions": {
+        "contents": "write"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": true,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-46fb"
+          }
+        },
+        {
+          "name": "Freeze reviewed committed sources and publish only the request",
+          "run": "python3 -I - <<'PY'\nfrom pathlib import Path\nimport sys,json,re,subprocess\nrepo=Path('control').resolve();h=repo/'verification/erdos128/session-46fb/harness';sys.path.insert(0,str(h))\nfrom remote_publish import git,publish,BRANCH\nactive=json.loads((h/'active.json').read_text());f=active['freeze']\ns=f['source_commit'];p=f['spec'];o=f['output']\nassert re.fullmatch('[0-9a-f]{40}',s)\nassert p.startswith('verification/erdos128/session-46fb/harness/specs/') and p.endswith('.json') and '..' not in p\nassert o.startswith('verification/erdos128/session-46fb/harness/requests/') and o.endswith('.json') and '..' not in o\ngit(repo,'config','user.name','tharunekam');git(repo,'config','user.email','tharunekam@users.noreply.github.com');git(repo,'checkout','-b',BRANCH)\ngit(repo,'fetch','--filter=blob:none','--depth=1','--no-tags','origin',s)\nsubprocess.run(['python3','-I',str(h/'freeze.py'),'--repository',str(repo),'--source-commit',s,'--spec',p,'--output',str(repo/o)],check=True)\npublish(repo,[o,str(Path(o).with_suffix('.expected.lean'))],'checkpoint: immutable reviewed D2 support request')\nPY"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-d2-freeze-${{ github.run_id }}",
+            "path": "control/verification/erdos128/session-46fb/harness/requests/",
             "if-no-files-found": "warn",
             "retention-days": 30
           }
