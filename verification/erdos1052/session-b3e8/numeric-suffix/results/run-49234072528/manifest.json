@@ -1,0 +1,86 @@
+{
+  "schema": "e1052-numeric-suffix-exact-values-v3",
+  "session_id": "sess-20261214-0606-b3e8",
+  "repository": "tharunekam/math-work",
+  "branch": "swarm/problem-Erdos1052.erdos_1052",
+  "package_path": "verification/erdos1052/session-b3e8/numeric-suffix",
+  "workflow_path": ".github/workflows/e1052-numeric-suffix-b3e8.yml",
+  "claim": "Exact 922 Nat certificate values and 24 source-table identities only; no row-closure or complete H3 proof.",
+  "source_provenance": {
+    "draft_v1_commit": "4c95eaa18025c366cf7877125c3015dd4c8171d7",
+    "draft_v1_path": "verification/erdos1052/session-b3e8/numeric-suffix/draft-v1",
+    "original_core_git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+    "original_prefix_commit": "9065dd28374e9b0cb7c9455c510a7a0b0852a76c"
+  },
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "lean_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+  "lean_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "lean_archive_bytes": 570405234,
+  "timeout_seconds": 600,
+  "compile_order": [
+    "PureNumericDefault",
+    "NumericSuffixB3e8",
+    "NumericSuffixContractsB3e8",
+    "NumericSuffixTablesB3e8",
+    "NumericSuffixTableContractsB3e8"
+  ],
+  "sources": {
+    "PureNumericDefault.lean": {
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "bytes": 350975,
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    "NumericSuffixB3e8.lean": {
+      "git_blob": "f1a291e1633d590e66435b3cea56e353d8ad1ea7",
+      "bytes": 2240,
+      "sha256": "5be83e8470e391b0561a35a36c2af2ab2850980707e1e68a9e494f853051a9ac"
+    },
+    "NumericSuffixContractsB3e8.lean": {
+      "git_blob": "32e5ef4613dad20c5c5753bf833f52c303cd678e",
+      "bytes": 363180,
+      "sha256": "1d9de835c5e6020f35686b247c86819e225148533f4757f704abbbda29fa35ca"
+    },
+    "NumericSuffixTablesB3e8.lean": {
+      "git_blob": "1b2559f003f16003018e65c6eeed20b79cf577e3",
+      "bytes": 157930,
+      "sha256": "db9de75a2bfd9b31b96675c68a82bb625c85e534985aded5fc508f9e46231570"
+    },
+    "NumericSuffixTableContractsB3e8.lean": {
+      "git_blob": "bf965ab7ccd50c778b2c2313d38abf379a219a7f",
+      "bytes": 38138,
+      "sha256": "cc37e07f028aa02cc1dc1735a26501c2ae35c7fa1eba8d6c47f3ac0c89266ae5"
+    }
+  },
+  "type_guard_sha256": "87d19d87cbc55e4aec4882d89df062f7d71c50dd8e86e72fea60db20ee336f96",
+  "type_guard_examples": {
+    "scalar": 922,
+    "table": 24
+  },
+  "required_table_axiom_report_count": 24,
+  "previous_table_contracts_version": {
+    "git_blob": "7473f120ef358e8142ed22b3ad0bc34349202c0a",
+    "bytes": 36386,
+    "sha256": "ed5d4c94d1e8eaceba42bd42fc112cdbf47e0b4e5a9cde5dcc55922e9ce4f8a4",
+    "change": "Only the two endpoint #print axioms commands were replaced with all 24 table commands; declarations and proofs are byte-identical."
+  },
+  "savings": {
+    "original_literal_bytes": 169924,
+    "factored_expressions_and_definitions_bytes": 158626,
+    "net_bytes": 11298
+  },
+  "concrete_row_closures_supplied": 0,
+  "full_H3_proof": false,
+  "stock_verdict": null,
+  "repair": {
+    "reason": "Init does not export Mathlib's congrArg2 convenience theorem. Actual hosted run 49232651405 failed on that missing identifier after all 922 scalar identities compiled and replayed successfully.",
+    "failed_source": {
+      "git_blob": "ee6f68a00c92a63a2c5c12321dddb0dcb9fd16ba",
+      "bytes": 37960,
+      "sha256": "ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3"
+    },
+    "change": "Add one explicitly audited private equality-induction congrArg2 helper; every public equality statement and every scalar proof is unchanged.",
+    "private_helper_sha256": "cdbcdac16f867ae4d8ed369d303ef913f711fe2d3214d983635ae1537946ae81",
+    "gates_relaxed": false
+  }
+}

@@ -14,6 +14,7 @@ theorem exact_registered_contract :
     _root_.OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3 :=
   @_root_.WitegRejectedCover.registered_of_rows
 
+set_option maxRecDepth 100000 in
 theorem registered_of_semantic_blocks
     (ordinary : _root_.E1052H3B3e8.IndexedRows.Block
       (fun i => (_root_.WitegForest.searchMode
