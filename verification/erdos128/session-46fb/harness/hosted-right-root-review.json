@@ -1,0 +1,73 @@
+{
+  "schema": "E128_D2_ROOT_RIGHT_HOSTED_CONTROLLER_REVIEW_V1",
+  "session_id": "sess-20261214-0605-46fb",
+  "path": "verification/erdos128/session-46fb/harness/hosted_right_root.py",
+  "blob_sha": "864bcdf4e519e030308d0824184673948a905109",
+  "sha256": "895b0e0f84905c29c8c85afbb7c303fa59e7725aed7b23da56871e11feaeaaf4",
+  "bytes": 31134,
+  "source_commit": "5dc0757d57264c3de290a5d5d418a75d24dd82c7",
+  "main_run_id": "49232761377",
+  "executable_locally": true,
+  "static_review": "Author reviewed code and verified every frozen source pin by GitHub retrieval. Python 3.12.16 AST parsing and bytecode compilation passed locally on the exact blob bytes; the controller itself was not executed.",
+  "original_tests_reused_as_new_test_claim": false,
+  "matrix_core_prior_tests": "Only unchanged matrix core retains its historical pre-outage test receipt; the new controller and conditional cache adapter are not covered by those historical tests.",
+  "activation_status": "NOT_LAUNCHED",
+  "git_write_scope": "create_blob only; no commits or ref updates",
+  "scope": "Exact conditional right-root frontier; full D2 and Lean acceptance always false",
+  "explicit_seed_sha256": "5339d17dc83b26806e03af549bdcfceaf42011f3d852786e0fc76862f2bf909c",
+  "signed_path": [
+    [
+      [
+        0,
+        0,
+        0,
+        -1,
+        -1,
+        -1,
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        -1,
+        0,
+        -1
+      ],
+      "-1/2"
+    ]
+  ],
+  "concurrency_limitation": "The gate audits the latest committed main cache. It does not inspect main-run uncommitted memory/cache and cannot itself establish an exclusive live search reservation.",
+  "numerical_limits": {
+    "node_limit": 300,
+    "max_relative_depth": 40,
+    "wall_seconds": 1200,
+    "split_mode": "dual-capacity"
+  },
+  "run_command": "python3 verification/erdos128/session-46fb/harness/hosted_right_root.py --repository \"$GITHUB_WORKSPACE\" --main-run-id 49232761377",
+  "receipt_prefix": "verification/erdos128/session-46fb/hosted-right-root/<GITHUB_RUN_ID>-attempt<GITHUB_RUN_ATTEMPT>",
+  "next_gate": "Root review and explicit live-scope coordination before activation. The new conditional cache adapter has not yet been exercised on a generated adaptive cache; historical matrix-core tests are not new-controller tests.",
+  "syntax_verification": {
+    "command": "python3 stdin AST parse and compile(source, 'hosted_right_root.py', 'exec', dont_inherit=True)",
+    "input_sha256": "895b0e0f84905c29c8c85afbb7c303fa59e7725aed7b23da56871e11feaeaaf4",
+    "input_bytes": 31134,
+    "stdout": "{\"status\": \"syntax_and_compile_pass\", \"bytes\": 31134, \"sha256\": \"895b0e0f84905c29c8c85afbb7c303fa59e7725aed7b23da56871e11feaeaaf4\", \"python\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\"}",
+    "exit_code": 0,
+    "executed_controller": false,
+    "wrote_source_or_git_state": false
+  },
+  "independent_source_review": {
+    "reviewer": "/root/audit_prs",
+    "reviewed_blob": "864bcdf4e519e030308d0824184673948a905109",
+    "scope": "Exact seven-source binding, fixed signed seed, ordered conditional ancestry, full packet keyset, and absolute verify_frontier packet/underlying --certificate argument.",
+    "result": "No blocker found in reviewed scope; no Python/Lean execution by peer."
+  },
+  "latest_ownership_read": {
+    "branch": "swarm/problem-Erdos128.erdos_128",
+    "ledger_blob": "2a78d75a01d24de3bf20388967b2e90ac7eab407",
+    "original_claim_time": "2026-12-14T06:12:25.759605Z",
+    "latest_explicit_refresh": "2026-12-14T06:55:00Z",
+    "scope": "d2_literal_core_two_fifths_46fb; d2_rows_one_four_46fb",
+    "owner": "sess-20261214-0605-46fb",
+    "competing_d2_or_root_right_claim_found": false
+  }
+}
