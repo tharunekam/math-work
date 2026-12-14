@@ -1,0 +1,45 @@
+{
+  "status": "PASS_NATIVE_SYNTAX_EXACT_NARROW_DIFF",
+  "session_id": "sess-20261214-0559-941d",
+  "source_control": "f826e2150f4469490dc75a4694920b8ee1c42588",
+  "rows": [
+    760,
+    761,
+    762
+  ],
+  "proof_execution": false,
+  "checks": [
+    {
+      "file": "pipeline.py",
+      "bytes": 14260,
+      "sha256": "bb4749fe86ddcccf5cd76cf988e4a9773dd6546e1775091516c01db93215f208",
+      "ast_parse": "passed",
+      "unchanged": false,
+      "diff": "--- accepted/pipeline.py\n+++ new-batch/pipeline.py\n@@ -19,8 +19,8 @@\n \n HERE = Path(__file__).resolve().parent\n SESSION = \"sess-20261214-0559-941d\"\n-BASE = \"verification/erdos1052/session-941d/rows715\"\n-CLAIM = \"97a5570f75684c55ec0033ec43190987707490bb\"\n+BASE = \"verification/erdos1052/session-941d/rows760-762\"\n+CLAIM = \"15f773d1f87486078eec33cbef1b1bdee9593c0a\"\n \n def write(path, value):\n     v.write_json(path, value)\n@@ -260,7 +260,7 @@\n def main():\n     p = argparse.ArgumentParser()\n     p.add_argument(\"mode\", choices=(\"generate\", \"verify\", \"evidence\"))\n-    p.add_argument(\"--row\", type=int, choices=(715,), required=True)\n+    p.add_argument(\"--row\", type=int, choices=(760, 761, 762), required=True)\n     p.add_argument(\"--repository\", type=Path, required=True)\n     p.add_argument(\"--toolchain\", type=Path, required=True)\n     p.add_argument(\"--work\", type=Path, required=True)\n"
+    },
+    {
+      "file": "publish.py",
+      "bytes": 22408,
+      "sha256": "ad3d4c13893fe173f7ca5d2f9cbc2b8442c7fd99abf43ae3ed8dbaa30ef3ec68",
+      "ast_parse": "passed",
+      "unchanged": false,
+      "diff": "--- accepted/publish.py\n+++ new-batch/publish.py\n@@ -1,12 +1,12 @@\n #!/usr/bin/env python3\n-\"\"\"Publish exactly bound candidate or evidence bytes for E1052 row 715.\n+\"\"\"Publish exactly bound candidate or evidence bytes for E1052 rows 760, 761, or 762.\n \n Default: read-only remote preflight. --publish permits only new files under the\n selected row's two owned prefixes. Existing identical bytes are reused; any\n conflict aborts. This script performs no Lean check and infers no acceptance.\n \n Manifest schema:\n-  {\"schema_version\": 1, \"session_id\": SESSION, \"row\": 715,\n+  {\"schema_version\": 1, \"session_id\": SESSION, \"row\": 760,\n    \"kind\": \"candidate\" or \"evidence\",\n    \"entries\": [{\"local_path\": \"relative/path\", \"repository_path\": \"owned/path\",\n                 \"bytes\": 123, \"sha256\": \"64 lowercase hex digits\"}]}\n@@ -111,9 +111,9 @@\n \n \n def prefixes(row):\n-    require(type(row) is int and row in (715,), \"row must be 715\")\n+    require(type(row) is int and row in (760, 761, 762), \"row must be 760, 761, or 762\")\n     return (\"lemmas/E1052Session941d/Row\" + str(row),\n-            \"verification/erdos1052/session-941d/rows715/row\" + str(row))\n+            \"verification/erdos1052/session-941d/rows760-762/row\" + str(row))\n \n \n def owned_path(row, value):\n@@ -463,7 +463,7 @@\n \n def main():\n     cli = argparse.ArgumentParser(description=__doc__)\n-    cli.add_argument(\"--row\", type=int, choices=(715,), required=True)\n+    cli.add_argument(\"--row\", type=int, choices=(760, 761, 762), required=True)\n     cli.add_argument(\"--manifest\", required=True)\n     cli.add_argument(\"--root\", required=True)\n     cli.add_argument(\"--publish\", action=\"store_true\")\n"
+    },
+    {
+      "file": "verify.py",
+      "bytes": 26176,
+      "sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+      "ast_parse": "passed",
+      "unchanged": true,
+      "diff": ""
+    },
+    {
+      "file": "prepare_runtime.py",
+      "bytes": 4994,
+      "sha256": "b50fcea31e8a716f30dd52a4bee8b3772983f94a0a7eb875962a70b3706c9e51",
+      "ast_parse": "passed",
+      "unchanged": true,
+      "diff": ""
+    }
+  ]
+}
