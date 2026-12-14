@@ -1,0 +1,42 @@
+--- accepted-c5af7cda/run_checks.py
++++ rows710-712/checker/run_checks.py
+@@ -23,7 +23,7 @@
+ import traceback
+ 
+ SESSION = 'sess-20261214-0600-3beb'
+-PREFIX = Path('verification/erdos1052/session-3beb/rows690-695-697')
++PREFIX = Path('verification/erdos1052/session-3beb/rows710-712')
+ ARCHIVE_SHA = '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+ ARCHIVE_BYTES = 570405234
+ LEAN_COMMIT = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+@@ -43,15 +43,12 @@
+         '3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f'),
+ }
+ ROWS = {
+-    690: (7417, 161,
+-          '67e7b5a76a08766b0eba0f7145e0756b907b6b2ea843f1b5d74d989b532034bf',
+-          '51d33f3e3cb52253517150d7bc9935f37eeabf56'),
+-    695: (10453, 269,
+-          '9ec53f62a67a3e8464bbe0287666cf0b0017bda5525df019bf2be19f753304b8',
+-          'd46712fa6aa6345e84f4e9d4f41115d63469bfe7'),
+-    697: (12689, 359,
+-          '503c809faaceefac90993fd6ff8ad710cbb56268f410b095f2388bba777018af',
+-          'c54f739662b7eb131a622e5a7ef395c879bff5cc'),
++    710: (12589, 354,
++          '864c2767e12632baa0f0b8cc892f9e0bb40168cc74eecd80bae332fcaa7a0995',
++          'f3892a74fc1b9f3132e8af3d75c97e18e9d7d47b'),
++    712: (4001, 39,
++          '53100159e0a26289c2a6bf02ffd0cd7c6be9a986e72f716584d023a4b4203db2',
++          'f3490d2f659284bb2b1d26076350d3360a2c60e5'),
+ }
+ ALLOWED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+ TIMEOUT_SECONDS = 300
+@@ -71,7 +68,7 @@
+     entries = audit['rows']
+     require(len(entries) == len(ROWS) and all(isinstance(item, dict) for item in entries)
+             and {item.get('packet') for item in entries} == set(ROWS),
+-            'Audit rows must be exactly the three claimed packet IDs')
++            'Audit rows must be exactly the claimed packet IDs')
+     reviewed = next(item for item in entries if item.get('packet') == row)
+     base, index, original_sha, original_blob = ROWS[row]
+     require(reviewed.get('base') == base and reviewed.get('mode') == 'ordinary'

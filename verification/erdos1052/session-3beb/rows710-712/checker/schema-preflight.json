@@ -1,0 +1,179 @@
+{
+  "actual_source_and_guard_byte_bindings_pass": true,
+  "baseline": {
+    "bytes": 31988,
+    "git_blob_sha1": "0dc5b4462b556cda6569615ac5223bfc7f0e1e13",
+    "path": "verification/erdos1052/session-3beb/rows690-695-697/checker/run_checks.py",
+    "sha256": "c5af7cdaa9dff970ccf0726199d2fc2e5bccd4d4334030ce33fa8c8c53a18330"
+  },
+  "checker": {
+    "bytes": 31822,
+    "git_blob_sha1": "fffcff6c6bdde234387f42e381eaf2875203e205",
+    "path": "verification/erdos1052/session-3beb/rows710-712/checker/run_checks.py",
+    "sha256": "f996f6d3e0caf18bbcc06fc3c700d6814a6ed3e4c12a7df98967b62727ef9179"
+  },
+  "lean_commands_executed": 0,
+  "malformed_cases_rejected": [
+    {
+      "case": "missing_claimed_row",
+      "message": "Audit rows must be exactly the claimed packet IDs",
+      "result": "REJECTED"
+    },
+    {
+      "case": "extra_previous_batch_row",
+      "message": "Audit rows must be exactly the claimed packet IDs",
+      "result": "REJECTED"
+    },
+    {
+      "case": "duplicate_claimed_row",
+      "message": "Audit rows must be exactly the claimed packet IDs",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_original_index",
+      "message": "Original row identity mismatch",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_original_base",
+      "message": "Original row identity mismatch",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_original_sha",
+      "message": "Original source metadata does not match static immutable pins",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_original_git_blob",
+      "message": "Original source metadata does not match static immutable pins",
+      "result": "REJECTED"
+    },
+    {
+      "case": "unreviewed_original_signature",
+      "message": "All three exact original signatures must be explicitly reviewed",
+      "result": "REJECTED"
+    },
+    {
+      "case": "missing_segment",
+      "message": "Generated sources must contain every contiguous segment and the three assembly modules",
+      "result": "REJECTED"
+    },
+    {
+      "case": "duplicate_generated_source",
+      "message": "Generated file paths must be unique strings",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_guard_row",
+      "message": "Explicit contract guard is not fully bound inside the owned batch",
+      "result": "REJECTED"
+    },
+    {
+      "case": "missing_guard_hash",
+      "message": "Explicit contract guard is not fully bound inside the owned batch",
+      "result": "REJECTED"
+    },
+    {
+      "case": "boolean_segment_count",
+      "message": "Segment count must be a nonnegative integer",
+      "result": "REJECTED"
+    },
+    {
+      "case": "negative_segment_count",
+      "message": "Segment count must be a nonnegative integer",
+      "result": "REJECTED"
+    },
+    {
+      "case": "wrong_cursor_count",
+      "message": "Cursor count must be segment count plus one",
+      "result": "REJECTED"
+    }
+  ],
+  "meaning": "Source/audit schema and immutable identities only; actual native proof gate remains required.",
+  "normalized_complete_ast_equal": true,
+  "preflight_script": {
+    "bytes": 10649,
+    "git_blob_sha1": "88764dd0c970a1b3eed3b4bd5eee6b9a0fc0d607",
+    "sha256": "c59c24bac4017f936111c59fe41902e07c2f6342237532242d7032f8bc2bb06b"
+  },
+  "proofs_verified": false,
+  "python_syntax_pass": true,
+  "rows": {
+    "710": {
+      "actual_commands": 69,
+      "base": 12589,
+      "bound_inputs": 36,
+      "cursors": 28,
+      "generated_file_count": 31,
+      "generation_validation": {
+        "bytes": 2913,
+        "git_blob_sha1": "d571bc3aded3a0fc5e3a00ae1c5b4889171c85d4",
+        "path": "verification/erdos1052/session-3beb/rows710-712/row710/generation-validation.json",
+        "sha256": "dcbe3b3f5c79bd03c5634422b3b2ab87b479da66220738bda27419658fffb02b"
+      },
+      "guard": {
+        "bytes": 1783,
+        "git_blob_sha1": "8cf6e7c71ce229a038f0bb4e1f5525191b73e924",
+        "path": "verification/erdos1052/session-3beb/rows710-712/foundation/Row710ExplicitContracts3beb.lean",
+        "sha256": "02a9ed578909cbc36923c93911c54a336997ee3f6e690db0bf44a8875eea095c"
+      },
+      "kernel_replays": 34,
+      "meaning": "Expected native gates only; these static checks do not prove the row.",
+      "ordinary_index": 354,
+      "original_source": {
+        "access": "canonical Git HEAD blob; sparse worktree path absent",
+        "bytes": 1176,
+        "git_blob_sha1": "f3892a74fc1b9f3132e8af3d75c97e18e9d7d47b",
+        "sha256": "864c2767e12632baa0f0b8cc892f9e0bb40168cc74eecd80bae332fcaa7a0995"
+      },
+      "project_modules": 33,
+      "row_proof_modules": 30,
+      "sealed_modules": 34,
+      "segments": 27,
+      "strict_compilations": 34
+    },
+    "712": {
+      "actual_commands": 69,
+      "base": 4001,
+      "bound_inputs": 36,
+      "cursors": 28,
+      "generated_file_count": 31,
+      "generation_validation": {
+        "bytes": 2913,
+        "git_blob_sha1": "1552db135a82491fc9964070829306853735d7e1",
+        "path": "verification/erdos1052/session-3beb/rows710-712/row712/generation-validation.json",
+        "sha256": "dd18af376c228ff3587364a115b7b04093cef316543ec27345a96f2bb6168b5e"
+      },
+      "guard": {
+        "bytes": 1773,
+        "git_blob_sha1": "ad7c5b41d31961e181b18d495bba844257922c11",
+        "path": "verification/erdos1052/session-3beb/rows710-712/foundation/Row712ExplicitContracts3beb.lean",
+        "sha256": "dbaff382683b513b36cd1c947664a905d6471fc93e1c2e2ef9870e86c7a108dd"
+      },
+      "kernel_replays": 34,
+      "meaning": "Expected native gates only; these static checks do not prove the row.",
+      "ordinary_index": 39,
+      "original_source": {
+        "access": "canonical Git HEAD blob; sparse worktree path absent",
+        "bytes": 1173,
+        "git_blob_sha1": "f3490d2f659284bb2b1d26076350d3360a2c60e5",
+        "sha256": "53100159e0a26289c2a6bf02ffd0cd7c6be9a986e72f716584d023a4b4203db2"
+      },
+      "project_modules": 33,
+      "row_proof_modules": 30,
+      "sealed_modules": 34,
+      "segments": 27,
+      "strict_compilations": 34
+    }
+  },
+  "session_id": "sess-20261214-0600-3beb",
+  "source_audit": {
+    "bytes": 20467,
+    "git_blob_sha1": "ad8499593b72b2fc41d6a1531217822c9a0a6b06",
+    "path": "verification/erdos1052/session-3beb/rows710-712/foundation/construction-audit.json",
+    "sha256": "b6049abdcb7111c17135b78e9f1326ef6174b889fcbb4caa0200f7e56ecc3179"
+  },
+  "status": "STATIC_SCHEMA_PREFLIGHT_PASS",
+  "whole_H3_proved": false
+}
