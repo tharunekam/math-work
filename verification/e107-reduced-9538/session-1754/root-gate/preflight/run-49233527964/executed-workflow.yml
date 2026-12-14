@@ -1,0 +1,76 @@
+name: E107 root verifier preparation checks 1754
+on:
+  push:
+    branches:
+      - 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'
+    paths:
+      - '.github/workflows/e107-root-control-check-1754.yml'
+permissions:
+  contents: read
+concurrency:
+  group: e107-root-control-check-1754
+  cancel-in-progress: false
+jobs:
+  preparation:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read immutable independently reviewed controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1e0dbd230bda7a2b9b13f62595fa1726bb4490f5
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-1754/root-gate/
+            /lemmas/E107Session1754/Assemblies/Root/
+      - name: Execute the existing preparation checks and preserve their real result
+        shell: bash
+        run: |
+          set -euo pipefail
+          e107_result="$RUNNER_TEMP/e107-root-control-result"
+          mkdir -p "$e107_result"
+          python3 --version > "$e107_result/python-version.txt" 2>&1
+          git -C source rev-parse HEAD > "$e107_result/source-commit.txt"
+          test "$(cat "$e107_result/source-commit.txt")" = 1e0dbd230bda7a2b9b13f62595fa1726bb4490f5
+          cp -r source/verification/e107-reduced-9538/session-1754/root-gate "$e107_result/controls"
+          cp -r source/lemmas/E107Session1754/Assemblies/Root "$e107_result/audit-source"
+          set +e
+          python3 -I source/verification/e107-reduced-9538/session-1754/root-gate/static-guard-check.py \
+            --evidence "$GITHUB_WORKSPACE/source" > "$e107_result/stdout.txt" 2> "$e107_result/stderr.txt"
+          e107_exit_code=$?
+          set -e
+          cat "$e107_result/stdout.txt"
+          cat "$e107_result/stderr.txt" >&2
+          python3 -I - "$e107_result" "$e107_exit_code" <<'PY'
+          import hashlib,json,os,sys
+          from pathlib import Path
+          out=Path(sys.argv[1])
+          def pin(path):
+              data=path.read_bytes()
+              return {"bytes":len(data),"sha256":hashlib.sha256(data).hexdigest(),
+                      "git_blob":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()}
+          files={p.relative_to(out).as_posix():pin(p) for p in sorted(out.rglob("*")) if p.is_file()}
+          result={"schema":"e107-root-controls-preparation-result-v1",
+                  "session_id":"sess-20261214-0557-1754","exit_code":int(sys.argv[2]),
+                  "source_commit":"1e0dbd230bda7a2b9b13f62595fa1726bb4490f5",
+                  "github_sha":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],
+                  "run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"job":os.environ["GITHUB_JOB"],
+                  "command":["python3","-I","source/verification/e107-reduced-9538/session-1754/root-gate/static-guard-check.py","--evidence",os.environ["GITHUB_WORKSPACE"]+"/source"],
+                  "files":files,"lean_invocations":0,"runtime_bootstrap_performed":False,
+                  "mathematical_acceptance":False}
+          (out/"result.json").write_text(json.dumps(result,indent=2,sort_keys=True)+"\n")
+          print("E107_CONTROL_PREFLIGHT_JSON "+json.dumps(result,separators=(",",":")))
+          PY
+          exit "$e107_exit_code"
+      - name: Retain complete preparation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-control-check-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/e107-root-control-result/
+          retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: true
