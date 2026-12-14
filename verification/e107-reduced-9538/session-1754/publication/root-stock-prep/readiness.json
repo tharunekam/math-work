@@ -1,0 +1,134 @@
+{
+  "schema": "e107-root-first-wave-readiness-v1",
+  "session_id": "sess-20261214-0557-1754",
+  "status": "READ_ONLY_SOURCE_AUDIT_NOT_CURRENT_STOCK_ACCEPTANCE",
+  "observed_at_utc": "2026-12-14T08:42:03Z",
+  "primary_upstream_commit": "80cd320cc533ed17e411c2501490e954d5e9e349",
+  "later_upstream_commit": "498eea4a2421db8976a8059ab6f8c613ba0ba252",
+  "later_comparison": "All fourteen selected checker, protocol, workflow, catalog and canonical-parent Git blobs unchanged; exact Root R2 and direct H2 proof paths still absent.",
+  "target": {
+    "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2",
+    "prerequisite_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean",
+    "prerequisite_git_blob": "d059dd3b395b1106ce8620566f0614a5247c4f27",
+    "canonical_constant": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+    "submission_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean",
+    "import": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1",
+    "namespace": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
+  },
+  "source": {
+    "repository": "tharunekam/math-work",
+    "read_commit": "2af0c055826cfbe2c877a1185f7d94e9cc213a41",
+    "path": "lemmas/E107Session8f15/Root.lean",
+    "bytes": 322143,
+    "sha256": "e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2",
+    "git_blob": "6fb29295a576e9150d58b399930e0c6f0d6d208c",
+    "unchanged": true,
+    "second_exact_read_commit": "02debd1b82682de8c110cbc7f93986bebf99f1ac"
+  },
+  "controls": {
+    "tools/check.sh": {
+      "git_blob": "864d75360e4a66aa0722620cab84810742953221",
+      "sha256": "f0e09b69ba2119176527d5d8d6feb7a601aca0bd445693715dd8e1472cf4ea66",
+      "bytes": 24464
+    },
+    "tools/lint.py": {
+      "git_blob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+      "sha256": "645bbcc96e42ac63cff41ed7d66c285e5e08a56fed3b77a5731b5b5557f6f044",
+      "bytes": 65320
+    },
+    "tools/oma_guard.lean": {
+      "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+      "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
+      "bytes": 7009
+    },
+    "tools/oma_stage.lean": {
+      "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
+      "bytes": 3990
+    },
+    "tools/batch_pr.sh": {
+      "git_blob": "3798f43b3dd19e07b725ffc7b4633c0893546628",
+      "sha256": "6ae77e416c0106b643a9e290ccb283e6450ead9d8df6696bb8878ae2df0b3d58",
+      "bytes": 72305
+    },
+    "data/catalog.json": {
+      "git_blob": "10e6e697b302cac7a54d10e514cf5295230a034a",
+      "sha256": "a037b4bd39441b59c25580d4679d790e6a980e6b6a2c8c63f594d753bde6ceb7",
+      "bytes": 3585968
+    }
+  },
+  "runtime": {
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "first_wave": {
+    "new_files": 1,
+    "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean",
+    "why": "Canonical parent already exists. Each batch reduction is checked against the same phase TIP; the TIP advances only after all reductions have been checked. A dependent reduction cannot use Root added in that same phase.",
+    "research_modules": "Four quadrant closure modules and final Assembly/Audit are not directly eligible with their research/group imports. They must not be copied as upstream files.",
+    "later_original_packet_waves": [
+      "After Root lands: four quadrant reductions.",
+      "After quadrant reductions land: eleven group reductions and their thirty-six proof leaves may share a batch because proofs run in the later phase."
+    ]
+  },
+  "stock_command": {
+    "cwd": "clean source-only upstream checkout at primary_upstream_commit plus exactly one candidate file",
+    "environment": {
+      "OMA_FC": "absolute checkout at formal_conjectures_commit with its exact Mathlib dependency cache"
+    },
+    "argv": [
+      "bash",
+      "tools/check.sh",
+      "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean",
+      "<absolute verdict.json>"
+    ],
+    "internal_build": [
+      "timeout",
+      "1200",
+      "lake",
+      "build",
+      "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1"
+    ],
+    "internal_submission": [
+      "timeout",
+      "1800",
+      "lake",
+      "env",
+      "lean",
+      "--json",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "OMASubmission_<pid>.lean"
+    ],
+    "native_gate_difference": "Official check.sh does not add native-review --trust=0, warningAsError, per-module leanchecker or 300s/3500MiB flags. Do not rewrite the official command to imitate the separate native gate.",
+    "guard": "Kernel checks exact absolute imported target and four supplied Prop constants; fixed guard budget maxHeartbeats200000,maxRecDepth512. Exactly one named axiom report; only propext, Classical.choice, Quot.sound."
+  },
+  "format_rules": {
+    "max_source_bytes": 524288,
+    "root_source_bytes": 322143,
+    "first_import_exact": true,
+    "extra_imports": "Mathlib modules only",
+    "hypotheses": "Two to four numbered Prop definitions; this source has four semantic ranges.",
+    "main_signature": "H1 → H2 → H3 → H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+    "batch": "Title begins [batch]; new Lean submission files only; default maximum200. Preserve original author annotations."
+  },
+  "duplicate_observations": {
+    "fork_open_pr_count": 0,
+    "fleet_open_pr_count": 29,
+    "fleet_root_r2_match": false,
+    "exact_namespace_search_count": 0,
+    "unique_source_name_search_count": 0,
+    "qualified_search_warning": "GitHub punctuation searches returned non-exact sibling paths; absence from those search results is not exhaustive proof of no competing file.",
+    "site_pending_status": "UNKNOWN: public pending/queue exact-path reads inaccessible via web reader.",
+    "repeat_before_publication": true
+  },
+  "remaining_gates": [
+    "Current genuine root-native result and its independent artifact acceptance remain the parent's separate task.",
+    "Run the unmodified official stock checker against the clean exact one-file candidate and retain full evidence; this read-only audit ran no Lean/linter/check command.",
+    "Immediately refresh main, ownership and exact duplicate observations before any publication.",
+    "Only after accepted stock verification: claim publishing and create fresh one-file submission branch/PR through the authorized parent workflow."
+  ],
+  "proof_commands_executed": false,
+  "remote_writes": false
+}

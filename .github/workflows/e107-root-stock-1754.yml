@@ -1,0 +1,197 @@
+name: Exact E107 Root official stock check 1754
+
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths:
+      - 'verification/e107-reduced-9538/session-1754/publication/root-stock-prep/request.json'
+      - 'verification/e107-reduced-9538/session-1754/publication/root-stock-prep/check.py'
+      - '.github/workflows/e107-root-stock-1754.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  root-stock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    concurrency:
+      group: e107-root-stock-1754-${{ github.ref }}
+      cancel-in-progress: false
+    env:
+      DRIVER: verification/e107-reduced-9538/session-1754/publication/root-stock-prep
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve actual run evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-stock-bundle/context"
+          python3 - <<'PY' > "$RUNNER_TEMP/root-stock-bundle/context/run.json"
+          import json, os
+          keys = ["GITHUB_REPOSITORY", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT",
+                  "GITHUB_SHA", "GITHUB_WORKFLOW_REF", "GITHUB_WORKFLOW_SHA"]
+          print(json.dumps({k: os.environ.get(k) for k in keys}, indent=2, sort_keys=True))
+          PY
+          python3 --version > "$RUNNER_TEMP/root-stock-bundle/context/python-version.txt"
+          df -h "$RUNNER_TEMP" > "$RUNNER_TEMP/root-stock-bundle/context/disk-before.txt"
+          free -h > "$RUNNER_TEMP/root-stock-bundle/context/memory-before.txt"
+      - name: Read the exact executing controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: controls
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-1754/publication/root-stock-prep/
+            /.github/workflows/e107-root-stock-1754.yml
+      - name: Refuse the disabled request and preserve controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C controls rev-parse HEAD)" = "$GITHUB_SHA"
+          cp -a "controls/$DRIVER" "$RUNNER_TEMP/root-stock-bundle/reviewed-controls"
+          cp controls/.github/workflows/e107-root-stock-1754.yml \
+            "$RUNNER_TEMP/root-stock-bundle/context/executed-workflow.yml"
+          cmp "controls/$DRIVER/workflow.yml" controls/.github/workflows/e107-root-stock-1754.yml
+          printf '%s  %s\n' \
+            4490f7217d0fe892c97da7a70a39cd690eac2d418e7c442c3ae0263382e482f1 "controls/$DRIVER/check.py" \
+            79a99a96210a417ca1bc1d29d4265a260be8a82a5c34a02a9f34e777464374c6 "controls/$DRIVER/bootstrap-runtime.py" \
+            d0f67503cabeeeadb1b59c0462b35c07826715e60f9674198e13a8047ec99bef "controls/$DRIVER/emit-text-evidence.py" \
+            | sha256sum -c - > "$RUNNER_TEMP/root-stock-bundle/context/control-digests.stdout"
+          jq -e '.schema == "e107-root-stock-first-wave-v1" and .enabled == true
+            and .upstream.commit == "46b1bd83fcfcf3fc6d38b3858ffcad5913362623"
+            and .source.commit == "02debd1b82682de8c110cbc7f93986bebf99f1ac"
+            and .source.git_blob == "6fb29295a576e9150d58b399930e0c6f0d6d208c"
+            and .runtime_setup.mode == "same_run" and .runtime_setup.report == null' \
+            "controls/$DRIVER/request.json" > "$RUNNER_TEMP/root-stock-bundle/context/bound-inputs.json"
+          mkdir -p "$RUNNER_TEMP/root-stock-runtime-evidence"
+      - name: Read the unchanged original Root source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 02debd1b82682de8c110cbc7f93986bebf99f1ac
+          path: sources
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E107Session8f15/Root.lean
+      - name: Read the immutable official checker and six canonical ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 46b1bd83fcfcf3fc6d38b3858ffcad5913362623
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - name: Read the exact Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate the candidate before runtime setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C sources rev-parse HEAD)" = 02debd1b82682de8c110cbc7f93986bebf99f1ac
+          test "$(git -C upstream rev-parse HEAD)" = 46b1bd83fcfcf3fc6d38b3858ffcad5913362623
+          printf '%s  %s\n' e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2 \
+            sources/lemmas/E107Session8f15/Root.lean \
+            | sha256sum -c - > "$RUNNER_TEMP/root-stock-bundle/context/source-digest.stdout"
+          test "$(stat -c %s sources/lemmas/E107Session8f15/Root.lean)" = 322143
+      - name: Execute the unchanged standard runtime bootstrap
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o "$RUNNER_TEMP/root-stock-bundle/bootstrap.resources" \
+            python3 -I "controls/$DRIVER/bootstrap-runtime.py" \
+            --request "controls/$DRIVER/request.json" \
+            --evidence "$RUNNER_TEMP/root-stock-runtime-evidence" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --runtime-home "$RUNNER_TEMP/root-stock-standard-runtime" \
+            > "$RUNNER_TEMP/root-stock-bundle/bootstrap.stdout" \
+            2> "$RUNNER_TEMP/root-stock-bundle/bootstrap.stderr"
+      - name: Check the sole Root candidate with the unchanged official checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v -o "$RUNNER_TEMP/root-stock-bundle/driver.resources" \
+            python3 -I "controls/$DRIVER/check.py" "controls/$DRIVER/request.json" \
+            --controls "$GITHUB_WORKSPACE/controls" \
+            --sources "$GITHUB_WORKSPACE/sources" \
+            --upstream "$GITHUB_WORKSPACE/upstream" \
+            --formal "$GITHUB_WORKSPACE/formal" \
+            --lean-bin "$RUNNER_TEMP/root-stock-standard-runtime/lean-4.33.1-linux/bin" \
+            --bootstrap-report "$RUNNER_TEMP/root-stock-runtime-evidence/_run/runtime-setup/receipt.json" \
+            --output "$RUNNER_TEMP/root-stock-bundle/stock-result" \
+            > "$RUNNER_TEMP/root-stock-bundle/driver.stdout" \
+            2> "$RUNNER_TEMP/root-stock-bundle/driver.stderr"
+      - name: Preserve every genuine partial result and index the complete evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/root-stock-bundle"
+          if test -d "$RUNNER_TEMP/root-stock-runtime-evidence/_run/runtime-setup"; then
+            cp -a "$RUNNER_TEMP/root-stock-runtime-evidence/_run/runtime-setup" \
+              "$RUNNER_TEMP/root-stock-bundle/runtime-setup"
+          fi
+          python3 - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "root-stock-bundle"
+          rows = []
+          for path in sorted(root.rglob("*")):
+              if path.is_file() and path.name != "file-index.json":
+                  digest = hashlib.sha256()
+                  with path.open("rb") as stream:
+                      for block in iter(lambda: stream.read(1024 * 1024), b""):
+                          digest.update(block)
+                  rows.append({"path": path.relative_to(root).as_posix(),
+                               "bytes": path.stat().st_size, "sha256": digest.hexdigest()})
+          (root / "file-index.json").write_text(json.dumps(rows, indent=2) + "\n")
+          PY
+      - name: Export the actual text for independent reading
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if test -f "controls/$DRIVER/emit-text-evidence.py"; then
+            python3 -I "controls/$DRIVER/emit-text-evidence.py" \
+              --bundle "$RUNNER_TEMP/root-stock-bundle" \
+              --output "$RUNNER_TEMP/root-stock-text"
+          fi
+      - name: Retain compact text evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-stock-text-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/root-stock-text/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Retain the complete original stock evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-root-stock-full-1754-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/root-stock-bundle/
+          include-hidden-files: true
+          retention-days: 30
+          if-no-files-found: error
