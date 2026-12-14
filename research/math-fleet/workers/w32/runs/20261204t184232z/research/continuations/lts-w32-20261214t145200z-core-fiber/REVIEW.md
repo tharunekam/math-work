@@ -1,0 +1,7 @@
+# Same-worker review
+
+Checked exact hypotheses, local conic uniqueness, determinant factor at p∤L (linear kernel after division by p), p|L same-signature kernel, squarefree multiplication, triangle circumradius identity and cyclic triple bound. Checked k=1,2 exceptions and k=3 cyclic repetition. The numerical inequalities use rational constants, not rounded trigonometric values. Weighted sum counts each target's actual shared-core multiplicity, so no independence or full occupancy assumption. Scope is singleton ternary union, not general wide strips.
+
+Verified two complete independent enumeration algorithms and exact norm/label replays; Python separately replays the small five-prime witness. No external reviewer was available. The finite experiments do not show an asymptotic sequence, divergent prime mass, or globally minimal palette. The two nonimprovements are retained. The low-overlap objective is heuristic and does not guarantee smaller overlap than the pure-union variant. All starts and comparisons are saved. The finite witness formalization and elementary interfaces are being sent to the existing scoped checker; the analytic theorem is ordinary proof only.
+
+Local Lean/lake absent; git ls-remote failed DNS resolution for github.com. Authenticated site signing unavailable; public exact statement still open. No root publication, no PR, no official checker acceptance. 1381 aggregate raw log audited with zero diagnostics, artifact ZIP not downloaded. No attempt to republish existing descendant work.
