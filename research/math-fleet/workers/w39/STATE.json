@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261214t1707z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T17:16:00Z",
+  "updated_at": "2026-12-14T17:23:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Investigate exact global early-wheel minimization by branch-and-bound (union-bound and pair-bucket pruning) on the 2^51 plateau, then classify any new extremal classes without overlap; alternatively target the three-witness historical seeds at a lower untested plateau. Next contiguous untested 50025600983041. Full theorem remains open; exact global best 3 unchanged.",
+  "next_action": "Resume targeted counterexample work with a different plateau or a higher-dimensional wheel search; consider exact global early-wheel bound for even parity and compare low-count classes after late-prime ranking. All 542 odd <=125 classes on the 2^51 plateau are fully classified. Next contiguous untested 50025600983041. Full theorem remains open; best historical count three.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-two-coordinate-lifts/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -218,9 +218,9 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "adb2e219c2f387a92fed72ca58fee551805c807a",
-    "generation": 94,
-    "expires_at": "2026-12-14T17:46:23.253248Z"
+    "commit": "bd2b417a46a873aeb1f2a3acd46651f270c7718e",
+    "generation": 95,
+    "expires_at": "2026-12-14T18:47:32.668128Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -16088,5 +16088,594 @@
     "official_checked": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-two-coordinate-lifts/RECEIPT.json"
+  },
+  "generation95_global_wheel": {
+    "generation": 95,
+    "run_id": "w39-recovery-20261214t1707z",
+    "parent": "1c43c3e84518e6ff1150956c11fb5b0ffe2738c1",
+    "claim_commit": "27bb17f8ab19b087d8ddcdf9ca1b562acfe76b72",
+    "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "scope": "Complete global enumeration of odd residue classes modulo 200560490130 having at most 125 distinct surviving shifts after sieving by primes <=31, on the fixed-inventory interval; exact primality census of all previously uncovered lifts of these classes.",
+    "interval": [
+      "2181018628898148",
+      "2307211761580027"
+    ],
+    "modulus": "200560490130",
+    "odd_classes_total": "100280245065",
+    "eligible_indexed_pairs": 2143,
+    "distinct_shifts": 2134,
+    "even_distinct_shifts": 815,
+    "global_minimum_rough": 113,
+    "global_min_classes": [
+      "32065167355",
+      "118019663125"
+    ],
+    "global_histogram": {
+      "113": 2,
+      "114": 2,
+      "115": 1,
+      "116": 4,
+      "117": 9,
+      "118": 9,
+      "119": 24,
+      "120": 31,
+      "121": 36,
+      "122": 45,
+      "123": 80,
+      "124": 126,
+      "125": 173
+    },
+    "global_classes_at_most_125": 542,
+    "global_lifts": 341026,
+    "already_covered_classes": 360,
+    "new_classes": 182,
+    "new_exact_targets": 114513,
+    "indexed_representations": 2638707,
+    "distinct_occurrences": 2624733,
+    "min": 6,
+    "max": 46,
+    "zero": 0,
+    "min_targets": [
+      "2209035187457935",
+      "2248152040244905"
+    ],
+    "primality_tests": 6233652,
+    "primary": {
+      "nodes": 121937,
+      "pruned_mass": "100280239114",
+      "leaves": 5951
+    },
+    "audit": {
+      "nodes": 626957,
+      "pruned_mass": "100280229534",
+      "leaves": 15531
+    },
+    "histogram": [
+      [
+        0,
+        0
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        4
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        25
+      ],
+      [
+        10,
+        60
+      ],
+      [
+        11,
+        184
+      ],
+      [
+        12,
+        348
+      ],
+      [
+        13,
+        669
+      ],
+      [
+        14,
+        1146
+      ],
+      [
+        15,
+        1934
+      ],
+      [
+        16,
+        2886
+      ],
+      [
+        17,
+        4274
+      ],
+      [
+        18,
+        5684
+      ],
+      [
+        19,
+        7262
+      ],
+      [
+        20,
+        8428
+      ],
+      [
+        21,
+        9628
+      ],
+      [
+        22,
+        10198
+      ],
+      [
+        23,
+        10332
+      ],
+      [
+        24,
+        9937
+      ],
+      [
+        25,
+        9167
+      ],
+      [
+        26,
+        7904
+      ],
+      [
+        27,
+        6580
+      ],
+      [
+        28,
+        5279
+      ],
+      [
+        29,
+        3956
+      ],
+      [
+        30,
+        2997
+      ],
+      [
+        31,
+        2112
+      ],
+      [
+        32,
+        1393
+      ],
+      [
+        33,
+        853
+      ],
+      [
+        34,
+        553
+      ],
+      [
+        35,
+        316
+      ],
+      [
+        36,
+        188
+      ],
+      [
+        37,
+        95
+      ],
+      [
+        38,
+        49
+      ],
+      [
+        39,
+        22
+      ],
+      [
+        40,
+        23
+      ],
+      [
+        41,
+        12
+      ],
+      [
+        42,
+        3
+      ],
+      [
+        44,
+        1
+      ],
+      [
+        46,
+        1
+      ]
+    ],
+    "score_histogram": [
+      [
+        29,
+        1
+      ],
+      [
+        31,
+        1
+      ],
+      [
+        32,
+        4
+      ],
+      [
+        33,
+        6
+      ],
+      [
+        34,
+        9
+      ],
+      [
+        35,
+        21
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        61
+      ],
+      [
+        38,
+        96
+      ],
+      [
+        39,
+        201
+      ],
+      [
+        40,
+        316
+      ],
+      [
+        41,
+        471
+      ],
+      [
+        42,
+        714
+      ],
+      [
+        43,
+        1080
+      ],
+      [
+        44,
+        1576
+      ],
+      [
+        45,
+        2026
+      ],
+      [
+        46,
+        2769
+      ],
+      [
+        47,
+        3436
+      ],
+      [
+        48,
+        4211
+      ],
+      [
+        49,
+        5101
+      ],
+      [
+        50,
+        5859
+      ],
+      [
+        51,
+        6693
+      ],
+      [
+        52,
+        7312
+      ],
+      [
+        53,
+        7884
+      ],
+      [
+        54,
+        7952
+      ],
+      [
+        55,
+        8030
+      ],
+      [
+        56,
+        7682
+      ],
+      [
+        57,
+        7330
+      ],
+      [
+        58,
+        6591
+      ],
+      [
+        59,
+        5716
+      ],
+      [
+        60,
+        5051
+      ],
+      [
+        61,
+        4063
+      ],
+      [
+        62,
+        3276
+      ],
+      [
+        63,
+        2532
+      ],
+      [
+        64,
+        1893
+      ],
+      [
+        65,
+        1401
+      ],
+      [
+        66,
+        1058
+      ],
+      [
+        67,
+        764
+      ],
+      [
+        68,
+        480
+      ],
+      [
+        69,
+        327
+      ],
+      [
+        70,
+        205
+      ],
+      [
+        71,
+        115
+      ],
+      [
+        72,
+        80
+      ],
+      [
+        73,
+        33
+      ],
+      [
+        74,
+        25
+      ],
+      [
+        75,
+        11
+      ],
+      [
+        76,
+        9
+      ],
+      [
+        77,
+        3
+      ],
+      [
+        78,
+        1
+      ],
+      [
+        79,
+        1
+      ]
+    ],
+    "certificate": {
+      "results": [
+        {
+          "n": "2209035187457935",
+          "pairs": 2143,
+          "distinct": 2134,
+          "indexed": 6,
+          "tally": {
+            "even": 1319,
+            "divisor": 771,
+            "fermat": 38,
+            "extra_divisor": 0,
+            "prime": 6
+          },
+          "winners": [
+            {
+              "p": "2209035177762857",
+              "s": 13,
+              "t": 15
+            },
+            {
+              "p": "2204173241045537",
+              "s": 21,
+              "t": 25
+            },
+            {
+              "p": "2209035151903847",
+              "s": 27,
+              "t": 16
+            },
+            {
+              "p": "2209014822446819",
+              "s": 51,
+              "t": 5
+            },
+            {
+              "p": "2202477717136663",
+              "s": 63,
+              "t": 8
+            },
+            {
+              "p": "1710581175578629",
+              "s": 72,
+              "t": 5
+            }
+          ]
+        },
+        {
+          "n": "2248152040244905",
+          "pairs": 2143,
+          "distinct": 2134,
+          "indexed": 6,
+          "tally": {
+            "even": 1319,
+            "divisor": 774,
+            "fermat": 35,
+            "extra_divisor": 0,
+            "prime": 6
+          },
+          "winners": [
+            {
+              "p": "2248152040242307",
+              "s": 18,
+              "t": 4
+            },
+            {
+              "p": "2178618485804323",
+              "s": 33,
+              "t": 27
+            },
+            {
+              "p": "1984404084969967",
+              "s": 33,
+              "t": 28
+            },
+            {
+              "p": "2248151772313813",
+              "s": 42,
+              "t": 10
+            },
+            {
+              "p": "2248040192670191",
+              "s": 51,
+              "t": 22
+            },
+            {
+              "p": "2248041306406613",
+              "s": 54,
+              "t": 21
+            }
+          ]
+        }
+      ],
+      "nonbaseLucasNodes": 96,
+      "extraDivisors": 0
+    },
+    "combined_G94_G95": {
+      "classes": 1515,
+      "exact_targets": 953240,
+      "indexed_representations": 23300570,
+      "distinct_occurrences": 23132624,
+      "min": 4,
+      "min_targets": [
+        "2269008913377625"
+      ],
+      "zero": 0
+    },
+    "execution_commit": "38fb8d46e4a8247ec3a28ea09a42dcfdfeda1ee0",
+    "workflow_run": 49346286841,
+    "job": 151854910718,
+    "artifact": {
+      "id": 16788372529,
+      "bytes": 13694441,
+      "digest": "sha256:56d4d2716c094157505235fc08b1e7d580f5f96439205dc3b6f7b235fd96cee8",
+      "metadata_verified": true,
+      "zip_bytes_downloaded": false
+    },
+    "sha256": {
+      "global-audit.cpp": "d411044528da18798dfc3e706db9ef163b1da286501ef81463a13f71d8649b1e",
+      "global.cpp": "02b50fd3da23901a034321f2ef257f48c9946789bbb90e8a30ff24531f216776",
+      "rank.cpp": "be907a8ac4fafb3f36c3ed57b721bc53a1089963411971199e59412427b0b8ca",
+      "certify.py": "3103e1d8f92d05c45b7db524b44b61f27c3b049813afeb72c0c261052d8db477",
+      "select.py": "20798272efb96ffb4264bc905efbc675b1dfe0af8d512ba7ce53b7ad01b597f9",
+      "already-adaptive.tsv": "43719c957933b65cc97437087ffe8b5241b47f47c65e6e985767bbc07393b7f5",
+      "audit-scores.tsv": "bb7fc2a41b8fef2ca213d6f39bf71a781bafbcad96be09bc74206fbfb1318f2a",
+      "audit.tsv": "4023bad22d2c7b108c64308c6304742fe20eaedecc714200a93735a71e9ece9f",
+      "global-audit.tsv": "0c861029435f74431bf759dddedd5607430e1bc57b11ff5ac61fa8c985cb0282",
+      "global.tsv": "0c861029435f74431bf759dddedd5607430e1bc57b11ff5ac61fa8c985cb0282",
+      "new-classes.tsv": "7be25d5bda147c9238b4ab404b534f4a9acc6128e1cfa56c2dcf7170da7b874f",
+      "primary-scores.tsv": "bb7fc2a41b8fef2ca213d6f39bf71a781bafbcad96be09bc74206fbfb1318f2a",
+      "primary.tsv": "4023bad22d2c7b108c64308c6304742fe20eaedecc714200a93735a71e9ece9f",
+      "prior-classes.tsv": "284795bb1746a9272c89ad95c4e379c28477ebec8c75b7e9b3bcef1f60ff0e83",
+      "two-coordinate-classes.tsv": "79dda337f7621c351c4a49e9efcc2a7a306e4fc29d04d6565fd608fd00f64895",
+      "audit.log": "7096baae2474aec5529ff6c4b7c7247d8a4dd9bd2fb063185a6b44f87289b9ab",
+      "global-audit.log": "f09f65ccae6958332c06e8673063bae113184f38f2803daed0f8302ba2516d72",
+      "global.log": "1d4d81364ea7377224b4d95ca662fed2decb174bcfd0d0044880071870c599e4",
+      "primary.log": "7096baae2474aec5529ff6c4b7c7247d8a4dd9bd2fb063185a6b44f87289b9ab",
+      "selection.log": "c5670d18da093f1d02bb80fec6d69ee78dfe6201d607f80e449d3d9dc33eb3f3",
+      "verify.log": "d00a7db6e29e7598f817415bfad45775d991a04e33a207e5ae23950e6bf2fe07",
+      "verify2.log": "d00a7db6e29e7598f817415bfad45775d991a04e33a207e5ae23950e6bf2fe07",
+      "lucas.json": "18e6ac9f96150aa5e5715b170f7abd22ceabe15d5f6fdbe5a4996e451c74490a"
+    },
+    "source_blobs": {
+      "global.cpp": "77307619a36f153a03d68847644eddca8080beb3",
+      "global-audit.cpp": "d2026f24d0e9cac3dc531f2fdbbc08df62685780",
+      "rank.cpp": "b3177de7d5b61af05b4fad31f4136c18cb8c3c86",
+      "certify.py": "4ab9c201b7fed76062c36dd589f0af918a14936d",
+      "select.py": "13f3623e84629e40a9660f73797b2f2b4a30665a",
+      "prior-classes.tsv": "631c66f2b62e7591b699c227369904df62c745f3",
+      "already-adaptive.tsv": "d5d9964b4ef5ed46a3c162588fbd534b0ebb42a8",
+      "two-coordinate-classes.tsv": "d2ff13daf301555074d0cfc6722b2444d4785c0b"
+    },
+    "verification": "Independent global enumerators (dynamic coordinate list with pair-union pruning vs fixed-order bitset with single-bucket pruning); complete class lists identical, pruned class mass plus leaves equals all odd classes. Independently verified new class disjointness and arithmetic lift counts; exact witness and score streams identical; two standalone exact Lucas/divisor/Fermat packets independently verified in JavaScript BigInt and Python.",
+    "limitations": [
+      "Global statement refers only to rough residuals on this plateau, not primes or all integers.",
+      "All lifts in the complete <=125 basin checked; other classes not exhaustively classified for primality.",
+      "Exact census paths share rank.cpp translation unit; hosted artifact metadata and logged digests checked, ZIP bytes not downloaded.",
+      "No new Lean or human independent review, no canonical checker acceptance."
+    ],
+    "root_proved": false,
+    "official_checked": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-global-wheel/RECEIPT.json"
   }
 }
