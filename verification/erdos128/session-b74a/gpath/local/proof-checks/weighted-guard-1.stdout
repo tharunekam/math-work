@@ -1,0 +1,5 @@
+E128SessionB74a.GPath.positive_weighted_choice.{u_1} {α : Type u_1} (l : List α) (weight : α → ℕ) (value : α → ℝ)
+  (den : ℕ) (bound : ℝ) (hden : 0 < den) (hsum : (List.map weight l).sum = den) (hweight : ∀ a ∈ l, 0 < weight a)
+  (hbound : (List.map (fun a => ↑(weight a) * value a) l).sum ≤ ↑den * bound) : ∃ a ∈ l, value a ≤ bound
+'E128B74aWeightedGuard.weighted_choice_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'E128SessionB74a.GPath.positive_weighted_choice' depends on axioms: [propext, Classical.choice, Quot.sound]

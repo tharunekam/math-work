@@ -1,0 +1,27 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/E128WeightedGuard.olean",
+    "E128WeightedGuard.lean"
+  ],
+  "cwd": "/workspace/scratch/8c9bf1b7f525/runtime-b74a/canonical/.oma/formal-conjectures",
+  "exit_code": 0,
+  "seconds": 5.169201135635376,
+  "source_bytes": 795,
+  "source_sha256": "c930efabafbb0c39578bdb5472100c45379362f1b7eb28e00854f6de6cc8cd4a",
+  "source_git_blob": "526ecce60e893e2ed627074bf94767d867b895e4",
+  "stdout": "E128SessionB74a.GPath.positive_weighted_choice.{u_1} {\u03b1 : Type u_1} (l : List \u03b1) (weight : \u03b1 \u2192 \u2115) (value : \u03b1 \u2192 \u211d)\n  (den : \u2115) (bound : \u211d) (hden : 0 < den) (hsum : (List.map weight l).sum = den) (hweight : \u2200 a \u2208 l, 0 < weight a)\n  (hbound : (List.map (fun a => \u2191(weight a) * value a) l).sum \u2264 \u2191den * bound) : \u2203 a \u2208 l, value a \u2264 bound\n'E128B74aWeightedGuard.weighted_choice_expanded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'E128SessionB74a.GPath.positive_weighted_choice' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "stderr": "",
+  "outputs": {
+    ".lake/build/lib/lean/E128WeightedGuard.olean": {
+      "bytes": 14688,
+      "sha256": "0cfce4ea9de576db9b025afbffceee8c4efc6d513db7f3223fb6323fc29110dd"
+    }
+  },
+  "disk_free": 739921920
+}

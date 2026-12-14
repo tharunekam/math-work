@@ -1,0 +1,22 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/E128SessionB74a/GPath/Quadratic.olean",
+    "E128SessionB74a/GPath/Quadratic.lean"
+  ],
+  "cwd": "/workspace/scratch/8c9bf1b7f525/runtime-b74a/canonical/.oma/formal-conjectures",
+  "exit_code": 1,
+  "seconds": 3.7282564640045166,
+  "source_bytes": 6759,
+  "source_sha256": "ca2c9326c4493edd4b3a1077704475390f629cc9742c213a61f20c380663e002",
+  "source_git_blob": "5c4ddf32196701ac9ac20a22026a3a66427f6fd8",
+  "stdout": "E128SessionB74a/GPath/Quadratic.lean:133:39: error: unsolved goals\nf g : \u2115 \u2192 \u2124\nw : W\na : Fin 11 \u2192 Fin 11 \u2192 \u211d := fun i j => \u2191(f \u2191i) * w i * (\u2191(g \u2191j) * w j)\nhterm :\n  \u2200 (i j : Fin 11),\n    (if i \u2264 j then \u2191(GPathKernel.pairCoeff f g \u2191i \u2191j) * w i * w j else 0) =\n      (if i \u2264 j then a i j else 0) + if i < j then a j i else 0\n\u22a2 \u2211 x, \u2211 x_1, \u2191(f \u2191x) * w x * (\u2191(g \u2191x_1) * w x_1) = \u2211 x, \u2211 i, \u2191(f \u2191i) * w i * (\u2191(g \u2191x) * w x)\nE128SessionB74a/GPath/Quadratic.lean:139:2: error: Type mismatch: After simplification, term\n  evalQuad_pairCoeff (fun x => 1) (fun x => 1) w\n has type\n  @Eq \u211d (evalQuad (GPathKernel.pairCoeff (fun x => 1) fun x => 1) w) ((\u2211 x, w x) * \u2211 x, w x)\nbut is expected to have type\n  @Eq \u211d (evalQuad (fun i j => if i = j then 1 else 2) w) ((\u2211 i, w i) * \u2211 i, w i)\nE128SessionB74a/GPath/Quadratic.lean:182:2: error: `simp` made no progress\n",
+  "stderr": "",
+  "outputs": {},
+  "disk_free": 799686656
+}

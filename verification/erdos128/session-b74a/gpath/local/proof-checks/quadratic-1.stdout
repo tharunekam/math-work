@@ -1,0 +1,16 @@
+E128SessionB74a/GPath/Quadratic.lean:133:39: error: unsolved goals
+f g : ℕ → ℤ
+w : W
+a : Fin 11 → Fin 11 → ℝ := fun i j => ↑(f ↑i) * w i * (↑(g ↑j) * w j)
+hterm :
+  ∀ (i j : Fin 11),
+    (if i ≤ j then ↑(GPathKernel.pairCoeff f g ↑i ↑j) * w i * w j else 0) =
+      (if i ≤ j then a i j else 0) + if i < j then a j i else 0
+⊢ ∑ x, ∑ x_1, ↑(f ↑x) * w x * (↑(g ↑x_1) * w x_1) = ∑ x, ∑ i, ↑(f ↑i) * w i * (↑(g ↑x) * w x)
+E128SessionB74a/GPath/Quadratic.lean:139:2: error: Type mismatch: After simplification, term
+  evalQuad_pairCoeff (fun x => 1) (fun x => 1) w
+ has type
+  @Eq ℝ (evalQuad (GPathKernel.pairCoeff (fun x => 1) fun x => 1) w) ((∑ x, w x) * ∑ x, w x)
+but is expected to have type
+  @Eq ℝ (evalQuad (fun i j => if i = j then 1 else 2) w) ((∑ i, w i) * ∑ i, w i)
+E128SessionB74a/GPath/Quadratic.lean:182:2: error: `simp` made no progress

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "--trust=0",
+    "-DwarningAsError=true",
+    "-o",
+    ".lake/build/lib/lean/E128SessionB74a/GPath/Action.olean",
+    "E128SessionB74a/GPath/Action.lean"
+  ],
+  "cwd": "/workspace/scratch/8c9bf1b7f525/runtime-b74a/canonical/.oma/formal-conjectures",
+  "exit_code": 1,
+  "seconds": 4.4358296394348145,
+  "source_bytes": 5606,
+  "source_sha256": "045c26eaa19d759206336689cd65eba8cdcfad6f53c11e639d8cf55cfb885422",
+  "source_git_blob": "a7926d2c34e3a2f31074d78751c92ab4e3c2f01e",
+  "stdout": "E128SessionB74a/GPath/Action.lean:65:27: error: Application type mismatch: The argument\n  hc.right.right.right.left\nhas type\n  (!a.mask.testBit a.pivot) = true\nbut is expected to have type\n  a.mask.testBit a.pivot = false\nin the application\n  And.intro hc.right.right.right.left\nE128SessionB74a/GPath/Action.lean:64:4: error: This simp argument is unused:\n  Bool.not_eq_true\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [checkAction, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at hc\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nE128SessionB74a/GPath/Action.lean:116:20: error: linarith failed to find a contradiction\ncase pos.left\nrows : List Row\na : Action\nw : W\nhc : checkAction rows a = true\nhw : \u2200 (i : Fin 11), 0 \u2264 w i\nhr : RowsHold rows w\nhp : a.pivot < 11\n_hweight : 0 < a.weight\n_hout : a.mask.testBit a.pivot = false\nhl : (checkCap rows a.lower fun i => 1 - 2 * bit a.mask i) = true\nhu : (checkCap rows a.upper fun i => 2 * bit a.mask i + 2 * one a.pivot i - 1) = true\np : Fin 11 := \u27e8a.pivot, hp\u27e9\nhlow : 0 \u2264 mass w - 2 * selectedMass a w\nhupp : 0 \u2264 2 * selectedMass a w + 2 * w p - mass w\na\u271d : (if True then mass w / 2 - selectedMass a w else if a.mask.testBit a.pivot = true then w \u27e8a.pivot, hp\u27e9 else 0) < 0\n\u22a2 False\nfailed\nE128SessionB74a/GPath/Action.lean:116:20: error: linarith failed to find a contradiction\ncase pos.right\nrows : List Row\na : Action\nw : W\nhc : checkAction rows a = true\nhw : \u2200 (i : Fin 11), 0 \u2264 w i\nhr : RowsHold rows w\nhp : a.pivot < 11\n_hweight : 0 < a.weight\n_hout : a.mask.testBit a.pivot = false\nhl : (checkCap rows a.lower fun i => 1 - 2 * bit a.mask i) = true\nhu : (checkCap rows a.upper fun i => 2 * bit a.mask i + 2 * one a.pivot i - 1) = true\np : Fin 11 := \u27e8a.pivot, hp\u27e9\nhlow : 0 \u2264 mass w - 2 * selectedMass a w\nhupp : 0 \u2264 2 * selectedMass a w + 2 * w p - mass w\na\u271d :\n  w \u27e8a.pivot, hp\u27e9 <\n    if True then mass w / 2 - selectedMass a w else if a.mask.testBit a.pivot = true then w \u27e8a.pivot, hp\u27e9 else 0\n\u22a2 False\nfailed\nE128SessionB74a/GPath/Action.lean:115:28: error: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [takeHalf, p]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nTry this:\n  [apply] ring_nf\n  \n  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.\n    \n  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.\nE128SessionB74a/GPath/Action.lean:125:2: error: unsolved goals\ncase pos\na : Action\nw : W\ni : Fin 11\nhi : \u2191i = a.pivot\nht : taken a \u2191i = fun j => 1 - 2 * bit a.mask j\n\u22a2 mass w - selectedMass a w * 2 =\n    (if True then mass w * (1 / 2) - selectedMass a w else if a.mask.testBit a.pivot = true then w i else 0) * 2\nE128SessionB74a/GPath/Action.lean:129:29: error: This simp argument is unused:\n  if_pos rfl\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [takeHalf, hi]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+  "stderr": "",
+  "outputs": {},
+  "disk_free": 740429824
+}

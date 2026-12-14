@@ -1,0 +1,84 @@
+E128SessionB74a/GPath/Action.lean:65:27: error: Application type mismatch: The argument
+  hc.right.right.right.left
+has type
+  (!a.mask.testBit a.pivot) = true
+but is expected to have type
+  a.mask.testBit a.pivot = false
+in the application
+  And.intro hc.right.right.right.left
+E128SessionB74a/GPath/Action.lean:64:4: error: This simp argument is unused:
+  Bool.not_eq_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [checkAction, Bool.and_eq_true, decide_eq_true_eq, and_assoc] at hc
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+E128SessionB74a/GPath/Action.lean:116:20: error: linarith failed to find a contradiction
+case pos.left
+rows : List Row
+a : Action
+w : W
+hc : checkAction rows a = true
+hw : ∀ (i : Fin 11), 0 ≤ w i
+hr : RowsHold rows w
+hp : a.pivot < 11
+_hweight : 0 < a.weight
+_hout : a.mask.testBit a.pivot = false
+hl : (checkCap rows a.lower fun i => 1 - 2 * bit a.mask i) = true
+hu : (checkCap rows a.upper fun i => 2 * bit a.mask i + 2 * one a.pivot i - 1) = true
+p : Fin 11 := ⟨a.pivot, hp⟩
+hlow : 0 ≤ mass w - 2 * selectedMass a w
+hupp : 0 ≤ 2 * selectedMass a w + 2 * w p - mass w
+a✝ : (if True then mass w / 2 - selectedMass a w else if a.mask.testBit a.pivot = true then w ⟨a.pivot, hp⟩ else 0) < 0
+⊢ False
+failed
+E128SessionB74a/GPath/Action.lean:116:20: error: linarith failed to find a contradiction
+case pos.right
+rows : List Row
+a : Action
+w : W
+hc : checkAction rows a = true
+hw : ∀ (i : Fin 11), 0 ≤ w i
+hr : RowsHold rows w
+hp : a.pivot < 11
+_hweight : 0 < a.weight
+_hout : a.mask.testBit a.pivot = false
+hl : (checkCap rows a.lower fun i => 1 - 2 * bit a.mask i) = true
+hu : (checkCap rows a.upper fun i => 2 * bit a.mask i + 2 * one a.pivot i - 1) = true
+p : Fin 11 := ⟨a.pivot, hp⟩
+hlow : 0 ≤ mass w - 2 * selectedMass a w
+hupp : 0 ≤ 2 * selectedMass a w + 2 * w p - mass w
+a✝ :
+  w ⟨a.pivot, hp⟩ <
+    if True then mass w / 2 - selectedMass a w else if a.mask.testBit a.pivot = true then w ⟨a.pivot, hp⟩ else 0
+⊢ False
+failed
+E128SessionB74a/GPath/Action.lean:115:28: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [takeHalf, p]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+E128SessionB74a/GPath/Action.lean:125:2: error: unsolved goals
+case pos
+a : Action
+w : W
+i : Fin 11
+hi : ↑i = a.pivot
+ht : taken a ↑i = fun j => 1 - 2 * bit a.mask j
+⊢ mass w - selectedMass a w * 2 =
+    (if True then mass w * (1 / 2) - selectedMass a w else if a.mask.testBit a.pivot = true then w i else 0) * 2
+E128SessionB74a/GPath/Action.lean:129:29: error: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [takeHalf, hi]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
