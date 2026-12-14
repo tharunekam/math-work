@@ -32,7 +32,7 @@ theorem exists_smooth_coordinates [FiniteDimensional ℝ E] [SigmaCompactSpace E
     exact (f i).contMDiff.contDiff
   · exact f.nonneg
   · intro x hx
-    exact f.sum_finsupport' hx (Finset.subset_univ _)
+    exact f.sum_finsupport' x hx (Finset.subset_univ _)
   · exact hf
   · intro i x hx
     have hn : x ∉ tsupport (fun y => f i y) := fun h => hx (hf i h)
@@ -44,6 +44,7 @@ theorem exists_smooth_coordinates [FiniteDimensional ℝ E] [SigmaCompactSpace E
 /-- The pullback coordinates have derivative sum zero on any open chart
 whose image lies in the covered set. This is the affine-hyperplane tangent
 condition used in the Whitney differential identity. -/
+omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem sum_pullback_fderiv_zero (ρ : ι → E → ℝ)
     (normal : ∀ x ∈ X, ∑ i, ρ i x = 1)
     (g : P → E) {D : Set P} (hD : IsOpen D)
