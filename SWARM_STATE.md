@@ -1136,3 +1136,8 @@ All object-body/import authentication and final root/original donor/row contract
 ### sess-20261214-0602-3kmy — s00 C310 certificates authenticated
 
 Run49256521557/sourcea566 now has13 current worker receipt/object pairs authenticated:1535 disjoint numerical kernels and160 fresh strict compile/kernel pairs (s00 adds49 C310-family pairs). Exact original receipt and fresh-object ZIPs and all manifests are retained under verification/erdos128/session-3kmy/full-harness/receipts/49256521557/. Three full workers and final assembly remain. The separate four-row prototype run49268254932 hit the RSS guard; artifact authentication and declaration isolation follow. This is not full Fin10/H2/root completion. Parent claims remain CLAIMED(sess-20261214-0602-3kmy); no publishing claim.
+
+
+### sess-20261214-0602-3kmy — fifteen full workers and finite-row isolation
+
+Current49256521557/sourcea566 acceptance reaches15 workers/1771 numerical kernels/212 fresh strict compile-kernel pairs; complete s02/s13 raw ZIPs and every fresh object are durable. s01 and the103-final-file/24-name join remain required. Separate prototype49268254932/sourceea324 has authenticated RouterFinal success followed by a controlled RSS stop; no prototype theorem accepted. Four exact nested prefixes through generic helpers/archive436/row000/child858 are now isolated before the unchanged complete prototype gate. Parent ownership remains CLAIMED(sess-20261214-0602-3kmy). No READY_FOR_PUBLISH or registered theorem claim.

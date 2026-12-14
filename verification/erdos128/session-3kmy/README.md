@@ -76,3 +76,12 @@ The separate finite-row workflow now strictly compiles RouterFinal and the exact
 Full run49256521557 now has13 independently authenticated worker pairs:1535 disjoint numerical kernels,160 fresh strict compile/kernel pairs, and104 common-kernel replays. Newly accepted s00 preserves all49 fresh C310-family objects, exact receipt ZIP16741580742 and exact object ZIP16741835162. The16-worker same-run join and103-file final assembly are still pending.
 
 The separate four-row prototype run49268254932 reached its RSS guard according to its current job log (74.249133s, peak9,393,147,904bytes, exit−15, empty stdout/stderr). RouterFinal passed compilation/kernel before that stop. Artifact16741456694 is being authenticated; no prototype theorem or precise failing declaration is accepted. The next diagnostic isolates exact prototype declaration prefixes without changing the original full proof gates.
+
+
+## Fifteen authenticated workers; finite-row prefixes activated
+
+Current full run49256521557/sourcea566 has15 authenticated workers:1,771 disjoint numerical kernels,212 fresh strict compile/kernel pairs and120 common-kernel replays. s02 adds46 C282-family fresh pairs; s13 adds6 Root278/498/845 and C339-family pairs. All four exact original receipt/object ZIPs are preserved. Only s01 remains before the unchanged same-run final assembly.
+
+The complete finite-row failure evidence from49268254932 is authenticated and retained. RouterFinal passed strict compilation/kernel. The prototype crossed9,393,143,808bytes after74.249133seconds at a sampled peak9,393,147,904; clean termination/reaping and1,374 positive samples were verified. Its streams are empty and no prototype object, kernel or named audit was accepted.
+
+Four separate exact prefixes are now checked before the unchanged original prototype gate: through the generic helpers(3,150bytes), archived436_eq(3,356), row000_members(3,747), and child858_linked(8,038). These can localize resource behavior but cannot replace the complete prototype, HeavyMesh, donor,59-support theorem or registered result. Original58geometry sources and all full verification gates remain unchanged.

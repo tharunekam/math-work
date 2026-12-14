@@ -72,6 +72,57 @@ HEAVY = {
     "sha256": "c62856b23a18646f56db2b82ee36e21b28cba7ed7f553965b5f8a82e26c3fd19",
     "git_blob": "1667d9b2a791d48d875b02793687e200c6d1676b",
 }
+ISOLATION_TIMEOUT_SECONDS = 300
+ISOLATION_DERIVATIONS = [
+    {
+        "module": "E128FiniteHelpersProbe3kmy",
+        "boundary_declaration": "members_of_columns",
+        "slice_start": 0,
+        "slice_end": 3116,
+        "start_marker_utf8": "theorem members_of_columns ",
+        "end_marker_utf8": "  exact List.mem_ofFn.mpr \u27e8columns i, (hcolumns i).trans hi\u27e9\n",
+        "appended_utf8": "\nend E128FiniteLinksPrototype3kmy\n",
+        "bytes": 3150,
+        "sha256": "f463668518f957de714eee476eb73cb82e91b3f0c957cc7ddca90a05de595f0c",
+        "git_blob": "e8d39e68d4ecee1185d6b647399f52f64fbaeb86"
+    },
+    {
+        "module": "E128FiniteArchive436Probe3kmy",
+        "boundary_declaration": "archived436_eq",
+        "slice_start": 0,
+        "slice_end": 3322,
+        "start_marker_utf8": "private theorem archived436_eq :\n",
+        "end_marker_utf8": "  rfl\n",
+        "appended_utf8": "\nend E128FiniteLinksPrototype3kmy\n",
+        "bytes": 3356,
+        "sha256": "d2da8a7a7b966d5bb08754fdef73b46b3ab04b65d566a2ca8d947d701a19f178",
+        "git_blob": "9d1732a066e36a4c62ee8e83f75b0a4fb0b4c877"
+    },
+    {
+        "module": "E128FiniteRow000Probe3kmy",
+        "boundary_declaration": "row000_members",
+        "slice_start": 0,
+        "slice_end": 3713,
+        "start_marker_utf8": "private theorem row000_members :\n",
+        "end_marker_utf8": "  fin_cases i <;> rfl\n",
+        "appended_utf8": "\nend E128FiniteLinksPrototype3kmy\n",
+        "bytes": 3747,
+        "sha256": "31ffc30eb23add523982c750f2d5f09496391f8906d3b06ecc4944cf45fb90eb",
+        "git_blob": "c38ff7dd360e214d5c2568dcbb09987d71c6f0f0"
+    },
+    {
+        "module": "E128FiniteChild858Probe3kmy",
+        "boundary_declaration": "child858_linked",
+        "slice_start": 0,
+        "slice_end": 8004,
+        "start_marker_utf8": "theorem child858_linked :\n",
+        "end_marker_utf8": "        (links_cons_of_members archived row003_members rfl)))\n",
+        "appended_utf8": "\nend E128FiniteLinksPrototype3kmy\n",
+        "bytes": 8038,
+        "sha256": "826c25dc17e5053ab1d6714064917fe734ce5f514bb6752543ec9fd2580bb00b",
+        "git_blob": "3a69cc2f080171ffd6bc4582e5eff94776dd67ee"
+    }
+]
 GEOMETRY_THEOREMS = [
     "W160ConcreteFan.heavy_mesh",
     "W160ConcreteFan.sparse_of_cells",
@@ -618,6 +669,33 @@ def observe_mathlib_private_object(runtime, rec, label):
           "Expected Mathlib private object is absent, nonregular or unreadable; see exact observation")
     return {"file": record, "receipt": {"path": report_path.name, **binding(report_path)}}
 
+def derive_isolation_sources(prototype):
+    """Exact prefixes from one immutable source; none substitutes for that source."""
+    prior.require_binding(prototype, PROTOTYPE, "Original prototype bytes changed before isolation")
+    result = []
+    previous_end = -1
+    for spec in ISOLATION_DERIVATIONS:
+        start = spec["start_marker_utf8"].encode()
+        end_marker = spec["end_marker_utf8"].encode()
+        check(prototype.count(start) == 1, "Ambiguous immutable prototype declaration boundary")
+        start_offset = prototype.index(start)
+        end = prototype.index(end_marker, start_offset) + len(end_marker)
+        suffix = b"\nend E128FiniteLinksPrototype3kmy\n"
+        check(spec["slice_start"] == 0 and spec["slice_end"] == end and end > previous_end
+              and spec["appended_utf8"].encode() == suffix,
+              "Changed or nonnested prototype prefix derivation")
+        previous_end = end
+        source = prototype[:end] + suffix
+        prior.require_binding(source, spec, "Generated prototype prefix binding changed")
+        code = source_tokens(source.decode(), spec["module"] + ".lean")
+        imports = [item for line in re.findall(r"(?m)^import[ \t]+([^\n]+)$", code)
+                   for item in line.split()]
+        check(imports == PROTOTYPE_IMPORTS, "Prototype prefix has changed imports")
+        result.append((spec, source))
+    check(len(result) == 4, "Wrong exact prototype prefix coverage")
+    return result
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repository")
@@ -657,6 +735,14 @@ def main():
                  "and GeometryContracts3kmy are not compiled here. No full geometry, donor or registered acceptance.",
         "prototype_mathematical_scope": PROTOTYPE_SCOPE,
         "targets": COMPILE_TARGETS, "geometry_source_tail": GEOMETRY_TARGETS, "stages": [], "sources": [], "objects": [],
+        "isolation": {
+            "status": "not_started", "sources": [], "stages": [], "objects": [],
+            "private_object_receipts": [], "per_command_timeout_seconds": ISOLATION_TIMEOUT_SECONDS,
+            "scope": "Four exact standalone prefixes ending after the generic helpers, first archive equality, "
+                     "first row-membership proof, and closed four-row theorem. Their stages and objects are "
+                     "diagnostic-only; no original source or named audit imports them. The original complete "
+                     "prototype strict/kernel/eight-axiom gate remains separately required.",
+        },
         "probe_source": binding(Path(__file__)),
     }
     try:
@@ -907,7 +993,89 @@ def main():
                                   **binding(prototype_path)})
         check(len(result["sources"]) == 59, "Wrong original-plus-prototype source coverage")
 
+        def run_isolation():
+            isolation = result["isolation"]
+            check(isolation["status"] == "not_started", "Isolation was already attempted")
+            check([(s["kind"], s["module"]) for s in result["stages"]]
+                  == [("strict_compile", "RouterFinal"), ("fresh_kernel", "RouterFinal")],
+                  "Isolation requires the current RouterFinal strict/kernel pair")
+            check([o["module"] for o in result["objects"]] == ["RouterFinal"],
+                  "Unexpected original object acceptance before isolation")
+            isolation["status"] = "running"
+            isolation["started_at_utc"] = utc()
+            prototype = (build / (PROTOTYPE["module"] + ".lean")).read_bytes()
+            generated = derive_isolation_sources(prototype)
+            isolated_names = [spec["module"] for spec, _ in generated]
+            check(len(isolated_names) == len(set(isolated_names)) == 4
+                  and set(isolated_names).isdisjoint(entry["module"] for entry in result["sources"]), "Isolation module collision")
+            for original in result["sources"]:
+                original_raw = (build / (original["module"] + ".lean")).read_bytes()
+                imports = re.findall(rb"(?m)^import ([A-Za-z_][A-Za-z0-9_]*)$", original_raw)
+                check(set(isolated_names).isdisjoint(x.decode() for x in imports),
+                      "An original source imports a diagnostic-only module")
+            for spec, data in generated:
+                name = spec["module"]
+                src = build / (name + ".lean")
+                check(not src.exists() and not any((build / (name + suffix)).exists() for suffix in SUFFIXES),
+                      "Diagnostic source or object already exists")
+                src.write_bytes(data)
+                require_binding(src, spec)
+                isolation["sources"].append({
+                    "module": name, "filename": src.name, **binding(src),
+                    "derivation": {"source_commit": SOURCE_COMMIT,
+                                   "source_path": PROTOTYPE["path"],
+                                   "source_binding": {key: PROTOTYPE[key] for key in ("bytes", "sha256", "git_blob")},
+                                   "boundary_declaration": spec["boundary_declaration"],
+                                   "slice_start": spec["slice_start"],
+                                   "slice_end": spec["slice_end"], "appended_utf8": spec["appended_utf8"]},
+                })
+            write_json(rec.root / "progress.json", result)
+            for spec, _ in generated:
+                name = spec["module"]
+                src, obj = build / (name + ".lean"), build / (name + ".olean")
+                isolation["current_module"] = name
+                isolation["current_operation"] = "strict_compile"
+                observed = observe_mathlib_private_object(runtime, rec, "precompile-" + name)
+                check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
+                      "Mathlib private object changed before isolation compilation")
+                isolation["private_object_receipts"].append(observed["receipt"])
+                require_binding(src, spec)
+                _, stdout, stderr = rec.run("compile-diagnostic-" + name,
+                    [compiler, "-j1", "-DElab.async=false", "-DwarningAsError=true", "-o", obj.name, src.name],
+                    cwd=build, env=env, timeout=ISOLATION_TIMEOUT_SECONDS)
+                check(not DIAGNOSTIC.search(stdout + stderr) and obj.is_file() and obj.stat().st_size > 0,
+                      "Forbidden diagnostic compile output or absent object: " + name)
+                isolation["stages"].append({"kind": "strict_compile", "module": name,
+                                             "command_index": len(rec.commands) - 1, "exit": 0})
+                compiled_object = {"module": name, "diagnostic_only": True, **binding(obj)}
+                isolation["current_operation"] = "fresh_kernel"
+                _, stdout, stderr = rec.run("kernel-diagnostic-" + name, [checker, "--verbose", name],
+                                            cwd=build, env=env, timeout=ISOLATION_TIMEOUT_SECONDS)
+                check(not KERNEL_BAD.search(stdout + stderr), "Forbidden diagnostic kernel output: " + name)
+                require_binding(obj, compiled_object)
+                require_binding(src, spec)
+                isolation["objects"].append(compiled_object)
+                isolation["stages"].append({"kind": "fresh_kernel", "module": name,
+                                             "command_index": len(rec.commands) - 1, "exit": 0})
+                check_basis()
+                require_binding(build / "RouterFinal.olean", result["objects"][0])
+                write_json(rec.root / "progress.json", result)
+            check([(s["kind"], s["module"]) for s in isolation["stages"]]
+                  == [(kind, name) for name in isolated_names for kind in ("strict_compile", "fresh_kernel")],
+                  "Wrong exact diagnostic compile/kernel coverage")
+            for source in isolation["sources"]:
+                require_binding(build / source["filename"], source)
+            for compiled in isolation["objects"]:
+                require_binding(build / (compiled["module"] + ".olean"), compiled)
+            for original in result["sources"]:
+                require_binding(build / (original["module"] + ".lean"), original)
+            isolation.update(status="passed", ended_at_utc=utc(), fresh_compile_count=4,
+                             fresh_kernel_count=4, current_operation="completed")
+            write_json(rec.root / "progress.json", result)
+
         for module in COMPILE_TARGETS:
+            if module == PROTOTYPE["module"]:
+                run_isolation()
             observed = observe_mathlib_private_object(runtime, rec, "precompile-" + module)
             check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
                   "Mathlib private object changed before compilation")
@@ -934,7 +1102,10 @@ def main():
                            for kind in ("strict_compile", "fresh_kernel")]
         check([(s["kind"], s["module"]) for s in result["stages"]] == expected_stages,
               "Wrong exact two-module compile/kernel coverage")
+        check(result["isolation"]["status"] == "passed", "Prototype isolation diagnostics did not pass")
         checked_modules = deps + COMPILE_TARGETS
+        check({spec["module"] for spec in ISOLATION_DERIVATIONS}.isdisjoint(checked_modules),
+              "Original named audit would import a diagnostic-only prefix")
         check(len(checked_modules) == len(set(checked_modules)) == 56,
               "Wrong exact audit import coverage")
         check(set(GEOMETRY_TARGETS[1:]).isdisjoint(checked_modules),
@@ -965,6 +1136,10 @@ def main():
             require_binding(build / (entry["module"] + ".olean"), entry)
         for entry in result["sources"]:
             require_binding(build / (entry["module"] + ".lean"), entry)
+        for entry in result["isolation"]["sources"]:
+            require_binding(build / entry["filename"], entry)
+        for entry in result["isolation"]["objects"]:
+            require_binding(build / (entry["module"] + ".olean"), entry)
         import resource
         previous_as = result["resident_memory_budget"]["unchanged_RLIMIT_AS"]
         check(resource.getrlimit(resource.RLIMIT_AS) == (previous_as["soft"], previous_as["hard"]),
@@ -980,6 +1155,8 @@ def main():
                                      "54 dependency successes are inherited and authenticated. This diagnostic "
                                      "does not accept HeavyMesh, a complete donor, or the registered problem.")
     except Exception as error:
+        if result["isolation"]["status"] == "running":
+            result["isolation"].update(status="failed", ended_at_utc=utc())
         result.update(status="failed_finite_row_prototype_diagnostic", error=type(error).__name__ + ": " + str(error),
                       failure_kind="resource_environment_failure" if result["phase"] == "resource_environment"
                       else "private_object_environment_failure" if result["phase"] == "private_object_environment"
