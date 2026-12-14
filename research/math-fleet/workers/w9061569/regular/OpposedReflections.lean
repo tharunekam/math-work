@@ -37,10 +37,15 @@ theorem opposed_reflection_sum {ι : Type*} (S : Finset ι)
     6*(∑ i ∈ S, n i)-5*((∑ i ∈ S, s i)+(∑ i ∈ S, u i))+
       t*(∑ i ∈ S, z i)-(t^2/144)*(∑ i ∈ S, n i) ≤ ∑ i ∈ S, e i := by
   classical
-  have h' := Finset.sum_le_sum (fun i hi => h i hi)
-  simp only [div_eq_mul_inv, mul_assoc, Finset.sum_sub_distrib,
-    Finset.sum_add_distrib, ← Finset.mul_sum] at h' ⊢
-  nlinarith only [h']
+  have hp : ∀ i ∈ S, 6*n i-5*(s i+u i)+t*z i-(t^2/144)*n i ≤ e i := by
+    intro i hi
+    have hh := h i hi
+    have heq : t^2*n i/144 = (t^2/144)*n i := by ring
+    rw [heq] at hh
+    exact hh
+  have h' := Finset.sum_le_sum (fun i hi => hp i hi)
+  simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum] at h'
+  exact h'
 
 theorem opposed_reflection_graph (q s u a rho t E : ℝ)
     (hs : s ≤ q) (hu : u ≤ q) (ht : 0 ≤ t) (ht' : t ≤ 6)
