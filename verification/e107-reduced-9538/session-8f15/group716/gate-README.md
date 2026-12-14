@@ -1,4 +1,19 @@
-# Group716 gate draft: parent publication pending
+# Group716 final gate binding
+
+The peer quadrant is now published at
+`e97e6dd4e16a76ac136ac6230a71d93c551d29cd`. Its full 98,988 bytes match both
+the expected pin and original reduction08 with only the module-comment marker
+inserted. The actual published bytes were used in the isolated lint checkout.
+All six canonical lints pass with premise counts **4, 3, 3, 0, 0, 0**.
+
+The request is enabled and frozen for final independent review; its workflow
+remains inert in this directory. The driver and workflow are byte-identical
+to the independently reviewed disabled snapshot at
+`7bc24424c8845f7223ea228422eea8c2553726dc`. Only enablement and exact peer/review
+provenance changed in the request. `binding.patch` records that delta.
+No Lean or kernel acceptance is claimed by these lint receipts.
+
+## Preserved disabled preparation history
 
 The complete control draft is inert and `request.enabled` is false. The driver
 refuses a disabled request. This scope has not authored or materialized the
