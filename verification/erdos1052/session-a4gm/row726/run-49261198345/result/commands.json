@@ -1,0 +1,1642 @@
+[
+  {
+    "argv": [
+      "bash",
+      "/home/runner/work/math-work/math-work/control/verification/erdos1052/session-a4gm/row726/compact-gate/install-lean.sh"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work",
+    "elapsed_seconds": 8.099709870000012,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": null,
+      "LEAN_NUM_THREADS": null,
+      "LEAN_PATH": null,
+      "PATH": "/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:05:58.473731+00:00",
+    "index": 0,
+    "label": "install-lean",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 12201,
+      "git_blob": "553895660c050b46e1205e491063c3baf7d7e6e7",
+      "path": "logs/000-install-lean.resources.jsonl",
+      "sha256": "5fff9afba8c0d45d4a95df9b1764fb4bf2486e111ba8cde51969d9d7e431974c"
+    },
+    "sampled_group_peak_rss_bytes": 63160320,
+    "started_utc": "2026-12-14T10:05:50.373954+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 555,
+      "git_blob": "f2cb8e712f653a1e8262cad0ebb655c9f1942c69",
+      "path": "logs/000-install-lean.stderr",
+      "sha256": "82db94735596b6c8134ce274edec7aa6df5eeca1fa5a753f3682e9cb321b4703"
+    },
+    "stdout": {
+      "bytes": 123,
+      "git_blob": "108de1ad7fb426ae47ce173ba00956d0f0acd609",
+      "path": "logs/000-install-lean.stdout",
+      "sha256": "c972da425d37c189c94077bc7768a5ca01dd2a6c192236df2db04540f4141fab"
+    },
+    "system_seconds": 3.024944,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 4.44013,
+    "wait4_peak_rss_bytes": 91881472
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--version"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.05802314700000011,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:05:58.592679+00:00",
+    "index": 1,
+    "label": "lean-version",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 136,
+      "git_blob": "7bac8c1ef8beef33421c73f8e2d90f060a0df4d7",
+      "path": "logs/001-lean-version.resources.jsonl",
+      "sha256": "c9f59e411fd926df40564697de34d02e9a7e6b73d5aa9fe8e0d7bb541ce74af3"
+    },
+    "sampled_group_peak_rss_bytes": 19189760,
+    "started_utc": "2026-12-14T10:05:58.478918+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/001-lean-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 106,
+      "git_blob": "ea79e261ed3063846d89875f31c1b81a5cb9de71",
+      "path": "logs/001-lean-version.stdout",
+      "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "system_seconds": 0.006,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.023003,
+    "wait4_peak_rss_bytes": 92004352
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "PureNumericDefault.olean",
+      "PureNumericDefault.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 9.989939995000015,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:08.642634+00:00",
+    "index": 2,
+    "label": "PureNumericDefault.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 13445,
+      "git_blob": "ac53fbeb47d67422a39d3bb99447e49a7c4179bb",
+      "path": "logs/002-PureNumericDefault.source.resources.jsonl",
+      "sha256": "634d277cd6f57fdaefbcc1b568b48f1e1058752f2cae98ff822695ec21364d1f"
+    },
+    "sampled_group_peak_rss_bytes": 783130624,
+    "started_utc": "2026-12-14T10:05:58.651399+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/002-PureNumericDefault.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/002-PureNumericDefault.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.160209,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 9.866252,
+    "wait4_peak_rss_bytes": 788283392
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "PureNumericDefault"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 3.9269373999999857,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:12.617985+00:00",
+    "index": 3,
+    "label": "PureNumericDefault.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 5366,
+      "git_blob": "f3393153a22e682c9faf82d50dd3aeb44083d046",
+      "path": "logs/003-PureNumericDefault.native.resources.jsonl",
+      "sha256": "307a7c0521e5e1a28a134430365bb4bca44cfa0c5da70829b147a34db0c769ce"
+    },
+    "sampled_group_peak_rss_bytes": 501764096,
+    "started_utc": "2026-12-14T10:06:08.668878+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/003-PureNumericDefault.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 29,
+      "git_blob": "7d972946971636148e79b3c6b02caa7dbc1e6d03",
+      "path": "logs/003-PureNumericDefault.native.stdout",
+      "sha256": "accb4d6eb3a820f8dd2b55176517105fdb46fc9fb39f104e10ea74fad65f8aa2"
+    },
+    "system_seconds": 0.104042,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 3.810242,
+    "wait4_peak_rss_bytes": 501948416
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/H3ResidualF2f3/Composition.olean",
+      "lemmas/H3ResidualF2f3/Composition.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.42740738900002384,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:13.086466+00:00",
+    "index": 4,
+    "label": "lemmas.H3ResidualF2f3.Composition.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 638,
+      "git_blob": "303230691d672de86f48c30eacffe447432045a4",
+      "path": "logs/004-lemmas.H3ResidualF2f3.Composition.source.resources.jsonl",
+      "sha256": "b1dfeaf79b4af240ad0c5b0161fdce5b0d1cea2e01dc633696bab52338bf0c58"
+    },
+    "sampled_group_peak_rss_bytes": 518074368,
+    "started_utc": "2026-12-14T10:06:12.658844+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/004-lemmas.H3ResidualF2f3.Composition.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/004-lemmas.H3ResidualF2f3.Composition.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.046033,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.337171,
+    "wait4_peak_rss_bytes": 530915328
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.H3ResidualF2f3.Composition"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.2689952890000029,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:13.357342+00:00",
+    "index": 5,
+    "label": "lemmas.H3ResidualF2f3.Composition.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 430,
+      "git_blob": "8ea191f22a3f2f093d1e0999d16eff71300e4981",
+      "path": "logs/005-lemmas.H3ResidualF2f3.Composition.native.resources.jsonl",
+      "sha256": "10e0858cebc1bba02403abba6a4fd7cb06a167ce6cbf6f14182099800701ce0b"
+    },
+    "sampled_group_peak_rss_bytes": 345288704,
+    "started_utc": "2026-12-14T10:06:13.088007+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/005-lemmas.H3ResidualF2f3.Composition.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 44,
+      "git_blob": "175d61bcf78179ea441556a078d53dda7288b603",
+      "path": "logs/005-lemmas.H3ResidualF2f3.Composition.native.stdout",
+      "sha256": "13f9100c03732390d6c4e5c8684b2b6a6b1a649c5401d7bec4f64817881a019b"
+    },
+    "system_seconds": 0.095775,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.1281,
+    "wait4_peak_rss_bytes": 477700096
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/H3SegmentedF2f3/Adapter.olean",
+      "lemmas/H3SegmentedF2f3/Adapter.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.21608061199998474,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:13.576960+00:00",
+    "index": 6,
+    "label": "lemmas.H3SegmentedF2f3.Adapter.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 358,
+      "git_blob": "7e646b04082988718a8441397990b6400cd1490d",
+      "path": "logs/006-lemmas.H3SegmentedF2f3.Adapter.source.resources.jsonl",
+      "sha256": "794612bdf42e1b5e6f87413861f8cf0e7bda945e3a9cfc06d63420633b07b69a"
+    },
+    "sampled_group_peak_rss_bytes": 513302528,
+    "started_utc": "2026-12-14T10:06:13.360575+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/006-lemmas.H3SegmentedF2f3.Adapter.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/006-lemmas.H3SegmentedF2f3.Adapter.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.040942,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.14879,
+    "wait4_peak_rss_bytes": 523776000
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.H3SegmentedF2f3.Adapter"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.21686627100001488,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:13.795568+00:00",
+    "index": 7,
+    "label": "lemmas.H3SegmentedF2f3.Adapter.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 357,
+      "git_blob": "d586f88001e02cd44f3a6a6e24a72652565a06b9",
+      "path": "logs/007-lemmas.H3SegmentedF2f3.Adapter.native.resources.jsonl",
+      "sha256": "fd4978dc9c7aedc4cb1d75ef35e6c5c8f5e26f332f578266f88b5f3c4c6ee240"
+    },
+    "sampled_group_peak_rss_bytes": 327426048,
+    "started_utc": "2026-12-14T10:06:13.578039+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/007-lemmas.H3SegmentedF2f3.Adapter.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 41,
+      "git_blob": "8211601cffe098257198347f4366ae451b1accac",
+      "path": "logs/007-lemmas.H3SegmentedF2f3.Adapter.native.stdout",
+      "sha256": "2b8540a17ff71715620c307f3aa560dd6aed04562ee917665e3c84458d6211c6"
+    },
+    "system_seconds": 0.08369399999999999,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.124162,
+    "wait4_peak_rss_bytes": 477466624
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Frontier.olean",
+      "lemmas/E1052Session9a73/Frontier.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.32242653400001586,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:14.120798+00:00",
+    "index": 8,
+    "label": "lemmas.E1052Session9a73.Frontier.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 504,
+      "git_blob": "cac558761c852cc6c24ecb603fe7291d958d4372",
+      "path": "logs/008-lemmas.E1052Session9a73.Frontier.source.resources.jsonl",
+      "sha256": "af273ff255da9c0baeee2b17e9cf67a2be460d5aa138d32e650d77d1ea57b004"
+    },
+    "sampled_group_peak_rss_bytes": 520089600,
+    "started_utc": "2026-12-14T10:06:13.798035+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/008-lemmas.E1052Session9a73.Frontier.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/008-lemmas.E1052Session9a73.Frontier.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.041317,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.275117,
+    "wait4_peak_rss_bytes": 530898944
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Frontier"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.2712739490000047,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:14.394073+00:00",
+    "index": 9,
+    "label": "lemmas.E1052Session9a73.Frontier.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 429,
+      "git_blob": "9d6fd3706a70fab546aceb5d703bc510d07ab104",
+      "path": "logs/009-lemmas.E1052Session9a73.Frontier.native.resources.jsonl",
+      "sha256": "4b6ad0c352f7e7bd785697e80c14212e3b279a9dd7abfa8fcfb6c7e6f9d3b687"
+    },
+    "sampled_group_peak_rss_bytes": 314236928,
+    "started_utc": "2026-12-14T10:06:14.122154+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/009-lemmas.E1052Session9a73.Frontier.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 43,
+      "git_blob": "25b42bc3378b766777529d632eb995b312da3182",
+      "path": "logs/009-lemmas.E1052Session9a73.Frontier.native.stdout",
+      "sha256": "493c88fc8f955207f10dd910ddc68c231b52c8bb58828b00392cb314a5508660"
+    },
+    "system_seconds": 0.10285899999999999,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.116807,
+    "wait4_peak_rss_bytes": 477343744
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Checkpoints.olean",
+      "lemmas/E1052Session9a73/Row726/Checkpoints.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.32233731899998475,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:14.719784+00:00",
+    "index": 10,
+    "label": "lemmas.E1052Session9a73.Row726.Checkpoints.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 503,
+      "git_blob": "ecbc73faf9259db71662104691949a59d7624060",
+      "path": "logs/010-lemmas.E1052Session9a73.Row726.Checkpoints.source.resources.jsonl",
+      "sha256": "0b57165d1ef293ed7c124ffce833977aedf42cda0a27d13cea5daa596f163b56"
+    },
+    "sampled_group_peak_rss_bytes": 515645440,
+    "started_utc": "2026-12-14T10:06:14.397054+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/010-lemmas.E1052Session9a73.Row726.Checkpoints.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/010-lemmas.E1052Session9a73.Row726.Checkpoints.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.047068,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.262637,
+    "wait4_peak_rss_bytes": 526360576
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Checkpoints"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.21773474799999804,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:14.939877+00:00",
+    "index": 11,
+    "label": "lemmas.E1052Session9a73.Row726.Checkpoints.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 358,
+      "git_blob": "4832d4c580d7d9caf9ba2e95f31e797bd5402254",
+      "path": "logs/011-lemmas.E1052Session9a73.Row726.Checkpoints.native.resources.jsonl",
+      "sha256": "9c7220d15e57186cc70dcbfeebf28756f394600f05c031cdd346b990cc2fd115"
+    },
+    "sampled_group_peak_rss_bytes": 330072064,
+    "started_utc": "2026-12-14T10:06:14.721379+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/011-lemmas.E1052Session9a73.Row726.Checkpoints.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 53,
+      "git_blob": "180d00478b55af9ef15caf4465a0e57de8c406e6",
+      "path": "logs/011-lemmas.E1052Session9a73.Row726.Checkpoints.native.stdout",
+      "sha256": "a5b617383dc0506ab3b1786e53355bc2febaf312f4d070270ab21456ee266ad3"
+    },
+    "system_seconds": 0.10008199999999999,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.108137,
+    "wait4_peak_rss_bytes": 478068736
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Batch000.olean",
+      "lemmas/E1052Session9a73/Row726/Batch000.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 10.048947830999992,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:24.992868+00:00",
+    "index": 12,
+    "label": "lemmas.E1052Session9a73.Row726.Batch000.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 13511,
+      "git_blob": "8015acbf783e799a71b3082f431d664ac8fe0303",
+      "path": "logs/012-lemmas.E1052Session9a73.Row726.Batch000.source.resources.jsonl",
+      "sha256": "afa509b391ccddd27e30906d5e1a3ca27aea22acbf0743dec66fccddedbbc319"
+    },
+    "sampled_group_peak_rss_bytes": 844759040,
+    "started_utc": "2026-12-14T10:06:14.943427+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/012-lemmas.E1052Session9a73.Row726.Batch000.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/012-lemmas.E1052Session9a73.Row726.Batch000.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.118,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 9.899002,
+    "wait4_peak_rss_bytes": 853557248
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Batch000"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 9.844565595000006,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:34.839208+00:00",
+    "index": 13,
+    "label": "lemmas.E1052Session9a73.Row726.Batch000.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 13240,
+      "git_blob": "e758750c5fae6cbb3173fba8f2e9a5ff7b6ee0cd",
+      "path": "logs/013-lemmas.E1052Session9a73.Row726.Batch000.native.resources.jsonl",
+      "sha256": "02489be5b1131df1cb59cbf142309bda80504a59c4399b0e2ae50a81661ca7c5"
+    },
+    "sampled_group_peak_rss_bytes": 820047872,
+    "started_utc": "2026-12-14T10:06:24.994040+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/013-lemmas.E1052Session9a73.Row726.Batch000.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 50,
+      "git_blob": "26ce120ec26ea25eb59782f01e6dafeb5f74ba6b",
+      "path": "logs/013-lemmas.E1052Session9a73.Row726.Batch000.native.stdout",
+      "sha256": "1368ced03e13603d5e31dac8659e3217fbd85952032cbf1d3923c9aaebf71fc6"
+    },
+    "system_seconds": 0.164989,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 9.630491,
+    "wait4_peak_rss_bytes": 819843072
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Batch001.olean",
+      "lemmas/E1052Session9a73/Row726/Batch001.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 12.56652263799998,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:47.409392+00:00",
+    "index": 14,
+    "label": "lemmas.E1052Session9a73.Row726.Batch001.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 16881,
+      "git_blob": "63fc54752e4ec9574b9c30eb5d16f9c754bab245",
+      "path": "logs/014-lemmas.E1052Session9a73.Row726.Batch001.source.resources.jsonl",
+      "sha256": "8de6796f9123d87b44720e43f4131db20595363b0b0c59f64ed5bc157fd96a4c"
+    },
+    "sampled_group_peak_rss_bytes": 928796672,
+    "started_utc": "2026-12-14T10:06:34.842204+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/014-lemmas.E1052Session9a73.Row726.Batch001.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/014-lemmas.E1052Session9a73.Row726.Batch001.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.144975,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 12.397355,
+    "wait4_peak_rss_bytes": 935043072
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Batch001"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 12.182709174999985,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:06:59.594112+00:00",
+    "index": 15,
+    "label": "lemmas.E1052Session9a73.Row726.Batch001.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 16331,
+      "git_blob": "bd79b2fea288e340e34861359f51777b4a29a8c7",
+      "path": "logs/015-lemmas.E1052Session9a73.Row726.Batch001.native.resources.jsonl",
+      "sha256": "07e8283c4954c4929c1af2ab0aed00452230768ad13e750f3b0c94cec04bd24e"
+    },
+    "sampled_group_peak_rss_bytes": 901906432,
+    "started_utc": "2026-12-14T10:06:47.410610+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/015-lemmas.E1052Session9a73.Row726.Batch001.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 50,
+      "git_blob": "51c8b4917c1894f574e9cae11f3eadb63029fdc5",
+      "path": "logs/015-lemmas.E1052Session9a73.Row726.Batch001.native.stdout",
+      "sha256": "4e8823f327d0ce443d3b418eb42043548885c5a799ec7e1c35ea0984a63feaa1"
+    },
+    "system_seconds": 0.180993,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 11.961156,
+    "wait4_peak_rss_bytes": 901824512
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Batch002.olean",
+      "lemmas/E1052Session9a73/Row726/Batch002.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 14.101099006999988,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:13.698863+00:00",
+    "index": 16,
+    "label": "lemmas.E1052Session9a73.Row726.Batch002.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 18835,
+      "git_blob": "d675e3cbc95ac94b55c262b76190b0db2fb3cb6c",
+      "path": "logs/016-lemmas.E1052Session9a73.Row726.Batch002.source.resources.jsonl",
+      "sha256": "048e267d14e4bccc437467d89200f350afca7ef4ca91b39a24efd53acfa89a41"
+    },
+    "sampled_group_peak_rss_bytes": 940941312,
+    "started_utc": "2026-12-14T10:06:59.597175+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/016-lemmas.E1052Session9a73.Row726.Batch002.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/016-lemmas.E1052Session9a73.Row726.Batch002.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.182025,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 13.866756,
+    "wait4_peak_rss_bytes": 947994624
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Batch002"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 14.038487234000002,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:27.739533+00:00",
+    "index": 17,
+    "label": "lemmas.E1052Session9a73.Row726.Batch002.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 18790,
+      "git_blob": "4d1c903be90b2b8159ddb30c51716b9a07f84e42",
+      "path": "logs/017-lemmas.E1052Session9a73.Row726.Batch002.native.resources.jsonl",
+      "sha256": "71f5f175d79126c8d6c6685c6796bfad99d5ce497660ebdfb33e2dc4b45b295b"
+    },
+    "sampled_group_peak_rss_bytes": 914624512,
+    "started_utc": "2026-12-14T10:07:13.700167+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/017-lemmas.E1052Session9a73.Row726.Batch002.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 50,
+      "git_blob": "f0ba865b31b09a9dbcf7977aa117e9c612914574",
+      "path": "logs/017-lemmas.E1052Session9a73.Row726.Batch002.native.stdout",
+      "sha256": "70643879499528dfd41aaf68bd80f89480342c5ed057eb271cc74781f826820e"
+    },
+    "system_seconds": 0.20292,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 13.796016,
+    "wait4_peak_rss_bytes": 914485248
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Batch003.olean",
+      "lemmas/E1052Session9a73/Row726/Batch003.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 4.710910514999995,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:32.454254+00:00",
+    "index": 18,
+    "label": "lemmas.E1052Session9a73.Row726.Batch003.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 6353,
+      "git_blob": "722901fc17590aa1534699987ae8e67cfd297693",
+      "path": "logs/018-lemmas.E1052Session9a73.Row726.Batch003.source.resources.jsonl",
+      "sha256": "97226e43aaedf4dd38d5df6901f0f11ff58524b98a809b04ec1ae26e01283f8a"
+    },
+    "sampled_group_peak_rss_bytes": 869543936,
+    "started_utc": "2026-12-14T10:07:27.742731+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/018-lemmas.E1052Session9a73.Row726.Batch003.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/018-lemmas.E1052Session9a73.Row726.Batch003.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.11598599999999999,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 4.564088,
+    "wait4_peak_rss_bytes": 869376000
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Batch003"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 4.380356245999991,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:36.836656+00:00",
+    "index": 19,
+    "label": "lemmas.E1052Session9a73.Row726.Batch003.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 5931,
+      "git_blob": "c8284ae386f836ca38efcc23b32402e1c97c1478",
+      "path": "logs/019-lemmas.E1052Session9a73.Row726.Batch003.native.resources.jsonl",
+      "sha256": "800ba6b60c79a6616a555e5153cacec9e24ebbd85531eebb348dc82b1adabe02"
+    },
+    "sampled_group_peak_rss_bytes": 838389760,
+    "started_utc": "2026-12-14T10:07:32.455586+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/019-lemmas.E1052Session9a73.Row726.Batch003.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 50,
+      "git_blob": "3547e80945c40888608a7a725baed6ce794040ae",
+      "path": "logs/019-lemmas.E1052Session9a73.Row726.Batch003.native.stdout",
+      "sha256": "d2c813dc3ed76bba6c796594043440c3ad062b2f4bcfa79c3b028ebe93efadc1"
+    },
+    "system_seconds": 0.160881,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 4.217654,
+    "wait4_peak_rss_bytes": 840208384
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "lemmas/E1052Session9a73/Row726/Final.olean",
+      "lemmas/E1052Session9a73/Row726/Final.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.5987838899999929,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:37.440046+00:00",
+    "index": 20,
+    "label": "lemmas.E1052Session9a73.Row726.Final.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 859,
+      "git_blob": "ba060d54e9137a3a5dbf27271c101002c77748ef",
+      "path": "logs/020-lemmas.E1052Session9a73.Row726.Final.source.resources.jsonl",
+      "sha256": "dabe686ba1543f0fb3e778c39b9f3cd58b33b8917fe5c0a68150c6ec13c317e0"
+    },
+    "sampled_group_peak_rss_bytes": 584314880,
+    "started_utc": "2026-12-14T10:07:36.839990+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/020-lemmas.E1052Session9a73.Row726.Final.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/020-lemmas.E1052Session9a73.Row726.Final.source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system_seconds": 0.060041,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.499341,
+    "wait4_peak_rss_bytes": 594616320
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "lemmas.E1052Session9a73.Row726.Final"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.5936857319999831,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:38.035901+00:00",
+    "index": 21,
+    "label": "lemmas.E1052Session9a73.Row726.Final.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 862,
+      "git_blob": "6a0fb71445e0da888ab9e9cd74f437fd889b0ff3",
+      "path": "logs/021-lemmas.E1052Session9a73.Row726.Final.native.resources.jsonl",
+      "sha256": "689ea9f6f2013c204d263e508cc8666102405fc16919b1ac3084ee2581a7290a"
+    },
+    "sampled_group_peak_rss_bytes": 557527040,
+    "started_utc": "2026-12-14T10:07:37.441435+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/021-lemmas.E1052Session9a73.Row726.Final.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 47,
+      "git_blob": "e02795aef2acdf0e6c1bd3612062ef468d8b0bc6",
+      "path": "logs/021-lemmas.E1052Session9a73.Row726.Final.native.stdout",
+      "sha256": "a64814d840ec59621d3828286f59676e09fd56d0d56c33dbe1e8193548d3226a"
+    },
+    "system_seconds": 0.11105699999999999,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.458045,
+    "wait4_peak_rss_bytes": 557785088
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "FinalAudit7269a73.olean",
+      "FinalAudit7269a73.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.16337637300000551,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:38.203246+00:00",
+    "index": 22,
+    "label": "FinalAudit7269a73.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 284,
+      "git_blob": "a28f72a068b3a796286852fd3b5f9d320697238a",
+      "path": "logs/022-FinalAudit7269a73.source.resources.jsonl",
+      "sha256": "9bc59a28394d6134c9a7cb413b52e11904375e6f6b5727822a729420678b583b"
+    },
+    "sampled_group_peak_rss_bytes": 487219200,
+    "started_utc": "2026-12-14T10:07:38.038961+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/022-FinalAudit7269a73.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 4074,
+      "git_blob": "851d529e3e842a2749cfa8ff89046ae118fc3623",
+      "path": "logs/022-FinalAudit7269a73.source.stdout",
+      "sha256": "fa2b9f2c5ee4b87ec97d22679df52a36a4bab8175a6c83c414b48b072ad3f32b"
+    },
+    "system_seconds": 0.048930999999999995,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.111843,
+    "wait4_peak_rss_bytes": 514703360
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "FinalAudit7269a73"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.21697212500001228,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:38.422716+00:00",
+    "index": 23,
+    "label": "FinalAudit7269a73.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 356,
+      "git_blob": "e3762344cd7594239b2b488a98d8fc09a79b5b53",
+      "path": "logs/023-FinalAudit7269a73.native.resources.jsonl",
+      "sha256": "d9f1eda3a3632aaafb38ac7da2e2bc5fecf2d48e58df5fac273704e2705fa0c2"
+    },
+    "sampled_group_peak_rss_bytes": 330366976,
+    "started_utc": "2026-12-14T10:07:38.204885+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/023-FinalAudit7269a73.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 28,
+      "git_blob": "d405a387eda88b79f54031923cb60cc3c2e579e3",
+      "path": "logs/023-FinalAudit7269a73.native.stdout",
+      "sha256": "c400b4abf167753b81a5d4547042760baf007b0fccc705397d229ee9bc13204c"
+    },
+    "system_seconds": 0.106622,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.102254,
+    "wait4_peak_rss_bytes": 478507008
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/lean",
+      "--trust=0",
+      "-j1",
+      "-M3500",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "--json",
+      "-o",
+      "FullNamedAudit7269a73.olean",
+      "FullNamedAudit7269a73.lean"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.16366921099998422,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:38.590315+00:00",
+    "index": 24,
+    "label": "FullNamedAudit7269a73.source",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 285,
+      "git_blob": "2071b9a6f02011f185e4591d870a84c6d5f3f533",
+      "path": "logs/024-FullNamedAudit7269a73.source.resources.jsonl",
+      "sha256": "e5539f6d3402051881311b9a3e63d7108909ab6c0c37f8687f1341e3222e67da"
+    },
+    "sampled_group_peak_rss_bytes": 486510592,
+    "started_utc": "2026-12-14T10:07:38.425739+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/024-FullNamedAudit7269a73.source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 20725,
+      "git_blob": "be4d959597be544b9b87233255dbcd179d2d86d4",
+      "path": "logs/024-FullNamedAudit7269a73.source.stdout",
+      "sha256": "51ad432968b3c59951fe11b57d6b90003bb7ed14244ef04bfaff6308c655c20d"
+    },
+    "system_seconds": 0.052237,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.098448,
+    "wait4_peak_rss_bytes": 507731968
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin/leanchecker",
+      "-v",
+      "FullNamedAudit7269a73"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/result/native",
+    "elapsed_seconds": 0.21872777499999074,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "LEAN_IMPORT_WORKERS": "1",
+      "LEAN_NUM_THREADS": "1",
+      "LEAN_PATH": "/home/runner/work/math-work/math-work/result/native",
+      "PATH": "/home/runner/work/_temp/ced9-lean/lean-4.33.1-linux/bin:/usr/bin:/bin"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-14T10:07:38.811701+00:00",
+    "index": 25,
+    "label": "FullNamedAudit7269a73.native",
+    "memory_limit_hit": false,
+    "output_limit_hit": false,
+    "resource_policy": {
+      "command_timeout_seconds": 300,
+      "host_headroom_mib": 512,
+      "job_budget_seconds": 2700,
+      "lean_heap_mib": 3500,
+      "lean_num_threads": 1,
+      "output_mib": 32,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05
+    },
+    "resources": {
+      "bytes": 357,
+      "git_blob": "effda994899cbc32871cfc4c9834b66935f62788",
+      "path": "logs/025-FullNamedAudit7269a73.native.resources.jsonl",
+      "sha256": "21f13ae022ec53459863d64e30086b42437cede8ca39ac9288029d4bc841d13e"
+    },
+    "sampled_group_peak_rss_bytes": 346779648,
+    "started_utc": "2026-12-14T10:07:38.592151+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/025-FullNamedAudit7269a73.native.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 32,
+      "git_blob": "6d74e1cae66d0b01792e658a9f6de0030a796fc7",
+      "path": "logs/025-FullNamedAudit7269a73.native.stdout",
+      "sha256": "f19e8b30782c12bba8feba2861061fc9ea4e443f12c10f9f3995e578b9e269c2"
+    },
+    "system_seconds": 0.099273,
+    "timed_out": false,
+    "timeout_seconds": 300.0,
+    "user_seconds": 0.109806,
+    "wait4_peak_rss_bytes": 478404608
+  }
+]
