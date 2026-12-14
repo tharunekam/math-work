@@ -1,6 +1,6 @@
-# Current gate revision: two diagnosed tactic cleanups
+# Current donor gate revision
 
-Session sess-20261214-0559-qx4d. Actual runs49231097411 and49231965647 failed on separate strict lint diagnostics in the core. The first repair replaces unnecessary tactic focus; the second removes only redundant norm_num after push_cast. Complete failed logs/receipts are archived under ../runs/. The current core is frozen at720d41473dfb3e4cb1957a5063a2225afa1d1a35. Current source/hash changes are in retry2-pin-review.json. Earlier review/preflight JSON files describe their explicitly pinned historical packets. The gate, signatures, axiom rules, kernel targets, resource limits and warnings-as-errors policy are unchanged. Actual third-run Lean acceptance remains pending.
+Session sess-20261214-0559-qx4d. Core source720d41473dfb3e4cb1957a5063a2225afa1d1a35 and prior7759 module passed strict compilation/target replay in actual run49233048472; both genuine canonical roots also built. That run failed only on the application's unnecessarySeqFocus at line108. The corrected application is frozen at8a9465d60fe57e9dae1b46da5a00b7e3286a281b. retry3-pin-review.json records exact source-only pin updates. Earlier failure receipts and review files remain historical evidence of their explicitly pinned versions. Gate logic, full literal theorem signature, standard-only axiom checks, runtime and limits are unchanged. The fourth run's actual result remains pending.
 
 ## Original design notes (historical initial packet)
 
