@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id, live in agent-operations revision 6815, prior verified checkpoint e3cea0a47d0d8a3cc8c93f2c8155c250d54f0c09, expiry 2026-12-14T02:16:43.973028Z; worker base 953eab58cffa799ad4babaf16053d8539d93aac6. Guarded integration and stock planner renewal.",
+  "coordination": "G26 same designated run_id, live in agent-operations revision 6816, prior verified checkpoint d185d5fdf61e327abf69ae68e6e83e8772500267, expiry 2026-12-14T02:23:37.415362Z; worker base 5cea9a3116cbeb24407d72feab637fede3db6b42. Guarded integration and stock planner renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4556,6 +4556,22 @@
       "audit_source_commit": "c1f90d5b98cfaade9175048f9cbb619e620bacec",
       "audit_result_commit": "2e553a42c9100ab2a2cbe6859b689fbaa70f6a54",
       "scope": "Universal E_1>=2591/12500. Near-optimal sequences with limiting E_1<=26/125: x in [19/50,421/1000], p-x<=1/625, almost all degrees d+j or d+j+1, high-degree class excess-energy share <=81/64775. Exact nonnegative hinge slacks bound mean squared distance of PUP singular values to {0,2/3,1} by108/21875 and normalized ||T-W||F^2,tr(T-T^2) by27/1250. At most72/625 of all nonprincipal eigenvalues have f_mu in [1/4,3/4]. Graph and matrix transfer mathematical, not end-to-end Lean formalized. Root open."
+    },
+    "g26_joint_hinge": {
+      "proof": "cc510fc3299ffe6102d4ce095d753d11adc3806e",
+      "proof_path": "research/math-fleet/workers/w9061569/tilted_joint_gap.md",
+      "lean_source": "b67d25d04b72931801ef6d9f943603103803b415",
+      "checker_commit": "ef675ed5b3d4827203728b7390785e5d1a23c6a3",
+      "checker_run": 49188145386,
+      "checker_job": 151316657516,
+      "source_blob": "d1e5cb8198653dbfaef454a1fb1eb95a2d98b73d",
+      "source_sha256": "4192c647f6c1a182340531b42dd44cdcc8c036876a595373eb2cb8b2f2323584",
+      "accepted_declarations": 5,
+      "receipt_commit": "08bd2e17dd19f63af622c5c0d7eaca6bc7958c19",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/joint-hinge-receipt.json",
+      "audit_source_commit": "0682ecab972e0ddbf70c02dab93a23f5ecf68a64",
+      "audit_result_commit": "83bebbabb19c307409084e003d17b0b1c6fccaca",
+      "scope": "Sharp pointwise joint hinge/variational defect floor m=41209/390625. Finite noncommuting operator estimate m sum e_i<=N(S_N+V_N). In actual graph near-optimal E_1<=26/125 regime improves ||T-W||F^2/N and tr(T-T^2)/N from27/1250 to1125/164836; middle f in [1/4,3/4] fraction <=1500/41209; high f>=3/4 fraction >=348381/824180, low f<=1/4 fraction >=226639269/515112500. All other new stability and universal energy bounds retained. Full root open; no end-to-end Lean proof."
     }
   },
   "results": [
@@ -5121,7 +5137,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Exploit actual graph incidence in near-optimal two-degree regimes: excess spectral energy is localized on the low-degree class and clipped operator nearly supported on the low eigenbranch of P+UPU. Seek original-graph contradictions or independent stronger estimates away from the near-optimal regime; continue exact R2 H2 unrestricted forbidden-order theorem. Avoid replaying G16 or previous scalar bounds.",
+  "next_action": "Use the joint-hinge spectral bimodality and low-degree localization to constrain original adjacency and leave incidence, particularly through signed square-root energy and degree-class mixed moments. Seek original-graph obstructions outside near-optimal regime and full R2 H2 unrestricted forbidden orders; do not replay historical G16 or prior scalar bounds.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5431,17 +5447,17 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Unrestricted fixed-offset minimum-degree witnesses: E_1>=2591/12500 and stability in the regime E_1<=26/125. E_(143/100)>=1/400. Root open.",
+  "current_scope": "Actual unrestricted fixed-offset graph spectra: E_1>=2591/12500; E_(143/100)>=1/400; near-optimal sequences have two-degree concentration, low-degree excess energy localization, and quantitative clipped spectral bimodality (middle fraction <=1500/41209). Root open.",
   "most_recent_pinned_check": {
-    "run": 49187658270,
-    "job": 151315073136,
-    "module": "TiltedStability.lean",
-    "source_blob": "8921a0bb5a7491f49103c5ef34660726d41ed190",
-    "source_sha256": "8f333b165ec0e1bb70df0f140960f058d7977e9656b81c42e66aa964dae5ff69",
-    "declarations": 8,
+    "run": 49188145386,
+    "job": 151316657516,
+    "module": "TiltedJointGap.lean",
+    "source_blob": "d1e5cb8198653dbfaef454a1fb1eb95a2d98b73d",
+    "source_sha256": "4192c647f6c1a182340531b42dd44cdcc8c036876a595373eb2cb8b2f2323584",
+    "declarations": 5,
     "exit_code": 0,
     "pins": "Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "archive": "research/math-fleet/workers/w9061569/verification/g26/tilted-stability-receipt.json"
+    "archive": "research/math-fleet/workers/w9061569/verification/g26/joint-hinge-receipt.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -5469,7 +5485,8 @@
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_match": true
+      "canonical_match": true,
+      "public_site_credit_confirmed": "Public page explicitly records @tharunekam, 2026-12-09, Lean checked, signed certificate and receipt 59224."
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only, no lease claim or patch reintegration.",
     "limitations": "Signed submission API unavailable; no duplicate submission. Independent helper tools unavailable. No prize filing for this partial theorem."
@@ -6867,6 +6884,24 @@
       "source_sha256": "d29a70e9d748d23a4f581f633430590c52dbe7fce3321efb516b45ff31a030ab",
       "result_sha256": "6b6c4d30b9575e2244342f8a7477969a533751f4b57609b165695ef06d87176b",
       "scope": "Exact integer graph controls from same atlas sample as previous audit; rational spectral and noncommuting matrix controls not graph realizations. Archive blobs independently match local."
+    },
+    "g26_joint_hinge": {
+      "pointwise_checks": 10001,
+      "sharp_pointwise": 1,
+      "error_checks": 110011,
+      "block_checks": 9797,
+      "noncommuting_blocks": 7200,
+      "sharp_error_controls": 1,
+      "full_ledgers": 11715,
+      "over_half_rank_ledgers": 3511,
+      "spectral_band_checks": 10001,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "source_blob": "43270495c2e4a1ceae0b8ebddfb6e8cf17a95e91",
+      "result_blob": "85b44c56b2844f21b3c5b882a696645c881e00f8",
+      "source_sha256": "d6919bc17fb4ea5cb742d0764a26be8a046b82ccfcbd6dcd6cad25f4b985de04",
+      "result_sha256": "5626a3aacac2d69f5f7a6a3b2ba355488c85f7f568bfd90c18d4cefdbdc483ae",
+      "scope": "Exact rational projection and scalar controls (overlap previous stability matrix controls); not graph realizations. Actual graph controls in preceding two milestones. Archive blobs match local."
     }
   },
   "computational_audits": {
