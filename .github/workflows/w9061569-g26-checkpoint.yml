@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
-      CHECKPOINT: 523849639e24bd8b45956f9152d32ca0237d7d8f
+      CHECKPOINT: 6fca6d174cc27ce2c2e594610d625b1e268db41e
       WORKER_STATE: research/math-fleet/workers/w9061569/STATE.json
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -96,7 +96,7 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -- "$P"
           test "$(git diff --cached --name-only)" = "$P"
-          git commit -m "W9061569 G26: record verified opposed conjugacy and integral support"
+          git commit -m "W9061569 G26: record verified leave-neighborhood rounding"
           NEW=$(git rev-parse HEAD)
           test "$(git rev-parse HEAD^)" = "$H"
           test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$L"
