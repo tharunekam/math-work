@@ -1,0 +1,1075 @@
+--- baseline/check.py
++++ check.py
+@@ -1,4 +1,4 @@
+-"""Check the genuine E107 Group256 sibling originals and separate exact namespace-wrapper composition.
++"""Check the genuine E107 Group512 sibling originals and separate exact namespace-wrapper composition.
+ 
+ Seven original stock stages use exact import-derived ancestors. A separate native
+ layer checks the four isolated originals, four namespace wrappers and exact
+@@ -114,12 +114,12 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-group256-stock-native-receipt-v1",
++        "schema": "e107-group512-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+         "root_problem_proved": False, "all_990_canonical_leaves_proved": False,
+-        "publication_performed": False, "group256_closed": False,
++        "publication_performed": False, "group512_closed": False,
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+@@ -242,7 +242,7 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-group256-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-group512-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+         need(request["session"] == "sess-20261214-0409-8738", "Wrong owning session")
+         need(request["execution"] == {
+@@ -254,19 +254,19 @@
+         stages = request["stages"]
+         validation_sources = request["validation_sources"]
+         audits = request["audits"]
+-        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf06", "leaf07", "leaf08", "leaf09"],
++        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf19", "leaf20", "leaf21", "leaf22"],
+              "Wrong original stock inventory")
+         need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step", "step"],
+              "Wrong original stock source kinds")
+-        need([r["hypothesis_count"] for r in stages] == [4, 4, 4, 0, 0, 0, 0], "Wrong original hypothesis inventory")
+-        need([r["id"] for r in validation_sources] == ["wrapper06", "wrapper07", "wrapper08", "wrapper09", "close_group"],
++        need([r["hypothesis_count"] for r in stages] == [4, 3, 4, 0, 0, 0, 0], "Wrong original hypothesis inventory")
++        need([r["id"] for r in validation_sources] == ["wrapper19", "wrapper20", "wrapper21", "wrapper22", "close_group"],
+              "Wrong native-only validation inventory")
+         need([r["module"] for r in validation_sources] == [
+-            "E107Group256ValidationLeaf06_8738", "E107Group256ValidationLeaf07_8738",
+-            "E107Group256ValidationLeaf08_8738", "E107Group256ValidationLeaf09_8738", "E107Group256CloseGroup8738"], "Wrong validation module names")
++            "E107Group512ValidationLeaf19_8738", "E107Group512ValidationLeaf20_8738",
++            "E107Group512ValidationLeaf21_8738", "E107Group512ValidationLeaf22_8738", "E107Group512CloseGroup8738"], "Wrong validation module names")
+         need([r["theorem"] for r in validation_sources] == [
+-            "E107Group256Leaf06_8738.OMA.solution", "E107Group256Leaf07_8738.OMA.solution",
+-            "E107Group256Leaf08_8738.OMA.solution", "E107Group256Leaf09_8738.OMA.solution", "E107Group256_8738.closed"], "Wrong validation theorem names")
++            "E107Group512Leaf19_8738.OMA.solution", "E107Group512Leaf20_8738.OMA.solution",
++            "E107Group512Leaf21_8738.OMA.solution", "E107Group512Leaf22_8738.OMA.solution", "E107Group512_8738.closed"], "Wrong validation theorem names")
+         need(stages[1]["imports"] == [stages[0]["module"]]
+              and stages[2]["imports"] == [stages[1]["module"]]
+              and all(r["imports"] == [stages[2]["module"]] for r in stages[3:]),
+@@ -277,7 +277,7 @@
+         need([r["target"] for r in validation_sources[:4]] == [r["expected"]["target"] for r in stages[3:]]
+              and validation_sources[4]["target"] == stages[2]["expected"]["target"],
+              "Validation targets are not the original sibling and unconditional group types")
+-        need([r["id"] for r in audits] == ["leaf06", "leaf07", "leaf08", "leaf09", "combined"], "Wrong audit inventory")
++        need([r["id"] for r in audits] == ["leaf19", "leaf20", "leaf21", "leaf22", "combined"], "Wrong audit inventory")
+         need([r["imports"] for r in audits] == [[r["module"]] for r in stages[3:]]
+              + [[validation_sources[4]["module"]]], "Original and combined audits are not isolated")
+         for index, audit in enumerate(audits):
+@@ -296,7 +296,7 @@
+         need(len(expected_native_modules) == 17 and len(canonical_modules) == 6
+              and canonical_modules.isdisjoint(expected_native_modules), "Native module identity overlap")
+         need(request["proof_source_cap_bytes"] == 524288, "Changed source cap")
+-        need(request["native_seed_stock_stage"] == "leaf09", "Wrong canonical seed stock anchor")
++        need(request["native_seed_stock_stage"] == "leaf22", "Wrong canonical seed stock anchor")
+         checkout = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+         head = git(checkout, "rev-parse", "HEAD")
+         need(head == os.environ.get("GITHUB_SHA"), "Driver is not the actual hosted commit")
+@@ -531,7 +531,7 @@
+         summary["generated_audits"] = {}
+         for audit in audits:
+             lines = ["import " + name for name in audit["imports"]]
+-            lines.extend(["", "/-! Exact Group256 " + audit["id"] + " public type and axiom contracts. -/", ""])
++            lines.extend(["", "/-! Exact Group512 " + audit["id"] + " public type and axiom contracts. -/", ""])
+             lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+             lines.append("")
+             for name in audit["axiom_names"]:
+@@ -584,11 +584,11 @@
+                  "Runtime package changed")
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+-        summary.update(complete=True, strict_native_sequence_accepted=True, group256_closed=True,
+-                       result="Exact Group256 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H1 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases256 through365 close; other quadrant premises remain open.")
++        summary.update(complete=True, strict_native_sequence_accepted=True, group512_closed=True,
++                       result="Exact Group512 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H1 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases512 through656 close; other quadrant premises remain open.")
+         print(json.dumps({"complete": True, "stock_stages": [r["id"] for r in stages],
+                           "native_modules": 17, "public_type_examples": 21, "public_axiom_reports": 37,
+-                          "raw_commands": 41, "group256_closed": True,
++                          "raw_commands": 41, "group512_closed": True,
+                           "root_problem_proved": False}), flush=True)
+     except Exception as error:
+         summary["failure"] = str(error)
+--- baseline/request.json
++++ request.json
+@@ -1,9 +1,9 @@
+ {
+-  "schema": "e107-group256-stock-native-v1",
++  "schema": "e107-group512-stock-native-v1",
+   "enabled": true,
+   "session": "sess-20261214-0409-8738",
+-  "claim_commit": "8f83c5658fc8c767bd6a825dbb3789d22f36cd8c",
+-  "scope": "Exact Group256 sibling completion: peer-owned private-representation Root refactor with unchanged public contracts and unchanged [256,512) quadrant reduction, original four-premise [256,366) intermediate reduction; isolated original leaves06/07/08/09 for [256,292), [292,312), [312,360), [360,366); namespace-only validation copies and unconditional composition of the exact quadrant.H1. Only cases256 through365 close. The other quadrant premises [366,376), [376,434), [434,512), the complete990 packet, registered H2 and publication remain outside this scope.",
++  "claim_commit": "9a3b705db20075c899e7fd09c14b8b2ff919282d",
++  "scope": "Exact Group512 sibling completion: unchanged peer-owned private-representation Root refactor, original three-premise [512,768) quadrant reduction and original four-premise [512,657) intermediate reduction; isolated original leaves19/20/21/22 for [512,604), [604,612), [612,622), [622,657); namespace-only validation copies and unconditional composition of the exact third-quadrant.H1. Only cases512 through656 close. The other quadrant premises [657,716) and [716,768), all other root premises, the complete990 packet, registered H2 and publication remain outside this scope.",
+   "upstream": {
+     "repository": "lefttosolve2/open-math-agents",
+     "commit": "cbfc926c659efff8efbed5ce5b9bbbbc96d38f7a",
+@@ -711,134 +711,134 @@
+     },
+     {
+       "id": "quadrant",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean",
+-      "bytes": 99130,
+-      "sha256": "515a5c39f306e3d02c6e28c15a724c78b9970126afb724c20f0b3b988e188386",
+-      "git_blob": "33b38ef549824f412fa504da77437af53cb1b577",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Quadrant.lean",
++      "bytes": 98988,
++      "sha256": "e87dcf007f272320a1b68c1418050621cd148818cc75cb4f58c20927482de604",
++      "git_blob": "d1be03402c9988c960ae36f0e419ff1fe9e686ed",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
++      ],
++      "hypothesis_count": 3,
++      "expected": {
++        "type": "reduction",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
++        "verdict": "accepted",
++        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2"
++      }
++    },
++    {
++      "id": "intermediate",
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Intermediate.lean",
++      "bytes": 99014,
++      "sha256": "f72988fca4d33100293f4b3811f68a74e688b6207c64670a783133598562ed67",
++      "git_blob": "4e58bd871a7749b9b94aef4710dd7852fb0bd042",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2"
+       ],
+       "hypothesis_count": 4,
+       "expected": {
+         "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+       }
+     },
+     {
+-      "id": "intermediate",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.lean",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Intermediate.lean",
+-      "bytes": 99014,
+-      "sha256": "1ad2436c4751a41895451a9a882087d2d73e0fc47b0e35ad5d7216747ad26da4",
+-      "git_blob": "3a6db6571ed8d8e7f68e4daf7de4014ab1f84d90",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++      "id": "leaf19",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H1.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Leaf19.lean",
++      "bytes": 487919,
++      "sha256": "f577b0d1e436e02718c52f85492a29bc23656da9b52a3fc41075dbaa527f959d",
++      "git_blob": "bf10f6a62103e082fdb82c9b8953376e2df4e34f",
++      "module": "E107Group512OriginalLeaf19_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
+-      ],
+-      "hypothesis_count": 4,
+-      "expected": {
+-        "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-        "verdict": "accepted",
+-        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+-      }
+-    },
+-    {
+-      "id": "leaf06",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1.lean",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf06.lean",
+-      "bytes": 482324,
+-      "sha256": "dae76081699517ee3dd8b0ee4543a46c871d45f42ddf95ffb58db3847505707a",
+-      "git_blob": "bc698557a921c9157621abcf04d9b7a4106a0c75",
+-      "module": "E107Group256OriginalLeaf06_8738",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H1",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     },
+     {
+-      "id": "leaf07",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H2.lean",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf07.lean",
+-      "bytes": 455098,
+-      "sha256": "5602ecb233d7b25f2d18c6a90b46b9978d4e4c4d32d64e5d38d2652148554940",
+-      "git_blob": "206b703c61c63416a64c1675470ad939d8641781",
+-      "module": "E107Group256OriginalLeaf07_8738",
++      "id": "leaf20",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H2.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Leaf20.lean",
++      "bytes": 458563,
++      "sha256": "dea803aaae745945e0266a59ff3f152a809fb46bf15014aabb13a37a50db3edf",
++      "git_blob": "d586b104582b86b6e9e5c2cecb4eff15f23afc50",
++      "module": "E107Group512OriginalLeaf20_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H2",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H2",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     },
+     {
+-      "id": "leaf08",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H3.lean",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf08.lean",
+-      "bytes": 466074,
+-      "sha256": "c47ea769c6539e0bde488ab4519ccabd50601ef6f430f66e824d7766581ae35b",
+-      "git_blob": "2cf5b362987dafacdf1460810181c15ccf753661",
+-      "module": "E107Group256OriginalLeaf08_8738",
++      "id": "leaf21",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H3.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Leaf21.lean",
++      "bytes": 484304,
++      "sha256": "a524ce8ada321232c640efccf9d730239b3cd6038f6ddbebbb9c6ce22ee01040",
++      "git_blob": "bb7c65b572e7406a04fffa5c9b0aeba6830688bf",
++      "module": "E107Group512OriginalLeaf21_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H3",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H3",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     },
+     {
+-      "id": "leaf09",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H4.lean",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf09.lean",
+-      "bytes": 424882,
+-      "sha256": "b2d16d75cef701251d013b32712f8061109eba944c4a149629fd9a57855408ab",
+-      "git_blob": "688f546db7e2503a915dbcddebf2dac30463d0d7",
+-      "module": "E107Group256OriginalLeaf09_8738",
++      "id": "leaf22",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H4.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Leaf22.lean",
++      "bytes": 481684,
++      "sha256": "34be5431ac357a98f4d7bf16c6f156a4da2867374d3b55a70074a21ba5e3a767",
++      "git_blob": "e51b77e02ffc011c78406ef61e033ebd97608ad6",
++      "module": "E107Group512OriginalLeaf22_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H4",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H3.R2.H1.R1.H4",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+@@ -864,7 +864,7 @@
+       "--json"
+     ]
+   },
+-  "workflow_path": ".github/workflows/e107-packet-group256-8738.yml",
++  "workflow_path": ".github/workflows/e107-packet-group512-8738.yml",
+   "provenance": {
+     "original_accepted_root_blob": "a886cd9b3bd214dbc45461a2d125921943bc177d",
+     "original_accepted_root_sha256": "0b7a5bee434d46ccdf614e83a20e36f368a5b49abaf551540556b6de75570a39",
+@@ -1286,93 +1286,256 @@
+         "stable_execution_pin": "cbfc926c659efff8efbed5ce5b9bbbbc96d38f7a",
+         "all_109_bound_inputs_identical": true
+       }
++    },
++    "group512": {
++      "session": "sess-20261214-0409-8738",
++      "claim_commit": "9a3b705db20075c899e7fd09c14b8b2ff919282d",
++      "source_checkpoint": "e97e6dd4e16a76ac136ac6230a71d93c551d29cd",
++      "source_manifest": {
++        "path": "verification/e107-reduced-9538/session-8738/group512/source-manifest.json",
++        "bytes": 23128,
++        "sha256": "98f701161ef8dbe2634edef52c18f9c74afdf9b2efc7207a931ed11fac65348f",
++        "git_blob": "f83f35c6627372b75e2fb3317804d249e6ec3d1b"
++      },
++      "independent_source_review": {
++        "path": "verification/e107-reduced-9538/session-8738/group512/gate/independent-source-review.json",
++        "bytes": 14970,
++        "sha256": "cc074b7d9216eda29bba9560adc4109afeb498c3deb7e1d5e3d6c2a5fc71a097",
++        "git_blob": "ada9a073c20575bba97e5762999cf473db674b28"
++      },
++      "claim": {
++        "path": "verification/e107-reduced-9538/session-8738/group512/claim.json",
++        "bytes": 13781,
++        "sha256": "36385327473a58d25f0453b27f419a4256c4523bddf52aa8d1eb02e3ed26f62e",
++        "git_blob": "467c8bfef05bb53e816ebc99c5b5046a977fdf54"
++      },
++      "baseline_activation": "beaf2d28b5cf673e6ff11abd3f3de3d85aef665d",
++      "baseline_group256": {
++        "check.py": "324a3de3828a1e17a44a9a48af4758994e50afa91c9edb3037b5e4ac7047ac66",
++        "request.json": "69bd874cbc1c58ecbda77cbb0eed912c10191574e3993c7398b58b548a507f58",
++        "e107-packet-group256-8738.yml": "825f7335a66805fffbf09728a8a4e21dbbdec113ed2d5fc3ad2e5765c8adef42",
++        "staging-manifest.json": "b8c99373a82dcc61fa82f41392cb640c5b7aaedd4ada1e370a004b103e5020c0",
++        "helper-source.py": "2485075013ccd3776f0a0e3fa509a61cbf0552298d3e15935f9e0d8f68bf008c",
++        "peer-root-review.json": "f4174a7af246056c6967f0f0002b90b4946bc3e7241475056efd74cb1e48741c",
++        "independent-gate-review.json": "ebf48e755eeeaa4d87a752eeec30f8d032b9e11f7d169fc51480c22e8031d19b",
++        "current-input-comparison.json": "4b94e70f48c549fdedccb65aa1199e72c2d0632c8a270077b6bd1ca4760e7872"
++      },
++      "baseline_root_binding_preserved_historically": {
++        "status": "PINNED_PEER_CANDIDATE_STATICALLY_REVIEWED_STOCK_VALIDATION_PENDING",
++        "peer_owner": "sess-20261214-0409-8f15",
++        "peer_source_checkpoint": "ae6d33ac2615c421cf86405e6ba7f2945247c779",
++        "source": {
++          "path": "lemmas/E107Session8f15/Root.lean",
++          "bytes": 322143,
++          "sha256": "e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2",
++          "git_blob": "6fb29295a576e9150d58b399930e0c6f0d6d208c"
++        },
++        "peer_independent_review_checkpoint": "2f25f5b3e08fd3afc9798fc12ffa59cc8e285f7f",
++        "independent_source_review": {
++          "path": "verification/e107-reduced-9538/session-8738/group256/source-review/peer-root/review.json",
++          "bytes": 8987,
++          "sha256": "f4174a7af246056c6967f0f0002b90b4946bc3e7241475056efd74cb1e48741c",
++          "git_blob": "2b6605f52ab8c2568fb1c3183ecddb20319c1b3b"
++        },
++        "all_seven_current_lint_receipt": {
++          "path": "verification/e107-reduced-9538/session-8738/group256/gate/rebound/current-lint/review.json",
++          "bytes": 20859,
++          "sha256": "daa40108b7f9678774b5292dfef119c6f2cd2694143a939ed0a66ca25d1bbde1",
++          "git_blob": "598b4e295793f06428f5b45c3f8827c36c2f868e"
++        },
++        "historical_source_manifest_preserved": {
++          "checkpoint": "b5012b2d734fa405d1414527f566b47cf9d79d0d",
++          "path": "verification/e107-reduced-9538/session-8738/group256/source-manifest.json",
++          "bytes": 14728,
++          "sha256": "9650ad89c9497a6382507a70c84401a4b5da7e294ba06175668dfbd1c64d4fb6",
++          "git_blob": "568074b13f822d01829744c8e9ff4322496f235d"
++        },
++        "original_root": {
++          "path": "lemmas/E107Session82f0/Prototype/Root.lean",
++          "bytes": 330553,
++          "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
++          "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32"
++        },
++        "source_contract_only_change": "128 private Segment.leaf values are expanded at their sole use; all public contracts and other source bytes remain unchanged.",
++        "root_module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
++        "root_imports": [
++          "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1"
++        ],
++        "root_literal_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
++        "hypothesis_count": 4,
++        "first_required_execution": "Unmodified current tools/check.sh on stage root; rejection aborts before quadrant, intermediate, or Group256 leaves.",
++        "prior_Lean_or_kernel_acceptance_inferred": false,
++        "root_premises_discharged": false,
++        "ten_Group256_sources_or_quadrant_edited": false,
++        "peer_source_edited": false,
++        "claim_transfer_or_duplicate_root_repair": false
++      },
++      "original_source_commit": "24be962169a4bca021bc76d4bea34939d75bedc7",
++      "original_bank_checkpoint": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
++      "read_only_prerequisites": [
++        {
++          "path": "lemmas/E107Session8f15/Root.lean",
++          "source_commit": "ae6d33ac2615c421cf86405e6ba7f2945247c779",
++          "bytes": 322143,
++          "sha256": "e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2",
++          "git_blob": "6fb29295a576e9150d58b399930e0c6f0d6d208c",
++          "read_only": true
++        }
++      ],
++      "original_leaf_intervals": [
++        [
++          512,
++          604
++        ],
++        [
++          604,
++          612
++        ],
++        [
++          612,
++          622
++        ],
++        [
++          622,
++          657
++        ]
++      ],
++      "conditional_quadrant_interval": [
++        512,
++        768
++      ],
++      "conditional_quadrant_hypothesis_count": 3,
++      "closed_interval": [
++        512,
++        657
++      ],
++      "only_closed_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++      "other_quadrant_premises_not_discharged": [
++        [
++          657,
++          716
++        ],
++        [
++          716,
++          768
++        ]
++      ],
++      "source_changes": "One documented ! header byte per original reducer/leaf; wrappers insert exactly64 namespace bytes; closure applies the original four-premise reducer to four exact wrapper solutions.",
++      "all_original_credits_preserved": true,
++      "inventories": {
++        "stock_checks": 7,
++        "native_sources": 12,
++        "generated_audits": 5,
++        "strict_compiler_fresh_kernel_pairs": 17,
++        "public_type_examples": 21,
++        "ordered_native_axiom_reports": 37,
++        "positioned_native_audit_messages": 74,
++        "raw_commands_if_complete": 41
++      },
++      "full_quadrant_proved": false,
++      "all_990_proved": false,
++      "registered_H2_proved": false,
++      "publication_scope_claimed": false,
++      "fresh_then_current_upstream_check_required_before_submission": true,
++      "current_upstream_input_comparison": {
++        "path": "verification/e107-reduced-9538/session-8738/group512/gate/current-input-comparison.json",
++        "bytes": 504,
++        "sha256": "1e7fdbf526c679cb3503b1d1722048e20a2600a4dabf56e115f1cdbf3b12f009",
++        "git_blob": "c30d930dc6322a694b278cbea4d18e6f9f74dc73",
++        "observed_commit": "f91bae8ae1e93fc2b4fac5a65a9aaa2bc54c29cd",
++        "all_109_inputs_and_complete_tools_tree_identical": true
++      }
+     }
+   },
+   "validation_sources": [
+     {
+-      "id": "wrapper06",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf06.lean",
+-      "bytes": 482388,
+-      "sha256": "100840e753f3a911622ed287cdd69ccfa90141816d4bb5d0195eb86798c10d6e",
+-      "git_blob": "d549b02ede769b592303b192cea31ddbd64a0823",
+-      "module": "E107Group256ValidationLeaf06_8738",
++      "id": "wrapper19",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf19.lean",
++      "bytes": 487983,
++      "sha256": "faca95dae47e252bae982b429db674966099690fffa2264297c99003568e01a8",
++      "git_blob": "12d6fcf606f6546db38d3e51f977dfda667590d2",
++      "module": "E107Group512ValidationLeaf19_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+-      ],
+-      "theorem": "E107Group256Leaf06_8738.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
+-      "namespace": "E107Group256Leaf06_8738",
+-      "original_stock_stage": "leaf06"
+-    },
+-    {
+-      "id": "wrapper07",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf07.lean",
+-      "bytes": 455162,
+-      "sha256": "fd68b9fee3774b215cd7956cd0e27f49afc7c2655e5f04f55b897558c0e3a5bc",
+-      "git_blob": "60e872e05ab6cfd4e524c91945c1499991fa96b0",
+-      "module": "E107Group256ValidationLeaf07_8738",
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
++      ],
++      "namespace": "E107Group512Leaf19_8738",
++      "theorem": "E107Group512Leaf19_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1",
++      "hypothesis_count": 0,
++      "original_stock_stage": "leaf19"
++    },
++    {
++      "id": "wrapper20",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf20.lean",
++      "bytes": 458627,
++      "sha256": "7f01d78e77a95e4a1e30ce9954fe45e26db23a27dfd05e300ee519cbb877d8b5",
++      "git_blob": "2dc078ae9a4c269ddf34a9ca0db6b1ddcd5d6814",
++      "module": "E107Group512ValidationLeaf20_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+-      ],
+-      "theorem": "E107Group256Leaf07_8738.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
+-      "namespace": "E107Group256Leaf07_8738",
+-      "original_stock_stage": "leaf07"
+-    },
+-    {
+-      "id": "wrapper08",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf08.lean",
+-      "bytes": 466138,
+-      "sha256": "a64420b3ea1507770ff498b030753d603bfaf0a39f31788beb25de2610bb1cfe",
+-      "git_blob": "b4315b30a442ac32a5bfc7effc7a5d475cea5bfe",
+-      "module": "E107Group256ValidationLeaf08_8738",
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
++      ],
++      "namespace": "E107Group512Leaf20_8738",
++      "theorem": "E107Group512Leaf20_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2",
++      "hypothesis_count": 0,
++      "original_stock_stage": "leaf20"
++    },
++    {
++      "id": "wrapper21",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf21.lean",
++      "bytes": 484368,
++      "sha256": "38b5933b5edd1443b55522f7ac0c00aa796419f269c93fa324a73b2216463ca7",
++      "git_blob": "c3fcd021803fd5ed1d0ca97274d0d090025cfa51",
++      "module": "E107Group512ValidationLeaf21_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+-      ],
+-      "theorem": "E107Group256Leaf08_8738.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
+-      "namespace": "E107Group256Leaf08_8738",
+-      "original_stock_stage": "leaf08"
+-    },
+-    {
+-      "id": "wrapper09",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf09.lean",
+-      "bytes": 424946,
+-      "sha256": "279456d1d26448a99e311cc9163f79dc97039efba08158681757510656b89671",
+-      "git_blob": "7f1a168cec032abd807effb808d165305e9eb17c",
+-      "module": "E107Group256ValidationLeaf09_8738",
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
++      ],
++      "namespace": "E107Group512Leaf21_8738",
++      "theorem": "E107Group512Leaf21_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3",
++      "hypothesis_count": 0,
++      "original_stock_stage": "leaf21"
++    },
++    {
++      "id": "wrapper22",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf22.lean",
++      "bytes": 481748,
++      "sha256": "79c8efd15f1037b743d0531918a404de6aa1ebce692255030e8d5339cba0d2e5",
++      "git_blob": "e493b8e2f9e5461177e18e3b9ba7f9966a324ded",
++      "module": "E107Group512ValidationLeaf22_8738",
+       "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+-      ],
+-      "theorem": "E107Group256Leaf09_8738.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
+-      "namespace": "E107Group256Leaf09_8738",
+-      "original_stock_stage": "leaf09"
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1"
++      ],
++      "namespace": "E107Group512Leaf22_8738",
++      "theorem": "E107Group512Leaf22_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4",
++      "hypothesis_count": 0,
++      "original_stock_stage": "leaf22"
+     },
+     {
+       "id": "close_group",
+-      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/CloseGroup.lean",
+-      "bytes": 1080,
+-      "sha256": "c14b9b106b1f4567dfa1a9ff40534035c9be409660e9958854f412059d6ec283",
+-      "git_blob": "9d061f98ecd1dc473d333781493d7123c33ff30f",
+-      "module": "E107Group256CloseGroup8738",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/CloseGroup.lean",
++      "bytes": 1214,
++      "sha256": "88f01225c1e9c658d6e0493a1beb8f9344ae98bd6036274b15d79186454e3bbf",
++      "git_blob": "a9bb5059022756efaf4b42470aef882b951c8d31",
++      "module": "E107Group512CloseGroup8738",
+       "imports": [
+-        "E107Group256ValidationLeaf06_8738",
+-        "E107Group256ValidationLeaf07_8738",
+-        "E107Group256ValidationLeaf08_8738",
+-        "E107Group256ValidationLeaf09_8738"
+-      ],
+-      "theorem": "E107Group256_8738.closed",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++        "E107Group512ValidationLeaf19_8738",
++        "E107Group512ValidationLeaf20_8738",
++        "E107Group512ValidationLeaf21_8738",
++        "E107Group512ValidationLeaf22_8738"
++      ],
++      "theorem": "E107Group512_8738.closed",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
+       "hypothesis_count": 0
+     }
+   ],
+   "audits": [
+     {
+-      "id": "leaf06",
+-      "module": "E107Group256OriginalAudit06_8738",
++      "id": "leaf19",
++      "module": "E107Group512OriginalAudit19_8738",
+       "imports": [
+-        "E107Group256OriginalLeaf06_8738"
++        "E107Group512OriginalLeaf19_8738"
+       ],
+       "examples": [
+         {
+@@ -1380,15 +1543,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1398,16 +1561,16 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+-      "id": "leaf07",
+-      "module": "E107Group256OriginalAudit07_8738",
++      "id": "leaf20",
++      "module": "E107Group512OriginalAudit20_8738",
+       "imports": [
+-        "E107Group256OriginalLeaf07_8738"
++        "E107Group512OriginalLeaf20_8738"
+       ],
+       "examples": [
+         {
+@@ -1415,15 +1578,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1433,16 +1596,16 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+-      "id": "leaf08",
+-      "module": "E107Group256OriginalAudit08_8738",
++      "id": "leaf21",
++      "module": "E107Group512OriginalAudit21_8738",
+       "imports": [
+-        "E107Group256OriginalLeaf08_8738"
++        "E107Group512OriginalLeaf21_8738"
+       ],
+       "examples": [
+         {
+@@ -1450,15 +1613,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1468,16 +1631,16 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+-      "id": "leaf09",
+-      "module": "E107Group256OriginalAudit09_8738",
++      "id": "leaf22",
++      "module": "E107Group512OriginalAudit22_8738",
+       "imports": [
+-        "E107Group256OriginalLeaf09_8738"
++        "E107Group512OriginalLeaf22_8738"
+       ],
+       "examples": [
+         {
+@@ -1485,15 +1648,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1503,98 +1666,69 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+       "id": "combined",
+-      "module": "E107Group256CombinedAudit8738",
++      "module": "E107Group512CombinedAudit8738",
+       "imports": [
+-        "E107Group256CloseGroup8738"
++        "E107Group512CloseGroup8738"
+       ],
+       "examples": [
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
+-          "term": "E107Group256Leaf06_8738.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
+-          "term": "E107Group256Leaf07_8738.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
+-          "term": "E107Group256Leaf08_8738.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
+-          "term": "E107Group256Leaf09_8738.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+-          "term": "E107Group256_8738.closed"
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H1",
++          "term": "E107Group512Leaf19_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H2",
++          "term": "E107Group512Leaf20_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H3",
++          "term": "E107Group512Leaf21_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1.H4",
++          "term": "E107Group512Leaf22_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2.H1",
++          "term": "E107Group512_8738.closed"
+         }
+       ],
+       "axiom_names": [
+-        "E107Group256Leaf06_8738.OMA.solution",
+-        "E107Group256Leaf07_8738.OMA.solution",
+-        "E107Group256Leaf08_8738.OMA.solution",
+-        "E107Group256Leaf09_8738.OMA.solution",
+-        "E107Group256_8738.closed"
++        "E107Group512Leaf19_8738.OMA.solution",
++        "E107Group512Leaf20_8738.OMA.solution",
++        "E107Group512Leaf21_8738.OMA.solution",
++        "E107Group512Leaf22_8738.OMA.solution",
++        "E107Group512_8738.closed"
+       ]
+     }
+   ],
+-  "native_seed_stock_stage": "leaf09",
++  "native_seed_stock_stage": "leaf22",
+   "proof_source_cap_bytes": 524288,
+   "root_prerequisite": {
+-    "status": "PINNED_PEER_CANDIDATE_STATICALLY_REVIEWED_STOCK_VALIDATION_PENDING",
++    "status": "UNCHANGED_IMMUTABLE_PEER_ROOT_FIRST_STOCK_STAGE_REQUIRED",
+     "peer_owner": "sess-20261214-0409-8f15",
+-    "peer_source_checkpoint": "ae6d33ac2615c421cf86405e6ba7f2945247c779",
++    "source_checkpoint": "ae6d33ac2615c421cf86405e6ba7f2945247c779",
+     "source": {
+       "path": "lemmas/E107Session8f15/Root.lean",
+       "bytes": 322143,
+       "sha256": "e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2",
+       "git_blob": "6fb29295a576e9150d58b399930e0c6f0d6d208c"
+     },
+-    "peer_independent_review_checkpoint": "2f25f5b3e08fd3afc9798fc12ffa59cc8e285f7f",
+-    "independent_source_review": {
+-      "path": "verification/e107-reduced-9538/session-8738/group256/source-review/peer-root/review.json",
++    "public_contract_unchanged": true,
++    "independent_review": {
++      "path": "verification/e107-reduced-9538/session-8738/group512/gate/baseline/peer-root-review.json",
+       "bytes": 8987,
+       "sha256": "f4174a7af246056c6967f0f0002b90b4946bc3e7241475056efd74cb1e48741c",
+       "git_blob": "2b6605f52ab8c2568fb1c3183ecddb20319c1b3b"
+     },
+-    "all_seven_current_lint_receipt": {
+-      "path": "verification/e107-reduced-9538/session-8738/group256/gate/rebound/current-lint/review.json",
+-      "bytes": 20859,
+-      "sha256": "daa40108b7f9678774b5292dfef119c6f2cd2694143a939ed0a66ca25d1bbde1",
+-      "git_blob": "598b4e295793f06428f5b45c3f8827c36c2f868e"
+-    },
+-    "historical_source_manifest_preserved": {
+-      "checkpoint": "b5012b2d734fa405d1414527f566b47cf9d79d0d",
+-      "path": "verification/e107-reduced-9538/session-8738/group256/source-manifest.json",
+-      "bytes": 14728,
+-      "sha256": "9650ad89c9497a6382507a70c84401a4b5da7e294ba06175668dfbd1c64d4fb6",
+-      "git_blob": "568074b13f822d01829744c8e9ff4322496f235d"
+-    },
+-    "original_root": {
+-      "path": "lemmas/E107Session82f0/Prototype/Root.lean",
+-      "bytes": 330553,
+-      "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
+-      "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32"
+-    },
+-    "source_contract_only_change": "128 private Segment.leaf values are expanded at their sole use; all public contracts and other source bytes remain unchanged.",
+-    "root_module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+-    "root_imports": [
+-      "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1"
+-    ],
+-    "root_literal_type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
+-    "hypothesis_count": 4,
+-    "first_required_execution": "Unmodified current tools/check.sh on stage root; rejection aborts before quadrant, intermediate, or Group256 leaves.",
++    "first_required_execution": "The unmodified stock root check precedes quadrant and Group512 checks; failure aborts descendants.",
+     "prior_Lean_or_kernel_acceptance_inferred": false,
+-    "root_premises_discharged": false,
+-    "ten_Group256_sources_or_quadrant_edited": false,
+-    "peer_source_edited": false,
+-    "claim_transfer_or_duplicate_root_repair": false
++    "four_root_premises_discharged": false
+   }
+ }
+--- baseline/e107-packet-group256-8738.yml
++++ e107-packet-group512-8738.yml
+@@ -1,32 +1,32 @@
+-name: E107 Group256 exact sibling and closure verification 8738
++name: E107 Group512 exact sibling and closure verification 8738
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-8738/group256/gate/rebound/check.py'
+-      - 'verification/e107-reduced-9538/session-8738/group256/gate/rebound/request.json'
+-      - '.github/workflows/e107-packet-group256-8738.yml'
++      - 'verification/e107-reduced-9538/session-8738/group512/gate/check.py'
++      - 'verification/e107-reduced-9538/session-8738/group512/gate/request.json'
++      - '.github/workflows/e107-packet-group512-8738.yml'
+       - 'lemmas/E107Session8f15/Root.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Intermediate.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf06.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf07.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf08.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf09.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf06.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf07.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf08.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf09.lean'
+-      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/CloseGroup.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Quadrant.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Intermediate.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Leaf19.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Leaf20.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Leaf21.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Leaf22.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf19.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf20.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf21.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf22.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group512/Validation/CloseGroup.lean'
+ permissions:
+   contents: read
+ jobs:
+   canonical:
+-    name: group256-stock-and-native
++    name: group512-stock-and-native
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-8738/group256/gate/rebound
++      DRIVER: verification/e107-reduced-9538/session-8738/group512/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -36,11 +36,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-packet-group256-8738.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group256-8738.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group256-8738.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-packet-group256-8738.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-packet-group256-8738.swap"
++          test ! -e "$RUNNER_TEMP/e107-packet-group512-8738.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group512-8738.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group512-8738.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-packet-group512-8738.swap"
++          sudo swapon "$RUNNER_TEMP/e107-packet-group512-8738.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -49,16 +49,15 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-8738/group256/gate/
++            /verification/e107-reduced-9538/session-8738/group512/gate/
+             /lemmas/E107Session8f15/Root.lean
+-            /lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean
+-            /lemmas/E107Session8738/PacketGroups/Group256/
+-            /.github/workflows/e107-packet-group256-8738.yml
++            /lemmas/E107Session8738/PacketGroups/Group512/
++            /.github/workflows/e107-packet-group512-8738.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-packet-group256-8738.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-packet-group512-8738.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+@@ -103,7 +102,7 @@
+           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+-      - name: Check Group256 originals and exact namespace closure
++      - name: Check Group512 originals and exact namespace closure
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -113,9 +112,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-packet-group256-8738-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-packet-group512-8738-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-8738/group256/gate/
++            driver/verification/e107-reduced-9538/session-8738/group512/gate/
+           retention-days: 30
+           if-no-files-found: error
