@@ -1,0 +1,659 @@
+{
+  "schema_version": 1,
+  "session": "sess-20261214-0558-9464",
+  "status": "PROVED_SCOPED_EXACT_EQUALITIES",
+  "completed_scopes": [
+    "shortRaw_stream_eq_9464",
+    "stream_action_eq_9464",
+    "stream_test_eq_9464"
+  ],
+  "run": 49230261260,
+  "attempt": 1,
+  "job": 151452282815,
+  "source_head": "33879a6cd8262e6941399aeb0b0764ffd2a3d598",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/49230261260",
+  "success": true,
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified_archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+  "binary_sha256": {
+    "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+    "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+  },
+  "resource_policy": {
+    "command_timeout_seconds": 300,
+    "host_headroom_mib": 512,
+    "job_budget_seconds": 1000,
+    "lean_heap_mib": 2800,
+    "lean_num_threads": 1,
+    "rss_limit_mib": 3500,
+    "rss_poll_seconds": 0.05
+  },
+  "commands": 16,
+  "modules": 7,
+  "compiler_warning_policy": "warnings-as-errors; all normal compiler streams empty; independent contract emits only information",
+  "kernel_policy": "Separate leanchecker -v invocation per freshly compiled module; not described as --fresh transitive replay",
+  "axioms": {
+    "E1052Session9464.Streaming.action_stream_eq": "'E1052Session9464.Streaming.action_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "E1052Session9464.Streaming.shortRaw_stream_eq": "'E1052Session9464.Streaming.shortRaw_stream_eq' depends on axioms: [propext, Quot.sound]",
+    "E1052Session9464.Streaming.test_stream_eq": "'E1052Session9464.Streaming.test_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "StreamingContract9464.action_bound": "'StreamingContract9464.action_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "StreamingContract9464.bound": "'StreamingContract9464.bound' depends on axioms: [propext, Quot.sound]",
+    "StreamingContract9464.test_bound": "'StreamingContract9464.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "contracts": {
+    "module": "StreamingContract9464",
+    "stage_path": "StreamingContract9464.lean",
+    "repo_path": "verification/erdos1052/session-9464/streaming/Contract.lean",
+    "bytes": 1706,
+    "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313",
+    "theorem": "StreamingContract9464.bound",
+    "candidate_theorem": "E1052Session9464.Streaming.shortRaw_stream_eq",
+    "literal_type": "∀ (F : Nat → Nat → Bool) (c : WitegForest.Config) (L : Nat) (t : List Nat) (k : Nat), E1052Session9464.Streaming.shortRawStream F c L t k = WitegHotRun.shortRaw F c L t k",
+    "additional_contracts": [
+      {
+        "theorem": "StreamingContract9464.action_bound",
+        "candidate_theorem": "E1052Session9464.Streaming.action_stream_eq",
+        "literal_type": "∀ (F : Nat → Nat → Bool) (price : Nat → WitegForest.Fraction) (c : WitegForest.Config) (s : WitegForest.State) (digit : Nat), E1052Session9464.Streaming.actionStream F price c s digit = WitegPricesRun.action F price c s digit"
+      },
+      {
+        "theorem": "StreamingContract9464.test_bound",
+        "candidate_theorem": "E1052Session9464.Streaming.test_stream_eq",
+        "literal_type": "∀ (mode : WitegForest.Mode) (w cell : Nat), E1052Session9464.Streaming.testStream mode w cell = WitegNumericInstructions.test mode w cell"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "module": "PureNumericDefault",
+      "repo_path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "stage_path": "PureNumericDefault.lean",
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "bytes": 350975,
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+      "imports": [
+        "Init",
+        "Init.ByCases",
+        "Init.Data.AC",
+        "Init.Data.BEq",
+        "Init.Data.Bool",
+        "Init.Data.List.Basic",
+        "Init.Data.List.Count",
+        "Init.Data.List.Impl",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.MinMax",
+        "Init.Data.List.Nat",
+        "Init.Data.List.Nat.Prod",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Perm",
+        "Init.Data.List.Range",
+        "Init.Data.List.Sort",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.List.Sublist",
+        "Init.Data.Nat.Bitwise",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Coprime",
+        "Init.Data.Nat.Div.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Log2",
+        "Init.Data.Nat.Mod",
+        "Init.Data.Nat.Order",
+        "Init.Data.Rat.Lemmas",
+        "Init.Data.Repr",
+        "Init.Omega",
+        "Init.WFTactics"
+      ],
+      "origin_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56"
+    },
+    {
+      "module": "E1052Session9464.Streaming.WalkFold",
+      "repo_path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
+      "stage_path": "E1052Session9464/Streaming/WalkFold.lean",
+      "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+      "bytes": 6503,
+      "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "7429a5dc91a885f1803965703777a37b2240a501"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Floors",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "stage_path": "E1052Session9464/Streaming/Floors.lean",
+      "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "bytes": 2661,
+      "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.ShortRaw",
+      "repo_path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "stage_path": "E1052Session9464/Streaming/ShortRaw.lean",
+      "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "bytes": 2029,
+      "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5",
+      "imports": [
+        "E1052Session9464.Streaming.WalkFold",
+        "E1052Session9464.Streaming.Floors"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Action",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "stage_path": "E1052Session9464/Streaming/Action.lean",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "bytes": 2248,
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9",
+      "imports": [
+        "E1052Session9464.Streaming.ShortRaw"
+      ],
+      "origin_commit": "15c2c23fd3b58a16336318e5bed431d5fd5975e6"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Evaluator",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "stage_path": "E1052Session9464/Streaming/Evaluator.lean",
+      "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+      "bytes": 2968,
+      "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4",
+      "imports": [
+        "E1052Session9464.Streaming.Action"
+      ],
+      "origin_commit": "a3bf83bdd0a13f054961e28961db84dfefe380f3"
+    }
+  ],
+  "manifest_sha256": "4ccf5adefcaef1643df611775d582cd7f2be31a350495631e79f0bddd5eda3f6",
+  "script_sha256": "6c380317e0e7a4610cc4f8ad29154d49d35c37560ffc20d0f4fcb95b0c40a031",
+  "workflow_sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46",
+  "receipt_sha256": "d5e5e9eb8f1759b0a8f88f337b71d366836d2afa51c4cd8d29fd1f3d67597052",
+  "root_checks": {
+    "all32CommandStreamHashesMatch": true,
+    "all16ExitZero": true,
+    "all7Verified": true,
+    "all6NamedAxiomReports": true,
+    "inputBeforeAfter": true
+  },
+  "transport": {
+    "files": 74,
+    "parts": 84,
+    "all_independent_byte_counts_and_sha256_verified": true,
+    "exports": [
+      {
+        "path": "export-manifest.json",
+        "sha": "b8f44ed4482babbdda45b8cc167face1c5129592",
+        "bytes": 12570,
+        "sha256": "073670f94cf52cdc163984bd3eebc31658cb77fe64b61f7fa71a4600c598d13c"
+      },
+      {
+        "path": "host-environment.json",
+        "sha": "363fc4446a0f26ebb0ad489dbb90fe0511ed463f",
+        "bytes": 3382,
+        "sha256": "aadabd666389aa1a58dea13b6c905cc29fa6b1a1050689baf843371016c3e006"
+      },
+      {
+        "path": "inputs/control/.github/workflows/e1052-streaming-9464.yml",
+        "sha": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+        "bytes": 4032,
+        "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+        "sha": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+        "bytes": 350975,
+        "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052Session9464/Streaming/Action.lean",
+        "sha": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+        "bytes": 2248,
+        "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052Session9464/Streaming/Evaluator.lean",
+        "sha": "28e469f5141835bb851d758231a1a35d67989c50",
+        "bytes": 2968,
+        "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052Session9464/Streaming/Floors.lean",
+        "sha": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+        "bytes": 2661,
+        "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+        "sha": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+        "bytes": 2029,
+        "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5"
+      },
+      {
+        "path": "inputs/control/lemmas/E1052Session9464/Streaming/WalkFold.lean",
+        "sha": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+        "bytes": 6503,
+        "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490"
+      },
+      {
+        "path": "inputs/control/verification/erdos1052/session-9464/streaming/Contract.lean",
+        "sha": "924289c7f0a6e3e55a3f50f20d94ac0701b394c9",
+        "bytes": 1706,
+        "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313"
+      },
+      {
+        "path": "inputs/control/verification/erdos1052/session-9464/streaming/launch.json",
+        "sha": "4607025943a7ce13c4b1d54dc2d92de66845ea42",
+        "bytes": 638,
+        "sha256": "3a6438fabc7ca9f4f67472e7beddb90015eb72b7eedf1d55b02419d9ee201597"
+      },
+      {
+        "path": "inputs/control/verification/erdos1052/session-9464/streaming/manifest.json",
+        "sha": "0f90f27beb6803e2d58b1809fda76f0456380300",
+        "bytes": 6938,
+        "sha256": "4ccf5adefcaef1643df611775d582cd7f2be31a350495631e79f0bddd5eda3f6"
+      },
+      {
+        "path": "inputs/control/verification/erdos1052/session-9464/streaming/prepared-workflow.yml",
+        "sha": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+        "bytes": 4032,
+        "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+      },
+      {
+        "path": "inputs/control/verification/erdos1052/session-9464/streaming/verify.py",
+        "sha": "e310123b3a5422b0e71b1d82e5df8a4ed47921d8",
+        "bytes": 17218,
+        "sha256": "6c380317e0e7a4610cc4f8ad29154d49d35c37560ffc20d0f4fcb95b0c40a031"
+      },
+      {
+        "path": "inputs/historical/verification/erdos1052/session-f2f3/h3-grid/resource-batch/check.py",
+        "sha": "d5f8f25e821c6225e2a3379e588ad8435e5df567",
+        "bytes": 40641,
+        "sha256": "7c785c19e36176fd8d4bc61138116e173bbfe96707aea4a4ed026d60dea3b478"
+      },
+      {
+        "path": "inputs/historical/verification/erdos1052/session-f2f3/h3-grid/resource-batch/install-lean.sh",
+        "sha": "636cd5f1b690bb05ae3101267c1e0cb1a4545282",
+        "bytes": 1492,
+        "sha256": "0242d7bc6b834fedfbe0b177070793f0fb253065e2cecae06e08bfe03ca3b130"
+      },
+      {
+        "path": "lean-version.txt",
+        "sha": "ea79e261ed3063846d89875f31c1b81a5cb9de71",
+        "bytes": 106,
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.compile.json",
+        "sha": "0b75d56127cd3ee2049e7df1c2286b47a8856ea0",
+        "bytes": 819,
+        "sha256": "84be1f158f3e49520e5a19e8e29d598858f5e64d1be9f3e5732127fbf6892872"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.kernel.json",
+        "sha": "6a516e8f0949af8e5fda466431affc7265e3a927",
+        "bytes": 665,
+        "sha256": "c4ddff8f037404e718e177962a6b733ab670615b67c8ad6d1e2194ed888ff909"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Action.kernel.stdout",
+        "sha": "9b14c577ce4e8ce42a174a239f40579ffaccf3c0",
+        "bytes": 44,
+        "sha256": "6a2e5c4c20101c393488e0393fa2dcd1b0719ec8e968c66c6b28bd8762f538ca"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.compile.json",
+        "sha": "5390309a4e1b03e0031f0084c592b827f674274a",
+        "bytes": 825,
+        "sha256": "be7bbc816d8ed2f52ccef73a21a361247d970586e78e6c937d7f9dfdbb628bf7"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.kernel.json",
+        "sha": "fc330b3b16571216a06b7226ebea09d76de877e2",
+        "bytes": 668,
+        "sha256": "7a61849621eb91dded533142786304ef36feca3c8a3e228769fcd58062878b18"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Evaluator.kernel.stdout",
+        "sha": "fde47171914b4730a32bddf86a8a792d6dc45202",
+        "bytes": 47,
+        "sha256": "3ac70e92b87b3d8eaec068b6448d928513d672fe64b42795877912f7f4f5d112"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.compile.json",
+        "sha": "9a15663cf32342285dae01de6b48d6f46bd71479",
+        "bytes": 819,
+        "sha256": "5993abb5a476662de7ca2bdff5979f327e2abb5019f1f4eae6caec0e9f84e7a2"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.kernel.json",
+        "sha": "2a9a60dc63058eb3d7b746bba3d5f533e3d35d42",
+        "bytes": 665,
+        "sha256": "7c603876676ed09209f79dadd33e723bbacb48cefd4b0899c2cfd1c4ff8515f8"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.Floors.kernel.stdout",
+        "sha": "825f43291920d470920a948b0657613d04a3c765",
+        "bytes": 44,
+        "sha256": "b62aae3e6a0afd66886630add4aa979ab01948ab8f5f9dbb225fcd438e528b4f"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.compile.json",
+        "sha": "941f3c9cdaf8542b5386d7f52def6cf6a4e2b222",
+        "bytes": 823,
+        "sha256": "aa2bd85636b8146407a8cb45e993c765ee7acea242de6662dc63dbbce3e4e918"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.kernel.json",
+        "sha": "a8a705656bba2f29e9f41261d2b582a7d0579ba6",
+        "bytes": 667,
+        "sha256": "6f4e2e1b71257cae00dc8f1e2f68d55a5feda6a20f2728c44ad5652abb46fa51"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.ShortRaw.kernel.stdout",
+        "sha": "c5cdab208f8263fe9efce42f64a8d68c4237d56a",
+        "bytes": 46,
+        "sha256": "3ba6a884aa6d68da6ac194fac839d3774ebfe3f5afac26aa954182292daf4064"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.compile.json",
+        "sha": "760a10e54f0da29217d60a6a4e9f8213b7f559cd",
+        "bytes": 822,
+        "sha256": "9e99534296a47eb71b8d68e87bb1efe60951de11e2441eb28ec78de8f273c1e5"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.kernel.json",
+        "sha": "f241c4a6db2f156b2732c2a3288e59c8114b221c",
+        "bytes": 667,
+        "sha256": "5fb0ba96ca55e8d4bbd83d832899861b7a8371fbf7ba76eb30ba03c602f7e13c"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/E1052Session9464.Streaming.WalkFold.kernel.stdout",
+        "sha": "371e885ad45b70ca375100474baa51bc3f3e4f18",
+        "bytes": 46,
+        "sha256": "b44da1807a015340a41f2dc693a6fe0b71c0859a854206d5a63ad66e448a7fd5"
+      },
+      {
+        "path": "logs/PureNumericDefault.compile.json",
+        "sha": "de3ec29a23956edee7e20f641a2992d396b2a1c9",
+        "bytes": 788,
+        "sha256": "6c79cf1588b6d3b0b27dcd155ba1b4a1bfefba95388e4bb2ddf4bb6df92e53c0"
+      },
+      {
+        "path": "logs/PureNumericDefault.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/PureNumericDefault.compile.stdout",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/PureNumericDefault.kernel.json",
+        "sha": "5786c6e1e870cfc5347fdf0bb41805e02d646238",
+        "bytes": 649,
+        "sha256": "b206a65b3eb839328ff10d8f4b2d11b614df925db3458fa43dacd985c1ff059c"
+      },
+      {
+        "path": "logs/PureNumericDefault.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/PureNumericDefault.kernel.stdout",
+        "sha": "7d972946971636148e79b3c6b02caa7dbc1e6d03",
+        "bytes": 29,
+        "sha256": "accb4d6eb3a820f8dd2b55176517105fdb46fc9fb39f104e10ea74fad65f8aa2"
+      },
+      {
+        "path": "logs/StreamingContract9464.compile.json",
+        "sha": "e4d78ed9d46d7a5f2cb77aa239a4d29a15205a87",
+        "bytes": 795,
+        "sha256": "aa251947cc94b930b5d91bfdf3e3aaf2dfee7405076531e5d40b23d58970ec96"
+      },
+      {
+        "path": "logs/StreamingContract9464.compile.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/StreamingContract9464.compile.stdout",
+        "sha": "727cc6a066cf436ffafd463e925d0781b3b13ba8",
+        "bytes": 3149,
+        "sha256": "0b4e8d07d7b9303f622ff71dca1650e09baef6f3ee2cafeb82d11fa90574030e"
+      },
+      {
+        "path": "logs/StreamingContract9464.kernel.json",
+        "sha": "c4d3ee36d05141228409ee507395f0ffb53a9039",
+        "bytes": 653,
+        "sha256": "bebcd5e937f361c18a67362921ef950d9ea2789be5aec9bee2cadefdc160bb88"
+      },
+      {
+        "path": "logs/StreamingContract9464.kernel.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/StreamingContract9464.kernel.stdout",
+        "sha": "e059f4a0465dcf7c89477a10a37957e4e0c4e4b1",
+        "bytes": 32,
+        "sha256": "794eb366979da835439c8a004b2da07345c946dd08dcd0ed405275562b9fde18"
+      },
+      {
+        "path": "logs/install-lean.json",
+        "sha": "7bb85b9f5d8c18f6caba6b543b60b688e1e783c0",
+        "bytes": 722,
+        "sha256": "d4c561ee80191f7515848bebf1ff81f78f10510ea6738038df12757a83f43847"
+      },
+      {
+        "path": "logs/install-lean.stderr",
+        "sha": "c0eb459165abf16b9b5240377774f7bb28fe09b6",
+        "bytes": 555,
+        "sha256": "4237b7b280285540e89125fd9ddb68fe9c0d5a3b6bc79d1152ef47e090b76f6e"
+      },
+      {
+        "path": "logs/install-lean.stdout",
+        "sha": "108de1ad7fb426ae47ce173ba00956d0f0acd609",
+        "bytes": 123,
+        "sha256": "c972da425d37c189c94077bc7768a5ca01dd2a6c192236df2db04540f4141fab"
+      },
+      {
+        "path": "logs/lean-version.json",
+        "sha": "8379eead267a6a648607a720929dd2855a8c22d4",
+        "bytes": 621,
+        "sha256": "44abbc258a9fad595d006e267df420a9bfb24507e5466b3df554606f00a5329f"
+      },
+      {
+        "path": "logs/lean-version.stderr",
+        "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "logs/lean-version.stdout",
+        "sha": "ea79e261ed3063846d89875f31c1b81a5cb9de71",
+        "bytes": 106,
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+      },
+      {
+        "path": "modules/E1052Session9464.Streaming.Action.json",
+        "sha": "e2dcd12a94e982663c47ff9738655d744d8f8c38",
+        "bytes": 578,
+        "sha256": "9f1f9155703d871a9cebe851a7246b4c32b39e48a2242fa4721caff6b23a99bb"
+      },
+      {
+        "path": "modules/E1052Session9464.Streaming.Evaluator.json",
+        "sha": "615877a6053ade46dd1e4d6df6bceb3c256b5225",
+        "bytes": 585,
+        "sha256": "1a01ba2661c974b32e1029d3a55c7cb041429a06c6b2b383a1aba5c9c2b5ad19"
+      },
+      {
+        "path": "modules/E1052Session9464.Streaming.Floors.json",
+        "sha": "5de7bdbb5aa47b3febfbc643b6d85860cb205942",
+        "bytes": 578,
+        "sha256": "df2c537305c55c1053e46e9646fc05b1b5b5dd5d14bc4cd38a519748bc99740a"
+      },
+      {
+        "path": "modules/E1052Session9464.Streaming.ShortRaw.json",
+        "sha": "a361e37fb6fb6d9b8a643760aea5c8e3738730e4",
+        "bytes": 582,
+        "sha256": "e20dff739a5ec04c10af2a36bc2267b93936ecbdb883929c0e8131a8c32fe623"
+      },
+      {
+        "path": "modules/E1052Session9464.Streaming.WalkFold.json",
+        "sha": "1da6e756c83c81ee2cda2226f6996633ddcf42bd",
+        "bytes": 583,
+        "sha256": "fbbad0cc372c9a9df80e097b440242588ff84348942201948b29e2b8f04a5712"
+      },
+      {
+        "path": "modules/PureNumericDefault.json",
+        "sha": "b5f286cc33db3d11b11122cee267db0b645bdf49",
+        "bytes": 552,
+        "sha256": "ab7026fd0c686866c9d5c43f190c6a29d4a60f8e4da77344a35bf38f6fe00fde"
+      },
+      {
+        "path": "modules/StreamingContract9464.json",
+        "sha": "9237c0d65c880b71712d91242619e3657e091079",
+        "bytes": 1418,
+        "sha256": "892b6c9369abf4627ac414b4cbbf5cbab476854e3a5361f1c17a1f64c23b6594"
+      },
+      {
+        "path": "receipt.json",
+        "sha": "a6c7b1204542db2063a5ec90a8f0e5080e7d12b0",
+        "bytes": 35837,
+        "sha256": "d5e5e9eb8f1759b0a8f88f337b71d366836d2afa51c4cd8d29fd1f3d67597052"
+      },
+      {
+        "path": "toolchain.json",
+        "sha": "eb608e3ac8b34fd6825309d0fe181484cca449b2",
+        "bytes": 615,
+        "sha256": "11d4df0b45fec7fd9d20bbebc2faf48f655a2c1a30c122dfba1b93abaacb51cd"
+      }
+    ]
+  },
+  "native_artifacts": [
+    {
+      "id": 16724173474,
+      "name": "e1052-streaming-9464-49230261260-1",
+      "size_in_bytes": 3283354,
+      "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16724173474",
+      "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16724173474/zip",
+      "expired": false,
+      "created_at": "2026-12-14T06:51:40Z",
+      "expires_at": "2027-03-14T06:50:37Z",
+      "updated_at": "2026-12-14T06:51:40Z",
+      "digest": "sha256:f5adfc59bee1042dc84626449e46db601b73ccfa230d876e93206abc7a4da9f7",
+      "workflow_run": {
+        "id": 49230261260,
+        "repository_id": 1481102258,
+        "head_repository_id": 1481102258,
+        "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+        "head_sha": "33879a6cd8262e6941399aeb0b0764ffd2a3d598"
+      }
+    }
+  ],
+  "artifact_digest_scope": "GitHub API/upload metadata. Enclosing ZIP not independently downloaded by coordinator; native file hashes in authenticated hosted receipt.",
+  "new_finite_cells": 0,
+  "performance_measured": false,
+  "whole_H3_proved": false,
+  "stock_verdict": null
+}

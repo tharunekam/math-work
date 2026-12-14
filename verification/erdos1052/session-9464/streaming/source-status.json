@@ -1,46 +1,77 @@
 {
   "schema_version": 1,
   "session": "sess-20261214-0558-9464",
-  "claim_commit": "e2aad92c667263acb0b8e754c0e34e5b8d72e138",
-  "scope": "shortRaw_stream_eq_9464",
-  "status": "DRAFT_AWAITING_PINNED_COMPILER",
-  "source_draft_commit": "f645c030986e4466650ffc32432c6c068d35e53e",
+  "status": "PROVED",
+  "completed_scopes": [
+    "shortRaw_stream_eq_9464",
+    "stream_action_eq_9464",
+    "stream_test_eq_9464"
+  ],
+  "source_head": "33879a6cd8262e6941399aeb0b0764ffd2a3d598",
   "sources": [
     {
-      "name": "WalkFold",
-      "path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
-      "git_blob": "38e6235660ef6e77b0ab30c343ca248f141c3306",
-      "sha256": "a190131346e23aaad0e27931af0beed52837c3477991c8776555c422e10164ea",
-      "bytes": 6250
+      "module": "E1052Session9464.Streaming.WalkFold",
+      "repo_path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
+      "stage_path": "E1052Session9464/Streaming/WalkFold.lean",
+      "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+      "bytes": 6503,
+      "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "7429a5dc91a885f1803965703777a37b2240a501"
     },
     {
-      "name": "Floors",
-      "path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "module": "E1052Session9464.Streaming.Floors",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "stage_path": "E1052Session9464/Streaming/Floors.lean",
       "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "bytes": 2661,
       "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac",
-      "bytes": 2661
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
     },
     {
-      "name": "ShortRaw",
-      "path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "module": "E1052Session9464.Streaming.ShortRaw",
+      "repo_path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "stage_path": "E1052Session9464/Streaming/ShortRaw.lean",
       "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "bytes": 2029,
       "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5",
-      "bytes": 2029
+      "imports": [
+        "E1052Session9464.Streaming.WalkFold",
+        "E1052Session9464.Streaming.Floors"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Action",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "stage_path": "E1052Session9464/Streaming/Action.lean",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "bytes": 2248,
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9",
+      "imports": [
+        "E1052Session9464.Streaming.ShortRaw"
+      ],
+      "origin_commit": "15c2c23fd3b58a16336318e5bed431d5fd5975e6"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Evaluator",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "stage_path": "E1052Session9464/Streaming/Evaluator.lean",
+      "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+      "bytes": 2968,
+      "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4",
+      "imports": [
+        "E1052Session9464.Streaming.Action"
+      ],
+      "origin_commit": "a3bf83bdd0a13f054961e28961db84dfefe380f3"
     }
   ],
-  "base": {
-    "path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
-    "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
-    "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
-    "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
-  },
-  "public_theorem": "E1052Session9464.Streaming.shortRaw_stream_eq",
-  "contract": "forall (F : Nat -> Nat -> Bool) (c : WitegForest.Config) (L : Nat) (t : List Nat) (k : Nat), E1052Session9464.Streaming.shortRawStream F c L t k = WitegHotRun.shortRaw F c L t k",
-  "additional_hypotheses": [],
-  "literal_Fraction_equality": true,
-  "preserves_duplicate_tags_and_order": true,
-  "static_review": "Coordinator and independent proof child found no concrete issue; this is not compiler acceptance",
-  "Lean_execution": false,
-  "performance_measured": false,
-  "whole_H3_proved": false
+  "receipt": "acceptance.json",
+  "run": 49230261260,
+  "no_new_finite_cell": true
 }

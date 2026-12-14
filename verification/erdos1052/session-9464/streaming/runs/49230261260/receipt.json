@@ -1,0 +1,902 @@
+{
+  "additional_claimed_scopes": [
+    "stream_action_eq_9464",
+    "stream_test_eq_9464"
+  ],
+  "axioms": {
+    "E1052Session9464.Streaming.action_stream_eq": "'E1052Session9464.Streaming.action_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "E1052Session9464.Streaming.shortRaw_stream_eq": "'E1052Session9464.Streaming.shortRaw_stream_eq' depends on axioms: [propext, Quot.sound]",
+    "E1052Session9464.Streaming.test_stream_eq": "'E1052Session9464.Streaming.test_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "StreamingContract9464.action_bound": "'StreamingContract9464.action_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "StreamingContract9464.bound": "'StreamingContract9464.bound' depends on axioms: [propext, Quot.sound]",
+    "StreamingContract9464.test_bound": "'StreamingContract9464.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  "commands": [
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "bash",
+        "/home/runner/work/math-work/math-work/historical/verification/erdos1052/session-f2f3/h3-grid/resource-batch/install-lean.sh"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work",
+      "exit_code": 0,
+      "label": "install-lean",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 3596,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 8.178391,
+      "started_utc": "2026-12-14T06:50:48.872895+00:00",
+      "stderr_sha256": "4237b7b280285540e89125fd9ddb68fe9c0d5a3b6bc79d1152ef47e090b76f6e",
+      "stdout_sha256": "c972da425d37c189c94077bc7768a5ca01dd2a6c192236df2db04540f4141fab",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "lean-version",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 268,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.051664,
+      "started_utc": "2026-12-14T06:50:57.053985+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "PureNumericDefault.olean",
+        "PureNumericDefault.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "PureNumericDefault.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 756644,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 9.98469,
+      "started_utc": "2026-12-14T06:50:57.109608+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "PureNumericDefault"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "PureNumericDefault.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 490008,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 3.91546,
+      "started_utc": "2026-12-14T06:51:07.100657+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "accb4d6eb3a820f8dd2b55176517105fdb46fc9fb39f104e10ea74fad65f8aa2",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E1052Session9464/Streaming/WalkFold.olean",
+        "E1052Session9464/Streaming/WalkFold.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.WalkFold.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 501116,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.25263,
+      "started_utc": "2026-12-14T06:51:11.039093+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "E1052Session9464.Streaming.WalkFold"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.WalkFold.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 273348,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202454,
+      "started_utc": "2026-12-14T06:51:11.292519+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b44da1807a015340a41f2dc693a6fe0b71c0859a854206d5a63ad66e448a7fd5",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E1052Session9464/Streaming/Floors.olean",
+        "E1052Session9464/Streaming/Floors.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Floors.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 498244,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202047,
+      "started_utc": "2026-12-14T06:51:11.497020+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "E1052Session9464.Streaming.Floors"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Floors.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 312960,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202124,
+      "started_utc": "2026-12-14T06:51:11.699914+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b62aae3e6a0afd66886630add4aa979ab01948ab8f5f9dbb225fcd438e528b4f",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E1052Session9464/Streaming/ShortRaw.olean",
+        "E1052Session9464/Streaming/ShortRaw.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.ShortRaw.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 484000,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.152045,
+      "started_utc": "2026-12-14T06:51:11.904183+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "E1052Session9464.Streaming.ShortRaw"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.ShortRaw.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 341556,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202166,
+      "started_utc": "2026-12-14T06:51:12.057136+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3ba6a884aa6d68da6ac194fac839d3774ebfe3f5afac26aa954182292daf4064",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E1052Session9464/Streaming/Action.olean",
+        "E1052Session9464/Streaming/Action.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Action.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 486124,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202067,
+      "started_utc": "2026-12-14T06:51:12.261306+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "E1052Session9464.Streaming.Action"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Action.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 344416,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202474,
+      "started_utc": "2026-12-14T06:51:12.464280+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "6a2e5c4c20101c393488e0393fa2dcd1b0719ec8e968c66c6b28bd8762f538ca",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "E1052Session9464/Streaming/Evaluator.olean",
+        "E1052Session9464/Streaming/Evaluator.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Evaluator.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 499856,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202079,
+      "started_utc": "2026-12-14T06:51:12.668911+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "E1052Session9464.Streaming.Evaluator"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "E1052Session9464.Streaming.Evaluator.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 337220,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202259,
+      "started_utc": "2026-12-14T06:51:12.871964+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3ac70e92b87b3d8eaec068b6448d928513d672fe64b42795877912f7f4f5d112",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "lean",
+        "-j1",
+        "-M2800",
+        "-s65536",
+        "--json",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-o",
+        "StreamingContract9464.olean",
+        "StreamingContract9464.lean"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "StreamingContract9464.compile",
+      "lean_heap_mib": 2800,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 486300,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.151932,
+      "started_utc": "2026-12-14T06:51:13.076453+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "0b4e8d07d7b9303f622ff71dca1650e09baef6f3ee2cafeb82d11fa90574030e",
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "LEAN_NUM_THREADS": "1",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "StreamingContract9464"
+      ],
+      "cwd": "/home/runner/work/math-work/math-work/result/native",
+      "exit_code": 0,
+      "label": "StreamingContract9464.kernel",
+      "lean_heap_mib": null,
+      "memory_limit_hit": false,
+      "peak_sampled_rss_kib": 365132,
+      "rss_limit_kib": 3584000,
+      "rss_limit_mib": 3500,
+      "rss_poll_seconds": 0.05,
+      "seconds": 0.202258,
+      "started_utc": "2026-12-14T06:51:13.231054+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "794eb366979da835439c8a004b2da07345c946dd08dcd0ed405275562b9fde18",
+      "timed_out": false,
+      "timeout_seconds": 300
+    }
+  ],
+  "contract": {
+    "additional_contracts": [
+      {
+        "candidate_theorem": "E1052Session9464.Streaming.action_stream_eq",
+        "literal_type": "\u2200 (F : Nat \u2192 Nat \u2192 Bool) (price : Nat \u2192 WitegForest.Fraction) (c : WitegForest.Config) (s : WitegForest.State) (digit : Nat), E1052Session9464.Streaming.actionStream F price c s digit = WitegPricesRun.action F price c s digit",
+        "theorem": "StreamingContract9464.action_bound"
+      },
+      {
+        "candidate_theorem": "E1052Session9464.Streaming.test_stream_eq",
+        "literal_type": "\u2200 (mode : WitegForest.Mode) (w cell : Nat), E1052Session9464.Streaming.testStream mode w cell = WitegNumericInstructions.test mode w cell",
+        "theorem": "StreamingContract9464.test_bound"
+      }
+    ],
+    "bytes": 1706,
+    "candidate_theorem": "E1052Session9464.Streaming.shortRaw_stream_eq",
+    "literal_type": "\u2200 (F : Nat \u2192 Nat \u2192 Bool) (c : WitegForest.Config) (L : Nat) (t : List Nat) (k : Nat), E1052Session9464.Streaming.shortRawStream F c L t k = WitegHotRun.shortRaw F c L t k",
+    "module": "StreamingContract9464",
+    "repo_path": "verification/erdos1052/session-9464/streaming/Contract.lean",
+    "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313",
+    "stage_path": "StreamingContract9464.lean",
+    "theorem": "StreamingContract9464.bound"
+  },
+  "control_head": "33879a6cd8262e6941399aeb0b0764ffd2a3d598",
+  "finished_utc": "2026-12-14T06:51:13.477701+00:00",
+  "historical_head": "8bb9f8242ea40b4aad37bc471d86e4b1268202b0",
+  "inputs_after": [
+    {
+      "bytes": 17218,
+      "checkout": "control",
+      "git_blob": "e310123b3a5422b0e71b1d82e5df8a4ed47921d8",
+      "path": "verification/erdos1052/session-9464/streaming/verify.py",
+      "sha256": "6c380317e0e7a4610cc4f8ad29154d49d35c37560ffc20d0f4fcb95b0c40a031"
+    },
+    {
+      "bytes": 6938,
+      "checkout": "control",
+      "git_blob": "0f90f27beb6803e2d58b1809fda76f0456380300",
+      "path": "verification/erdos1052/session-9464/streaming/manifest.json",
+      "sha256": "4ccf5adefcaef1643df611775d582cd7f2be31a350495631e79f0bddd5eda3f6"
+    },
+    {
+      "bytes": 1706,
+      "checkout": "control",
+      "git_blob": "924289c7f0a6e3e55a3f50f20d94ac0701b394c9",
+      "path": "verification/erdos1052/session-9464/streaming/Contract.lean",
+      "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313"
+    },
+    {
+      "bytes": 638,
+      "checkout": "control",
+      "git_blob": "4607025943a7ce13c4b1d54dc2d92de66845ea42",
+      "path": "verification/erdos1052/session-9464/streaming/launch.json",
+      "sha256": "3a6438fabc7ca9f4f67472e7beddb90015eb72b7eedf1d55b02419d9ee201597"
+    },
+    {
+      "bytes": 4032,
+      "checkout": "control",
+      "git_blob": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+      "path": "verification/erdos1052/session-9464/streaming/prepared-workflow.yml",
+      "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+    },
+    {
+      "bytes": 4032,
+      "checkout": "control",
+      "git_blob": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+      "path": ".github/workflows/e1052-streaming-9464.yml",
+      "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+    },
+    {
+      "bytes": 40641,
+      "checkout": "historical",
+      "git_blob": "d5f8f25e821c6225e2a3379e588ad8435e5df567",
+      "path": "verification/erdos1052/session-f2f3/h3-grid/resource-batch/check.py",
+      "sha256": "7c785c19e36176fd8d4bc61138116e173bbfe96707aea4a4ed026d60dea3b478"
+    },
+    {
+      "bytes": 1492,
+      "checkout": "historical",
+      "git_blob": "636cd5f1b690bb05ae3101267c1e0cb1a4545282",
+      "path": "verification/erdos1052/session-f2f3/h3-grid/resource-batch/install-lean.sh",
+      "sha256": "0242d7bc6b834fedfbe0b177070793f0fb253065e2cecae06e08bfe03ca3b130"
+    },
+    {
+      "bytes": 350975,
+      "checkout": "control",
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    {
+      "bytes": 6503,
+      "checkout": "control",
+      "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+      "path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
+      "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490"
+    },
+    {
+      "bytes": 2661,
+      "checkout": "control",
+      "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac"
+    },
+    {
+      "bytes": 2029,
+      "checkout": "control",
+      "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5"
+    },
+    {
+      "bytes": 2248,
+      "checkout": "control",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9"
+    },
+    {
+      "bytes": 2968,
+      "checkout": "control",
+      "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+      "path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4"
+    }
+  ],
+  "inputs_before": [
+    {
+      "bytes": 17218,
+      "checkout": "control",
+      "git_blob": "e310123b3a5422b0e71b1d82e5df8a4ed47921d8",
+      "path": "verification/erdos1052/session-9464/streaming/verify.py",
+      "sha256": "6c380317e0e7a4610cc4f8ad29154d49d35c37560ffc20d0f4fcb95b0c40a031"
+    },
+    {
+      "bytes": 6938,
+      "checkout": "control",
+      "git_blob": "0f90f27beb6803e2d58b1809fda76f0456380300",
+      "path": "verification/erdos1052/session-9464/streaming/manifest.json",
+      "sha256": "4ccf5adefcaef1643df611775d582cd7f2be31a350495631e79f0bddd5eda3f6"
+    },
+    {
+      "bytes": 1706,
+      "checkout": "control",
+      "git_blob": "924289c7f0a6e3e55a3f50f20d94ac0701b394c9",
+      "path": "verification/erdos1052/session-9464/streaming/Contract.lean",
+      "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313"
+    },
+    {
+      "bytes": 638,
+      "checkout": "control",
+      "git_blob": "4607025943a7ce13c4b1d54dc2d92de66845ea42",
+      "path": "verification/erdos1052/session-9464/streaming/launch.json",
+      "sha256": "3a6438fabc7ca9f4f67472e7beddb90015eb72b7eedf1d55b02419d9ee201597"
+    },
+    {
+      "bytes": 4032,
+      "checkout": "control",
+      "git_blob": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+      "path": "verification/erdos1052/session-9464/streaming/prepared-workflow.yml",
+      "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+    },
+    {
+      "bytes": 4032,
+      "checkout": "control",
+      "git_blob": "25c0fd25fcb2e5ddcad07d7c2d5114f22384deac",
+      "path": ".github/workflows/e1052-streaming-9464.yml",
+      "sha256": "20552d91ce61fcff8f0eba48af4ce16b87b910a5883ea8ae2fc94d421d154a46"
+    },
+    {
+      "bytes": 40641,
+      "checkout": "historical",
+      "git_blob": "d5f8f25e821c6225e2a3379e588ad8435e5df567",
+      "path": "verification/erdos1052/session-f2f3/h3-grid/resource-batch/check.py",
+      "sha256": "7c785c19e36176fd8d4bc61138116e173bbfe96707aea4a4ed026d60dea3b478"
+    },
+    {
+      "bytes": 1492,
+      "checkout": "historical",
+      "git_blob": "636cd5f1b690bb05ae3101267c1e0cb1a4545282",
+      "path": "verification/erdos1052/session-f2f3/h3-grid/resource-batch/install-lean.sh",
+      "sha256": "0242d7bc6b834fedfbe0b177070793f0fb253065e2cecae06e08bfe03ca3b130"
+    },
+    {
+      "bytes": 350975,
+      "checkout": "control",
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    {
+      "bytes": 6503,
+      "checkout": "control",
+      "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+      "path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
+      "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490"
+    },
+    {
+      "bytes": 2661,
+      "checkout": "control",
+      "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac"
+    },
+    {
+      "bytes": 2029,
+      "checkout": "control",
+      "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5"
+    },
+    {
+      "bytes": 2248,
+      "checkout": "control",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9"
+    },
+    {
+      "bytes": 2968,
+      "checkout": "control",
+      "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+      "path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4"
+    }
+  ],
+  "mathlib_loaded": false,
+  "modules": {
+    "E1052Session9464.Streaming.Action": {
+      "native_files": {
+        "E1052Session9464/Streaming/Action.lean": {
+          "bytes": 2248,
+          "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+          "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9"
+        },
+        "E1052Session9464/Streaming/Action.olean": {
+          "bytes": 82264,
+          "git_blob": "3a7a90d67642860f0b92c7176e0bd66dae89912d",
+          "sha256": "a60429d9d80bdf09ebd04895768b47493382572efc6163365f1701c2c3287559"
+        }
+      },
+      "source_sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9",
+      "verified": true
+    },
+    "E1052Session9464.Streaming.Evaluator": {
+      "native_files": {
+        "E1052Session9464/Streaming/Evaluator.lean": {
+          "bytes": 2968,
+          "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+          "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4"
+        },
+        "E1052Session9464/Streaming/Evaluator.olean": {
+          "bytes": 129520,
+          "git_blob": "063b08fb8bef6af5a62ae15d48237d2384d87878",
+          "sha256": "26e9291ca4a35822039247975a4d29b567649023eb642d9a5029e53e067f9580"
+        }
+      },
+      "source_sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4",
+      "verified": true
+    },
+    "E1052Session9464.Streaming.Floors": {
+      "native_files": {
+        "E1052Session9464/Streaming/Floors.lean": {
+          "bytes": 2661,
+          "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+          "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac"
+        },
+        "E1052Session9464/Streaming/Floors.olean": {
+          "bytes": 81920,
+          "git_blob": "7ffd35f75a737483aa481b4979a25b2ca20887fc",
+          "sha256": "7855315ac9fd391d1e48761a8be05b75ca7300dea65509f8a3bee2ab62343ae6"
+        }
+      },
+      "source_sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac",
+      "verified": true
+    },
+    "E1052Session9464.Streaming.ShortRaw": {
+      "native_files": {
+        "E1052Session9464/Streaming/ShortRaw.lean": {
+          "bytes": 2029,
+          "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+          "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5"
+        },
+        "E1052Session9464/Streaming/ShortRaw.olean": {
+          "bytes": 77208,
+          "git_blob": "240a9d21fc3c780b2d2d93bda077b728634338e6",
+          "sha256": "2c030deb82047dfe478197e942683ce93224588583df6b7bb1d82067edec197a"
+        }
+      },
+      "source_sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5",
+      "verified": true
+    },
+    "E1052Session9464.Streaming.WalkFold": {
+      "native_files": {
+        "E1052Session9464/Streaming/WalkFold.lean": {
+          "bytes": 6503,
+          "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+          "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490"
+        },
+        "E1052Session9464/Streaming/WalkFold.olean": {
+          "bytes": 165776,
+          "git_blob": "1f06c26bf8c750c03777add832515d5ce766ba60",
+          "sha256": "ef76e9852fc6a72f588ecfc4e622670da8da2a5455199f46cbebc387e3e42d76"
+        }
+      },
+      "source_sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490",
+      "verified": true
+    },
+    "PureNumericDefault": {
+      "native_files": {
+        "PureNumericDefault.lean": {
+          "bytes": 350975,
+          "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+          "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+        },
+        "PureNumericDefault.olean": {
+          "bytes": 9561520,
+          "git_blob": "074565aa03936359acffc7b6496b35f314a283a9",
+          "sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9"
+        }
+      },
+      "source_sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+      "verified": true
+    },
+    "StreamingContract9464": {
+      "axioms": {
+        "E1052Session9464.Streaming.action_stream_eq": "'E1052Session9464.Streaming.action_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "E1052Session9464.Streaming.shortRaw_stream_eq": "'E1052Session9464.Streaming.shortRaw_stream_eq' depends on axioms: [propext, Quot.sound]",
+        "E1052Session9464.Streaming.test_stream_eq": "'E1052Session9464.Streaming.test_stream_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "StreamingContract9464.action_bound": "'StreamingContract9464.action_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "StreamingContract9464.bound": "'StreamingContract9464.bound' depends on axioms: [propext, Quot.sound]",
+        "StreamingContract9464.test_bound": "'StreamingContract9464.test_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      },
+      "native_files": {
+        "StreamingContract9464.lean": {
+          "bytes": 1706,
+          "git_blob": "924289c7f0a6e3e55a3f50f20d94ac0701b394c9",
+          "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313"
+        },
+        "StreamingContract9464.olean": {
+          "bytes": 11696,
+          "git_blob": "753d7ef98869e4a87f90235961dc58a7875fa6a5",
+          "sha256": "ed5e501364d939134401f2de461a967714972a53cedde758a1dbb62ef91cff51"
+        }
+      },
+      "source_sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313",
+      "verified": true
+    }
+  },
+  "native_files": {
+    "E1052Session9464/Streaming/Action.lean": {
+      "bytes": 2248,
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9"
+    },
+    "E1052Session9464/Streaming/Action.olean": {
+      "bytes": 82264,
+      "git_blob": "3a7a90d67642860f0b92c7176e0bd66dae89912d",
+      "sha256": "a60429d9d80bdf09ebd04895768b47493382572efc6163365f1701c2c3287559"
+    },
+    "E1052Session9464/Streaming/Evaluator.lean": {
+      "bytes": 2968,
+      "git_blob": "28e469f5141835bb851d758231a1a35d67989c50",
+      "sha256": "3b4bcec047a2e513ed9a553e1024b0afbcbdd468f5bfc8a99b9c2377f2906ef4"
+    },
+    "E1052Session9464/Streaming/Evaluator.olean": {
+      "bytes": 129520,
+      "git_blob": "063b08fb8bef6af5a62ae15d48237d2384d87878",
+      "sha256": "26e9291ca4a35822039247975a4d29b567649023eb642d9a5029e53e067f9580"
+    },
+    "E1052Session9464/Streaming/Floors.lean": {
+      "bytes": 2661,
+      "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac"
+    },
+    "E1052Session9464/Streaming/Floors.olean": {
+      "bytes": 81920,
+      "git_blob": "7ffd35f75a737483aa481b4979a25b2ca20887fc",
+      "sha256": "7855315ac9fd391d1e48761a8be05b75ca7300dea65509f8a3bee2ab62343ae6"
+    },
+    "E1052Session9464/Streaming/ShortRaw.lean": {
+      "bytes": 2029,
+      "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5"
+    },
+    "E1052Session9464/Streaming/ShortRaw.olean": {
+      "bytes": 77208,
+      "git_blob": "240a9d21fc3c780b2d2d93bda077b728634338e6",
+      "sha256": "2c030deb82047dfe478197e942683ce93224588583df6b7bb1d82067edec197a"
+    },
+    "E1052Session9464/Streaming/WalkFold.lean": {
+      "bytes": 6503,
+      "git_blob": "f3ab0d6bc4f3a2c3898ba00322b0768a86358aa9",
+      "sha256": "39b2e46c48d3074f605d6be23e0d559615deecd82dcb0d4c0342c65213507490"
+    },
+    "E1052Session9464/Streaming/WalkFold.olean": {
+      "bytes": 165776,
+      "git_blob": "1f06c26bf8c750c03777add832515d5ce766ba60",
+      "sha256": "ef76e9852fc6a72f588ecfc4e622670da8da2a5455199f46cbebc387e3e42d76"
+    },
+    "PureNumericDefault.lean": {
+      "bytes": 350975,
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    "PureNumericDefault.olean": {
+      "bytes": 9561520,
+      "git_blob": "074565aa03936359acffc7b6496b35f314a283a9",
+      "sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9"
+    },
+    "StreamingContract9464.lean": {
+      "bytes": 1706,
+      "git_blob": "924289c7f0a6e3e55a3f50f20d94ac0701b394c9",
+      "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313"
+    },
+    "StreamingContract9464.olean": {
+      "bytes": 11696,
+      "git_blob": "753d7ef98869e4a87f90235961dc58a7875fa6a5",
+      "sha256": "ed5e501364d939134401f2de461a967714972a53cedde758a1dbb62ef91cff51"
+    }
+  },
+  "resource_policy": {
+    "command_timeout_seconds": 300,
+    "host_headroom_mib": 512,
+    "job_budget_seconds": 1000,
+    "lean_heap_mib": 2800,
+    "lean_num_threads": 1,
+    "rss_limit_mib": 3500,
+    "rss_poll_seconds": 0.05
+  },
+  "schema_version": 1,
+  "scope": "shortRaw_stream_eq_9464",
+  "session_id": "sess-20261214-0558-9464",
+  "started_utc": "2026-12-14T06:50:48.768315+00:00",
+  "stock_verdict": null,
+  "success": true,
+  "toolchain": {
+    "archive_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "binary_sha256": {
+      "lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
+      "leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    },
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+  },
+  "upstream_reference": {
+    "catalog_blob": "10e6e697b302cac7a54d10e514cf5295230a034a",
+    "commit": "62fc64605898eacb8264dc57eba0692d4f820949",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+    "lake_manifest_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_toolchain_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "repository": "lefttosolve2/open-math-agents",
+    "scope": "Reference pins only. This Init-only verification loads no Mathlib or formal-conjectures modules and produces no upstream stock verdict."
+  },
+  "whole_H3_proved": false,
+  "workflow": {
+    "GITHUB_EVENT_NAME": "push",
+    "GITHUB_REF": "refs/heads/swarm/problem-Erdos1052.erdos_1052",
+    "GITHUB_REPOSITORY": "tharunekam/math-work",
+    "GITHUB_RUN_ATTEMPT": "1",
+    "GITHUB_RUN_ID": "49230261260",
+    "GITHUB_SHA": "33879a6cd8262e6941399aeb0b0764ffd2a3d598",
+    "GITHUB_WORKFLOW": "E1052 exact streaming lemma 9464",
+    "GITHUB_WORKFLOW_REF": "tharunekam/math-work/.github/workflows/e1052-streaming-9464.yml@refs/heads/swarm/problem-Erdos1052.erdos_1052",
+    "GITHUB_WORKFLOW_SHA": "33879a6cd8262e6941399aeb0b0764ffd2a3d598",
+    "RUNNER_ARCH": "X64",
+    "RUNNER_OS": "Linux"
+  }
+}
