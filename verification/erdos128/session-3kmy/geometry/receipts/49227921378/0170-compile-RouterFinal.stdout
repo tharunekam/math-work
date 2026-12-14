@@ -1,0 +1,28 @@
+RouterFinal.lean:69:17: error: Tactic `assumption` failed
+
+U : Type u_1
+X : Type u_2
+K : Type u_3
+inst✝¹ : DecidableEq U
+inst✝ : Fintype X
+n : ℕ
+vertices : U → X → ℤ
+archived : K → Fin n → U
+mass : ∀ (i : U), ∑ x, vertices i x = 60
+out : List (List U)
+ks : List K
+verified : links archived out ks = true
+w : X → ℝ
+unit : ∑ x, w x = 1
+ids : List U
+hi : ids ∈ out
+cone : Cone X (List.map (fun i => point (vertices i)) ids) w
+k : K
+hk : ∀ u ∈ ids, u ∈ List.ofFn (archived k)
+id : U
+hid : id ∈ ids
+hv : point (vertices id) ∈ List.map (fun i => point (vertices i)) ids
+hy : normalized (point (vertices id)) ∈ List.map normalized (List.map (fun i => point (vertices i)) ids)
+j : Fin n
+hj : archived k j = id
+⊢ (fun x => ↑(vertices id x) / 60) = normalized (point (vertices id))

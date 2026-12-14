@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "SOURCE_REPAIR_AWAITS_STRICT_REPLAY",
+  "scope": "fin10_geometry_closure_3kmy",
+  "registered_stock_verdict": null,
+  "observed_failure": {
+    "run_id": 49227921378,
+    "event_commit": "96e46b41aeaffc7668214f7e2a1b10ce19bd4ca6",
+    "source_commit": "0c60aed8c2af84d7fc57dd369a97d57c4986980d",
+    "job_id": 151444652275,
+    "command_index": 170,
+    "label": "compile-RouterFinal",
+    "exit_code": 1,
+    "diagnostic": "RouterFinal.lean:69:17: error: Tactic `assumption` failed\n\nU : Type u_1\nX : Type u_2\nK : Type u_3\ninst✝¹ : DecidableEq U\ninst✝ : Fintype X\nn : ℕ\nvertices : U → X → ℤ\narchived : K → Fin n → U\nmass : ∀ (i : U), ∑ x, vertices i x = 60\nout : List (List U)\nks : List K\nverified : links archived out ks = true\nw : X → ℝ\nunit : ∑ x, w x = 1\nids : List U\nhi : ids ∈ out\ncone : Cone X (List.map (fun i => point (vertices i)) ids) w\nk : K\nhk : ∀ u ∈ ids, u ∈ List.ofFn (archived k)\nid : U\nhid : id ∈ ids\nhv : point (vertices id) ∈ List.map (fun i => point (vertices i)) ids\nhy : normalized (point (vertices id)) ∈ List.map normalized (List.map (fun i => point (vertices i)) ids)\nj : Fin n\nhj : archived k j = id\n⊢ (fun x => ↑(vertices id x) / 60) = normalized (point (vertices id))\n",
+    "stdout_binding": {
+      "bytes": 817,
+      "sha256": "e459b31a01d4808a197dbfe0b6b1543196a324e7482acf63ebbea9c6637cbe8c",
+      "git_blob": "b0ea75a487d64391003c6f78f3428cb537efbb2d"
+    },
+    "stderr_binding": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "prior_passed_counts": {
+      "strict_compile": 46,
+      "fresh_kernel": 46,
+      "fresh_kernel_imported": 8
+    }
+  },
+  "authenticated_recovery": {
+    "run_id": 49234416235,
+    "job_id": 151465735124,
+    "event_commit": "1939e832cdd569daa51e460a85c2369b9490d527",
+    "original_artifact_id": 16725013656,
+    "original_artifact_sha256": "a5f085af8076b22a92d10f584fe90c826bde050eefca21d311c29f19782b73e5",
+    "reader_blob": "75deb3b5d91380597d2ad9462f584ed6d47f0632",
+    "selected_artifact_id": 16725994665,
+    "selected_artifact_sha256": "560be09c821b5102f44146e275451b6d39c32890d7a7327c0f52b785fff3000f",
+    "stdout_reconstructed_from_decoded_job_log_matches_original_binding": true
+  },
+  "change": {
+    "module": "RouterFinal",
+    "path": "lemmas/E128Session3kmy/Geometry/RouterFinal.lean",
+    "before": {
+      "bytes": 2872,
+      "sha256": "d741c1f5122d15b2b669454024028d401745595b6f6c457b18da08b554ae49c8",
+      "git_blob": "b7a10354a3349c495d687c2277871b81d316855b"
+    },
+    "after": {
+      "bytes": 2885,
+      "sha256": "ce4dca4c53a945a0cfa56618634b54540582885a3e280bae72a592e2035d41d7",
+      "git_blob": "4ef80b468ff90478d828284a422d3ec8d54c911b"
+    },
+    "old_line": "    exact ⟨j, by simpa only [hj, normalized, point]⟩",
+    "new_line": "    exact ⟨j, congrArg (fun u x => (vertices u x : ℝ) / 60) hj⟩",
+    "classification": "OBSERVED_PROOF_ELABORATION_FAILURE",
+    "reason": "Apply congrArg to hj : archived k j = id. Its mapped functions are definitionally the requested normalized point functions, without relying on simp to unfold undersaturated definitions.",
+    "inverse_reproduces_original": true
+  },
+  "proof_statement_preservation": "Only the last proof term in W160RouterFinal.finish changes. Every declaration/type/hypothesis/data/import remains byte-identical outside that one line.",
+  "independent_source_review": {
+    "reviewer": "swarm_audit",
+    "same_direct_congruence_repair_proposed": true
+  },
+  "common_sources_or_objects_changed": false,
+  "harness_controls_changed": false,
+  "lean_verdict": null
+}

@@ -66,6 +66,6 @@ theorem finish {U X K : Type*} [DecidableEq U] [Fintype X] {n : ℕ}
     obtain ⟨v, hv, rfl⟩ := List.mem_map.mp hy
     obtain ⟨id, hid, rfl⟩ := List.mem_map.mp hv
     obtain ⟨j,hj⟩ := List.mem_ofFn.mp (hk id hid)
-    exact ⟨j, by simpa only [hj, normalized, point]⟩
+    exact ⟨j, congrArg (fun u x => (vertices u x : ℝ) / 60) hj⟩
 
 end W160RouterFinal
