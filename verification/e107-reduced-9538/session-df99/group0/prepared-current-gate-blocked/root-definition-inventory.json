@@ -1,0 +1,3550 @@
+{
+  "session_id": "sess-20261214-0410-df99",
+  "source_sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
+  "local_definition_names_count": 410,
+  "actual_definition_declarations": 423,
+  "families": {
+    "atomBlock<N>to<N>": 255,
+    "Point": 1,
+    "Clause": 1,
+    "both": 1,
+    "Atom": 1,
+    "pairs": 1,
+    "triples": 1,
+    "lexTriple": 1,
+    "shortChainId": 1,
+    "endpointId": 1,
+    "index": 1,
+    "Row": 1,
+    "Lit": 1,
+    "chainAtom": 1,
+    "lits": 1,
+    "points": 1,
+    "afterP": 1,
+    "gap": 1,
+    "quadRows": 1,
+    "chainRows": 1,
+    "fiveRows": 1,
+    "rows": 1,
+    "literalMask": 1,
+    "encode": 1,
+    "base": 1,
+    "raw": 1,
+    "quadRowCountView": 1,
+    "chainRowCountView": 1,
+    "fiveRowCountView": 1,
+    "rowCountView": 1,
+    "RawClause": 1,
+    "varId": 1,
+    "maskClause": 1,
+    "maskClauseView": 1,
+    "chooseFrom": 1,
+    "select": 1,
+    "selectedMask": 1,
+    "selectedBase": 1,
+    "selectedRaw": 1,
+    "selectedBaseView": 1,
+    "selectedRawView": 1,
+    "selectedMaskView": 1,
+    "packed": 1,
+    "rawRow": 1,
+    "clauseListEq": 1,
+    "packedClause": 1,
+    "Q": 1,
+    "C": 1,
+    "F": 1,
+    "Z": 1,
+    "P": 1,
+    "S": 1,
+    "K": 1,
+    "T": 1,
+    "Holds": 1,
+    "cut": 1,
+    "pivotSearch": 1,
+    "pivotIndex": 1,
+    "resolve": 1,
+    "taut": 1,
+    "readClause": 1,
+    "Valid": 1,
+    "withParents": 1,
+    "Step": 1,
+    "next": 1,
+    "replay": 1,
+    "empty": 1,
+    "Trie": 1,
+    "lookup": 1,
+    "insert": 1,
+    "update": 1,
+    "uniform": 1,
+    "All": 1,
+    "PArray": 1,
+    "depth": 1,
+    "get?": 1,
+    "getD": 1,
+    "setIfInBounds": 1,
+    "push": 1,
+    "replicate": 1,
+    "ofList": 1,
+    "ofArray": 1,
+    "collect": 1,
+    "toList": 1,
+    "extract": 1,
+    "isEmpty": 1,
+    "caseDB": 1,
+    "DB": 1,
+    "size": 1,
+    "read": 1,
+    "traceChecks": 1,
+    "ofReader": 1,
+    "appendArray": 1,
+    "validWords": 1,
+    "unitsAt": 1,
+    "Refuted": 1,
+    "remove": 1,
+    "combine": 1,
+    "basis": 1,
+    "unpack": 1,
+    "Chunks": 1,
+    "predicted": 1,
+    "atId": 1,
+    "Known": 1,
+    "fetch": 1,
+    "chain": 1,
+    "result": 1,
+    "checks": 1,
+    "Certified": 1,
+    "Small": 1,
+    "Table": 1,
+    "Prefix": 1,
+    "Pair": 1,
+    "Packet": 1,
+    "Chain": 1,
+    "Edge": 1,
+    "Target": 1,
+    "Separate": 1,
+    "Quad": 1,
+    "Five": 1,
+    "Six": 1,
+    "Laws": 1,
+    "old": 1,
+    "FromSeed": 1,
+    "mark": 1,
+    "extend": 1,
+    "NonAlternating": 1,
+    "RowLaws": 1,
+    "entries": 1,
+    "OK": 1,
+    "tabRead": 1,
+    "Segment": 1,
+    "leaf": 1,
+    "join": 1,
+    "fastTab": 1,
+    "value": 1,
+    "valuation": 1,
+    "ready": 1,
+    "Satisfied": 1,
+    "bounds": 1,
+    "code": 1,
+    "Signs": 1,
+    "Allowed": 1,
+    "numericWord": 1,
+    "choicesFor": 1,
+    "declared": 1,
+    "unitsOf": 1,
+    "signsFromWord": 1,
+    "wordAllowed": 1,
+    "lowHalfAllowed": 1,
+    "lowWords": 1,
+    "highHalfAllowed": 1,
+    "highWords": 1,
+    "pushSign": 1,
+    "fromTable": 1,
+    "rawMaskStepL<N>f<N>": 1
+  },
+  "items": [
+    {
+      "kind": "abbrev",
+      "name": "Point",
+      "base_name": "Point",
+      "stripped_line": 12,
+      "body_chars": 12,
+      "type_prefix": ""
+    },
+    {
+      "kind": "structure",
+      "name": "Clause",
+      "base_name": "Clause",
+      "stripped_line": 17,
+      "body_chars": 72,
+      "type_prefix": "where\n  pos : Nat\n  neg : Nat\n  deriving Inhabited, DecidableEq, Repr"
+    },
+    {
+      "kind": "def",
+      "name": "Clause.both",
+      "base_name": "both",
+      "stripped_line": 22,
+      "body_chars": 64,
+      "type_prefix": "(a b : Clause) : Clause"
+    },
+    {
+      "kind": "inductive",
+      "name": "Atom",
+      "base_name": "Atom",
+      "stripped_line": 30,
+      "body_chars": 184,
+      "type_prefix": "where\n  | unused\n  | orient (a b c : Point)\n  | upper (a c d : Point)\n  | lower (a c d : Point)\n  | endpoint (a d : Point)\n  | five (a d e"
+    },
+    {
+      "kind": "def",
+      "name": "pairs",
+      "base_name": "pairs",
+      "stripped_line": 39,
+      "body_chars": 28,
+      "type_prefix": "(n : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "triples",
+      "base_name": "triples",
+      "stripped_line": 40,
+      "body_chars": 37,
+      "type_prefix": "(n : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "lexTriple",
+      "base_name": "lexTriple",
+      "stripped_line": 42,
+      "body_chars": 95,
+      "type_prefix": "(n a b c : Nat) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "shortChainId",
+      "base_name": "shortChainId",
+      "stripped_line": 45,
+      "body_chars": 78,
+      "type_prefix": "(a c d : Point)"
+    },
+    {
+      "kind": "def",
+      "name": "endpointId",
+      "base_name": "endpointId",
+      "stripped_line": 48,
+      "body_chars": 95,
+      "type_prefix": "(a d : Point)"
+    },
+    {
+      "kind": "def",
+      "name": "Atom.index",
+      "base_name": "index",
+      "stripped_line": 51,
+      "body_chars": 252,
+      "type_prefix": ": Atom \u2192 Nat\n  | .unused => 0\n  | .orient a b c => lexTriple 16 a.val b.val c.val\n  | .upper a c d => shortChainId a c d\n  | .lower a c d ="
+    },
+    {
+      "kind": "inductive",
+      "name": "Row",
+      "base_name": "Row",
+      "stripped_line": 59,
+      "body_chars": 295,
+      "type_prefix": "where\n  | packet (a b c d : Point) (\u00abomit\u00bb : Fin 4) (s : Bool)\n  | start (a b c d : Point) (s : Bool)\n  | flag (a c d : Point) (s : Bool)"
+    },
+    {
+      "kind": "abbrev",
+      "name": "Lit",
+      "base_name": "Lit",
+      "stripped_line": 69,
+      "body_chars": 16,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "chainAtom",
+      "base_name": "chainAtom",
+      "stripped_line": 70,
+      "body_chars": 82,
+      "type_prefix": "(s : Bool) (a c d : Point) : Atom"
+    },
+    {
+      "kind": "def",
+      "name": "Row.lits",
+      "base_name": "lits",
+      "stripped_line": 73,
+      "body_chars": 1024,
+      "type_prefix": ": Row \u2192 List Lit\n  | .packet a b c d \u00abomit\u00bb s =>\n    let x"
+    },
+    {
+      "kind": "def",
+      "name": "points",
+      "base_name": "points",
+      "stripped_line": 98,
+      "body_chars": 21,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "afterP",
+      "base_name": "afterP",
+      "stripped_line": 99,
+      "body_chars": 56,
+      "type_prefix": "(a : Point)"
+    },
+    {
+      "kind": "def",
+      "name": "gap",
+      "base_name": "gap",
+      "stripped_line": 100,
+      "body_chars": 77,
+      "type_prefix": "(a : Point) (k : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "quadRows",
+      "base_name": "quadRows",
+      "stripped_line": 102,
+      "body_chars": 281,
+      "type_prefix": ": List Row"
+    },
+    {
+      "kind": "def",
+      "name": "chainRows",
+      "base_name": "chainRows",
+      "stripped_line": 108,
+      "body_chars": 264,
+      "type_prefix": ": List Row"
+    },
+    {
+      "kind": "def",
+      "name": "fiveRows",
+      "base_name": "fiveRows",
+      "stripped_line": 113,
+      "body_chars": 236,
+      "type_prefix": ": List Row"
+    },
+    {
+      "kind": "def",
+      "name": "rows",
+      "base_name": "rows",
+      "stripped_line": 118,
+      "body_chars": 93,
+      "type_prefix": ": List Row"
+    },
+    {
+      "kind": "def",
+      "name": "literalMask",
+      "base_name": "literalMask",
+      "stripped_line": 121,
+      "body_chars": 83,
+      "type_prefix": "(x : Atom) (s : Bool) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "encode",
+      "base_name": "encode",
+      "stripped_line": 124,
+      "body_chars": 96,
+      "type_prefix": ": List Lit \u2192 Clause\n  | [] => \u27e80,0\u27e9\n  | (x,s) :: rest => (literalMask x s).both (encode rest)"
+    },
+    {
+      "kind": "def",
+      "name": "base",
+      "base_name": "base",
+      "stripped_line": 128,
+      "body_chars": 62,
+      "type_prefix": ": Array Clause"
+    },
+    {
+      "kind": "def",
+      "name": "raw",
+      "base_name": "raw",
+      "stripped_line": 130,
+      "body_chars": 123,
+      "type_prefix": ": Array (Array Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "quadRowCountView",
+      "base_name": "quadRowCountView",
+      "stripped_line": 134,
+      "body_chars": 20,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "chainRowCountView",
+      "base_name": "chainRowCountView",
+      "stripped_line": 135,
+      "body_chars": 21,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "fiveRowCountView",
+      "base_name": "fiveRowCountView",
+      "stripped_line": 136,
+      "body_chars": 20,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "rowCountView",
+      "base_name": "rowCountView",
+      "stripped_line": 137,
+      "body_chars": 17,
+      "type_prefix": ""
+    },
+    {
+      "kind": "abbrev",
+      "name": "RawClause",
+      "base_name": "RawClause",
+      "stripped_line": 144,
+      "body_chars": 15,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "varId",
+      "base_name": "varId",
+      "stripped_line": 146,
+      "body_chars": 21,
+      "type_prefix": "(l : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "maskClause",
+      "base_name": "maskClause",
+      "stripped_line": 148,
+      "body_chars": 176,
+      "type_prefix": "(c : RawClause) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "maskClauseView",
+      "base_name": "maskClauseView",
+      "stripped_line": 154,
+      "body_chars": 43,
+      "type_prefix": "(c : Array Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "chooseFrom",
+      "base_name": "chooseFrom",
+      "stripped_line": 160,
+      "body_chars": 172,
+      "type_prefix": "{\u03b1 : Type u} (keep : Nat \u2192 Bool) : Nat \u2192 List \u03b1 \u2192 List \u03b1\n  | _, [] => []\n  | i, x :: xs =>\n    if keep i then x :: chooseFrom keep (i+1) xs"
+    },
+    {
+      "kind": "def",
+      "name": "select",
+      "base_name": "select",
+      "stripped_line": 165,
+      "body_chars": 108,
+      "type_prefix": "{\u03b1 : Type u} (mask : Nat) (rows : Array \u03b1) : Array \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "selectedMask",
+      "base_name": "selectedMask",
+      "stripped_line": 173,
+      "body_chars": 6726,
+      "type_prefix": ": Nat"
+    },
+    {
+      "kind": "def",
+      "name": "selectedBase",
+      "base_name": "selectedBase",
+      "stripped_line": 174,
+      "body_chars": 51,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "selectedRaw",
+      "base_name": "selectedRaw",
+      "stripped_line": 175,
+      "body_chars": 52,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "selectedBaseView",
+      "base_name": "selectedBaseView",
+      "stripped_line": 178,
+      "body_chars": 17,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "selectedRawView",
+      "base_name": "selectedRawView",
+      "stripped_line": 179,
+      "body_chars": 16,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "selectedMaskView",
+      "base_name": "selectedMaskView",
+      "stripped_line": 180,
+      "body_chars": 18,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "packed",
+      "base_name": "packed",
+      "stripped_line": 187,
+      "body_chars": 90619,
+      "type_prefix": ": Nat"
+    },
+    {
+      "kind": "def",
+      "name": "rawRow",
+      "base_name": "rawRow",
+      "stripped_line": 189,
+      "body_chars": 312,
+      "type_prefix": "(i : Nat) : Array Nat"
+    },
+    {
+      "kind": "def",
+      "name": "raw",
+      "base_name": "raw",
+      "stripped_line": 202,
+      "body_chars": 71,
+      "type_prefix": ": Array (Array Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "clauseListEq",
+      "base_name": "clauseListEq",
+      "stripped_line": 208,
+      "body_chars": 159,
+      "type_prefix": ": List Clause \u2192 List Clause \u2192 Bool\n  | [], [] => true\n  | a :: as, b :: bs => ((a.pos == b.pos) && (a.neg == b.neg)) && clauseListEq as bs"
+    },
+    {
+      "kind": "def",
+      "name": "packedClause",
+      "base_name": "packedClause",
+      "stripped_line": 257,
+      "body_chars": 206,
+      "type_prefix": "(i : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "Q",
+      "base_name": "Q",
+      "stripped_line": 264,
+      "body_chars": 268,
+      "type_prefix": "(a : Point) : List Row"
+    },
+    {
+      "kind": "def",
+      "name": "C",
+      "base_name": "C",
+      "stripped_line": 269,
+      "body_chars": 251,
+      "type_prefix": "(a : Point) : List Row"
+    },
+    {
+      "kind": "def",
+      "name": "F",
+      "base_name": "F",
+      "stripped_line": 273,
+      "body_chars": 223,
+      "type_prefix": "(a : Point) : List Row"
+    },
+    {
+      "kind": "def",
+      "name": "Z",
+      "base_name": "Z",
+      "stripped_line": 277,
+      "body_chars": 38,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "P",
+      "base_name": "P",
+      "stripped_line": 289,
+      "body_chars": 51,
+      "type_prefix": "(p n : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "S",
+      "base_name": "S",
+      "stripped_line": 292,
+      "body_chars": 122,
+      "type_prefix": "(o : Nat) (rs : List Row)"
+    },
+    {
+      "kind": "def",
+      "name": "K",
+      "base_name": "K",
+      "stripped_line": 296,
+      "body_chars": 76,
+      "type_prefix": "(o p n m : Nat) (rs : List Row) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "T",
+      "base_name": "T",
+      "stripped_line": 300,
+      "body_chars": 109,
+      "type_prefix": "(o p n m : Nat) (rs : List Row) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "Clause.Holds",
+      "base_name": "Holds",
+      "stripped_line": 754,
+      "body_chars": 135,
+      "type_prefix": "(c : Clause) (v : Nat \u2192 Bool) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Clause.cut",
+      "base_name": "cut",
+      "stripped_line": 764,
+      "body_chars": 124,
+      "type_prefix": "(a b : Clause) (p : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "pivotSearch",
+      "base_name": "pivotSearch",
+      "stripped_line": 783,
+      "body_chars": 257,
+      "type_prefix": ": Nat \u2192 Nat \u2192 Nat \u2192 Nat\n  | 0, _, offset => offset\n  | fuel + 1, mask, offset =>\n      let shift"
+    },
+    {
+      "kind": "def",
+      "name": "pivotIndex",
+      "base_name": "pivotIndex",
+      "stripped_line": 791,
+      "body_chars": 46,
+      "type_prefix": "(mask : Nat) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "Clause.resolve",
+      "base_name": "resolve",
+      "stripped_line": 793,
+      "body_chars": 159,
+      "type_prefix": "(a b : Clause) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "taut",
+      "base_name": "taut",
+      "stripped_line": 804,
+      "body_chars": 21,
+      "type_prefix": ": Clause"
+    },
+    {
+      "kind": "def",
+      "name": "readClause",
+      "base_name": "readClause",
+      "stripped_line": 810,
+      "body_chars": 54,
+      "type_prefix": "(db : Array Clause) (id : Nat)"
+    },
+    {
+      "kind": "def",
+      "name": "Valid",
+      "base_name": "Valid",
+      "stripped_line": 812,
+      "body_chars": 62,
+      "type_prefix": "(v : Nat \u2192 Bool) (db : Array Clause)"
+    },
+    {
+      "kind": "def",
+      "name": "withParents",
+      "base_name": "withParents",
+      "stripped_line": 820,
+      "body_chars": 132,
+      "type_prefix": "(db : Array Clause) : Clause \u2192 List Nat \u2192 Clause\n  | a, [] => a\n  | a, i :: is => withParents db (a.resolve (readClause db i)) is"
+    },
+    {
+      "kind": "structure",
+      "name": "Step",
+      "base_name": "Step",
+      "stripped_line": 830,
+      "body_chars": 58,
+      "type_prefix": "where\n  first : Nat\n  rest : List Nat\n  weaken : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "next",
+      "base_name": "next",
+      "stripped_line": 835,
+      "body_chars": 125,
+      "type_prefix": "(db : Array Clause) (s : Step) : Array Clause"
+    },
+    {
+      "kind": "def",
+      "name": "replay",
+      "base_name": "replay",
+      "stripped_line": 845,
+      "body_chars": 99,
+      "type_prefix": "(db : Array Clause) : List Step \u2192 Array Clause\n  | [] => db\n  | s :: ss => replay (next db s) ss"
+    },
+    {
+      "kind": "def",
+      "name": "empty",
+      "base_name": "empty",
+      "stripped_line": 855,
+      "body_chars": 21,
+      "type_prefix": ": Clause"
+    },
+    {
+      "kind": "inductive",
+      "name": "Trie",
+      "base_name": "Trie",
+      "stripped_line": 869,
+      "body_chars": 98,
+      "type_prefix": "(\u03b1 : Type) where\n  | nil\n  | node (value : Option \u03b1) (left right : Trie \u03b1)\n  deriving Inhabited"
+    },
+    {
+      "kind": "def",
+      "name": "lookup",
+      "base_name": "lookup",
+      "stripped_line": 876,
+      "body_chars": 200,
+      "type_prefix": "{\u03b1 : Type} : Trie \u03b1 \u2192 Nat \u2192 Option \u03b1\n  | .nil, _ => none\n  | .node value _ _, 0 => value\n  | .node _ left right, i + 1 =>\n      if i % 2 ="
+    },
+    {
+      "kind": "def",
+      "name": "insert",
+      "base_name": "insert",
+      "stripped_line": 883,
+      "body_chars": 539,
+      "type_prefix": "{\u03b1 : Type} : Nat \u2192 Trie \u03b1 \u2192 Nat \u2192 \u03b1 \u2192 Trie \u03b1\n  | 0, tree, _, _ => tree\n  | fuel + 1, tree, i, value =>\n      let parts : Option \u03b1 \u00d7 Trie \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "update",
+      "base_name": "update",
+      "stripped_line": 898,
+      "body_chars": 337,
+      "type_prefix": "{\u03b1 : Type} : Trie \u03b1 \u2192 Nat \u2192 \u03b1 \u2192 Trie \u03b1\n  | .nil, i, value => insert (Nat.log2 (i + 1) + 1) .nil i value\n  | .node _ left right, 0, value =>"
+    },
+    {
+      "kind": "def",
+      "name": "uniform",
+      "base_name": "uniform",
+      "stripped_line": 905,
+      "body_chars": 209,
+      "type_prefix": "{\u03b1 : Type} : Nat \u2192 Nat \u2192 \u03b1 \u2192 Trie \u03b1\n  | 0, _, _ => .nil\n  | _ + 1, 0, _ => .nil\n  | fuel + 1, n + 1, value =>\n      .node (some value) (uni"
+    },
+    {
+      "kind": "def",
+      "name": "All",
+      "base_name": "All",
+      "stripped_line": 912,
+      "body_chars": 152,
+      "type_prefix": "{\u03b1 : Type} (P : \u03b1 \u2192 Prop) : Trie \u03b1 \u2192 Prop\n  | .nil => True\n  | .node value left right =>\n      (\u2200 x, value = some x \u2192 P x) \u2227 All P left \u2227 A"
+    },
+    {
+      "kind": "structure",
+      "name": "PArray",
+      "base_name": "PArray",
+      "stripped_line": 981,
+      "body_chars": 82,
+      "type_prefix": "(\u03b1 : Type) where\n  size : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "empty",
+      "base_name": "empty",
+      "stripped_line": 988,
+      "body_chars": 37,
+      "type_prefix": "{\u03b1 : Type} : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "depth",
+      "base_name": "depth",
+      "stripped_line": 990,
+      "body_chars": 42,
+      "type_prefix": "(i : Nat) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "get?",
+      "base_name": "get?",
+      "stripped_line": 992,
+      "body_chars": 104,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) (i : Nat) : Option \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "getD",
+      "base_name": "getD",
+      "stripped_line": 995,
+      "body_chars": 85,
+      "type_prefix": "{\u03b1 : Type} [Inhabited \u03b1] (a : PArray \u03b1) (i : Nat) : \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "setIfInBounds",
+      "base_name": "setIfInBounds",
+      "stripped_line": 998,
+      "body_chars": 121,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) (i : Nat) (x : \u03b1) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "push",
+      "base_name": "push",
+      "stripped_line": 1001,
+      "body_chars": 94,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) (x : \u03b1) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "replicate",
+      "base_name": "replicate",
+      "stripped_line": 1004,
+      "body_chars": 79,
+      "type_prefix": "{\u03b1 : Type} (n : Nat) (x : \u03b1) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "ofList",
+      "base_name": "ofList",
+      "stripped_line": 1007,
+      "body_chars": 61,
+      "type_prefix": "{\u03b1 : Type} (xs : List \u03b1) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "ofArray",
+      "base_name": "ofArray",
+      "stripped_line": 1009,
+      "body_chars": 59,
+      "type_prefix": "{\u03b1 : Type} (xs : Array \u03b1) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "collect",
+      "base_name": "collect",
+      "stripped_line": 1011,
+      "body_chars": 197,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) : Nat \u2192 Nat \u2192 List \u03b1\n  | 0, _ => []\n  | count + 1, i =>\n      match a.get? i with\n      | none => collect a count"
+    },
+    {
+      "kind": "def",
+      "name": "toList",
+      "base_name": "toList",
+      "stripped_line": 1018,
+      "body_chars": 59,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) : List \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "extract",
+      "base_name": "extract",
+      "stripped_line": 1020,
+      "body_chars": 165,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) (start stop : Nat) : PArray \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "isEmpty",
+      "base_name": "isEmpty",
+      "stripped_line": 1024,
+      "body_chars": 50,
+      "type_prefix": "{\u03b1 : Type} (a : PArray \u03b1) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "All",
+      "base_name": "All",
+      "stripped_line": 1026,
+      "body_chars": 71,
+      "type_prefix": "{\u03b1 : Type} (P : \u03b1 \u2192 Prop) (a : PArray \u03b1) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "caseDB",
+      "base_name": "caseDB",
+      "stripped_line": 1060,
+      "body_chars": 116,
+      "type_prefix": "(base : Array Clause) (units : List Nat) : Array Clause"
+    },
+    {
+      "kind": "structure",
+      "name": "DB",
+      "base_name": "DB",
+      "stripped_line": 1069,
+      "body_chars": 93,
+      "type_prefix": "where\n  baseSize : Nat\n  baseRead : Nat \u2192 Clause\n  learned : PArray Clause"
+    },
+    {
+      "kind": "def",
+      "name": "DB.size",
+      "base_name": "size",
+      "stripped_line": 1074,
+      "body_chars": 51,
+      "type_prefix": "(db : DB) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "DB.push",
+      "base_name": "push",
+      "stripped_line": 1076,
+      "body_chars": 74,
+      "type_prefix": "(db : DB) (c : Clause) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "Valid",
+      "base_name": "Valid",
+      "stripped_line": 1078,
+      "body_chars": 137,
+      "type_prefix": "(v : Nat \u2192 Bool) (db : DB) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "read",
+      "base_name": "read",
+      "stripped_line": 1082,
+      "body_chars": 127,
+      "type_prefix": "(db : DB) (i : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "withParents",
+      "base_name": "withParents",
+      "stripped_line": 1100,
+      "body_chars": 120,
+      "type_prefix": "(db : DB) : Clause \u2192 List Nat \u2192 Clause\n  | a, [] => a\n  | a, i :: rest => withParents db (a.resolve (read db i)) rest"
+    },
+    {
+      "kind": "def",
+      "name": "next",
+      "base_name": "next",
+      "stripped_line": 1111,
+      "body_chars": 111,
+      "type_prefix": "(db : DB) (step : Step) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "replay",
+      "base_name": "replay",
+      "stripped_line": 1119,
+      "body_chars": 89,
+      "type_prefix": "(db : DB) : List Step \u2192 DB\n  | [] => db\n  | step :: rest => replay (next db step) rest"
+    },
+    {
+      "kind": "def",
+      "name": "traceChecks",
+      "base_name": "traceChecks",
+      "stripped_line": 1129,
+      "body_chars": 113,
+      "type_prefix": "(db : DB) (steps : List Step) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "ofArray",
+      "base_name": "ofArray",
+      "stripped_line": 1139,
+      "body_chars": 95,
+      "type_prefix": "(clauses : Array Clause) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "ofReader",
+      "base_name": "ofReader",
+      "stripped_line": 1146,
+      "body_chars": 80,
+      "type_prefix": "(count : Nat) (reader : Nat \u2192 Clause) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "appendArray",
+      "base_name": "appendArray",
+      "stripped_line": 1153,
+      "body_chars": 79,
+      "type_prefix": "(db : DB) (clauses : Array Clause) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "caseDB",
+      "base_name": "caseDB",
+      "stripped_line": 1174,
+      "body_chars": 95,
+      "type_prefix": "(db : DB) (units : List Nat) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "validWords",
+      "base_name": "validWords",
+      "stripped_line": 1220,
+      "body_chars": 5299,
+      "type_prefix": ": Array Nat"
+    },
+    {
+      "kind": "def",
+      "name": "unitsAt",
+      "base_name": "unitsAt",
+      "stripped_line": 1221,
+      "body_chars": 591,
+      "type_prefix": "(j : Nat) : List Nat"
+    },
+    {
+      "kind": "def",
+      "name": "Refuted",
+      "base_name": "Refuted",
+      "stripped_line": 1240,
+      "body_chars": 120,
+      "type_prefix": "(i : Nat) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "remove",
+      "base_name": "remove",
+      "stripped_line": 1267,
+      "body_chars": 154,
+      "type_prefix": "(a b : Clause) (m : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "combine",
+      "base_name": "combine",
+      "stripped_line": 1286,
+      "body_chars": 124,
+      "type_prefix": "(a b : Clause) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "basis",
+      "base_name": "basis",
+      "stripped_line": 1297,
+      "body_chars": 110,
+      "type_prefix": "(i : Nat) : DB"
+    },
+    {
+      "kind": "def",
+      "name": "unpack",
+      "base_name": "unpack",
+      "stripped_line": 1300,
+      "body_chars": 286,
+      "type_prefix": ": Nat \u2192 Nat \u2192 Clause\n  | 0, _ => Fleet107.empty\n  | n + 1, z =>\n    let w"
+    },
+    {
+      "kind": "abbrev",
+      "name": "Chunks",
+      "base_name": "Chunks",
+      "stripped_line": 1309,
+      "body_chars": 21,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "predicted",
+      "base_name": "predicted",
+      "stripped_line": 1311,
+      "body_chars": 160,
+      "type_prefix": "(chunks : Chunks) (j : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "atId",
+      "base_name": "atId",
+      "stripped_line": 1316,
+      "body_chars": 150,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (j : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "Known",
+      "base_name": "Known",
+      "stripped_line": 1319,
+      "body_chars": 108,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (v : Nat \u2192 Bool) (k : Nat) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "fetch",
+      "base_name": "fetch",
+      "stripped_line": 1322,
+      "body_chars": 105,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (k j : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "chain",
+      "base_name": "chain",
+      "stripped_line": 1332,
+      "body_chars": 185,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (k : Nat) : Nat \u2192 Nat \u2192 Clause \u2192 Clause\n  | 0, _, c => c\n  | n + 1, z, c =>\n    chain i chunks k n (z >>> 14) ("
+    },
+    {
+      "kind": "def",
+      "name": "result",
+      "base_name": "result",
+      "stripped_line": 1346,
+      "body_chars": 138,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (k z : Nat) : Clause"
+    },
+    {
+      "kind": "def",
+      "name": "checks",
+      "base_name": "checks",
+      "stripped_line": 1349,
+      "body_chars": 167,
+      "type_prefix": "(i : Nat) (chunks : Chunks) : Nat \u2192 List Nat \u2192 Bool\n  | _, [] => true\n  | k, z :: zs => decide (result i chunks k z = atId i chunks k) && c"
+    },
+    {
+      "kind": "def",
+      "name": "Certified",
+      "base_name": "Certified",
+      "stripped_line": 1374,
+      "body_chars": 138,
+      "type_prefix": "(i : Nat) (chunks : Chunks) (k : Nat) : Prop"
+    },
+    {
+      "kind": "abbrev",
+      "name": "Small",
+      "base_name": "Small",
+      "stripped_line": 1408,
+      "body_chars": 11,
+      "type_prefix": ""
+    },
+    {
+      "kind": "abbrev",
+      "name": "Table",
+      "base_name": "Table",
+      "stripped_line": 1409,
+      "body_chars": 33,
+      "type_prefix": ""
+    },
+    {
+      "kind": "abbrev",
+      "name": "Prefix",
+      "base_name": "Prefix",
+      "stripped_line": 1410,
+      "body_chars": 33,
+      "type_prefix": ""
+    },
+    {
+      "kind": "abbrev",
+      "name": "Pair",
+      "base_name": "Pair",
+      "stripped_line": 1411,
+      "body_chars": 19,
+      "type_prefix": ""
+    },
+    {
+      "kind": "def",
+      "name": "Packet",
+      "base_name": "Packet",
+      "stripped_line": 1413,
+      "body_chars": 83,
+      "type_prefix": "(x y z w : Bool) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Chain",
+      "base_name": "Chain",
+      "stripped_line": 1416,
+      "body_chars": 230,
+      "type_prefix": "(h : Prefix) (s : Bool) (n : Nat) (a : Small) (p : Pair) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Edge",
+      "base_name": "Edge",
+      "stripped_line": 1421,
+      "body_chars": 284,
+      "type_prefix": "(h : Prefix) (p q : Pair) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Target",
+      "base_name": "Target",
+      "stripped_line": 1428,
+      "body_chars": 116,
+      "type_prefix": "(h : Prefix) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Separate",
+      "base_name": "Separate",
+      "stripped_line": 1431,
+      "body_chars": 101,
+      "type_prefix": "(h : Prefix) (j k : Nat) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Quad",
+      "base_name": "Quad",
+      "stripped_line": 1434,
+      "body_chars": 108,
+      "type_prefix": "(h : Table) (s : Bool) (a c d : Point) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Five",
+      "base_name": "Five",
+      "stripped_line": 1437,
+      "body_chars": 132,
+      "type_prefix": "(h : Table) (s : Bool) (a d e : Point) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "Six",
+      "base_name": "Six",
+      "stripped_line": 1440,
+      "body_chars": 160,
+      "type_prefix": "(h : Table) (s : Bool) (a e f : Point) : Prop"
+    },
+    {
+      "kind": "structure",
+      "name": "Laws",
+      "base_name": "Laws",
+      "stripped_line": 1444,
+      "body_chars": 482,
+      "type_prefix": "(h : Table) : Prop where\n  packet {a b c d : Point} : a < b \u2192 b < c \u2192 c < d \u2192\n    Packet (h a b c) (h a b d) (h a c d) (h b c d)\n  noPos {a"
+    },
+    {
+      "kind": "def",
+      "name": "old",
+      "base_name": "old",
+      "stripped_line": 1453,
+      "body_chars": 64,
+      "type_prefix": "(i : Point) : Small"
+    },
+    {
+      "kind": "def",
+      "name": "FromSeed",
+      "base_name": "FromSeed",
+      "stripped_line": 1460,
+      "body_chars": 102,
+      "type_prefix": "(h : Prefix) (p : Pair) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "mark",
+      "base_name": "mark",
+      "stripped_line": 1463,
+      "body_chars": 81,
+      "type_prefix": "(h : Prefix) (p : Pair) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "extend",
+      "base_name": "extend",
+      "stripped_line": 1476,
+      "body_chars": 115,
+      "type_prefix": "(h : Prefix) (a b c : Point) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "NonAlternating",
+      "base_name": "NonAlternating",
+      "stripped_line": 1579,
+      "body_chars": 100,
+      "type_prefix": "(x y z : Bool) : Prop"
+    },
+    {
+      "kind": "structure",
+      "name": "RowLaws",
+      "base_name": "RowLaws",
+      "stripped_line": 1582,
+      "body_chars": 1171,
+      "type_prefix": "(h : Table) : Prop where\n  packet {a b c d : Point} : a < b \u2192 b < c \u2192 c < d \u2192\n    NonAlternating (h a b d) (h a c d) (h b c d) \u2227\n    NonAlt"
+    },
+    {
+      "kind": "def",
+      "name": "entries",
+      "base_name": "entries",
+      "stripped_line": 1740,
+      "body_chars": 29972,
+      "type_prefix": ": Array Atom"
+    },
+    {
+      "kind": "def",
+      "name": "Atom.OK",
+      "base_name": "OK",
+      "stripped_line": 1983,
+      "body_chars": 252,
+      "type_prefix": ": Atom \u2192 Bool\n  | .unused => true\n  | .orient a b c => decide (a < b \u2227 b < c)\n  | .upper a c d | .lower a c d => decide (a.val + 2 \u2264 c.val"
+    },
+    {
+      "kind": "abbrev",
+      "name": "tabRead",
+      "base_name": "tabRead",
+      "stripped_line": 1990,
+      "body_chars": 34,
+      "type_prefix": "(x : Atom)"
+    },
+    {
+      "kind": "structure",
+      "name": "Segment",
+      "base_name": "Segment",
+      "stripped_line": 1992,
+      "body_chars": 154,
+      "type_prefix": "(\u03b1 : Type) where\n  values : List \u03b1\n  count : Nat\n  lookup : Nat \u2192 Option \u03b1\n  length_eq : values.length = count\n  lookup_eq : \u2200 i, values[i]"
+    },
+    {
+      "kind": "def",
+      "name": "Segment.leaf",
+      "base_name": "leaf",
+      "stripped_line": 1999,
+      "body_chars": 118,
+      "type_prefix": "{\u03b1 : Type} (n : Nat) (xs : List \u03b1) (hn : xs.length = n) : Segment \u03b1"
+    },
+    {
+      "kind": "def",
+      "name": "Segment.join",
+      "base_name": "join",
+      "stripped_line": 2002,
+      "body_chars": 565,
+      "type_prefix": "{\u03b1 : Type} (n : Nat) (l r : Segment \u03b1) (hn : l.count + r.count = n) :\n    Segment \u03b1 where\n  values"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to15",
+      "base_name": "atomBlock0to15",
+      "stripped_line": 2021,
+      "body_chars": 265,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock15to30",
+      "base_name": "atomBlock15to30",
+      "stripped_line": 2022,
+      "body_chars": 271,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to30",
+      "base_name": "atomBlock0to30",
+      "stripped_line": 2023,
+      "body_chars": 70,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock30to45",
+      "base_name": "atomBlock30to45",
+      "stripped_line": 2024,
+      "body_chars": 271,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock45to60",
+      "base_name": "atomBlock45to60",
+      "stripped_line": 2025,
+      "body_chars": 276,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock30to60",
+      "base_name": "atomBlock30to60",
+      "stripped_line": 2026,
+      "body_chars": 71,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to60",
+      "base_name": "atomBlock0to60",
+      "stripped_line": 2027,
+      "body_chars": 70,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock60to75",
+      "base_name": "atomBlock60to75",
+      "stripped_line": 2028,
+      "body_chars": 275,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock75to90",
+      "base_name": "atomBlock75to90",
+      "stripped_line": 2029,
+      "body_chars": 279,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock60to90",
+      "base_name": "atomBlock60to90",
+      "stripped_line": 2030,
+      "body_chars": 71,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock90to105",
+      "base_name": "atomBlock90to105",
+      "stripped_line": 2031,
+      "body_chars": 294,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock105to120",
+      "base_name": "atomBlock105to120",
+      "stripped_line": 2032,
+      "body_chars": 273,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock90to120",
+      "base_name": "atomBlock90to120",
+      "stripped_line": 2033,
+      "body_chars": 74,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock60to120",
+      "base_name": "atomBlock60to120",
+      "stripped_line": 2034,
+      "body_chars": 72,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to120",
+      "base_name": "atomBlock0to120",
+      "stripped_line": 2035,
+      "body_chars": 72,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock120to135",
+      "base_name": "atomBlock120to135",
+      "stripped_line": 2036,
+      "body_chars": 271,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock135to150",
+      "base_name": "atomBlock135to150",
+      "stripped_line": 2037,
+      "body_chars": 275,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock120to150",
+      "base_name": "atomBlock120to150",
+      "stripped_line": 2038,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock150to165",
+      "base_name": "atomBlock150to165",
+      "stripped_line": 2039,
+      "body_chars": 275,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock165to180",
+      "base_name": "atomBlock165to180",
+      "stripped_line": 2040,
+      "body_chars": 279,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock150to180",
+      "base_name": "atomBlock150to180",
+      "stripped_line": 2041,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock120to180",
+      "base_name": "atomBlock120to180",
+      "stripped_line": 2042,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock180to195",
+      "base_name": "atomBlock180to195",
+      "stripped_line": 2043,
+      "body_chars": 293,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock195to210",
+      "base_name": "atomBlock195to210",
+      "stripped_line": 2044,
+      "body_chars": 275,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock180to210",
+      "base_name": "atomBlock180to210",
+      "stripped_line": 2045,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock210to225",
+      "base_name": "atomBlock210to225",
+      "stripped_line": 2046,
+      "body_chars": 272,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock225to240",
+      "base_name": "atomBlock225to240",
+      "stripped_line": 2047,
+      "body_chars": 276,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock210to240",
+      "base_name": "atomBlock210to240",
+      "stripped_line": 2048,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock180to240",
+      "base_name": "atomBlock180to240",
+      "stripped_line": 2049,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock120to240",
+      "base_name": "atomBlock120to240",
+      "stripped_line": 2050,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to240",
+      "base_name": "atomBlock0to240",
+      "stripped_line": 2051,
+      "body_chars": 74,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock240to255",
+      "base_name": "atomBlock240to255",
+      "stripped_line": 2052,
+      "body_chars": 278,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock255to270",
+      "base_name": "atomBlock255to270",
+      "stripped_line": 2053,
+      "body_chars": 290,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock240to270",
+      "base_name": "atomBlock240to270",
+      "stripped_line": 2054,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock270to285",
+      "base_name": "atomBlock270to285",
+      "stripped_line": 2055,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock285to300",
+      "base_name": "atomBlock285to300",
+      "stripped_line": 2056,
+      "body_chars": 273,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock270to300",
+      "base_name": "atomBlock270to300",
+      "stripped_line": 2057,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock240to300",
+      "base_name": "atomBlock240to300",
+      "stripped_line": 2058,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock300to315",
+      "base_name": "atomBlock300to315",
+      "stripped_line": 2059,
+      "body_chars": 277,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock315to330",
+      "base_name": "atomBlock315to330",
+      "stripped_line": 2060,
+      "body_chars": 284,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock300to330",
+      "base_name": "atomBlock300to330",
+      "stripped_line": 2061,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock330to345",
+      "base_name": "atomBlock330to345",
+      "stripped_line": 2062,
+      "body_chars": 287,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock345to360",
+      "base_name": "atomBlock345to360",
+      "stripped_line": 2063,
+      "body_chars": 277,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock330to360",
+      "base_name": "atomBlock330to360",
+      "stripped_line": 2064,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock300to360",
+      "base_name": "atomBlock300to360",
+      "stripped_line": 2065,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock240to360",
+      "base_name": "atomBlock240to360",
+      "stripped_line": 2066,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock360to375",
+      "base_name": "atomBlock360to375",
+      "stripped_line": 2067,
+      "body_chars": 277,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock375to390",
+      "base_name": "atomBlock375to390",
+      "stripped_line": 2068,
+      "body_chars": 289,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock360to390",
+      "base_name": "atomBlock360to390",
+      "stripped_line": 2069,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock390to405",
+      "base_name": "atomBlock390to405",
+      "stripped_line": 2070,
+      "body_chars": 283,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock405to420",
+      "base_name": "atomBlock405to420",
+      "stripped_line": 2071,
+      "body_chars": 277,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock390to420",
+      "base_name": "atomBlock390to420",
+      "stripped_line": 2072,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock360to420",
+      "base_name": "atomBlock360to420",
+      "stripped_line": 2073,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock420to435",
+      "base_name": "atomBlock420to435",
+      "stripped_line": 2074,
+      "body_chars": 289,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock435to450",
+      "base_name": "atomBlock435to450",
+      "stripped_line": 2075,
+      "body_chars": 283,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock420to450",
+      "base_name": "atomBlock420to450",
+      "stripped_line": 2076,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock450to465",
+      "base_name": "atomBlock450to465",
+      "stripped_line": 2077,
+      "body_chars": 283,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock465to481",
+      "base_name": "atomBlock465to481",
+      "stripped_line": 2078,
+      "body_chars": 307,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock450to481",
+      "base_name": "atomBlock450to481",
+      "stripped_line": 2079,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock420to481",
+      "base_name": "atomBlock420to481",
+      "stripped_line": 2080,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock360to481",
+      "base_name": "atomBlock360to481",
+      "stripped_line": 2081,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock240to481",
+      "base_name": "atomBlock240to481",
+      "stripped_line": 2082,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to481",
+      "base_name": "atomBlock0to481",
+      "stripped_line": 2083,
+      "body_chars": 74,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to496",
+      "base_name": "atomBlock481to496",
+      "stripped_line": 2084,
+      "body_chars": 286,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock496to511",
+      "base_name": "atomBlock496to511",
+      "stripped_line": 2085,
+      "body_chars": 289,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to511",
+      "base_name": "atomBlock481to511",
+      "stripped_line": 2086,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock511to526",
+      "base_name": "atomBlock511to526",
+      "stripped_line": 2087,
+      "body_chars": 295,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock526to541",
+      "base_name": "atomBlock526to541",
+      "stripped_line": 2088,
+      "body_chars": 295,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock511to541",
+      "base_name": "atomBlock511to541",
+      "stripped_line": 2089,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to541",
+      "base_name": "atomBlock481to541",
+      "stripped_line": 2090,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock541to556",
+      "base_name": "atomBlock541to556",
+      "stripped_line": 2091,
+      "body_chars": 310,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock556to571",
+      "base_name": "atomBlock556to571",
+      "stripped_line": 2092,
+      "body_chars": 270,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock541to571",
+      "base_name": "atomBlock541to571",
+      "stripped_line": 2093,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock571to586",
+      "base_name": "atomBlock571to586",
+      "stripped_line": 2094,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock586to601",
+      "base_name": "atomBlock586to601",
+      "stripped_line": 2095,
+      "body_chars": 253,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock571to601",
+      "base_name": "atomBlock571to601",
+      "stripped_line": 2096,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock541to601",
+      "base_name": "atomBlock541to601",
+      "stripped_line": 2097,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to601",
+      "base_name": "atomBlock481to601",
+      "stripped_line": 2098,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock601to616",
+      "base_name": "atomBlock601to616",
+      "stripped_line": 2099,
+      "body_chars": 260,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock616to631",
+      "base_name": "atomBlock616to631",
+      "stripped_line": 2100,
+      "body_chars": 260,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock601to631",
+      "base_name": "atomBlock601to631",
+      "stripped_line": 2101,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock631to646",
+      "base_name": "atomBlock631to646",
+      "stripped_line": 2102,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock646to661",
+      "base_name": "atomBlock646to661",
+      "stripped_line": 2103,
+      "body_chars": 259,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock631to661",
+      "base_name": "atomBlock631to661",
+      "stripped_line": 2104,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock601to661",
+      "base_name": "atomBlock601to661",
+      "stripped_line": 2105,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock661to676",
+      "base_name": "atomBlock661to676",
+      "stripped_line": 2106,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock676to691",
+      "base_name": "atomBlock676to691",
+      "stripped_line": 2107,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock661to691",
+      "base_name": "atomBlock661to691",
+      "stripped_line": 2108,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock691to706",
+      "base_name": "atomBlock691to706",
+      "stripped_line": 2109,
+      "body_chars": 265,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock706to722",
+      "base_name": "atomBlock706to722",
+      "stripped_line": 2110,
+      "body_chars": 289,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock691to722",
+      "base_name": "atomBlock691to722",
+      "stripped_line": 2111,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock661to722",
+      "base_name": "atomBlock661to722",
+      "stripped_line": 2112,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock601to722",
+      "base_name": "atomBlock601to722",
+      "stripped_line": 2113,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to722",
+      "base_name": "atomBlock481to722",
+      "stripped_line": 2114,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock722to737",
+      "base_name": "atomBlock722to737",
+      "stripped_line": 2115,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock737to752",
+      "base_name": "atomBlock737to752",
+      "stripped_line": 2116,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock722to752",
+      "base_name": "atomBlock722to752",
+      "stripped_line": 2117,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock752to767",
+      "base_name": "atomBlock752to767",
+      "stripped_line": 2118,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock767to782",
+      "base_name": "atomBlock767to782",
+      "stripped_line": 2119,
+      "body_chars": 255,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock752to782",
+      "base_name": "atomBlock752to782",
+      "stripped_line": 2120,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock722to782",
+      "base_name": "atomBlock722to782",
+      "stripped_line": 2121,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock782to797",
+      "base_name": "atomBlock782to797",
+      "stripped_line": 2122,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock797to812",
+      "base_name": "atomBlock797to812",
+      "stripped_line": 2123,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock782to812",
+      "base_name": "atomBlock782to812",
+      "stripped_line": 2124,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock812to827",
+      "base_name": "atomBlock812to827",
+      "stripped_line": 2125,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock827to842",
+      "base_name": "atomBlock827to842",
+      "stripped_line": 2126,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock812to842",
+      "base_name": "atomBlock812to842",
+      "stripped_line": 2127,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock782to842",
+      "base_name": "atomBlock782to842",
+      "stripped_line": 2128,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock722to842",
+      "base_name": "atomBlock722to842",
+      "stripped_line": 2129,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock842to857",
+      "base_name": "atomBlock842to857",
+      "stripped_line": 2130,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock857to872",
+      "base_name": "atomBlock857to872",
+      "stripped_line": 2131,
+      "body_chars": 268,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock842to872",
+      "base_name": "atomBlock842to872",
+      "stripped_line": 2132,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock872to887",
+      "base_name": "atomBlock872to887",
+      "stripped_line": 2133,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock887to902",
+      "base_name": "atomBlock887to902",
+      "stripped_line": 2134,
+      "body_chars": 274,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock872to902",
+      "base_name": "atomBlock872to902",
+      "stripped_line": 2135,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock842to902",
+      "base_name": "atomBlock842to902",
+      "stripped_line": 2136,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock902to917",
+      "base_name": "atomBlock902to917",
+      "stripped_line": 2137,
+      "body_chars": 258,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock917to932",
+      "base_name": "atomBlock917to932",
+      "stripped_line": 2138,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock902to932",
+      "base_name": "atomBlock902to932",
+      "stripped_line": 2139,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock932to947",
+      "base_name": "atomBlock932to947",
+      "stripped_line": 2140,
+      "body_chars": 259,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock947to963",
+      "base_name": "atomBlock947to963",
+      "stripped_line": 2141,
+      "body_chars": 276,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock932to963",
+      "base_name": "atomBlock932to963",
+      "stripped_line": 2142,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock902to963",
+      "base_name": "atomBlock902to963",
+      "stripped_line": 2143,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock842to963",
+      "base_name": "atomBlock842to963",
+      "stripped_line": 2144,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock722to963",
+      "base_name": "atomBlock722to963",
+      "stripped_line": 2145,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock481to963",
+      "base_name": "atomBlock481to963",
+      "stripped_line": 2146,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to963",
+      "base_name": "atomBlock0to963",
+      "stripped_line": 2147,
+      "body_chars": 74,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to978",
+      "base_name": "atomBlock963to978",
+      "stripped_line": 2148,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock978to993",
+      "base_name": "atomBlock978to993",
+      "stripped_line": 2149,
+      "body_chars": 265,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to993",
+      "base_name": "atomBlock963to993",
+      "stripped_line": 2150,
+      "body_chars": 75,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock993to1008",
+      "base_name": "atomBlock993to1008",
+      "stripped_line": 2151,
+      "body_chars": 272,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1008to1023",
+      "base_name": "atomBlock1008to1023",
+      "stripped_line": 2152,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock993to1023",
+      "base_name": "atomBlock993to1023",
+      "stripped_line": 2153,
+      "body_chars": 78,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to1023",
+      "base_name": "atomBlock963to1023",
+      "stripped_line": 2154,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1023to1038",
+      "base_name": "atomBlock1023to1038",
+      "stripped_line": 2155,
+      "body_chars": 266,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1038to1053",
+      "base_name": "atomBlock1038to1053",
+      "stripped_line": 2156,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1023to1053",
+      "base_name": "atomBlock1023to1053",
+      "stripped_line": 2157,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1053to1068",
+      "base_name": "atomBlock1053to1068",
+      "stripped_line": 2158,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1068to1083",
+      "base_name": "atomBlock1068to1083",
+      "stripped_line": 2159,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1053to1083",
+      "base_name": "atomBlock1053to1083",
+      "stripped_line": 2160,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1023to1083",
+      "base_name": "atomBlock1023to1083",
+      "stripped_line": 2161,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to1083",
+      "base_name": "atomBlock963to1083",
+      "stripped_line": 2162,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1083to1098",
+      "base_name": "atomBlock1083to1098",
+      "stripped_line": 2163,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1098to1113",
+      "base_name": "atomBlock1098to1113",
+      "stripped_line": 2164,
+      "body_chars": 267,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1083to1113",
+      "base_name": "atomBlock1083to1113",
+      "stripped_line": 2165,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1113to1128",
+      "base_name": "atomBlock1113to1128",
+      "stripped_line": 2166,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1128to1143",
+      "base_name": "atomBlock1128to1143",
+      "stripped_line": 2167,
+      "body_chars": 276,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1113to1143",
+      "base_name": "atomBlock1113to1143",
+      "stripped_line": 2168,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1083to1143",
+      "base_name": "atomBlock1083to1143",
+      "stripped_line": 2169,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1143to1158",
+      "base_name": "atomBlock1143to1158",
+      "stripped_line": 2170,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1158to1173",
+      "base_name": "atomBlock1158to1173",
+      "stripped_line": 2171,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1143to1173",
+      "base_name": "atomBlock1143to1173",
+      "stripped_line": 2172,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1173to1188",
+      "base_name": "atomBlock1173to1188",
+      "stripped_line": 2173,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1188to1203",
+      "base_name": "atomBlock1188to1203",
+      "stripped_line": 2174,
+      "body_chars": 267,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1173to1203",
+      "base_name": "atomBlock1173to1203",
+      "stripped_line": 2175,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1143to1203",
+      "base_name": "atomBlock1143to1203",
+      "stripped_line": 2176,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1083to1203",
+      "base_name": "atomBlock1083to1203",
+      "stripped_line": 2177,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to1203",
+      "base_name": "atomBlock963to1203",
+      "stripped_line": 2178,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1203to1218",
+      "base_name": "atomBlock1203to1218",
+      "stripped_line": 2179,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1218to1233",
+      "base_name": "atomBlock1218to1233",
+      "stripped_line": 2180,
+      "body_chars": 276,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1203to1233",
+      "base_name": "atomBlock1203to1233",
+      "stripped_line": 2181,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1233to1248",
+      "base_name": "atomBlock1233to1248",
+      "stripped_line": 2182,
+      "body_chars": 262,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1248to1263",
+      "base_name": "atomBlock1248to1263",
+      "stripped_line": 2183,
+      "body_chars": 264,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1233to1263",
+      "base_name": "atomBlock1233to1263",
+      "stripped_line": 2184,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1203to1263",
+      "base_name": "atomBlock1203to1263",
+      "stripped_line": 2185,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1263to1278",
+      "base_name": "atomBlock1263to1278",
+      "stripped_line": 2186,
+      "body_chars": 270,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1278to1293",
+      "base_name": "atomBlock1278to1293",
+      "stripped_line": 2187,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1263to1293",
+      "base_name": "atomBlock1263to1293",
+      "stripped_line": 2188,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1293to1308",
+      "base_name": "atomBlock1293to1308",
+      "stripped_line": 2189,
+      "body_chars": 273,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1308to1323",
+      "base_name": "atomBlock1308to1323",
+      "stripped_line": 2190,
+      "body_chars": 265,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1293to1323",
+      "base_name": "atomBlock1293to1323",
+      "stripped_line": 2191,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1263to1323",
+      "base_name": "atomBlock1263to1323",
+      "stripped_line": 2192,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1203to1323",
+      "base_name": "atomBlock1203to1323",
+      "stripped_line": 2193,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1323to1338",
+      "base_name": "atomBlock1323to1338",
+      "stripped_line": 2194,
+      "body_chars": 274,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1338to1353",
+      "base_name": "atomBlock1338to1353",
+      "stripped_line": 2195,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1323to1353",
+      "base_name": "atomBlock1323to1353",
+      "stripped_line": 2196,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1353to1368",
+      "base_name": "atomBlock1353to1368",
+      "stripped_line": 2197,
+      "body_chars": 271,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1368to1383",
+      "base_name": "atomBlock1368to1383",
+      "stripped_line": 2198,
+      "body_chars": 277,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1353to1383",
+      "base_name": "atomBlock1353to1383",
+      "stripped_line": 2199,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1323to1383",
+      "base_name": "atomBlock1323to1383",
+      "stripped_line": 2200,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1383to1398",
+      "base_name": "atomBlock1383to1398",
+      "stripped_line": 2201,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1398to1413",
+      "base_name": "atomBlock1398to1413",
+      "stripped_line": 2202,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1383to1413",
+      "base_name": "atomBlock1383to1413",
+      "stripped_line": 2203,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1413to1428",
+      "base_name": "atomBlock1413to1428",
+      "stripped_line": 2204,
+      "body_chars": 280,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1428to1444",
+      "base_name": "atomBlock1428to1444",
+      "stripped_line": 2205,
+      "body_chars": 296,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1413to1444",
+      "base_name": "atomBlock1413to1444",
+      "stripped_line": 2206,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1383to1444",
+      "base_name": "atomBlock1383to1444",
+      "stripped_line": 2207,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1323to1444",
+      "base_name": "atomBlock1323to1444",
+      "stripped_line": 2208,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1203to1444",
+      "base_name": "atomBlock1203to1444",
+      "stripped_line": 2209,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to1444",
+      "base_name": "atomBlock963to1444",
+      "stripped_line": 2210,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1459",
+      "base_name": "atomBlock1444to1459",
+      "stripped_line": 2211,
+      "body_chars": 288,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1459to1474",
+      "base_name": "atomBlock1459to1474",
+      "stripped_line": 2212,
+      "body_chars": 285,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1474",
+      "base_name": "atomBlock1444to1474",
+      "stripped_line": 2213,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1474to1489",
+      "base_name": "atomBlock1474to1489",
+      "stripped_line": 2214,
+      "body_chars": 243,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1489to1504",
+      "base_name": "atomBlock1489to1504",
+      "stripped_line": 2215,
+      "body_chars": 246,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1474to1504",
+      "base_name": "atomBlock1474to1504",
+      "stripped_line": 2216,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1504",
+      "base_name": "atomBlock1444to1504",
+      "stripped_line": 2217,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1504to1519",
+      "base_name": "atomBlock1504to1519",
+      "stripped_line": 2218,
+      "body_chars": 248,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1519to1534",
+      "base_name": "atomBlock1519to1534",
+      "stripped_line": 2219,
+      "body_chars": 249,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1504to1534",
+      "base_name": "atomBlock1504to1534",
+      "stripped_line": 2220,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1534to1549",
+      "base_name": "atomBlock1534to1549",
+      "stripped_line": 2221,
+      "body_chars": 261,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1549to1564",
+      "base_name": "atomBlock1549to1564",
+      "stripped_line": 2222,
+      "body_chars": 267,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1534to1564",
+      "base_name": "atomBlock1534to1564",
+      "stripped_line": 2223,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1504to1564",
+      "base_name": "atomBlock1504to1564",
+      "stripped_line": 2224,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1564",
+      "base_name": "atomBlock1444to1564",
+      "stripped_line": 2225,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1564to1579",
+      "base_name": "atomBlock1564to1579",
+      "stripped_line": 2226,
+      "body_chars": 243,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1579to1594",
+      "base_name": "atomBlock1579to1594",
+      "stripped_line": 2227,
+      "body_chars": 248,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1564to1594",
+      "base_name": "atomBlock1564to1594",
+      "stripped_line": 2228,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1594to1609",
+      "base_name": "atomBlock1594to1609",
+      "stripped_line": 2229,
+      "body_chars": 249,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1609to1624",
+      "base_name": "atomBlock1609to1624",
+      "stripped_line": 2230,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1594to1624",
+      "base_name": "atomBlock1594to1624",
+      "stripped_line": 2231,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1564to1624",
+      "base_name": "atomBlock1564to1624",
+      "stripped_line": 2232,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1624to1639",
+      "base_name": "atomBlock1624to1639",
+      "stripped_line": 2233,
+      "body_chars": 269,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1639to1654",
+      "base_name": "atomBlock1639to1654",
+      "stripped_line": 2234,
+      "body_chars": 248,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1624to1654",
+      "base_name": "atomBlock1624to1654",
+      "stripped_line": 2235,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1654to1669",
+      "base_name": "atomBlock1654to1669",
+      "stripped_line": 2236,
+      "body_chars": 248,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1669to1685",
+      "base_name": "atomBlock1669to1685",
+      "stripped_line": 2237,
+      "body_chars": 265,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1654to1685",
+      "base_name": "atomBlock1654to1685",
+      "stripped_line": 2238,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1624to1685",
+      "base_name": "atomBlock1624to1685",
+      "stripped_line": 2239,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1564to1685",
+      "base_name": "atomBlock1564to1685",
+      "stripped_line": 2240,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1685",
+      "base_name": "atomBlock1444to1685",
+      "stripped_line": 2241,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1685to1700",
+      "base_name": "atomBlock1685to1700",
+      "stripped_line": 2242,
+      "body_chars": 268,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1700to1715",
+      "base_name": "atomBlock1700to1715",
+      "stripped_line": 2243,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1685to1715",
+      "base_name": "atomBlock1685to1715",
+      "stripped_line": 2244,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1715to1730",
+      "base_name": "atomBlock1715to1730",
+      "stripped_line": 2245,
+      "body_chars": 249,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1730to1745",
+      "base_name": "atomBlock1730to1745",
+      "stripped_line": 2246,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1715to1745",
+      "base_name": "atomBlock1715to1745",
+      "stripped_line": 2247,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1685to1745",
+      "base_name": "atomBlock1685to1745",
+      "stripped_line": 2248,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1745to1760",
+      "base_name": "atomBlock1745to1760",
+      "stripped_line": 2249,
+      "body_chars": 269,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1760to1775",
+      "base_name": "atomBlock1760to1775",
+      "stripped_line": 2250,
+      "body_chars": 251,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1745to1775",
+      "base_name": "atomBlock1745to1775",
+      "stripped_line": 2251,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1775to1790",
+      "base_name": "atomBlock1775to1790",
+      "stripped_line": 2252,
+      "body_chars": 257,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1790to1805",
+      "base_name": "atomBlock1790to1805",
+      "stripped_line": 2253,
+      "body_chars": 269,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1775to1805",
+      "base_name": "atomBlock1775to1805",
+      "stripped_line": 2254,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1745to1805",
+      "base_name": "atomBlock1745to1805",
+      "stripped_line": 2255,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1685to1805",
+      "base_name": "atomBlock1685to1805",
+      "stripped_line": 2256,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1805to1820",
+      "base_name": "atomBlock1805to1820",
+      "stripped_line": 2257,
+      "body_chars": 253,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1820to1835",
+      "base_name": "atomBlock1820to1835",
+      "stripped_line": 2258,
+      "body_chars": 267,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1805to1835",
+      "base_name": "atomBlock1805to1835",
+      "stripped_line": 2259,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1835to1850",
+      "base_name": "atomBlock1835to1850",
+      "stripped_line": 2260,
+      "body_chars": 263,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1850to1865",
+      "base_name": "atomBlock1850to1865",
+      "stripped_line": 2261,
+      "body_chars": 268,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1835to1865",
+      "base_name": "atomBlock1835to1865",
+      "stripped_line": 2262,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1805to1865",
+      "base_name": "atomBlock1805to1865",
+      "stripped_line": 2263,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1865to1880",
+      "base_name": "atomBlock1865to1880",
+      "stripped_line": 2264,
+      "body_chars": 269,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1880to1895",
+      "base_name": "atomBlock1880to1895",
+      "stripped_line": 2265,
+      "body_chars": 270,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1865to1895",
+      "base_name": "atomBlock1865to1895",
+      "stripped_line": 2266,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1895to1910",
+      "base_name": "atomBlock1895to1910",
+      "stripped_line": 2267,
+      "body_chars": 270,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1910to1926",
+      "base_name": "atomBlock1910to1926",
+      "stripped_line": 2268,
+      "body_chars": 299,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1895to1926",
+      "base_name": "atomBlock1895to1926",
+      "stripped_line": 2269,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1865to1926",
+      "base_name": "atomBlock1865to1926",
+      "stripped_line": 2270,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1805to1926",
+      "base_name": "atomBlock1805to1926",
+      "stripped_line": 2271,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1685to1926",
+      "base_name": "atomBlock1685to1926",
+      "stripped_line": 2272,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock1444to1926",
+      "base_name": "atomBlock1444to1926",
+      "stripped_line": 2273,
+      "body_chars": 80,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock963to1926",
+      "base_name": "atomBlock963to1926",
+      "stripped_line": 2274,
+      "body_chars": 79,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "atomBlock0to1926",
+      "base_name": "atomBlock0to1926",
+      "stripped_line": 2275,
+      "body_chars": 76,
+      "type_prefix": ": Segment Atom"
+    },
+    {
+      "kind": "def",
+      "name": "fastTab",
+      "base_name": "fastTab",
+      "stripped_line": 2276,
+      "body_chars": 61,
+      "type_prefix": "(x : Atom) : Option Atom"
+    },
+    {
+      "kind": "def",
+      "name": "Atom.value",
+      "base_name": "value",
+      "stripped_line": 2695,
+      "body_chars": 336,
+      "type_prefix": "(h : Table) (x : Atom) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "valuation",
+      "base_name": "valuation",
+      "stripped_line": 2705,
+      "body_chars": 71,
+      "type_prefix": "(h : Table) (i : Nat) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "Row.ready",
+      "base_name": "ready",
+      "stripped_line": 2722,
+      "body_chars": 227,
+      "type_prefix": ": Row \u2192 Bool\n  | .packet a b c d _ _ | .start a b c d _ => decide (a < b \u2227 b < c \u2227 c < d)\n  | .extend _ _ d e _ => decide (d < e)\n  | .avoi"
+    },
+    {
+      "kind": "def",
+      "name": "Satisfied",
+      "base_name": "Satisfied",
+      "stripped_line": 2729,
+      "body_chars": 98,
+      "type_prefix": "(h : Table) : List Lit \u2192 Prop\n  | [] => False\n  | (x,b) :: xs => x.value h = b \u2228 Satisfied h xs"
+    },
+    {
+      "kind": "def",
+      "name": "Row.bounds",
+      "base_name": "bounds",
+      "stripped_line": 2781,
+      "body_chars": 347,
+      "type_prefix": ": Row \u2192 Prop\n  | .packet a b c d _ _ | .start a b c d _ => a < b \u2227 b < c \u2227 c < d\n  | .flag a c d _ | .turn a c d _ => a.val + 2 \u2264 c.val \u2227 c"
+    },
+    {
+      "kind": "def",
+      "name": "code",
+      "base_name": "code",
+      "stripped_line": 2918,
+      "body_chars": 51,
+      "type_prefix": "(i : Nat) (b : Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "code",
+      "base_name": "code",
+      "stripped_line": 2980,
+      "body_chars": 50,
+      "type_prefix": "(i : Nat) (b : Bool)"
+    },
+    {
+      "kind": "structure",
+      "name": "Signs",
+      "base_name": "Signs",
+      "stripped_line": 2981,
+      "body_chars": 180,
+      "type_prefix": "where\n  b0 : Bool\n  b1 : Bool\n  b2 : Bool\n  b3 : Bool\n  b4 : Bool\n  b5 : Bool\n  b6 : Bool\n  b7 : Bool\n  b8 : Bool\n  b9 : Bool\n  b10 : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "Allowed",
+      "base_name": "Allowed",
+      "stripped_line": 2997,
+      "body_chars": 1376,
+      "type_prefix": "(b : Signs) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "numericWord",
+      "base_name": "numericWord",
+      "stripped_line": 3029,
+      "body_chars": 412,
+      "type_prefix": "(b : Signs) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "validWords",
+      "base_name": "validWords",
+      "stripped_line": 3032,
+      "body_chars": 5300,
+      "type_prefix": ": Array Nat"
+    },
+    {
+      "kind": "def",
+      "name": "choicesFor",
+      "base_name": "choicesFor",
+      "stripped_line": 3034,
+      "body_chars": 57,
+      "type_prefix": "(b : Signs)"
+    },
+    {
+      "kind": "def",
+      "name": "unitsAt",
+      "base_name": "unitsAt",
+      "stripped_line": 3036,
+      "body_chars": 589,
+      "type_prefix": "(j : Nat) : List Nat"
+    },
+    {
+      "kind": "def",
+      "name": "declared",
+      "base_name": "declared",
+      "stripped_line": 3053,
+      "body_chars": 197,
+      "type_prefix": "(b : Signs) : List (Nat \u00d7 Bool)"
+    },
+    {
+      "kind": "def",
+      "name": "unitsOf",
+      "base_name": "unitsOf",
+      "stripped_line": 3056,
+      "body_chars": 71,
+      "type_prefix": "(b : Signs) : List Nat"
+    },
+    {
+      "kind": "def",
+      "name": "signsFromWord",
+      "base_name": "signsFromWord",
+      "stripped_line": 3059,
+      "body_chars": 218,
+      "type_prefix": "(w : Nat) : Signs"
+    },
+    {
+      "kind": "def",
+      "name": "wordAllowed",
+      "base_name": "wordAllowed",
+      "stripped_line": 3064,
+      "body_chars": 57,
+      "type_prefix": "(w : Nat) : Bool"
+    },
+    {
+      "kind": "def",
+      "name": "lowHalfAllowed",
+      "base_name": "lowHalfAllowed",
+      "stripped_line": 3066,
+      "body_chars": 626,
+      "type_prefix": "(w : Nat) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "lowWords",
+      "base_name": "lowWords",
+      "stripped_line": 3080,
+      "body_chars": 103,
+      "type_prefix": ": List Nat"
+    },
+    {
+      "kind": "def",
+      "name": "highHalfAllowed",
+      "base_name": "highHalfAllowed",
+      "stripped_line": 3082,
+      "body_chars": 650,
+      "type_prefix": "(w : Nat) : Prop"
+    },
+    {
+      "kind": "def",
+      "name": "highWords",
+      "base_name": "highWords",
+      "stripped_line": 3096,
+      "body_chars": 113,
+      "type_prefix": ": List Nat"
+    },
+    {
+      "kind": "def",
+      "name": "pushSign",
+      "base_name": "pushSign",
+      "stripped_line": 3163,
+      "body_chars": 45,
+      "type_prefix": "(b : Bool) (n : Nat) : Nat"
+    },
+    {
+      "kind": "def",
+      "name": "fromTable",
+      "base_name": "fromTable",
+      "stripped_line": 3272,
+      "body_chars": 169,
+      "type_prefix": "(h : Table) : Signs"
+    },
+    {
+      "kind": "def",
+      "name": "rawMaskStepL8f5",
+      "base_name": "rawMaskStepL8f5",
+      "stripped_line": 3395,
+      "body_chars": 173,
+      "type_prefix": "(acc : Fleet107.Clause) (l : Nat) : Fleet107.Clause"
+    }
+  ]
+}

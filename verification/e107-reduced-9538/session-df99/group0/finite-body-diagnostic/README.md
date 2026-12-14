@@ -1,0 +1,5 @@
+# Finite-body diagnostic (not canonical stock acceptance)
+
+Session sess-20261214-0410-df99 ran the genuine Lean 4.33.1 compiler and independent kernel checker on the unchanged reducer body with a separately named literal parent projection. The copied RawRefuted/H1/H2 definitions retain their exact original bytes. Six actual compiler/kernel commands returned zero and the exact finite interval contract reported only propext and Quot.sound.
+
+The attached original receipt and complete command streams are the evidence. Canonical ancestor imports, original leaf proofs, and Group0 closure were not checked by this diagnostic. official_stock_accepted=false; canonical_import_closure_checked=false; group_closed=false. The full hosted gate remains mandatory before either owned obligation is promoted to PROVED. The first diagnostic receipt parser used the wrong Lean JSON field; this corrected fresh replay reads data and preserves the genuine native reports. No submission source was modified by this diagnostic.
