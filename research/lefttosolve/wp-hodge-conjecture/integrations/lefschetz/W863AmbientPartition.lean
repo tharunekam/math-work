@@ -9,9 +9,12 @@ namespace W863AmbientPartition
 open Set Filter
 open scoped Manifold ContDiff BigOperators Topology
 
-variable {E P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup P] [NormedSpace ℝ P]
+variable {E P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {ι : Type*} [Fintype ι] {X : Set E}
+
+section Ambient
+
+variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The ordinary smooth functions underlying a subordinate smooth partition
 of unity, with both value and first derivative zero outside its open sets. -/
@@ -41,10 +44,11 @@ theorem exists_smooth_coordinates [FiniteDimensional ℝ E] [SigmaCompactSpace E
       exact hn (subset_closure (show x ∈ Function.support (fun y => f i y) from h))
     · exact fderiv_of_notMem_tsupport ℝ hn
 
+end Ambient
+
 /-- The pullback coordinates have derivative sum zero on any open chart
 whose image lies in the covered set. This is the affine-hyperplane tangent
 condition used in the Whitney differential identity. -/
-omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
 theorem sum_pullback_fderiv_zero (ρ : ι → E → ℝ)
     (normal : ∀ x ∈ X, ∑ i, ρ i x = 1)
     (g : P → E) {D : Set P} (hD : IsOpen D)
