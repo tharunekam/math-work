@@ -1,0 +1,53 @@
+{
+  "name": "E128 GPath 941d historical archive repair",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-gpath-archive-session-941d.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "gpath-941d-historical-archive",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "persist-historical": {
+      "if": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos128.erdos_128'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 45,
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      },
+      "steps": [
+        {
+          "name": "Check out immutable corrected archival writer",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "528eb7fe8b50758b9f3bbb1fdc6ab27895f714fd",
+            "path": "control",
+            "fetch-depth": 1,
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-941d/harness"
+          }
+        },
+        {
+          "name": "Persist authenticated historical ZIPs with expected-head CAS",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-941d/harness/persist_historical.py --publish"
+        }
+      ]
+    }
+  }
+}
