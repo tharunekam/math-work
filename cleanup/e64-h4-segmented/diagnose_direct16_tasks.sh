@@ -143,8 +143,8 @@ prefix=s.split(marker)[0]
 doc='/- Finite graph certificates for the bounded two-defect dyadic cycle theorem. -/'
 assert prefix.count(doc)==1
 prefix=prefix.replace(doc,'/-! Finite graph certificates for the bounded two-defect dyadic cycle theorem. -/',1)
-base=prefix+'''/-- Check one original order-16 local certificate task, for native profiling only. -/
-set_option maxRecDepth 100000 in
+base=prefix+'''set_option maxRecDepth 100000 in
+/-- Check one original order-16 local certificate task, for native profiling only. -/
 def diagnosticLocal16 (i : Nat) : Bool :=
   localCheck (programHinted 16 8 hint16 P16.packet.destination (P16.packet.read 16)) (p16.board 16) (p16.task i)
 
@@ -163,9 +163,9 @@ for i in ids:
 
 /-! Isolated kernel check of order-16 certificate task {i}. -/
 
-/-- The original local certificate check at task {i} succeeds. -/
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
+/-- The original local certificate check at task {i} succeeds. -/
 theorem {name} : {ns}.diagnosticLocal16 {i} = true := by
   decide +kernel
 
