@@ -19,7 +19,7 @@ or invoking Lean. Those static checks are not a proof receipt.
 
 The two new sources are CloseQuadrant.lean and Audit.lean under
 lemmas/E107Session8f15/Assemblies/Quadrant1/. They are staged as flat modules
-E107Quadrant1Close8f15 and E107Quadrant1Audit8f15. The audit contains four literal
+E107Quadrant1Close8f15 and E107Quadrant1Audit8f15. The audit contains three literal
 types and four ordered named axiom reports; only propext, Classical.choice and
 Quot.sound are allowed.
 
@@ -66,7 +66,12 @@ Only the root steward may commit or activate this gate. Before activation:
    The driver's fixed report assertions must match the actual report.
 2. Independently review those bindings and these exact source/control bytes.
    Commit the two Lean sources, request and driver plus a separately reviewed
-   workflow. This directory supplies no active workflow.
+   workflow. The inert e107-quadrant1-8f15.yml template in this directory is adapted from the
+   independently reviewed Group883 workflow blob ae875466987c3400d9b1f4d2efc06fa864b40ed6.
+   It requests only contents:read and actions:read, rejects disabled or unbound
+   requests before expensive setup, validates original run/job/artifact API
+   metadata, and downloads only the two pinned original artifact IDs. No active
+   workflow is supplied.
 3. Prepare the exact genuine runtime and pinned upstream tree selected by the
    request. Restore official package caches and build the genuine external
    FormalConjectures.ErdosProblems.«107» dependency if its object is absent.
@@ -83,13 +88,13 @@ Only the root steward may commit or activate this gate. Before activation:
 The future workflow command is:
 
 ~~~sh
-python verification/e107-reduced-9538/session-8f15/quadrant1/check.py \
-  verification/e107-reduced-9538/session-8f15/quadrant1/request.json \
-  --checkout "$GITHUB_WORKSPACE" \
+python driver/verification/e107-reduced-9538/session-8f15/quadrant1/check.py \
+  driver/verification/e107-reduced-9538/session-8f15/quadrant1/request.json \
+  --checkout "$GITHUB_WORKSPACE/driver" \
   --upstream "$GITHUB_WORKSPACE/upstream" \
   --formal "$GITHUB_WORKSPACE/formal" \
-  --group0-zip "$RUNNER_TEMP/group0-original.zip" \
-  --group163-zip "$RUNNER_TEMP/group163-original.zip" \
+  --group0-zip "$RUNNER_TEMP/quadrant1-inputs/group0-original.zip" \
+  --group163-zip "$RUNNER_TEMP/quadrant1-inputs/group163-original.zip" \
   --output "$RUNNER_TEMP/quadrant1-result"
 ~~~
 
@@ -107,3 +112,12 @@ The exact two Lean source texts were recovered and independently rehashed to
 their original SHA256s. Preparation continued in a persistent PTY. Immutable
 unreferenced Git blobs transport the source/control bytes to the root steward
 and independent reviewer; no child agent updates a branch or activates CI.
+
+## Public-type audit correction
+
+The optional expanded-range example used the imported private alias
+E107Copy91.Refuted and was removed before any Lean execution. The audit now
+checks the three exact public input/output types. The theorem, its two inputs,
+and all four named axiom reports are unchanged. This corrected source and driver
+supersede the earlier four-example preparation; no prior native acceptance is
+claimed for either version.

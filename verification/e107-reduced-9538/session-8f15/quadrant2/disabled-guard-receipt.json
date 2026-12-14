@@ -1,0 +1,71 @@
+{
+  "schema": "e107-quadrant2-disabled-guard-receipt-v1",
+  "session": "sess-20261214-0409-8f15",
+  "python_syntax": "PASS",
+  "driver_sha256": "1ba42517bd3e3b7265283d826ff8daabc0c54557ba9451eec4f7ae20ddd49247",
+  "request_sha256": "365e530fa98450b5be673131bb22f2be5a0f56c701707ce05426266429f2a29e",
+  "cases": [
+    {
+      "case": "disabled",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/check.py",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/disabled.json",
+        "--checkout",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-checkout",
+        "--upstream",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-upstream",
+        "--formal",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-formal",
+        "--output",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/disabled-output",
+        "--group256-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group256.zip",
+        "--group366-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group366.zip",
+        "--group376-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group376.zip",
+        "--group434-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group434.zip"
+      ],
+      "exit_code": 2,
+      "stdout": "Integration remains disabled or blocked: Integration request is disabled pending prerequisite acceptance/review\n",
+      "stderr": "",
+      "output_created": false,
+      "expected_guard_observed": true
+    },
+    {
+      "case": "enabled-unbound",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-I",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/check.py",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/enabled-unbound.json",
+        "--checkout",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-checkout",
+        "--upstream",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-upstream",
+        "--formal",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/missing-formal",
+        "--output",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/enabled-unbound-output",
+        "--group256-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group256.zip",
+        "--group366-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group366.zip",
+        "--group376-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group376.zip",
+        "--group434-zip",
+        "/workspace/scratch/edfa75d6f097/q2-negative-8f15-zyw191ke/group434.zip"
+      ],
+      "exit_code": 2,
+      "stdout": "Integration remains disabled or blocked: All four current original artifacts must first be independently accepted and bound\n",
+      "stderr": "",
+      "output_created": false,
+      "expected_guard_observed": true
+    }
+  ],
+  "lean_acceptance": false,
+  "passed": true
+}

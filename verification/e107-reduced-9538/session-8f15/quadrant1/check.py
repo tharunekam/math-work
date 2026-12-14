@@ -354,7 +354,7 @@ def main():
                  "Source is not in the executing immutable tree")
             sources[row["module"]] = src
         need(re.findall(r"^#print axioms (.+)$", sources[FRESH[1]].read_text(), re.M) == AXIOM_NAMES
-             and len(re.findall(r"^example :", sources[FRESH[1]].read_text(), re.M)) == 4,
+             and len(re.findall(r"^example :", sources[FRESH[1]].read_text(), re.M)) == 3,
              "Changed exact-type or axiom source contract")
         runtime_pin = request["runtime"]
         need(revision(upstream) == request["upstream"]["commit"] and revision(formal) == runtime_pin["commit"],
@@ -501,7 +501,7 @@ def main():
         need(fingerprint(Path(lean))["sha256"] == runtime["compiler_sha256"]
              and fingerprint(Path(lake))["sha256"] == runtime["lake_sha256"]
              and fingerprint(checker)["sha256"] == runtime["leanchecker_sha256"], "Runtime binary changed")
-        result.update(complete=True, quadrant1_closed=True, exact_type_examples=4, public_axiom_reports=4,
+        result.update(complete=True, quadrant1_closed=True, exact_type_examples=3, public_axiom_reports=4,
                       result="Exact unconditional Root.H1 for cases0 through255; no other quadrant/root claim.")
     except Exception as error:
         result["failure"] = str(error)
