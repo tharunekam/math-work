@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0558-9464",
+  "scope": "shortRaw_stream_eq_9464",
+  "status": "UNCOMPILED_CANDIDATE",
+  "sources": [
+    {
+      "module": "PureNumericDefault",
+      "repo_path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "stage_path": "PureNumericDefault.lean",
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "bytes": 350975,
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+      "imports": [
+        "Init",
+        "Init.ByCases",
+        "Init.Data.AC",
+        "Init.Data.BEq",
+        "Init.Data.Bool",
+        "Init.Data.List.Basic",
+        "Init.Data.List.Count",
+        "Init.Data.List.Impl",
+        "Init.Data.List.Lemmas",
+        "Init.Data.List.MinMax",
+        "Init.Data.List.Nat",
+        "Init.Data.List.Nat.Prod",
+        "Init.Data.List.Nat.Range",
+        "Init.Data.List.Perm",
+        "Init.Data.List.Range",
+        "Init.Data.List.Sort",
+        "Init.Data.List.Sort.Lemmas",
+        "Init.Data.List.Sublist",
+        "Init.Data.Nat.Bitwise",
+        "Init.Data.Nat.Bitwise.Lemmas",
+        "Init.Data.Nat.Coprime",
+        "Init.Data.Nat.Div.Lemmas",
+        "Init.Data.Nat.Dvd",
+        "Init.Data.Nat.Gcd",
+        "Init.Data.Nat.Lemmas",
+        "Init.Data.Nat.Log2",
+        "Init.Data.Nat.Mod",
+        "Init.Data.Nat.Order",
+        "Init.Data.Rat.Lemmas",
+        "Init.Data.Repr",
+        "Init.Omega",
+        "Init.WFTactics"
+      ],
+      "origin_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56"
+    },
+    {
+      "module": "E1052Session9464.Streaming.WalkFold",
+      "repo_path": "lemmas/E1052Session9464/Streaming/WalkFold.lean",
+      "stage_path": "E1052Session9464/Streaming/WalkFold.lean",
+      "git_blob": "38e6235660ef6e77b0ab30c343ca248f141c3306",
+      "bytes": 6250,
+      "sha256": "a190131346e23aaad0e27931af0beed52837c3477991c8776555c422e10164ea",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Floors",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Floors.lean",
+      "stage_path": "E1052Session9464/Streaming/Floors.lean",
+      "git_blob": "7559eb144242367fbcfafea48cc82703dc28c8ff",
+      "bytes": 2661,
+      "sha256": "7164087e510b973a5dd1b0b41f99bc1b97832cc2f8e722b48ca08384a969edac",
+      "imports": [
+        "PureNumericDefault"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.ShortRaw",
+      "repo_path": "lemmas/E1052Session9464/Streaming/ShortRaw.lean",
+      "stage_path": "E1052Session9464/Streaming/ShortRaw.lean",
+      "git_blob": "17249a00ab198abdd27d7f874c9c0813f5abdc46",
+      "bytes": 2029,
+      "sha256": "27c46c7d93426b6ff32448ae4cd63810af75b3145753259bf1664aa6babe7ad5",
+      "imports": [
+        "E1052Session9464.Streaming.WalkFold",
+        "E1052Session9464.Streaming.Floors"
+      ],
+      "origin_commit": "f645c030986e4466650ffc32432c6c068d35e53e"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Action",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Action.lean",
+      "stage_path": "E1052Session9464/Streaming/Action.lean",
+      "git_blob": "ad838b6bab7cf7f94445fcc73b5c8a7dfcf3ba20",
+      "bytes": 2248,
+      "sha256": "c31bfea1ea50998a0f3b81913dcd080e168163460878015f4a22d41a743c05c9",
+      "imports": [
+        "E1052Session9464.Streaming.ShortRaw"
+      ],
+      "origin_commit": "15c2c23fd3b58a16336318e5bed431d5fd5975e6"
+    },
+    {
+      "module": "E1052Session9464.Streaming.Evaluator",
+      "repo_path": "lemmas/E1052Session9464/Streaming/Evaluator.lean",
+      "stage_path": "E1052Session9464/Streaming/Evaluator.lean",
+      "git_blob": "8fd1be35c26cab4bfb89276044a4f7d423a02412",
+      "bytes": 2962,
+      "sha256": "46046d7543a1421b52c743f9779e85c8bc4c2c2ff8cf9d258e55fd296af1573f",
+      "imports": [
+        "E1052Session9464.Streaming.Action"
+      ],
+      "origin_commit": "15c2c23fd3b58a16336318e5bed431d5fd5975e6"
+    }
+  ],
+  "contract": {
+    "module": "StreamingContract9464",
+    "stage_path": "StreamingContract9464.lean",
+    "repo_path": "verification/erdos1052/session-9464/streaming/Contract.lean",
+    "bytes": 1706,
+    "sha256": "e27dd59c073a595082970aa05b5ddc9dd71d3fda01909083ead3bcd721fb0313",
+    "theorem": "StreamingContract9464.bound",
+    "candidate_theorem": "E1052Session9464.Streaming.shortRaw_stream_eq",
+    "literal_type": "∀ (F : Nat → Nat → Bool) (c : WitegForest.Config) (L : Nat) (t : List Nat) (k : Nat), E1052Session9464.Streaming.shortRawStream F c L t k = WitegHotRun.shortRaw F c L t k",
+    "additional_contracts": [
+      {
+        "theorem": "StreamingContract9464.action_bound",
+        "candidate_theorem": "E1052Session9464.Streaming.action_stream_eq",
+        "literal_type": "∀ (F : Nat → Nat → Bool) (price : Nat → WitegForest.Fraction) (c : WitegForest.Config) (s : WitegForest.State) (digit : Nat), E1052Session9464.Streaming.actionStream F price c s digit = WitegPricesRun.action F price c s digit"
+      },
+      {
+        "theorem": "StreamingContract9464.test_bound",
+        "candidate_theorem": "E1052Session9464.Streaming.test_stream_eq",
+        "literal_type": "∀ (mode : WitegForest.Mode) (w cell : Nat), E1052Session9464.Streaming.testStream mode w cell = WitegNumericInstructions.test mode w cell"
+      }
+    ]
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "resource_policy": {
+    "lean_heap_mib": 2800,
+    "rss_limit_mib": 3500,
+    "rss_poll_seconds": 0.05,
+    "lean_num_threads": 1,
+    "command_timeout_seconds": 300,
+    "job_budget_seconds": 1000,
+    "host_headroom_mib": 512
+  },
+  "upstream_reference": {
+    "scope": "Reference pins only. This Init-only verification loads no Mathlib or formal-conjectures modules and produces no upstream stock verdict.",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "62fc64605898eacb8264dc57eba0692d4f820949",
+    "catalog_blob": "10e6e697b302cac7a54d10e514cf5295230a034a",
+    "formal_conjectures_repository": "google-deepmind/formal-conjectures",
+    "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "lean_toolchain": "leanprover/lean4:v4.33.1",
+    "lean_toolchain_blob": "a8afa7d1b02d96f0671eba854a8dc4b416beb473",
+    "lean_toolchain_sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "lake_manifest_blob": "fae5d498d3f9dc3f6d1efd7c2adc03dd5bb6c8d6",
+    "lake_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+    "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474"
+  },
+  "no_new_H3_cell_acceptance": true,
+  "whole_H3_proved": false,
+  "stock_verdict": null,
+  "additional_claimed_scopes": [
+    "stream_action_eq_9464",
+    "stream_test_eq_9464"
+  ]
+}
