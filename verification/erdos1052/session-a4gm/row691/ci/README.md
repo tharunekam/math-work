@@ -4,8 +4,11 @@ Session: sess-20261214-0603-a4gm.
 The concrete gate reviewed at6edc090942a8915874f8db50581ad2d1395cd464 is now
 activated on the shared problem branch. Root independently reconstructed the
 successful baseline driver by reversing all documented substitutions, and both
-independent reviewers found no blocker. Actual complete-row verification remains
-pending; no prepared source or native witness is counted as an accepted proof.
+independent reviewers found no blocker. Actual complete-row verification passed in run49239405835/job151481994703.
+All40 compiler/native pairs, the version gate and36 named reports passed;
+row691 is PROVED/RELEASED. The full raw packet and independent reconciliation
+are under runs/49239405835/. Receipt SHA256:
+895f449fbd823cda3c9aa8e2914014863e95f1c95ad873042e3e81246d80cf88.
 
 The proof candidate is pinned at 50871ae385811b35a0f5785ba540f3d429029110.
 The original verifier and CellOrdinary18341 certificate are pinned at
