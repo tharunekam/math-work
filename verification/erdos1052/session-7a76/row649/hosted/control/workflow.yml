@@ -1,0 +1,77 @@
+name: Canonical E1052 row 649 reconstruction (session 7a76)
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/e1052-row649-hosted-7a76.yml'
+      - 'verification/erdos1052/session-7a76/row649/hosted/control/**'
+permissions:
+  contents: write
+concurrency:
+  group: e1052-row649-hosted-7a76
+  cancel-in-progress: false
+jobs:
+  reconstruct:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      CONTROL: control/verification/erdos1052/session-7a76/row649/hosted/control
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
+    steps:
+      - name: Check out reviewed row649 controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-7a76/row649/hosted/control
+      - name: Check out immutable runtime receipt archive
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: bootstrap-inputs
+          ref: 2720d3065a95c307b12881611da3eccd16d95012
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-7a76/row607
+      - name: Check Python control syntax
+        run: python3 -I -m py_compile "$CONTROL/run.py" "$CONTROL/reconstruct.py" "$CONTROL/runtime_bootstrap.py" "$CONTROL/publish.py"
+      - name: Reconstruct and verify the exact original row649
+        id: verify
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -u "$CONTROL/run.py"
+      - name: Publish owned immutable receipts without force
+        id: publish
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I -u "$CONTROL/publish.py"
+      - name: Preserve complete evidence and publication logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: row649-7a76-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ci-work/publication/
+            ci-work/publish-result.json
+            ci-work/publish-commands.json
+            control/verification/erdos1052/session-7a76/row649/hosted/control/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Require exact proof acceptance and durable publication
+        if: always()
+        run: |
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          summary = json.loads(Path("ci-work/summary.json").read_text())
+          publication = json.loads(Path("ci-work/publish-result.json").read_text())
+          assert summary["status"] == "passed"
+          assert [row["row"] for row in summary["rows"]] == [649]
+          assert summary["rows"][0]["status"] == "passed"
+          assert summary["rows"][0]["exit_code"] == 0
+          assert publication["status"] == "passed"
+          print("Exact original row649 passed its canonical gate; complete receipts were published.")
+          PY
