@@ -1,0 +1,178 @@
+{
+  "schema": "e1052-independent-ownership-guard-review-v1",
+  "row": 698,
+  "source": "e1052-026b/row698/harness/publish_owned.py",
+  "source_sha256": "a5b37b5cc2d2809f51d2ca2206ec4c19918185eb8047b8aa6c47910920596e11",
+  "scope": "Isolated ledger parser only; no Git, Lean, proof generation or branch mutation",
+  "cases": [
+    {
+      "name": "own_latest_task_first",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "own_latest_status_first",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "own_latest_table",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "foreign_takeover_separate_paragraph",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "foreign_takeover_same_paragraph",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "open_release",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "proved_release",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "released",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "proved_slash_released",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "other_row_later_claim",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "other_row_later_open",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "other_row_incidental_target_note",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "missing_own_claim",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "No explicit current ownership record for exact packet698"
+    },
+    {
+      "name": "foreign_then_own",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "incidental_root_open",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "incidental_root_open_with_task",
+      "expected_authorized": true,
+      "actual_authorized": true,
+      "passed": true,
+      "diagnostic": null
+    },
+    {
+      "name": "plain_row_open_release",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "plain_row_foreign_takeover",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "missing_timestamp",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "task_substring_is_not_exact_claim",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "two_owner_tokens_ambiguous",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "other_status_first_note_cannot_reauthorize",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "other_table_note_cannot_reauthorize",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    },
+    {
+      "name": "other_task_first_note_cannot_reauthorize",
+      "expected_authorized": false,
+      "actual_authorized": false,
+      "passed": true,
+      "diagnostic": "Latest explicit row698 ownership is not this active exact session claim"
+    }
+  ],
+  "passed": true
+}
