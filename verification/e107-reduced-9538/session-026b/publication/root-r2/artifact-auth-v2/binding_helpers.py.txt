@@ -1,0 +1,132 @@
+def bind_expected(args, report):
+    """Bind only separately observed metadata; a pending document cannot authorize acceptance."""
+    global ARTIFACT_ID, ARCHIVE_BYTES, ARCHIVE_SHA
+    raw = args.expected_metadata.read_bytes()
+    expected = parse(raw)
+    need(set(expected) == {"schema", "observed_complete_success_metadata", "source_freeze_commit",
+         "source_freeze_request_sha256", "activation_commit", "run_id", "job_id", "workflow_id",
+         "run_attempt", "artifact_id", "archive_bytes", "archive_sha256", "observed_utc"},
+         "Exact separately observed metadata schema")
+    need(expected["schema"] == "e107-026b-observed-fork-stock-run-v1"
+         and expected["observed_complete_success_metadata"] is True,
+         "Actual complete successful metadata must have been observed; pending is refused")
+    known = {"source_freeze_commit": SOURCE_FREEZE,
+             "source_freeze_request_sha256": PINS["request.disabled.json"],
+             "activation_commit": HEAD, "run_id": RUN, "job_id": JOB,
+             "workflow_id": WORKFLOW_ID, "run_attempt": 1}
+    need(all(expected[k] == v for k, v in known.items()), "Exact observed source freeze, activation and native run bindings")
+    need(all(type(expected[k]) is int and expected[k] > 0 for k in
+             ("run_id", "job_id", "workflow_id", "run_attempt", "artifact_id", "archive_bytes")),
+         "Actual positive numeric run and artifact identifiers")
+    need(expected["archive_bytes"] <= 512 * 1024 * 1024
+         and isinstance(expected["archive_sha256"], str)
+         and re.fullmatch(r"[0-9a-f]{64}", expected["archive_sha256"]) is not None,
+         "Actual bounded artifact size and exact complete SHA256")
+    need(isinstance(expected["observed_utc"], str)
+         and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(?:Z|\+00:00)", expected["observed_utc"]) is not None,
+         "Actual observation timestamp is explicitly recorded in UTC")
+    ARTIFACT_ID, ARCHIVE_BYTES, ARCHIVE_SHA = (
+        expected["artifact_id"], expected["archive_bytes"], expected["archive_sha256"])
+    report.update(expected_metadata=fp(raw), expected_observation=expected,
+                  source_freeze_commit=SOURCE_FREEZE,
+                  separate_fork_source_repository=str(args.source_repository))
+
+
+def check_fork_bindings(args, baseline, report):
+    """Add routing/provenance checks without replacing the original verifier gates."""
+    request = parse(baseline["request.json"])
+    original = parse(baseline["original-request.json"])
+    need(request["source"]["repository"] == "tharunekam/open-math-agents"
+         and request["source"]["commit"] == "aa3bd4f4085cc9a9f50e91672a4357655a1dd5d2"
+         and request["upstream"]["commit"] == "f5696590b986f2ff6dedc72c8b3c08a62df20462"
+         and request["source"]["path"] == request["candidate"]["path"],
+         "Exact clean fork source repository, commit, path and original current-base snapshot")
+    for key in ("runtime", "execution", "canonical"):
+        need(request[key] == original[key], "Original proof/runtime/resource policy remains exact: " + key)
+    need(request["upstream"]["trusted_files"] == original["upstream"]["trusted_files"]
+         and request["upstream"]["tools_tree"] == original["upstream"]["tools_tree"],
+         "All103 trusted input byte pins and whole tools tree remain original")
+    candidate = dict(request["candidate"], source_path=original["candidate"]["source_path"])
+    need(candidate == original["candidate"], "Original literal hypotheses, target, source identity and candidate contract are unchanged")
+    need(request["session_id"] == "sess-20261214-0607-026b", "Exact current publishing session")
+    freeze_request = git_read(args.repository, SOURCE_FREEZE, BASE + "request.json")
+    need(freeze_request == baseline["request.disabled.json"], "Actual committed source freeze held the exact disabled request")
+    need(freeze_request.replace(b'"enabled": false', b'"enabled": true', 1) == baseline["request.json"],
+         "Actual activation changes only the reviewed enabled Boolean")
+    for control in request["controls"]:
+        need(fp(git_read(args.repository, SOURCE_FREEZE, control["path"])) == fields(control),
+             "Every executable/control byte was already frozen before activation: " + control["path"])
+    review = parse(baseline["bound-control-review.json"])
+    need(review["complete"] is True and review["failed_checks"] == 0
+         and review["status"] == "PASS_BOUND_STOCK_CONTROLS_PENDING_ACTUAL_REPLAY"
+         and review["fork_commit"] == request["source"]["commit"]
+         and review["upstream_commit"] == request["upstream"]["commit"],
+         "Independent control-policy review binds this exact fork and base")
+    fork = parse(baseline["fork-parent-review.json"])
+    need(fork["complete"] is True and fork["status"] == "PASS_ACTUAL_FORK_SINGLE_PARENT_ONE_FILE_TREE_BINDING"
+         and fork["fork_commit"] == request["source"]["commit"]
+         and fork["single_parent"] == request["upstream"]["commit"]
+         and fork["sole_changed_path"] == request["candidate"]["path"]
+         and fork["source_bytes"] == request["source"]["bytes"]
+         and fork["source_git_blob"] == request["source"]["git_blob"]
+         and fork["source_sha256"] == request["source"]["sha256"],
+         "Separate genuine API/native-tree review binds the one-file fork parent and source")
+    current = parse(baseline["current-canonical-rebind.json"])
+    need(current["complete"] is True and current["current_main"] == request["upstream"]["commit"]
+         and current["current_file_sha256_independently_recomputed"] is False
+         and current["all109_git_blob_identities_equal"] is True,
+         "Earlier tree-only rebind remains explicitly separate from current full byte authentication")
+    report.update(source_freeze_request=fp(freeze_request),
+                  independent_control_review=fp(baseline["bound-control-review.json"]),
+                  separate_fork_parent_review=fp(baseline["fork-parent-review.json"]),
+                  original_stock_request=fp(baseline["original-request.json"]))
+
+
+def expected_packet_paths(args, baseline, report):
+    """The unchanged279 core members plus every actual committed control, with no exclusions."""
+    core = parse(baseline["archive-core-paths.json"])
+    need(core["schema"] == "e107-stock-fixed-core-inventory-v1"
+         and core["original_full_authentication_sha256"] == "23578393d0d9d2fa470834dd866fa8300d8bbbc99bbeaf3265f5d44441285f03"
+         and core["original_full_artifact_sha256"] == "d607df59cbb4fc0cdcf46264ffcb26ee56c16bc6d9231cc0bf97fd5aa286ad45"
+         and core["original_archive_count"] == 296 and core["original_reviewed_controls_count"] == 17
+         and len(core["paths"]) == len(set(core["paths"])) == 279
+         and not any(x.startswith("reviewed-controls/") for x in core["paths"]),
+         "Exact fixed core inventory derived from the completely authenticated original ZIP")
+    argv = ["git", "--no-replace-objects", "-C", str(args.repository), "ls-tree", "-r", "-z",
+            "--name-only", HEAD, "--", BASE]
+    result = subprocess.run(argv, capture_output=True, timeout=60, check=False,
+                            env=dict(os.environ, GIT_NO_LAZY_FETCH="1"))
+    need(result.returncode == 0 and result.stderr == b"", "Read actual immutable reviewed-controls path inventory without fetching")
+    paths = [x.decode() for x in result.stdout.split(b"\0") if x]
+    need(paths and len(paths) == len(set(paths)) and all(x.startswith(BASE) for x in paths),
+         "Complete unique exact-prefix control tree inventory")
+    controls = {"reviewed-controls/" + x.removeprefix(BASE) for x in paths}
+    need({"reviewed-controls/" + name for name in ("request.json", "check.py", "bootstrap-runtime.py", "emit-text-evidence.py", "workflow.yml")} <= controls,
+         "All executing controls are present in the committed inventory")
+    expected = set(core["paths"]) | controls
+    need(len(expected) == 279 + len(controls), "Disjoint unchanged core and complete current committed controls")
+    report.update(expected_archive_core_members=279, expected_committed_control_members=len(controls),
+                  expected_complete_archive_members=len(expected),
+                  committed_control_paths=paths, committed_control_inventory_stdout=fp(result.stdout))
+    return expected
+
+
+def actual_archive_path(args, report):
+    """An optional sealed memfd is only a path adapter; all original ZIP checks remain unchanged."""
+    if args.archive_fd is None:
+        report["archive_input_mode"] = "local_path"
+        return args.archive if args.archive is not None else args.run_directory / "full.zip"
+    need(args.archive_fd >= 3, "Archive descriptor is distinct from standard streams")
+    need(sys.platform.startswith("linux"), "Sealed descriptor adapter requires the reviewed Linux API")
+    needed = (getattr(fcntl, "F_SEAL_SEAL", 0x0001)
+              | getattr(fcntl, "F_SEAL_SHRINK", 0x0002)
+              | getattr(fcntl, "F_SEAL_GROW", 0x0004)
+              | getattr(fcntl, "F_SEAL_WRITE", 0x0008))
+    actual = fcntl.fcntl(args.archive_fd, getattr(fcntl, "F_GET_SEALS", 1034))
+    descriptor = os.fstat(args.archive_fd)
+    need(actual & needed == needed and stat.S_ISREG(descriptor.st_mode)
+         and descriptor.st_size == ARCHIVE_BYTES,
+         "Memory-backed archive is sealed against writes and resizing at the actual complete size")
+    report["archive_input_mode"] = "sealed_memfd_path"
+    report["archive_memfd_seals"] = actual
+    return Path("/proc/self/fd/" + str(args.archive_fd))

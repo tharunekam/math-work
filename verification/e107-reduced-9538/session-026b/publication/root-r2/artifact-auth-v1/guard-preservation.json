@@ -1,0 +1,21 @@
+{
+  "schema": "e107-fork-stock-original-guard-preservation-v1",
+  "old_guard_call_count": 65,
+  "new_guard_call_count": 65,
+  "byte_equivalent_ast_guards_after_identity_rebind": 63,
+  "only_nonidentity_guard_changes": [
+    {
+      "index": 40,
+      "old": "need(len(warnings) == 1 and warnings[0].startswith('OMASubmission_6295.lean:3:0: warning: This file has more than one module docstring'), 'Preserve the actual nonfatal original module-docstring warning')",
+      "new": "need(len(warnings) == 1 and re.fullmatch('OMASubmission_[0-9]+\\\\.lean:3:0: warning: ' + re.escape('This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).'), warnings[0]) is not None, 'Preserve the actual nonfatal original module-docstring warning')"
+    },
+    {
+      "index": 47,
+      "old": "need(len(names) == len(set(names)) == 296, 'Exact unique 296-member complete original ZIP')",
+      "new": "need(len(names) == len(set(names)) == len(expected_names) and set(names) == expected_names, 'Exact unique complete ZIP: original279 core members plus every actual committed control')"
+    }
+  ],
+  "interpretation": "Exact inventory is strengthened to set equality against the fixed279 core plus actual committed controls; warning binds full unchanged text with its actual numeric runtime filename. All remaining original65 guard call sites, including unique nonce, exact theorem/hypotheses,25bootstrap/22stock commands, raw resource/stream and all109 byte comparisons, remain present.",
+  "no_authentication_executed": true,
+  "reader_sha256": "583584ce712da34f283568ffe81d122fd50dac7cf77a58725d7c85e8624f86d8"
+}

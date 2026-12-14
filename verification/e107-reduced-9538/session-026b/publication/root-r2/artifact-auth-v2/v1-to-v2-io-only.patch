@@ -1,0 +1,21 @@
+--- frozen-v1/authenticate_fork_stock.py
++++ fork-v2/authenticate_fork_stock.py
+@@ -199,9 +199,15 @@
+         report["archive_input_mode"] = "local_path"
+         return args.archive if args.archive is not None else args.run_directory / "full.zip"
+     need(args.archive_fd >= 3, "Archive descriptor is distinct from standard streams")
+-    needed = fcntl.F_SEAL_SEAL | fcntl.F_SEAL_WRITE | fcntl.F_SEAL_GROW | fcntl.F_SEAL_SHRINK
+-    actual = fcntl.fcntl(args.archive_fd, fcntl.F_GET_SEALS)
+-    need(actual & needed == needed and os.fstat(args.archive_fd).st_size == ARCHIVE_BYTES,
++    need(sys.platform.startswith("linux"), "Sealed descriptor adapter requires the reviewed Linux API")
++    needed = (getattr(fcntl, "F_SEAL_SEAL", 0x0001)
++              | getattr(fcntl, "F_SEAL_SHRINK", 0x0002)
++              | getattr(fcntl, "F_SEAL_GROW", 0x0004)
++              | getattr(fcntl, "F_SEAL_WRITE", 0x0008))
++    actual = fcntl.fcntl(args.archive_fd, getattr(fcntl, "F_GET_SEALS", 1034))
++    descriptor = os.fstat(args.archive_fd)
++    need(actual & needed == needed and stat.S_ISREG(descriptor.st_mode)
++         and descriptor.st_size == ARCHIVE_BYTES,
+          "Memory-backed archive is sealed against writes and resizing at the actual complete size")
+     report["archive_input_mode"] = "sealed_memfd_path"
+     report["archive_memfd_seals"] = actual
