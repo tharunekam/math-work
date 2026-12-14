@@ -69,3 +69,10 @@ The separate witness prototype is fixed at ea324cca5cf47c5f0f91df385af17c0f58c23
 s03 adds29 strict fresh compile/kernel pairs for the Root729 family plus118 numerical kernels. Current durable12-worker union is1416 numerical checks and111 fresh pairs; all24 original receipt/object ZIPs are preserved. The four remaining workers and final assembly are still required.
 
 The separate finite-row workflow now strictly compiles RouterFinal and the exact ea324cca prototype, independently checks both objects and audits8named theorems. It authenticates59source files and54inherited objects under the unchanged60% RSS monitor. Its result cannot replace HeavyMesh, the186-row certificate, donor or full-run gate. See diagnostics/finite-row-prototype/ for exact reviewed controls. All182remaining rows stay explicit premises of the conditional helper.
+
+
+### Thirteenth authenticated full worker and observed prototype stop
+
+Full run49256521557 now has13 independently authenticated worker pairs:1535 disjoint numerical kernels,160 fresh strict compile/kernel pairs, and104 common-kernel replays. Newly accepted s00 preserves all49 fresh C310-family objects, exact receipt ZIP16741580742 and exact object ZIP16741835162. The16-worker same-run join and103-file final assembly are still pending.
+
+The separate four-row prototype run49268254932 reached its RSS guard according to its current job log (74.249133s, peak9,393,147,904bytes, exit−15, empty stdout/stderr). RouterFinal passed compilation/kernel before that stop. Artifact16741456694 is being authenticated; no prototype theorem or precise failing declaration is accepted. The next diagnostic isolates exact prototype declaration prefixes without changing the original full proof gates.

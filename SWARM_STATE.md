@@ -1131,3 +1131,8 @@ All object-body/import authentication and final root/original donor/row contract
 - The closed candidate has4rows/40explicit column witnesses. Its186-row assembly remains conditional on4children totaling182rows. No originalHeavyMesh/full verifier/source411 endpoint is replaced. Static reviews plus root narrow diff check passed; actual Lean/resource outcome remains pending.
 - After exact hash verification,14 duplicate local ZIP caches for the alreadycommitted7workers were removed, freeing23,807,552B; all remote receipts/objects and unique sources/raw records retained. Cleanup receipt included in s03packet.
 - Three parent scopes remain CLAIMED(sess-20261214-0602-3kmy, 2026-12-14T10:45:01Z); no full-donor or registered completion claim.
+
+
+### sess-20261214-0602-3kmy — s00 C310 certificates authenticated
+
+Run49256521557/sourcea566 now has13 current worker receipt/object pairs authenticated:1535 disjoint numerical kernels and160 fresh strict compile/kernel pairs (s00 adds49 C310-family pairs). Exact original receipt and fresh-object ZIPs and all manifests are retained under verification/erdos128/session-3kmy/full-harness/receipts/49256521557/. Three full workers and final assembly remain. The separate four-row prototype run49268254932 hit the RSS guard; artifact authentication and declaration isolation follow. This is not full Fin10/H2/root completion. Parent claims remain CLAIMED(sess-20261214-0602-3kmy); no publishing claim.
