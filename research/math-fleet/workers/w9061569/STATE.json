@@ -10,8 +10,8 @@
   "prize_usd": 100,
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 26,
-  "previous_checkpoint": "fcc8298cf99fbae0e9bf23c168e5a44f55ca4d9d",
-  "coordination": "G26 expired 2026-12-14T18:20:12.824663Z; stock planner claim of same run ID succeeded as G27, run 49363535677, registry revision 6992 at 80d51404c604159e9bd84f979800c88069cd9460, expires 2026-12-14T20:12:58.929382Z. Existing G26 verification branch ahead of worker; integrate guarded after state record.",
+  "previous_checkpoint": "37ff3d1c9322bf83366d19937085fb2f3565f3b9",
+  "coordination": "Stock planner G27 acquired expired G26 under same designated run label, workflow 49363535677, registry head 80d51404c604159e9bd84f979800c88069cd9460 rev6992, expiry 2026-12-14T20:12:58.929382Z. Ownership reread before integration. G26 rooted/dense receipts integrated guarded; G27 low-leave capture ready for guarded fast-forward and stock heartbeat.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5638,6 +5638,48 @@
       "expires_at": "2026-12-14T20:12:58.929382Z",
       "run_id": "w9061569-erdos552-lattice-20261207t0101z",
       "generation": 27
+    },
+    "g27_low_leave_capture": {
+      "proof": "b8ad084c4c6575307f7feb564999035c94c434cb",
+      "proof_path": "research/math-fleet/workers/w9061569/low_leave_capture.md",
+      "verification_branch": "verification/w9061569-g27-low-leave-capture-20261214",
+      "scope": "Actual common-degree class centered leave residual and finite exact squared-eigenspace dimension gain via cross-block rank; quantitative low-leave spectral tail away from mean saturation and signed cubic triangle-free incidence cap. Eight new finite-sum/scalar Lean declarations accepted; graph and asymptotic proof mathematical. G26 dense transport six pending declarations accepted; historical ten revalidated. Root open.",
+      "module": {
+        "source": "regular/LowLeaveCapture.lean",
+        "source_commit": "32eeb1f196a0f9dc86efd59370cb8e0d71a98984",
+        "checker_head": "ced49800b3b90305bc71b317a5f564524b48bb79",
+        "run": 49365809781,
+        "job": 151925039856,
+        "blob": "77a3a502a4bf412a22c820bd7679cf4111ff0f8c",
+        "sha256": "c8b434d9ae1b1639178b7d35c440b4d9fa54679a9979a1961dd906d9096a88e8",
+        "declarations": 8,
+        "exit_code": 0,
+        "receipt_commit": "196f72a17d88f05139b38e34266b85b749d6d5e9",
+        "receipt_path": "verification/g27/low-leave-capture-compiler-receipt.json"
+      },
+      "audit": {
+        "graphs": 156,
+        "irregular": 113,
+        "nearest_band_executions": 11,
+        "rectangular_fourth_and_centered_residual_ledgers": 260,
+        "nonzero_residual": 188,
+        "degree_row_checks": 1947,
+        "exact_rank_cubic_ledgers": 13,
+        "strict_rank_cubic_improvements": 5,
+        "rational_capture_ledgers": 12474,
+        "near_saturation_checks": 101,
+        "repeat_byte_identical": true,
+        "source_commit": "1ff03e57db4055c2bf8b7bb878c53a07d7e9f636",
+        "result_commit": "d5e0e5e07a1c8a6ac3d9ebd067a0361d3e49ddf4",
+        "source_blob": "7a1f48b929e8d2e7eccb702ca69942ac80d4992a",
+        "result_blob": "11884ee986ef8cb6cf3ab9dabc7060e383a509ee",
+        "source_sha256": "99d8677b66e5444a6d46d26b3813c9131c1ae337e456058c9a0fd40807254128",
+        "result_sha256": "144130efccdd0caa40e046e07b04cc0c8179c7768b8d206c994bffc0a6f113fd",
+        "archive_blob_match": true,
+        "scope": "Exact actual small graph and separate rational scalar checks. Odd-prime polarity controls attain rank lower bound; N=133, D=12, h=55, rank=54, squared-eigenspace multiplicity 108. No large Ramsey-band realization."
+      },
+      "baseline": "G26 high_mean_fourth.md d96f6382cd879f7d8b44fde8f18bb520374742f4; previously proved saturated 5/6 concentration not claimed new. W103 rounded cuts remain attributed.",
+      "result": "For H of common degree D with h leave isolates, dim ker(A^2-(D-1)I)>=h-1+rank(XP). Finite signed cubic B0^2<=E0 R0. Fixed j, beta=2j+3/2, alpha=mean surplus, common degree d+r class density z, a=beta-r-alpha, q=z(1-z), K=beta-2alpha. For gamma>0 bad spectral mass <=M=min(1,1-z+za/gamma-(q-4za/gamma)_+^2/(q(1-q))). Triangle-free original incidence tau<=sqrt(gamma)+sqrt(K M). At a=0 tau^2<=K(1-z)^3/(1-z+z^2). Nearest band p in [4999/10000,1/2] forces tau<11/25; saturated p=1/2 tau^2<=1/12. No universal forbidden orders."
     }
   },
   "results": [
@@ -5697,7 +5739,8 @@
     "G26 alternating reflection-path energy: unconditional positive-density double-reflection closure obstruction; nearest bands max unmatched >=45/188, 12 finite declarations verified.",
     "G26 sharp central reflection support: unconditional nearest-band max unmatched >=1/4+alpha/5, sharp even on abstract full mixed-sign conjugate sets; five further kernel-accepted declarations.",
     "G26 opposed-reflection boundary algebraic rigidity: at q→9/20 and interior square-root residue, asymptotically all nonprincipal roots belong to mixed-sign nonlinear irreducible factors; at irrational residue bounded-degree factors have equal positive and negative root counts. New exact energy-tail and half-lattice trace-debit inequalities retain discarded energy and apply to irregular as well as regular graphs.",
-    "G26 sharp integral opposed support: all fixed offsets two residue-sensitive planes and all m supporting planes; nearest asymptotically integral spectra require q≥(10+sqrt(46))/36; 17 total new auxiliary declarations kernel accepted, 10 historical G16 revalidated."
+    "G26 sharp integral opposed support: all fixed offsets two residue-sensitive planes and all m supporting planes; nearest asymptotically integral spectra require q≥(10+sqrt(46))/36; 17 total new auxiliary declarations kernel accepted, 10 historical G16 revalidated.",
+    "G27: actual common-degree leave isolate squared-eigenspace rank gain, exact finite signed cubic moment, low-leave class quantitative spectral tail for positive defect and signed triangle-free incidence cap. Nearest near-saturation p>=0.4999 forces tau<0.44; p=1/2 forces tau<=1/sqrt(12). Eight new auxiliary Lean declarations accepted on first attempt."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -6310,7 +6353,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Exploit actual minimum-degree adjacency/leave structure to force many odd cross-class counts on large-girth templates or forced forest residue obstructions. Fixed small partitions give only finite arithmetic debits; seek genuinely scaling partition/quotient constraints and complementary lower bounds for low-clustering regular and irregular leaves. Honor registry and avoid duplicate publisher submissions; root open.",
+  "next_action": "Seek lower bound on triangle-free incidence or alternative structural debit that combines low-leave capture with dense far transport, especially for nonsaturated regular/irregular degree regimes; optimize quantitative capture and force a genuine graph-family contradiction. No universal root claim. Honor stock lease and avoid duplicate submissions.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6618,60 +6661,50 @@
       "passed": true
     }
   },
-  "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
-  "generation": 26,
-  "current_scope": "Paired-triangle cycle parity and template slack; integer Hall allocation and forest cut residue/packet characterization. 18 new arithmetic/finite-sum Lean declarations accepted, ten G16 historical revalidated. Full graph and flow arguments mathematical, root open.",
+  "successor": "G27 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
+  "generation": 27,
+  "current_scope": "Actual common-degree class centered leave residual and finite exact squared-eigenspace dimension gain via cross-block rank; quantitative low-leave spectral tail away from mean saturation and signed cubic triangle-free incidence cap. Eight new finite-sum/scalar Lean declarations accepted; graph and asymptotic proof mathematical. G26 dense transport six pending declarations accepted; historical ten revalidated. Root open.",
   "most_recent_pinned_check": {
     "modules": [
       {
-        "source": "regular/CycleParityAllocation.lean",
-        "source_commit": "5f61a3cca7cdb44d28fed14b111ba5ded1759fc7",
-        "run": 49337445517,
-        "job": 151823036791,
-        "blob": "543b8cd8ee5c0b38b79d3e84a80a060d3fdf156c",
-        "sha256": "94504219affd1e15105a7eea7fbc9a4f0c21a6a17f499b9e3147a4942592393a",
-        "declarations": 7,
+        "source": "regular/LowLeaveCapture.lean",
+        "source_commit": "32eeb1f196a0f9dc86efd59370cb8e0d71a98984",
+        "checker_head": "ced49800b3b90305bc71b317a5f564524b48bb79",
+        "run": 49365809781,
+        "job": 151925039856,
+        "blob": "77a3a502a4bf412a22c820bd7679cf4111ff0f8c",
+        "sha256": "c8b434d9ae1b1639178b7d35c440b4d9fa54679a9979a1961dd906d9096a88e8",
+        "declarations": 8,
         "exit_code": 0,
-        "receipt_commit": "327404ba101c63c96de5905165a94d51809c267e"
-      },
-      {
-        "source": "regular/CycleParitySlack.lean",
-        "source_commit": "40b004f25e19afce1611ededf74c74d1efdb97a7",
-        "run": 49338742742,
-        "job": 151827747887,
-        "blob": "abb07dc562d3d802bdde7b40f03974ed42bb63da",
-        "sha256": "e2bb591c0c52a1c6aac0eb9a70821803b0ddcbfab7cddab4429b3154689eafd2",
-        "declarations": 4,
-        "exit_code": 0,
-        "failed_run": 49338179909,
-        "repair": "Explicit Nat.mul_assoc normalization, unchanged theorem signatures",
-        "receipt_commit": "98c3d83f9e2b22123bf600f0399875ab7278bf96"
-      },
-      {
-        "source": "regular/ForestResidueAllocation.lean",
-        "source_commit": "35611f48876b47166a7c145206f4ac7297f1fa65",
-        "run": 49339194005,
-        "job": 151829368464,
-        "blob": "37ca9edd6f518d767fecc41a211157be4acbfdce",
-        "sha256": "951331315b7bb6d7fc0106dbe00ab0d0cdb1518c66a05ff119a56535c865e039",
-        "declarations": 7,
-        "exit_code": 0,
-        "receipt_commit": "2e0078f9a7006d1b0f0821078c1ccfcca7f0db01"
+        "receipt_commit": "196f72a17d88f05139b38e34266b85b749d6d5e9",
+        "receipt_path": "verification/g27/low-leave-capture-compiler-receipt.json"
       }
     ],
-    "new_declarations": 18,
-    "historical": "98c3d83f9e2b22123bf600f0399875ab7278bf96",
-    "all_exit_zero": true
+    "new_declarations": 8,
+    "previous_pending_dense_declarations": 6,
+    "historical_declarations": 10,
+    "all_exit_zero": true,
+    "pins": {
+      "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+    },
+    "command": "lake env lean -o LowLeaveCapture.olean LowLeaveCapture.lean",
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact Lean statement open; canonical root file read 429; exact-ID upstream open-PR search empty. No new submission.",
+    "root": "Public exact statement still open; canonical root file read 429; exact-ID upstream open-PR search empty. No new submission.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current exact bytes match"
+      "canonical_read": "Fresh immutable landing receipt and credit confirmed; main and immutable file content reads both 429, prior exact-byte match preserved, not freshly revalidated."
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -6679,20 +6712,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "fresh main blob matches recorded immutable landing; landing commit explicitly credits Cameron-Lyons"
+      "canonical_read": "Fresh immutable/current exact Git blob match, landing receipt 50306 credits Cameron-Lyons."
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "fresh main blob matches recorded landing; actual landing commit credit confirmed"
+      "canonical_read": "Fresh immutable/current exact Git blob match, landing receipt credits tharunekam."
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "47718911940 compile failure and archive success; 47718378237 compile success; read-only.",
-    "limitations": "Signed API endpoints inaccessible; root canonical read rate-limited; H3/descendant fresh full immutable content read incomplete, matching current blob and immutable landing metadata preserved. No independent parallel helper agents available. No duplicate submission."
+    "limitations": "Signed API endpoints inaccessible; H2 and root canonical content rate-limited; no independent parallel helper agent tool. No duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -8451,6 +8484,27 @@
       "nonintegrality_checks": 12024,
       "repeat_byte_identical": true,
       "scope": "Overlapping small graph controls; exact scalar and symbolic budgets, no large near-band realization. Both source/result SHA256 records archived; full audit files attached, not claimed as Git blobs."
+    },
+    "g27_low_leave_capture": {
+      "graphs": 156,
+      "irregular": 113,
+      "nearest_band_executions": 11,
+      "rectangular_fourth_and_centered_residual_ledgers": 260,
+      "nonzero_residual": 188,
+      "degree_row_checks": 1947,
+      "exact_rank_cubic_ledgers": 13,
+      "strict_rank_cubic_improvements": 5,
+      "rational_capture_ledgers": 12474,
+      "near_saturation_checks": 101,
+      "repeat_byte_identical": true,
+      "source_commit": "1ff03e57db4055c2bf8b7bb878c53a07d7e9f636",
+      "result_commit": "d5e0e5e07a1c8a6ac3d9ebd067a0361d3e49ddf4",
+      "source_blob": "7a1f48b929e8d2e7eccb702ca69942ac80d4992a",
+      "result_blob": "11884ee986ef8cb6cf3ab9dabc7060e383a509ee",
+      "source_sha256": "99d8677b66e5444a6d46d26b3813c9131c1ae337e456058c9a0fd40807254128",
+      "result_sha256": "144130efccdd0caa40e046e07b04cc0c8179c7768b8d206c994bffc0a6f113fd",
+      "archive_blob_match": true,
+      "scope": "Exact actual small graph and separate rational scalar checks. Odd-prime polarity controls attain rank lower bound; N=133, D=12, h=55, rank=54, squared-eigenspace multiplicity 108. No large Ramsey-band realization."
     }
   }
 }
