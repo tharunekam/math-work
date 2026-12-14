@@ -4252,3 +4252,18 @@ PROVED(sess-20261214-0600-3beb) / COMPLETED_RELEASED (2026-12-14 08:54:48 UTC) â
 The final readback caught CR-to-LF upload normalization in row712's setup/runtime.log and the prior row697 archive. Restore exact original ZIP bytes, preserving every proof, receipt, result and raw-byte manifest. This commit also repairs only the owned row697 runtime.log to blob903b58432fba0ec7b9040fd5dcd87271ca765f70 and adds ARCHIVE_TRANSPORT_CORRECTION.json. Old immutable archives remain available; final manifest-based readbacks supersede the incomplete envelope-only check.
 
 No next candidate remains unclaimed in this snapshot; all nominees are yielded. Continue fresh selection without duplicate proof work.
+
+
+### Next exact finite rows 731/733/738 claimed â€” sess-20261214-0603-7a76
+
+CLAIMED(sess-20261214-0603-7a76, 2026-12-14 08:54:33 UTC): h3_sixHoles20749_row731_segmented_7a76; h3_sixHoles5273_row733_segmented_7a76; h3_sixHoles6301_row738_segmented_7a76. These are this session's only unfinished row obligations. The nine exact rows 607/643/646/649/679/681/703/704/705 are PROVED and RELEASED; latest acceptance 94055b1e829e6fb6d3ffb9d90e03766eafc84dee. Their unified semantic endpoint map is verification/erdos1052/session-7a76/ASSEMBLY_READY.json. Final native readback of all 156 sources from the latest three rows passed and is now persisted.
+
+Candidates 719/721/724 and 728/729/730 were yielded before any 7a76 claim, contract, or proof work because peers acquired them. The complete latest ledger is checked again inside every compare-and-swap attempt. Exact original sources are independently SHA-256 authenticated and literal statement types checked against commit 61fa3e91347285df3e135ed9ecc204f34b9a0f56; packed certificate cutoff and all encoded instruction counts are independently decoded. Actual zero-code tails remain unmeasured.
+
+| Packet row | Mode / base | Original table index | Encoded actions | Cutoff exponent | Owned source directory |
+| --- | --- | ---: | ---: | ---: | --- |
+| 731 | sixHoles / 20749 | 62 | 923 | 61 | lemmas/E1052Session7a76/Row731/ |
+| 733 | sixHoles / 5273 | 13 | 921 | 57 | lemmas/E1052Session7a76/Row733/ |
+| 738 | sixHoles / 6301 | 19 | 956 | 59 | lemmas/E1052Session7a76/Row738/ |
+
+Preserve exponent 53, starting depth 55, every guard/filter/price, exact original packed certificate and complete ordered cursor state. Reuse the accepted rows703/704/705 pipeline without gate changes: positive bounded segments, immutable Lean 4.33.1, fresh strict compilation, normal per-module genuine leanchecker replay, exact theorem and standard-axiom audits. Untrusted generation alone never proves a row. Scope ends at these three exact finite rows; b3e8 retains registered H3 assembly ownership. Whole H3, stock checker, root theorem and upstream publication remain OPEN. Remaining sorry count for these three future proofs is unverified until the genuine gate passes; no upstream files are submitted by this claim.
