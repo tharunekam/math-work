@@ -1,0 +1,46 @@
+{
+  "classification": "RESEARCH_ONLY",
+  "run": 49291560530,
+  "job": 151660051372,
+  "conclusion": "failure",
+  "source_sha256": "5ed2e7e1cef0954a8f80e6e9768cea97c6810014a30acf2c350d5e923fe65ba4",
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "Invalid projection: Projections cannot be used on functions, and\n  mul_le_mul_left ?m.84\nhas function type\n  ∀ (a : ?m.78), ?m.82 * a ≤ ?m.83 * a",
+      "endPos": {
+        "column": 32,
+        "line": 15668
+      },
+      "fileName": "Erdos661HelpersAudit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 8,
+        "line": 15668
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Application type mismatch: The argument\n  hk\nhas type\n  0 < k\nbut is expected to have type\n  ?m.82 ≤ ?m.83\nin the application\n  mul_le_mul_left hk",
+      "endPos": {
+        "column": 27,
+        "line": 15668
+      },
+      "fileName": "Erdos661HelpersAudit.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 25,
+        "line": 15668
+      },
+      "severity": "error"
+    }
+  ],
+  "repair": "Use contradiction with mul_lt_mul_of_pos_left instead of incorrect mul_le_mul_left iff. Add exact 24+24 mask and strict integer product.",
+  "candidate_sha256": "4165e7ad4700131392bf23f423f6c9d60fbbcfc7eba127b38759dbf924db9a92",
+  "candidate_declarations": 1366
+}

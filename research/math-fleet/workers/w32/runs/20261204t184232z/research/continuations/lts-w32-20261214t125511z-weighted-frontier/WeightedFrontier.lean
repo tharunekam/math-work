@@ -17,6 +17,7 @@ theorem weighted_cap (k A B S ell : ℝ) (hk : 0 < k)
     (h : k*(k*(A-B/4)) ≤ k*(S+ell)) :
     k ≤ (S+ell)/(A-B/4) := by
   apply (le_div_iff₀ hA).2
-  exact (mul_le_mul_left hk).1 h
+  by_contra! hn
+  exact (not_lt_of_ge h) (mul_lt_mul_of_pos_left hn hk)
 
 end W32WeightedFrontier
