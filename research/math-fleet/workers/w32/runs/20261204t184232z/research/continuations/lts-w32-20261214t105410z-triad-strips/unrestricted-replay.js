@@ -1,0 +1,5 @@
+function verify(input){
+ const N=([x,y],[u,v]=[0,0])=>((2*(x-u)-(y-v))**2+3*(y-v)**2)/4,mod=(x,p)=>(x%p+p)%p,gcd=(a,b)=>b?gcd(b,a%b):a,assert=(x,m)=>{if(!x)throw Error(m)};
+ let edges=0,rows=[];for(let {A,B,n,ps,qs,roots,sets,K,si,actualR2,radiusCap2,P,palette} of input.rows){assert(new Set(A.concat(B).map(a=>a.join(","))).size===2*n&&A.length===n&&B.length===n,"sizes");let D=new Set;for(let b of B)for(let a of A){D.add(N(b,a));edges++}let L=[...D].sort((a,b)=>a-b);assert(JSON.stringify(L)===JSON.stringify(palette)&&L.length===K&&L.reduce(gcd,0)===1,"palette");assert(Math.max(...A.concat(B).map(a=>N(a)))===actualR2&&actualR2<=radiusCap2&&actualR2<P,"radius");for(let i=0;i<ps.length;i++){let p=ps[i],S=new Set(sets[i][0]),T=new Set(sets[i][1]);assert(S.size===qs[i]&&T.size===qs[i]&&!S.has(0)&&!T.has(0),"width");for(let [x,y] of A.concat(B))assert(S.has(mod(x+roots[i][0]*y,p))!==T.has(mod(x+roots[i][1]*y,p)),"strip");assert(L.some(x=>x%p===0),"prime activity")}rows.push({si,n,K})}return{edges,rows}
+}
+console.log(JSON.stringify(verify(JSON.parse(require('fs').readFileSync(process.argv[2],'utf8'))),null,2));
