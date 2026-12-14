@@ -1,16 +1,16 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="4be83197948fc7116628a3bb3687e1a86392cc93"
+BASE="ab85bcda6816e56319cc4d4789720d1f49af5efd"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 # Reviewed one-commit fast-forward of W09: only MO503885 acceptance/publication
 # audit fields changed in STATE.json; the MO316208 checkpoint and all proof inputs
 # remain pinned at PARENT. Keep the exact current branch fence independent.
 W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
-OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-tight-rank-82/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261213-c96-rank-slack-83/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261213-c96-rank-slack-83"
+RUN="mo316208-cap-auto-20261213-c96-filtered-rank-84"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -114,11 +114,12 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49158333926 and w["head_sha"]=="1b492f4faf5f4a60c36554346a01ac23fa61b9b5" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 81 terminal receipt missing")
         if not any(w["id"]==49164789959 and w["head_sha"]=="21e6677d934490d36fa14f57780a3b51676e0524" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Generation 82 failed receipt-audit preflight evidence changed")
         if not any(w["id"]==49171058155 and w["head_sha"]=="cd3a22c18447efd7f796d2a5c607a16d5834e0cf" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 82 terminal receipt missing")
+        if not any(w["id"]==49177697992 and w["head_sha"]=="07f868f5fe2799635456acd78138e2fdcc9c337a" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 83 terminal receipt missing")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
     if claim:
-        if live(record,now) or record["expires_at"] is not None or record["generation"]!=82 or record["run_id"]!="mo316208-cap-auto-20261213-c96-tight-rank-82-audit-repair" or record["checkpoint"]!=OLD_CHECKPOINT:
+        if live(record,now) or record["expires_at"] is not None or record["generation"]!=83 or record["run_id"]!="mo316208-cap-auto-20261213-c96-rank-slack-83" or record["checkpoint"]!=OLD_CHECKPOINT:
             raise RuntimeError("Scoped live owner or different checkpoint")
         if head(OLD_BRANCH)!=BASE: raise RuntimeError("Source branch moved")
     else:
@@ -1544,6 +1545,40 @@ with tempfile.TemporaryDirectory() as work:
         raw82=gzip.decompress(z)
         assert len(raw82)==entry["bytes"] and sha(raw82)==entry["sha256"]==prev82["catalogue_sha256"]
         del raw82,z
+    # Read exact generation 83 receipts and immutable predecessor files.
+    latest83=root/"cap-search"/"successor-20261213-c96-rank-slack-83"
+    prev83=json.loads((latest83/"unfixed-C96-core5-rank-slack.receipt.json").read_text())
+    assert json.loads((latest83/"results.json").read_text())==[prev83]
+    assert (prev83["C"],prev83["shift"],prev83["sink"],prev83["core_id"],prev83["mask"],prev83["status"])==(96,20,30,5,0,"BUDGET")
+    assert not prev83["exact_upper_verified"] and not prev83["cap_full_replay"] and not prev83["formal_exclusion"]
+    assert prev83["catalogue_sha256"]==prev82["catalogue_sha256"] and prev83["graph_sha256"]==prev82["graph_sha256"]
+    z83=prev83["search"]
+    assert (z83["nodes"],z83["max_physical_edges"],z83["slack_rank_removed"],z83["slack_rank_positive_removed"],z83["slack_rank_prunes"],z83["slack_rank_min_lifts"])==(182135,40,21731,8035,4150,1553)
+    assert z83["inherited_removed"]==z83["inherited_restored"] and z83["promoted_columns"]==z83["demoted_columns"]
+    tag_log83=z83["tag_trial_log"]
+    assert len({t[0] for t in tag_log83})==len(tag_log83)==91 and sum(t[1] for t in tag_log83)==z83["nodes"]
+    assert not ({t[0] for t in tag_log83}&set(latest_outcomes82))
+    latest_outcomes83=dict(latest_outcomes82)
+    latest_outcomes83.update({t:o for t,n,o in tag_log83})
+    counts83=collections.Counter(latest_outcomes83.values())
+    assert len(latest_outcomes83)==2054 and counts83["EXHAUSTED"]==632
+    assert sha((latest83/"guarded-runner.py").read_bytes())==prev83["source_sha256"]=="7aecb9ca4ca429cbf11bed8163c5b7a7cf5014c86b069e64f3b1b44d9b00e033"
+    assert sha((latest83/"secondary-row-dlx.cpp").read_bytes())==prev83["cpp_source_sha256"]=="b160ce708999b2346ba06fd46a6edebb40a5e92de45dfc651d12a9ddc96fe3cb"
+    assert sha((latest83/"unfixed-C96-core5-rank-slack.model.json").read_bytes())==prev83["new_model_description_sha256"]
+    control83=json.loads((latest83/"dependency-preflight.json").read_text())
+    assert control83["actual_receipts"]==274 and len(control83["controls"])==632
+    assert all(t["status"]==("FOUND" if t["expected"] else "EXHAUSTED") for t in control83["controls"])
+    for rel,h in json.loads((latest83/"MANIFEST.json").read_text()).items():
+        raw83=(research/rel).read_bytes()
+        assert sha(raw83)==h and git(research,"rev-parse",BASE+":"+rel).stdout.strip()==blob(raw83)
+    prior83=json.loads((latest83/"frozen-inputs.json").read_text())
+    for rel,h in prior83.items(): assert deps.get(rel)==h,("Previously reconciled frozen input changed",rel)
+    for rel,entry in json.loads((latest83/"PACKED.json").read_text()).items():
+        z=b"".join((research/q).read_bytes() for q in entry["parts"])
+        assert sha(z)==entry["gzip_sha256"]
+        raw83=gzip.decompress(z)
+        assert len(raw83)==entry["bytes"] and sha(raw83)==entry["sha256"]==prev83["catalogue_sha256"]
+        del raw83,z
     # Independently reproduce the immutable hosted read-only audit manifest.
     audit_rows=[]
     for rel,h in sorted(deps.items()):
@@ -1629,13 +1664,24 @@ with tempfile.TemporaryDirectory() as work:
     assert old_audit82["rows"]==audit_rows and old_audit82["manifest_sha256"]==audit_digest=="9929eadaf7ed72fa37e7414193f23d68268bae683d9a849f5cb230883431c2eb"
     audit_rows=[]
     for rel,h in sorted(deps.items()):
+        if rel not in prior83:continue
         p=research/rel
         if not (p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json")):continue
         raw_a=p.read_bytes();v=json.loads(raw_a);rs=list(objects(v))
         audit_rows.append(dict(path=rel,blob=blob(raw_a),sha256=sha(raw_a),bytes=len(raw_a),prior_match=rel in prior82,statuses=dict(collections.Counter(str(t["status"]) for t in rs if "status" in t)),solvers=sorted({str(t["solver"]) for t in rs if "solver" in t})))
     assert len(audit_rows)==274 and sum(t["prior_match"] for t in audit_rows)==272
     audit_digest=sha(json.dumps(audit_rows,sort_keys=True).encode())
-    solver_tag="C96 factorized exact cover with bounded positive-slack graphic-prefix support"
+    old_audit83=json.loads((latest83/"receipt-reconciliation.json").read_text())
+    assert old_audit83["rows"]==audit_rows and old_audit83["manifest_sha256"]==audit_digest=="53627927e3d48ddb4c924f183fea04d293a1619278f4eb984df27ceb94174cfc"
+    audit_rows=[]
+    for rel,h in sorted(deps.items()):
+        p=research/rel
+        if not (p.name.endswith(".receipt.json") or p.name in ("results.json","large-row-attempts.json")):continue
+        raw_a=p.read_bytes();v=json.loads(raw_a);rs=list(objects(v))
+        audit_rows.append(dict(path=rel,blob=blob(raw_a),sha256=sha(raw_a),bytes=len(raw_a),prior_match=rel in prior83,statuses=dict(collections.Counter(str(t["status"]) for t in rs if "status" in t)),solvers=sorted({str(t["solver"]) for t in rs if "solver" in t})))
+    assert len(audit_rows)==276 and sum(t["prior_match"] for t in audit_rows)==274
+    audit_digest=sha(json.dumps(audit_rows,sort_keys=True).encode())
+    solver_tag="C96 factorized exact cover with supported-row graphic-prefix union"
 
     actual_receipts=0
     for rel,hsh in deps.items():
@@ -1647,7 +1693,7 @@ with tempfile.TemporaryDirectory() as work:
             for rec in objects(json.loads(raw)):
                 assert rec.get("solver")!=solver_tag,("unchanged historical solver overlap",rel)
                 assert not rec.get("exact_upper_verified",False) and not rec.get("cap_full_replay",False)
-    assert actual_receipts==274,("Receipt census changed",actual_receipts)
+    assert actual_receipts==276,("Receipt census changed",actual_receipts)
     print("ACTUAL_RECEIPTS_RECONCILED="+str(actual_receipts),flush=True)
     import collections, fractions, itertools, math, random, functools, platform
     sys.path.insert(0,str(root/"cap-search"))
@@ -1911,6 +1957,15 @@ with tempfile.TemporaryDirectory() as work:
     replace_cpp("            auto rank=[&](int t) {", "            const std::set<int> attempted82={@ATT82@};\n            const std::set<int> exhausted82={@EXH82@};\n            auto rank=[&](int t) {".replace("@ATT82@",",".join(map(str,sorted(latest_outcomes82)))).replace("@EXH82@",",".join(map(str,sorted(t for t,o in latest_outcomes82.items() if o=="EXHAUSTED")))))
     replace_cpp("                 <<\",\\\"tight_rank_enabled\\\":\"<<(tight_rank_priority?1:0)", "                 <<\",\\\"slack_rank_enabled\\\":\"<<(slack_rank_priority?1:0)\n                 <<\",\\\"slack_rank_checks\\\":\"<<slack_rank_checks\n                 <<\",\\\"slack_rank_removed\\\":\"<<slack_rank_removed\n                 <<\",\\\"slack_rank_positive_removed\\\":\"<<slack_rank_positive_removed\n                 <<\",\\\"slack_rank_prunes\\\":\"<<slack_rank_prunes\n                 <<\",\\\"slack_rank_min_lifts\\\":\"<<slack_rank_min_lifts\n                 <<\",\\\"tight_rank_enabled\\\":\"<<(tight_rank_priority?1:0)")
     replace_cpp("std::string(argv[5])!=\"9\") throw std::runtime_error(\"bad edge_priority\");", "std::string(argv[5])!=\"9\" && std::string(argv[5])!=\"10\") throw std::runtime_error(\"bad edge_priority\");")
+    assert sha(csrc.encode())==prev83["cpp_source_sha256"]
+    replace_cpp("tight_rank_priority=false,slack_rank_priority=false;", "tight_rank_priority=false,slack_rank_priority=false,filtered_rank_priority=false;\n    uint64_t filtered_union_rows_skipped=0;")
+    replace_cpp("slack_rank_priority(priority==10) {", "slack_rank_priority(priority>=10), filtered_rank_priority(priority==11) {")
+    replace_cpp("                size_t support_minimum=static_cast<size_t>(-1);", "                // A rejected row has no forest completion, so its edges need not enter\n                // the relaxed union for any subsequent prefix. Record the domain-local\n                // removal interval; do not change the DLX structure during this scan.\n                size_t domain_removed_start=removed.size();\n                size_t support_minimum=static_cast<size_t>(-1);")
+    replace_cpp("                    ++local_rank_scans;\n                    minimum=std::min(minimum,rows[id].edges.size());\n                    for(auto [u,v]:rows[id].edges) if(forest.join(u,v)) ++rank;", "                    ++local_rank_scans;\n                    minimum=std::min(minimum,rows[id].edges.size());\n                    if(filtered_rank_priority && std::find(removed.begin()+domain_removed_start,removed.end(),id)!=removed.end()) {++filtered_union_rows_skipped;continue;}\n                    for(auto [u,v]:rows[id].edges) if(forest.join(u,v)) ++rank;")
+    replace_cpp("                if(slack_rank_priority && rows.size()>=100) return !attempted82.count(v)?0:(exhausted82.count(v)?2:1);", "                if(filtered_rank_priority && rows.size()>=100) return !attempted83.count(v)?0:(exhausted83.count(v)?2:1);\n                if(slack_rank_priority && rows.size()>=100) return !attempted82.count(v)?0:(exhausted82.count(v)?2:1);")
+    replace_cpp("            auto rank=[&](int t) {", "            const std::set<int> attempted83={@ATT83@};\n            const std::set<int> exhausted83={@EXH83@};\n            auto rank=[&](int t) {".replace("@ATT83@",",".join(map(str,sorted(latest_outcomes83)))).replace("@EXH83@",",".join(map(str,sorted(t for t,o in latest_outcomes83.items() if o=="EXHAUSTED")))))
+    replace_cpp("                 <<\",\\\"slack_rank_enabled\\\":\"<<(slack_rank_priority?1:0)", "                 <<\",\\\"filtered_rank_enabled\\\":\"<<(filtered_rank_priority?1:0)\n                 <<\",\\\"filtered_union_rows_skipped\\\":\"<<filtered_union_rows_skipped\n                 <<\",\\\"slack_rank_enabled\\\":\"<<(slack_rank_priority?1:0)")
+    replace_cpp("std::string(argv[5])!=\"10\") throw std::runtime_error(\"bad edge_priority\");", "std::string(argv[5])!=\"10\" && std::string(argv[5])!=\"11\") throw std::runtime_error(\"bad edge_priority\");")
     cppsrc=tmp/"secondary-row-dlx.cpp";cppsrc.write_text(csrc)
     exe=tmp/"secondary-row-dlx"
     compiler=shutil.which("g++")
@@ -1947,7 +2002,7 @@ with tempfile.TemporaryDirectory() as work:
         got=json.loads(run.stdout)
         assert got["status"]==("FOUND" if want else "EXHAUSTED"),(name,want,got)
         if want:assert valid_cover(rows,got["row_ids"],nprimary)
-        return dict(name=name,expected=want,status=got["status"],slack_rank_enabled=got["slack_rank_enabled"],slack_rank_checks=got["slack_rank_checks"],slack_rank_removed=got["slack_rank_removed"],slack_rank_positive_removed=got["slack_rank_positive_removed"],slack_rank_prunes=got["slack_rank_prunes"],slack_rank_min_lifts=got["slack_rank_min_lifts"],tight_rank_enabled=got["tight_rank_enabled"],tight_rank_checks=got["tight_rank_checks"],tight_rank_removed=got["tight_rank_removed"],tight_rank_prunes=got["tight_rank_prunes"],local_rank_enabled=got["local_rank_enabled"],local_rank_calls=got["local_rank_calls"],local_rank_prunes=got["local_rank_prunes"],local_rank_scans=got["local_rank_scans"],rank_enabled=got["rank_enabled"],rank_calls=got["rank_calls"],rank_prunes=got["rank_prunes"],rank_aborts=got["rank_aborts"],rank_scans=got["rank_scans"],pole_hall_calls=got["pole_hall_calls"],pole_hall_prunes=got["pole_hall_prunes"],pole_hall_groups=got["pole_hall_groups"],matching_forced=got["matching_forced"],matching_removed=got["matching_removed"],matching_replays=got["matching_replays"],reservation_scans=got["reservation_scans"],reservation_removed=got["reservation_removed"],degree_hall_calls=got["degree_hall_calls"],degree_hall_prunes=got["degree_hall_prunes"],degree_hall_removed=got["degree_hall_removed"],degree_hall_forced=got["degree_hall_forced"],degree_hall_reserved=got["degree_hall_reserved"],degree_hall_replays=got["degree_hall_replays"],row_ids=got["row_ids"],max_physical_edges=got["max_physical_edges"],ordered_branch_nodes=got["ordered_branch_nodes"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"],root_pair_checks=got["root_pair_checks"],root_pair_domains=got["root_pair_domains"],root_compatible_pairs=got["root_compatible_pairs"],root_pair_empty_tags=got["root_pair_empty_tags"],root_pair_unsupported_rows=got["root_pair_unsupported_rows"],root_pair_applied=got["root_pair_applied"],root_pair_restored=got["root_pair_restored"])
+        return dict(name=name,expected=want,status=got["status"],filtered_rank_enabled=got["filtered_rank_enabled"],filtered_union_rows_skipped=got["filtered_union_rows_skipped"],slack_rank_enabled=got["slack_rank_enabled"],slack_rank_checks=got["slack_rank_checks"],slack_rank_removed=got["slack_rank_removed"],slack_rank_positive_removed=got["slack_rank_positive_removed"],slack_rank_prunes=got["slack_rank_prunes"],slack_rank_min_lifts=got["slack_rank_min_lifts"],tight_rank_enabled=got["tight_rank_enabled"],tight_rank_checks=got["tight_rank_checks"],tight_rank_removed=got["tight_rank_removed"],tight_rank_prunes=got["tight_rank_prunes"],local_rank_enabled=got["local_rank_enabled"],local_rank_calls=got["local_rank_calls"],local_rank_prunes=got["local_rank_prunes"],local_rank_scans=got["local_rank_scans"],rank_enabled=got["rank_enabled"],rank_calls=got["rank_calls"],rank_prunes=got["rank_prunes"],rank_aborts=got["rank_aborts"],rank_scans=got["rank_scans"],pole_hall_calls=got["pole_hall_calls"],pole_hall_prunes=got["pole_hall_prunes"],pole_hall_groups=got["pole_hall_groups"],matching_forced=got["matching_forced"],matching_removed=got["matching_removed"],matching_replays=got["matching_replays"],reservation_scans=got["reservation_scans"],reservation_removed=got["reservation_removed"],degree_hall_calls=got["degree_hall_calls"],degree_hall_prunes=got["degree_hall_prunes"],degree_hall_removed=got["degree_hall_removed"],degree_hall_forced=got["degree_hall_forced"],degree_hall_reserved=got["degree_hall_reserved"],degree_hall_replays=got["degree_hall_replays"],row_ids=got["row_ids"],max_physical_edges=got["max_physical_edges"],ordered_branch_nodes=got["ordered_branch_nodes"],pair_checks=got["pair_checks"],pair_removed=got["pair_removed"],pair_zero_prunes=got["pair_zero_prunes"],joint_calls=got["joint_calls"],joint_removed=got["joint_removed"],joint_zero_prunes=got["joint_zero_prunes"],joint_budget=got["joint_budget"],inherited_removed=got["inherited_removed"],inherited_restored=got["inherited_restored"],intersection_hits=got["intersection_hits"],joint_implication_hits=got["joint_implication_hits"],promoted_columns=got["promoted_columns"],demoted_columns=got["demoted_columns"],closure_rounds=got["closure_rounds"],closure_zero_prunes=got["closure_zero_prunes"],midpoint_zero_prunes=got["midpoint_zero_prunes"],midpoint_hidden_rows=got["midpoint_hidden_rows"],promoted_branch_nodes=got["promoted_branch_nodes"],tag_trial_log=got["tag_trial_log"],root_pair_checks=got["root_pair_checks"],root_pair_domains=got["root_pair_domains"],root_compatible_pairs=got["root_compatible_pairs"],root_pair_empty_tags=got["root_pair_empty_tags"],root_pair_unsupported_rows=got["root_pair_unsupported_rows"],root_pair_applied=got["root_pair_applied"],root_pair_restored=got["root_pair_restored"])
     smoke=[
         small_test([([0,2],[(0,1)]),([1,2],[(1,2)])],2,3,3,"same_secondary_reject"),
         small_test([([0,2],[(0,1)]),([1,3],[(1,2)])],2,4,3,"different_secondary_accept"),
@@ -2356,16 +2411,76 @@ with tempfile.TemporaryDirectory() as work:
             prefix.extend(e for t in d for e in t)
     slack_oracle=dict(row_checks=trials,unsupported=prunes,positive_slack_unsupported=improved,minimum_increases=lift)
     assert slack_oracle==dict(row_checks=91905,unsupported=33582,positive_slack_unsupported=10001,minimum_increases=442)
+    # Re-run the previous controls, then test the supported-only union mode.
+    filtered_bad=[([0],[(0,1)]),([1],[(0,1),(2,3)]),([1],[(1,2)]),([2],[(0,2)])]
+    smoke.append(small_test(filtered_bad,3,3,5,"filtered_union_reject",11))
+    assert not smoke[-1]["expected"] and smoke[-1]["filtered_rank_enabled"]
+    filtered_good=filtered_bad+[([2],[(3,4)])]
+    smoke.append(small_test(filtered_good,3,3,5,"filtered_union_accept",11))
+    assert smoke[-1]["expected"] and smoke[-1]["filtered_rank_enabled"]
+    filtered_rng=random.Random(840)
+    for trial in range(28):
+        rows=[]
+        for i in range(11):
+            k=filtered_rng.choice((1,1,2))
+            cols=sorted(filtered_rng.sample(range(6),2*k)+filtered_rng.sample(range(6,9),filtered_rng.randrange(2)))
+            edges=[tuple(filtered_rng.sample(range(6),2)) for _ in range(k)]
+            rows.append((cols,edges))
+        smoke.append(small_test(rows,6,9,6,"filtered_rank_random_%d"%trial,11))
+        assert smoke[-1]["filtered_rank_enabled"]
+    assert len(smoke)==662
+    # Independent exhaustive oracle: retain only supported rows in the union.
+    # All completions remain represented by induction. The test intentionally
+    # permits all slack levels; the candidate solver conservatively uses 0..2.
+    rng=random.Random(841)
+    checks=removed=shrinks=bad=0
+    for _ in range(5000):
+        n=rng.randrange(4,9)
+        ds=[[tuple(tuple(rng.sample(range(n),2)) for _ in range(rng.randrange(1,4))) for i in range(rng.randrange(1,5))] for j in range(rng.randrange(2,5))]
+        base_edges=[]
+        for k in range(rng.randrange(3)):
+            e=tuple(rng.sample(range(n),2))
+            if graphic_rank(n,base_edges+[e])==len(base_edges)+1:base_edges.append(e)
+        prefix=[];m=0
+        for j,d in enumerate(ds):
+            rp=graphic_rank(n,base_edges+prefix)-len(base_edges)
+            if rp<m:break
+            kept=[]
+            for row in d:
+                checks+=1
+                r=graphic_rank(n,base_edges+prefix+list(row))-len(base_edges)
+                if m+len(row)>r:
+                    removed+=1
+                    for ch in itertools.product(*ds[:j]):
+                        es=base_edges+[e for t in ch for e in t]+list(row)
+                        assert graphic_rank(n,es)<len(es)
+                else:kept.append(row)
+            if not kept:break
+            m+=min(map(len,kept))
+            all_union=prefix+[e for t in d for e in t]
+            supported_union=prefix+[e for t in kept for e in t]
+            r0=graphic_rank(n,base_edges+all_union)
+            r1=graphic_rank(n,base_edges+supported_union)
+            if r1<r0:shrinks+=1
+            prefix=supported_union
+            if r1-len(base_edges)<m:
+                bad+=1
+                for ch in itertools.product(*ds[:j+1]):
+                    es=base_edges+[e for t in ch for e in t]
+                    assert graphic_rank(n,es)<len(es)
+                break
+    filtered_oracle=dict(checks=checks,removed=removed,rank_shrinks=shrinks,deficient_filtered_prefixes=bad)
+    assert filtered_oracle==dict(checks=29974,removed=11150,rank_shrinks=1103,deficient_filtered_prefixes=0)
     assert all(t["root_pair_applied"]==t["root_pair_restored"] for t in smoke if not t["expected"])
 
     assert all(t["promoted_columns"]==t["demoted_columns"] for t in smoke if not t["expected"])
-    dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,slack_oracle=slack_oracle,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
+    dependency_preflight=dict(compiler=compiler,compiler_version=version,archived_cpp_sha256=sha(raw),source_sha256=sha(cppsrc.read_bytes()),binary_sha256=binary_sha,controls=smoke,slack_oracle=slack_oracle,filtered_oracle=filtered_oracle,actual_receipts=actual_receipts,predecessor_checkpoint=BASE)
     print("DEPENDENCY_PREFLIGHT="+json.dumps(dependency_preflight,sort_keys=True),flush=True)
     oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),True)
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261213-c96-rank-slack-83"
+        out=root/"cap-search"/"successor-20261213-c96-filtered-rank-84"
         out.mkdir(exist_ok=False)
         claim_time=monotonic()
         def renew_if_due():
@@ -2384,8 +2499,8 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(__file__,out/"guarded-runner.py")
         shutil.copyfile(cppsrc,out/"secondary-row-dlx.cpp")
         class Budget(Exception):pass
-        dest=out/"unfixed-C96-core5-rank-slack"
-        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev82["new_model_description_sha256"],predecessor_catalogue_sha256=prev82["catalogue_sha256"],predecessor_cpp_sha256=prev82["cpp_source_sha256"],tag_slice_nodes=2048,degree_projection_min_physical_edges=24,domain_rank_min_physical_edges=16,domain_rank_max_groups=16,domain_rank_max_raw_domain=16,global_rank_enabled=False,tag_order="unvisited first then unfinished then diagnostic exhaustions, all retained",tight_rank_contraction_support=True,rank_slack_support_max=2,rank_slack_supported_minima=True,prior_tag_outcomes=dict(exhausted=counts82["EXHAUSTED"],deferred=counts82["DEFERRED"],interrupted=counts82["BUDGET"],unvisited=3078-len(latest_outcomes82)),root_pair_budget=2000000,pole_hall_max_raw_domain=16,pole_hall_max_groups=16,value_order="unchanged generation76 scarcity and edge ordering",matching_support="Unchanged exact pole matching and reservation; secondary-column projection postponed until 24 physical edges on full catalogue. Tiny correctness controls keep projection enabled.",audit_manifest_sha256=audit_digest)
+        dest=out/"unfixed-C96-core5-filtered-rank"
+        info=dict(C=96,shift=20,sink=30,core_id=5,mask=0,solver=solver_tag,source_sha256=sha(pathlib.Path(__file__).read_bytes()),exact_upper_verified=False,cap_full_replay=False,formal_exclusion=False,full_problem_solved=False,independent_external_review=False,graph_sha256=prev54["automata_sha256"],model_description_sha256=prev54["new_model_description_sha256"],predecessor_model_sha256=prev83["new_model_description_sha256"],predecessor_catalogue_sha256=prev83["catalogue_sha256"],predecessor_cpp_sha256=prev83["cpp_source_sha256"],tag_slice_nodes=2048,degree_projection_min_physical_edges=24,domain_rank_min_physical_edges=16,domain_rank_max_groups=16,domain_rank_max_raw_domain=16,global_rank_enabled=False,tag_order="unvisited first then unfinished then diagnostic exhaustions, all retained",tight_rank_contraction_support=True,rank_slack_support_max=2,rank_slack_supported_minima=True,supported_only_prefix_union=True,prior_tag_outcomes=dict(exhausted=counts83["EXHAUSTED"],deferred=counts83["DEFERRED"],interrupted=counts83["BUDGET"],unvisited=3078-len(latest_outcomes83)),root_pair_budget=2000000,pole_hall_max_raw_domain=16,pole_hall_max_groups=16,value_order="unchanged generation76 scarcity and edge ordering",matching_support="Unchanged exact pole matching and reservation; secondary-column projection postponed until 24 physical edges on full catalogue. Tiny correctness controls keep projection enabled.",audit_manifest_sha256=audit_digest)
         t0=monotonic();stage="independent_exact_graph_replay"
         try:
             desc=json.loads(modelpath.read_text())
@@ -2605,16 +2720,16 @@ with tempfile.TemporaryDirectory() as work:
             write(dest.with_suffix(".model.json"),dict(C=96,arcs=arcs,components=desc["components"],starts=starts,ends=ends,nprimary=nprimary,ncols=ncols,rows=rows,links=links,catalogue_sha256=info["catalogue_sha256"],graph_sha256=info["graph_sha256"],split=split_stats,semantics="The 154 directed degree slots are covered exactly once. Ordinary poles have at most one complete nonempty neutral row; S92 has two mandatory half rows with identical midpoint tags, representing all full paths including empty. The exact degree constraints and rollback union-find reject all physical cycles."))
             info["new_model_description_sha256"]=sha(dest.with_suffix(".model.json").read_bytes())
             assert info["catalogue_sha256"]==prev60["catalogue_sha256"] and rows==prev60["solver_rows"] and links==prev60["sparse_links"], "Frozen factorized catalogue changed"
-            stage="compiled_rank_slack_sparse_exact_cover"
+            stage="compiled_filtered_rank_sparse_exact_cover"
             renew_if_due()
             try:
-                run=subprocess.run([str(exe),str(cat),"240","0","0","10"],env=env,check=False,capture_output=True,text=True,timeout=285)
+                run=subprocess.run([str(exe),str(cat),"240","0","0","11"],env=env,check=False,capture_output=True,text=True,timeout=285)
             except subprocess.TimeoutExpired:
                 raise Budget("compiled search process exceeded 285-second outer budget")
             (out/"search.stdout").write_text(run.stdout);(out/"search.stderr").write_text(run.stderr)
             assert run.returncode==0,("compiled search failed",run.returncode)
             result=json.loads(run.stdout)
-            assert result["status"] in ("FOUND","EXHAUSTED","BUDGET") and result["slack_rank_enabled"] and result["tight_rank_enabled"] and result["local_rank_enabled"] and not result["rank_enabled"]
+            assert result["status"] in ("FOUND","EXHAUSTED","BUDGET") and result["filtered_rank_enabled"] and result["slack_rank_enabled"] and result["tight_rank_enabled"] and result["local_rank_enabled"] and not result["rank_enabled"]
             info.update(status=result["status"],search=result)
             candidate=None
             if result["status"]=="FOUND":
@@ -2660,11 +2775,11 @@ with tempfile.TemporaryDirectory() as work:
         info["seconds"]=monotonic()-t0
         write(dest.with_suffix(".receipt.json"),info);write(out/"results.json",[info])
         print("RESULT="+json.dumps(info),flush=True)
-        state["latest_C96_rank_slack_results"]="cap-search/successor-20261213-c96-rank-slack-83/results.json"
+        state["latest_C96_filtered_rank_results"]="cap-search/successor-20261213-c96-filtered-rank-84/results.json"
         state["upper_cap_found"]=info["exact_upper_verified"]
-        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Measure positive-slack support and lifted-minimum deductions, coverage and throughput; prioritize fresh geometry if the current fixed C96 lane remains low-coverage. BUDGET is not an exclusion.")
+        state["next"]=("Verify actual exported proof with current stock official checker and independent same-bytes review." if info["cap_full_replay"] else "Find all48 compatible lower witnesses and Q orbit checks for the exact upper cap." if info["exact_upper_verified"] else "Compare supported-union tightening and search progress; if still low coverage, select a fresh geometry using archived receipt census. BUDGET is not an exclusion.")
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report="## C96 bounded positive-slack graphic-prefix support\n\nGeneration 82 completed run 49171058155, read all 272 preceding receipt files, passed 602 controls, and released at 4be83197948fc7116628a3bb3687e1a86392cc93. It visited 171898 nodes, removed 12888 unsupported rows, made 3094 tight-rank and 1354 local-rank prunes, visited 87 new partitions (13 diagnostic exhaustions), and reached 39/77 physical edges. Cumulative coverage is 1963/3078, 628 diagnostically exhausted. The present successor independently reconciles the full 274 actual historical receipt files and immutable catalogue/graph bytes before claim. For a row R in the next pairwise row-disjoint mandatory domain, let m be the sum of supported minimum edge counts in the preceding domains, r the contracted graphic rank of their relaxed union U, and g the rank gain of R after joining U. A feasible completion selecting R requires m+|R| <= rank(U union R)=r+g. Hence |R|-g > r-m excludes R, including positive slack. Keep the unfiltered union as an overestimate; taking the minimum of remaining supported rows can safely increase m for later prefixes. Apply this necessary condition for slack 0..2 and defer row deletions to reversible rollback. No independent external review or formal exclusion is claimed. The local deterministic exhaustive-prefix oracle and hosted replay check 91905 row assignments, including 10001 unsupported positive-slack rows and 442 lifted minima. Add 30 solver fixtures, retain the 240-second search and 2048-node slices, and prioritize previously unvisited midpoint tags. Exact graph, degree, midpoint and cycle constraints are unchanged.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="## C96 supported-only graphic-prefix union\n\nGeneration 83 released at ab85bcda6816e56319cc4d4789720d1f49af5efd after successful run 49177697992: 182135 nodes, 21731 slack-rank removals (8035 positive-slack), 4150 slack-rank prunes, 1553 lifted minima, 40/77 physical edges. 91 new midpoint tags, including four diagnostic exhaustions; cumulative 2054/3078 visited, 632 diagnostic exhaustions. Both exact receipts agree. Reconcile all 276 actual historical receipts before claim. For disjoint mandatory domains, each earlier supported domain union contains every edge used by any feasible completion. The prefix minimum m lower-bounds their total selected edges. For a row R, m+|R| > rank(U union R) excludes R; consequently its edges may be omitted from U for subsequent domains. Induction preserves all feasible completions. The supported union has no larger graphic rank than the original relaxed union; tightening can expose additional obstructions. The code skips only rows rejected within the current domain, uses deferred reversible removals, and preserves the supported minimum and exact degree, tag and cycle constraints. Independent local exhaustive oracle checked 29974 rows, 11150 unsupported rows and 1103 strict rank shrink events; hosted replay and 30 extra solver controls required. Keep slack bound 0..2 and 240-second budget, prioritize unvisited tags. No external independent review or formal exclusion is claimed.\n\n"+json.dumps(info,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         renew_if_due()
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
@@ -2686,7 +2801,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","Search C96 with bounded positive-slack graphic-prefix support")
+        git(research,"commit","-q","-m","Search C96 with supported-only graphic-prefix union")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
