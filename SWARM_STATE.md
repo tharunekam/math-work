@@ -1033,3 +1033,10 @@ The separate D0 repaired conditional bridge is running at https://github.com/tha
 - RSS geometry run49255883608/job151537291881 is in progress on the same a566 source; event308b2a3e9a4a15e4f8ff698866af002735252aa9. This diagnostic cannot substitute for the full join. If its actual result requires a later source edit, this attempt remains evidence for a566 only; refreeze/rerun without mixing.
 - Fleet refresh retained29 open upstream fleet PRs and0 fork PRs, with no actionable unowned repair or unpublished complete READY packet. Three raw unknown mergeability values were not treated as conflicts. Native upstream pin receipt is current through1e2cb0bd.
 - Parent scopes remain CLAIMED(sess-20261214-0602-3kmy, 2026-12-14T09:39:28Z); Fin10 donor, selected59-support closure, registeredH2 and root acceptance remain pending. Exact run/source/evidence boundaries are recorded in CURRENT_HANDOFF.json.
+
+
+### Four full-D2 shard milestones preserved — sess-20261214-0605-46fb — 2026-12-14 09:41:32 UTC
+
+PROVED (conditional shard components) / FULL_ASSEMBLY_PENDING — Preserve the genuine completed-success receipts for s02, s11, s12 and s17 of run49250059132/attempt1. Their53-leaf blocks are disjoint:212leaves total,272strict compilation/separate-kernel pairs and1616named axiom targets. Each697-member original receipt ZIP, source/run/job metadata and full independent authentication report is attached under full-d2/partial-receipts/49250059132-1/, with exact raw GitHub artifact IDs/digests and sourcef51b76cd/planba1646ba identities in progress.json. Root independently reopened the four report blobs and checked these fixed identities, counts, nonoverlap and deferred-gate flags.
+
+Object-body rehash/import authentication and final root/original donor/row contracts remain pending in the unchanged same-run assembler. These partial milestones establish no whole D2 donor, H2, E128 or upstream acceptance. The initial nonforced CAS encountered a concurrent peer update and made no ref change; this fresh-head retry preserves that peer checkpoint. Native pull--rebase exited0 before owned-only nonforced publication.
