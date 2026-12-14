@@ -1,0 +1,25 @@
+name: E107 Q1 original failure diagnostic 8f15
+on:
+  push:
+    branches:
+      - 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'
+    paths:
+      - '.github/workflows/e107-quadrant1-diagnostic-8f15.yml'
+      - 'verification/e107-reduced-9538/session-8f15/quadrant1/diagnostic/inspect_failure.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect-original-failure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            verification/e107-reduced-9538/session-8f15/quadrant1/diagnostic
+      - name: Read only the exact original failed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I verification/e107-reduced-9538/session-8f15/quadrant1/diagnostic/inspect_failure.py
