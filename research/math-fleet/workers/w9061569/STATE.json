@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 26,
   "previous_checkpoint": "37ff3d1c9322bf83366d19937085fb2f3565f3b9",
-  "coordination": "G27 live designated label, agent-operations revision 7002 confirmed expiry 2026-12-14T20:31:10.074866Z before guarded integration. Existing G27 checkpoint f5c1b9ce6b3419b1144108cdd0fb78311f2f01fd, worker HEAD ad467106c7158becf7c697eb79779d76ed43105e. New verified checkpoint to be recorded by stock planner.",
+  "coordination": "G27 live same designated label, agent-operations revision 7014 confirms expiry 2026-12-14T21:17:38.519632Z and prior checkpoint 571d9f53dfa3d30b91b9df68c7bf2f59667d1b76; worker HEAD 4e0ab7fb07948de422d193b62614a71e3579f574 confirmed before integration. Stock planner heartbeat required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5720,6 +5720,50 @@
         "archive_blobs_match_local": true,
         "scope": "Actual small integral-spectrum graph controls; 83 nonintegral graphs skipped for exact spectral portion, not failed. Actual C6 nearest-band control old squared budget 54, new 39, actual 9. Irregular star16 old 4352, new 9472/3, actual 256. Scalar controls not large witness realizations."
       }
+    },
+    "g27_local_signed_cube_capture": {
+      "proof_commit": "466e57e3febde013dc8b26ebd8e2cccfb09067fc",
+      "proof_path": "local_signed_cube_capture.md",
+      "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+      "modules": [
+        {
+          "source": "regular/LocalTraceCapture.lean",
+          "source_commit": "5b1589bb9ae980c4e051d731e242702e63db40ea",
+          "run": 49387899941,
+          "job": 152003838251,
+          "blob": "94413b326f3ae4ebda89928e97a6027056bceea3",
+          "sha256": "55617626350aed91e8359137c9d452e6e3bd9a93de3efd1770ea8259d825f7c5",
+          "declarations": 8,
+          "exit_code": 0,
+          "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+          "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+        },
+        {
+          "source": "regular/LocalCubeCapture.lean",
+          "source_commit": "7e9dbcdf8468c0db845957e89629b757b68cdd45",
+          "run": 49389729190,
+          "job": 152010337605,
+          "blob": "75cd939dc32896ddc51130a832bd24e1bd758540",
+          "sha256": "23e56077b9b503b8fc9a6bc02467d097465e3d792524bac3a5765fe740d93c48",
+          "declarations": 6,
+          "exit_code": 0,
+          "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+          "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+        },
+        {
+          "source": "regular/SignedCubeCapture.lean",
+          "source_commit": "d0774be5d85f18a584a128f765d2f52e010483ff",
+          "run": 49390140169,
+          "job": 152011804758,
+          "blob": "266577f17755acbaa67d673bd4d14a4794e2b9a3",
+          "sha256": "a0f97a03259bbd27112a7751b414e79f2c3775bbfa44a961e0a52d4e0666882d",
+          "declarations": 6,
+          "exit_code": 0,
+          "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+          "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+        }
+      ],
+      "scope": "All fixed offsets: signed positive/negative leave cube debit chi=kappa+(1+1/beta)nu, local chi_H, chi+tau²+2Var(t)<=K; affine resolvent (tau-2km)^2 <= [K-chi+2theta(za-chi_H)] D_theta,k. At nearest-band high-density saturation p->1/2: kappa+(5/3)nu+6tau²<=1/2, nu>=1/4 forces tau<1/8. Elementary incidence capacity tau<=1/4+2a-a² dominates spectral-only numerical incidence caps; not claimed novel. No root proof."
     }
   },
   "results": [
@@ -6394,7 +6438,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Seek structural lower bound on tau or competing energy debit (especially low-incidence and regular regimes); consider multi-class simultaneous weighted projections and actual private-cell triangle packing, not repeated G16 classifications. Use the new resolvent bound with the dense transport theorem. Root open, avoid duplicate filings.",
+  "next_action": "Seek structural lower bounds on two-sided cubic energy nu or chi, including regular and low-clustering leaves, and combine with local trace/degree/cell packing constraints. Do not repeat G16 results or claim unconditional exclusion without all witness cases. Preserve W103 dependency, no duplicate publication.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6704,24 +6748,47 @@
   },
   "successor": "G27 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 27,
-  "current_scope": "Exact finite weighted trace Cauchy for symmetric involution U, commuting symmetric T, rank-h projection P and R=UPU. W=I+theta(P+R), tr(T)^2 <= (tr(T²)+2theta tr(T²P)) tr W^-1. Sharp two-overlap-moment resolvent majorant via quadratic Hermite interpolation. All fixed Ramsey offsets, tau² <= (K+2theta z a) R_theta(z), where R_theta=1-2z+z[(1-w)f(q)+wf(1)], f=2(1+theta)/((1+theta)^2-theta²x), q=z(1-z), w=z²/(1-q). Near-band p>=.49 gives tau<.41, p>=.499 gives tau<.322, p>=.4999 gives tau<.301 (prior .44). a=0 recovers prior bound. No universal forbidden orders. Graph, moment and limit arguments mathematical. Nine supporting declarations kernel verified first actual compilation, ten historical revalidated.",
+  "current_scope": "All fixed offsets: signed positive/negative leave cube debit chi=kappa+(1+1/beta)nu, local chi_H, chi+tau²+2Var(t)<=K; affine resolvent (tau-2km)^2 <= [K-chi+2theta(za-chi_H)] D_theta,k. At nearest-band high-density saturation p->1/2: kappa+(5/3)nu+6tau²<=1/2, nu>=1/4 forces tau<1/8. Elementary incidence capacity tau<=1/4+2a-a² dominates spectral-only numerical incidence caps; not claimed novel. No root proof.",
   "most_recent_pinned_check": {
     "modules": [
       {
-        "source": "regular/ResolventCapture.lean",
-        "source_commit": "d617c31907092432356561c169e708c0535a699d",
-        "checker_head": "58281719847a266f6dab3d705201747f6ea048e3",
-        "run": 49375626087,
-        "job": 151960030433,
-        "blob": "3fe06afd764135bf92e450b50cf012e966597e05",
-        "sha256": "74e138b0518d58c42ea052598115f30008b46040d38394a05903026e87a17a88",
-        "declarations": 9,
+        "source": "regular/LocalTraceCapture.lean",
+        "source_commit": "5b1589bb9ae980c4e051d731e242702e63db40ea",
+        "run": 49387899941,
+        "job": 152003838251,
+        "blob": "94413b326f3ae4ebda89928e97a6027056bceea3",
+        "sha256": "55617626350aed91e8359137c9d452e6e3bd9a93de3efd1770ea8259d825f7c5",
+        "declarations": 8,
         "exit_code": 0,
-        "receipt_commit": "be86b7fb6de2ab0dbf21438c2110149203f74c27",
-        "receipt_path": "verification/g27/resolvent-capture-compiler-receipts.json"
+        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+      },
+      {
+        "source": "regular/LocalCubeCapture.lean",
+        "source_commit": "7e9dbcdf8468c0db845957e89629b757b68cdd45",
+        "run": 49389729190,
+        "job": 152010337605,
+        "blob": "75cd939dc32896ddc51130a832bd24e1bd758540",
+        "sha256": "23e56077b9b503b8fc9a6bc02467d097465e3d792524bac3a5765fe740d93c48",
+        "declarations": 6,
+        "exit_code": 0,
+        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+      },
+      {
+        "source": "regular/SignedCubeCapture.lean",
+        "source_commit": "d0774be5d85f18a584a128f765d2f52e010483ff",
+        "run": 49390140169,
+        "job": 152011804758,
+        "blob": "266577f17755acbaa67d673bd4d14a4794e2b9a3",
+        "sha256": "a0f97a03259bbd27112a7751b414e79f2c3775bbfa44a961e0a52d4e0666882d",
+        "declarations": 6,
+        "exit_code": 0,
+        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
+        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
       }
     ],
-    "new_declarations": 9,
+    "new_declarations": 20,
     "historical_declarations": 10,
     "all_exit_zero": true,
     "pins": {
@@ -6729,7 +6796,32 @@
       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
     },
-    "command": "lake env lean -o ResolventCapture.olean ResolventCapture.lean",
+    "commands": [
+      [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        "LocalTraceCapture.olean",
+        "LocalTraceCapture.lean"
+      ],
+      [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        "LocalCubeCapture.olean",
+        "LocalCubeCapture.lean"
+      ],
+      [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        "SignedCubeCapture.olean",
+        "SignedCubeCapture.lean"
+      ]
+    ],
     "allowed_axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -8565,6 +8657,26 @@
       "repeat_byte_identical": true,
       "archive_blobs_match_local": true,
       "scope": "Actual small integral-spectrum graph controls; 83 nonintegral graphs skipped for exact spectral portion, not failed. Actual C6 nearest-band control old squared budget 54, new 39, actual 9. Irregular star16 old 4352, new 9472/3, actual 256. Scalar controls not large witness realizations."
+    },
+    "g27_local_signed_cube_capture": {
+      "local_trace": {
+        "source_sha256": "fcec18fb441697405050f92988b394f6eb22dafd612f317846388d7e46ae234e",
+        "result_sha256": "ebc42568a65047cc2bcf74d7bfc8e044e1aee94a734fe6f9150843c01cdf9d21",
+        "integral_graph_executions": 10,
+        "weighted_gram": 690,
+        "affine_trace": 2070,
+        "nondegenerate_ellipse": 684
+      },
+      "signed_cube": {
+        "source_sha256": "ed4d7c16f9232913f438c868f8ddfeab6f7a59153f1b06a0e08e5f5e2619fb63",
+        "result_sha256": "12fe515444808c6460fe585e8fb2c62369b7d9ba3077ff207198b37e2f9c4e73",
+        "integral_graph_executions": 11,
+        "local_splits": 51,
+        "cutoff_ledgers": 204,
+        "truncated_weighted_trace": 408,
+        "two_side_rational": 5125
+      },
+      "replays": "Each twice byte-identical; local attachments only, no claim source or result bytes pushed."
     }
   }
 }
