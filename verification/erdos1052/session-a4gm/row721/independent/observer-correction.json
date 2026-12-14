@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "reviewer_session": "sess-20261214-0603-a4gm",
+  "scope": "independent Row721 receipt observer only",
+  "failed_execution": "execution-attempt-1.json",
+  "failed_reader": "reconcile-attempt-1.py",
+  "first_reader": {
+    "bytes": 32232,
+    "sha256": "f4bb3fa6216f1ca6fc080b5554ed7de9a4849ecc752e16418cf5ebd48575f328"
+  },
+  "corrected_reader": {
+    "bytes": 32663,
+    "sha256": "802bb856aecabc0f89130450b7953a3bd051e2f619e7b1d011c8dce4f2f2bff5"
+  },
+  "error": "First reader expected exactly one ROW7219A73_SUMMARY event and stopped at that final comparison.",
+  "observation": "The unchanged original main() emits a summary from its finally block for both invocations: configure/admission READY with success=false, followed by full ROW721_ACCEPTED with success=true. Both exact receipts and raw log records are present in the authenticated ZIP/log.",
+  "correction": "Require exactly two ordered summary records. Require the first to equal admission.json, with READY, success=false, original_row_721_proved=false and exact control/session/mode; require the second to equal the successful receipt.json. All other ZIP/source/object/command/stream/resource/literal/axiom checks are unchanged.",
+  "accepted_execution": "execution-attempt-2.json",
+  "proof_or_harness_changes": false,
+  "new_lean_execution": false,
+  "actual_original_run_result": "success before and after the observer correction",
+  "publication_attempts": [
+    {
+      "attempt": 1,
+      "parent": "aec25100fbcb994425e697d8f9cba24b0938106e",
+      "unreferenced_candidate": "5b5ee3b8c71838201de57bc5467c5476f82edcb7",
+      "tool_result": {
+        "error": "Action failed",
+        "error_code": "UNKNOWN"
+      },
+      "immediate_ref": "0645c8be4f13685b71ef1ce205fc226fe7cc73af",
+      "winning_peer_commit": "[problem-Erdos1052][sess-20261214-0559-941d] checkpoint: freeze original rows760/761/762 source and workflow | remaining sorrys: 0 source, 3 unproved rows",
+      "new_owned_path_absent": true,
+      "interpretation": "Expected-parent CAS did not publish our commit. Another session941d advanced the shared branch. Preserve its complete tree and retry only after a new native pull/rebase."
+    }
+  ]
+}

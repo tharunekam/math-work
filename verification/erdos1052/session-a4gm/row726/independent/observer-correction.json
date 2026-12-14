@@ -1,0 +1,11 @@
+{
+  "status": "FAILED_REVIEWER_SCHEMA_EXPECTATION",
+  "message": "Source packet final_symbolic_template_nonimport_sha256 was incorrectly treated as the current row Final.lean non-import hash. All39 exact file hashes already matched, but the observer stopped at this metadata interpretation before asserting source acceptance.",
+  "failed_assertion": "final mathematics unchanged",
+  "source_checkpoint": "9ca23ca3d1727737c81a06f39f27e8fea1d185b9",
+  "corrected_status": "PASS_SOURCE_REVIEW_ONLY",
+  "original_template_value": "efee46424bf424a633ec9205359042ef83a4bfc628d8b774e40f9ca729f5a847",
+  "actual_row721_nonimport": "b948019b9e547f2877fad1d51abd21df661de4430a1dc2c73e4b8bf2719db801",
+  "actual_row726_nonimport": "1cc91b77e0338bdc83667d6a7d1370271a1102ccfe7ef8715e7043e2fc61ea82",
+  "resolution": "Require unchanged full Final source SHA and original shared template provenance separately. Compute the current row non-import SHA directly from the independently fetched immutable source, then require the new CI manifest to bind that exact row-specific value. Original721 gate already uses the distinct row-specific field. No source, control, numerical execution, or proof acceptance changes."
+}
