@@ -1,0 +1,130 @@
+name: Verify exact E1052 row764 session026b
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - .github/workflows/e1052-row764-026b.yml
+      - verification/erdos1052/session-026b/row764/harness/*.py
+      - verification/erdos1052/session-026b/row764/generation/GenerateRow764.lean
+      - verification/erdos1052/session-026b/row764/generation/generate_modules.py
+      - verification/erdos1052/session-026b/row764/generation/input-binding.json
+      - verification/erdos1052/session-026b/row764/inputs/*.lean
+      - verification/erdos1052/session-026b/row764/review/ExpectedTypes764.lean
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: e1052-row764-sess-20261214-0607-026b
+  cancel-in-progress: false
+jobs:
+  row764:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read the exact session verifier snapshot
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: ${{ github.sha }}
+          path: packet
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            verification/erdos1052/session-026b/row764
+            .github/workflows/e1052-row764-026b.yml
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Open the shared branch for isolated source and evidence commits
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: swarm/problem-Erdos1052.erdos_1052
+          path: publish
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout: |
+            /SWARM_STATE.md
+            /lemmas/E1052Session026b/Row764/
+            /verification/erdos1052/session-026b/row764/
+          sparse-checkout-cone-mode: false
+          persist-credentials: true
+      - name: Parse the frozen Python scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764"
+          python3 -m py_compile "$packet"/harness/*.py "$packet/generation/generate_modules.py"
+      - name: Authenticate the exact upstream Init runtime
+        id: runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764/harness/setup_runtime.py" --output "$RUNNER_TEMP/e1052-row764-runtime"
+      - name: Generate untrusted full original cursor boundaries
+        id: generate
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764"
+          python3 "$packet/harness/generate.py" --packet "$packet" --work "$RUNNER_TEMP/e1052-row764-work" --toolchain "$RUNNER_TEMP/e1052-row764-runtime/runtime" --source-commit "$GITHUB_SHA"
+      - name: Commit exact generated candidate sources with concurrent-branch guards
+        id: candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764/harness/publish_owned.py" --repository "$GITHUB_WORKSPACE/publish" --work-root "$RUNNER_TEMP/e1052-row764-work" --runtime-setup "$RUNNER_TEMP/e1052-row764-runtime" --mode candidate --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - name: Bind all literal sources to the actual candidate commit
+        id: manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764"
+          python3 "$packet/harness/build_manifest.py" --source-root "$RUNNER_TEMP/e1052-row764-work/source" --source-commit "${{ steps.candidate.outputs.source_commit }}" --repository "$GITHUB_WORKSPACE/publish" --output "$RUNNER_TEMP/e1052-row764-work/source-manifest.json" > "$RUNNER_TEMP/e1052-row764-work/manifest-build.json"
+          python3 - <<'PY'
+          import hashlib, os
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "e1052-row764-work/source-manifest.json"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("manifest_sha256=" + hashlib.sha256(p.read_bytes()).hexdigest() + "\n")
+          PY
+      - name: Strictly compile all exact targets and independently replay their kernels
+        id: gate
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764"
+          python3 "$packet/harness/verify.py" --source-root "$RUNNER_TEMP/e1052-row764-work/source" --manifest "$RUNNER_TEMP/e1052-row764-work/source-manifest.json" --manifest-sha256 "${{ steps.manifest.outputs.manifest_sha256 }}" --toolchain "$RUNNER_TEMP/e1052-row764-runtime/runtime" --runtime-manifest "$RUNNER_TEMP/e1052-row764-runtime/runtime/runtime-manifest.json" --runtime-manifest-sha256 58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a --output "$RUNNER_TEMP/e1052-row764-work/evidence" --memory-mib 3500 --compile-seconds 300 --kernel-seconds 300
+      - name: Preserve the complete actual evidence without changing claim status
+        id: evidence
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/packet/verification/erdos1052/session-026b/row764/harness/publish_owned.py" --repository "$GITHUB_WORKSPACE/publish" --work-root "$RUNNER_TEMP/e1052-row764-work" --runtime-setup "$RUNNER_TEMP/e1052-row764-runtime" --mode evidence --run-id "$GITHUB_RUN_ID" --attempt "$GITHUB_RUN_ATTEMPT"
+      - name: Retain every source, raw stream and native artifact including failed prefixes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row764-026b-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          retention-days: 90
+          path: |
+            ${{ github.workspace }}/publish/verification/erdos1052/session-026b/row764/runs/${{ github.run_id }}-${{ github.run_attempt }}
+            ${{ runner.temp }}/e1052-row764-work
+            ${{ runner.temp }}/e1052-row764-runtime/runtime-setup.json
+            ${{ runner.temp }}/e1052-row764-runtime/setup-commands.json
+            ${{ runner.temp }}/e1052-row764-runtime/logs
+      - name: Require the genuine canonical gate to have passed
+        if: always()
+        shell: bash
+        env:
+          CANONICAL_OUTCOME: ${{ steps.gate.outcome }}
+          EVIDENCE_OUTCOME: ${{ steps.evidence.outcome }}
+        run: |
+          python3 - <<'PY'
+          import os
+          assert os.environ["CANONICAL_OUTCOME"] == "success", "Canonical proof gate did not pass"
+          assert os.environ["EVIDENCE_OUTCOME"] == "success", "Actual evidence was not preserved in Git"
+          PY
