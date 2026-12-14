@@ -1,0 +1,74 @@
+{
+  "name": "E128 D2 session46fb: exact bounded support replay",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-d2-session-46fb.yml",
+        "verification/erdos128/session-46fb/harness/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-d2-session46fb-${{ github.ref }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "support": {
+      "if": "github.repository == 'tharunekam/math-work'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 300,
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-46fb/harness"
+          }
+        },
+        {
+          "name": "Bind the independently reviewed frozen request",
+          "id": "request",
+          "run": "python3 -I - <<'PYCODE'\nimport hashlib,json,os,re,sys\nfrom pathlib import Path\nroot=Path('control').resolve()\nharness=root/'verification/erdos128/session-46fb/harness'\nsys.path.insert(0,str(harness))\nfrom schema import validate_request, safe_path\nactive=json.loads((harness/'active.json').read_bytes())\npath=safe_path(active['request'])\nassert path.startswith('verification/erdos128/session-46fb/harness/requests/')\nassert re.fullmatch(r'[A-Za-z0-9_./-]+',path)\ndata=(root/path).read_bytes()\nassert hashlib.sha256(data).hexdigest()==active['request_sha256']\nreq=json.loads(data)\nvalidate_request(req)\nassert req['source_commit']==active['source_commit']\nassert req['spec']['mode']==active['mode']\nassert re.fullmatch('[0-9a-f]{40}',req['source_commit'])\nwith open(os.environ['GITHUB_OUTPUT'],'a') as output:\n    output.write('path='+path+'\\nsource='+req['source_commit']+'\\n')\nprint(json.dumps(active,sort_keys=True))\nPYCODE"
+        },
+        {
+          "name": "Fetch the immutable committed source tree",
+          "env": {
+            "SOURCE_COMMIT": "${{ steps.request.outputs.source }}"
+          },
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin \"$SOURCE_COMMIT\""
+        },
+        {
+          "name": "Prepare the authenticated official compiler and locked Mathlib closure",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e12846fb-toolchain\" --formal-dir \"$RUNNER_TEMP/e12846fb-formal\" --output \"$GITHUB_WORKSPACE/e128-environment\""
+        },
+        {
+          "name": "Strict compile, independent contracts, fresh kernels and named axioms",
+          "env": {
+            "REQUEST_PATH": "${{ steps.request.outputs.path }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/run.py --repository control --request \"control/$REQUEST_PATH\" --runtime e128-environment/runtime.json --output e128-verification"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-d2-session46fb-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-environment\ne128-verification\ncontrol/verification/erdos128/session-46fb/harness/",
+            "if-no-files-found": "warn",
+            "retention-days": 30
+          }
+        }
+      ]
+    }
+  }
+}
