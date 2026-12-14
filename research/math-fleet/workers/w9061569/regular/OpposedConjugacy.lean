@@ -16,8 +16,8 @@ theorem opposed_center_excess (a z : ℝ) (ha : |a| ≤ 1) :
     nlinarith [mul_nonneg (show 0 ≤ 1-a by linarith) (show 0 ≤ 1+a by linarith)]
   have haz : a*z ≤ |z| := calc
     a*z ≤ |a*z| := le_abs_self _
-    _ = |a|*|z| := abs_mul _ _
-    _ ≤ 1*|z| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
+    _ = |a| * |z| := abs_mul _ _
+    _ ≤ 1 * |z| := mul_le_mul_of_nonneg_right ha (abs_nonneg _)
     _ = |z| := one_mul _
   exact max_le (by nlinarith only [ha2,haz]) (by positivity)
 
