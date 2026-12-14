@@ -1,0 +1,468 @@
+{
+  "schema": "e107-compatibility-v3-independent-static-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "status": "PASS_STATIC_REVIEW",
+  "source_checkpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+  "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+  "scope": "Isolated canonical proof-body compatibility repair and exact v3 source-clean controls. No native proof acceptance.",
+  "source_change": {
+    "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+    "original": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+      "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+    },
+    "derived": {
+      "repository": "tharunekam/math-work",
+      "commit": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+      "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
+    },
+    "provenance": {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json",
+      "git_blob": "b575464b9bda1c04b4084a6d45ca28133147a937"
+    },
+    "line": 302,
+    "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
+    "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
+    "unchanged_enclosing_signature": "theorem convexIndep_of_four (S : Finset ℝ²) (gp : NonTrilinear (S : Set ℝ²))\n    (four : ∀ Q ⊆ S, Q.card = 4 → ConvexIndep (Q : Set ℝ²)) :\n    ConvexIndep (S : Set ℝ²) := by",
+    "argument": "The empty case already identifies the finite set with ∅. The same three simplification lemmas reduce inHull to False; simp at the impossible hypothesis closes that branch. The original signatures, hypotheses, definitions, imports, declaration prefixes and all other source bytes remain unchanged.",
+    "independent_checks": {
+      "originalBytes": 31046,
+      "originalSha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+      "copyBytes": 31042,
+      "copySha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
+      "originalCount": 1,
+      "newCount": 1,
+      "forwardExact": true,
+      "inverseExact": true,
+      "importsEqual": true,
+      "enclosingSignatureEqual": true,
+      "wholeDeclPrefixInventoryEqual": true
+    },
+    "provenance_checkpoint_readback": {
+      "expected": "b575464b9bda1c04b4084a6d45ca28133147a937",
+      "actual": "b575464b9bda1c04b4084a6d45ca28133147a937",
+      "match": true
+    }
+  },
+  "controls": {
+    "q3map": {
+      "git_blob": "5988233e7e061fb5e79860e150e6069416b449a7",
+      "bytes": 39079,
+      "sha256": "0f997cdebde3334b3bfa8e9eca5b95bcaf8fa8a55639f5aacfcdd72b0d8c46c3"
+    },
+    "q4map": {
+      "git_blob": "6c0e2c7f027edb4557bcd04b9c3af5731ce74be0",
+      "bytes": 23069,
+      "sha256": "cb006901078b968e8f722d59e61a0e44af141cc180f205c6e8b3f56c5c904fff"
+    },
+    "q3request": {
+      "git_blob": "eb159560faac388775d8fec935518a1d39fa9d4f",
+      "bytes": 20840,
+      "sha256": "69133bbc9706168097d6bbe9cd914a3e55c4afe7627578d1bf8bff738bd2b588"
+    },
+    "q4request": {
+      "git_blob": "b0a92636875c2cfe93b289b51a297af38e28bfd2",
+      "bytes": 16930,
+      "sha256": "d6152ac4b79552b7ddf939b3d6a957dedc85fd01a3e07e0b572d85d0181aa66f"
+    },
+    "driver": {
+      "git_blob": "035ecd8cb1f7fd9f361a6a34a8dbe786b681a828",
+      "bytes": 22594,
+      "sha256": "361ab46da4de55f700bf5347de178c97ce7a5703fb7e72dc1b5b7af93f661281"
+    },
+    "q3workflow": {
+      "git_blob": "1154b2f891b4d051df16140d0b5c40b83a26cf92",
+      "bytes": 7539,
+      "sha256": "d802121013fa650b69f4589cf409fce3e56714ae9bdfb11017187c0cf0223b65"
+    },
+    "q4workflow": {
+      "git_blob": "494d4af1104d4834d0a0baa3acfc0b9c723d173e",
+      "bytes": 6973,
+      "sha256": "848f241c3b72a8448d6b41c07c17de9d6c36411654023fc40d65281de72ffb22"
+    },
+    "reader": {
+      "git_blob": "5f88f7319e5806b0622a93c1094d3d7ffc25018e",
+      "bytes": 27297,
+      "sha256": "2561b5e460714c534ec5f4b97c6190d5bb6ff3ee5a6754eb58defc1a0be188fe"
+    }
+  },
+  "independent_controls_checks": {
+    "driverOnlySourceChanged": true,
+    "readerOnlyPinsChanged": true,
+    "readerDriverFingerprintMatches": true,
+    "readerSourcePin": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+    "requests": [
+      {
+        "q": 3,
+        "disabled": true,
+        "moduleCount": 27,
+        "changedModuleIndices": [
+          1
+        ],
+        "preservedFields": true,
+        "mapMatches": true,
+        "mismatches": [],
+        "sourceCheckpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+        "sourceMapBinding": {
+          "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v3/quadrant3-source-map.json",
+          "git_blob": "5988233e7e061fb5e79860e150e6069416b449a7",
+          "location": "Integration controls commit; source_checkpoint independently pins every mapped Lean source"
+        },
+        "readerSemanticDigestMatches": true,
+        "readerWorkflowFingerprintMatches": true,
+        "sparsePathCoverage": true,
+        "workflowAddedLines": [
+          "          ref: 7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+          "            /lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+          "            /verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json"
+        ],
+        "workflowRemovedLines": [
+          "          ref: 98dc8cfe302d3d23618fafee1f238fce143ad6f7"
+        ]
+      },
+      {
+        "q": 4,
+        "disabled": true,
+        "moduleCount": 20,
+        "changedModuleIndices": [
+          1
+        ],
+        "preservedFields": true,
+        "mapMatches": true,
+        "mismatches": [],
+        "sourceCheckpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+        "sourceMapBinding": {
+          "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v3/quadrant4-source-map.json",
+          "git_blob": "6c0e2c7f027edb4557bcd04b9c3af5731ce74be0",
+          "location": "Integration controls commit; source_checkpoint independently pins every mapped Lean source"
+        },
+        "readerSemanticDigestMatches": true,
+        "readerWorkflowFingerprintMatches": true,
+        "sparsePathCoverage": true,
+        "workflowAddedLines": [
+          "          ref: 7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+          "            /lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+          "            /verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json"
+        ],
+        "workflowRemovedLines": [
+          "          ref: 98dc8cfe302d3d23618fafee1f238fce143ad6f7"
+        ]
+      }
+    ]
+  },
+  "independent_source_checkpoint_readbacks": {
+    "commit": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7",
+    "records": [
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+        "path": "lemmas/E107Session8f15/Root.lean",
+        "expected": "6fb29295a576e9150d58b399930e0c6f0d6d208c",
+        "actual": "6fb29295a576e9150d58b399930e0c6f0d6d208c",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Quadrant.lean",
+        "expected": "d1be03402c9988c960ae36f0e419ff1fe9e686ed",
+        "actual": "d1be03402c9988c960ae36f0e419ff1fe9e686ed",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H1_R1",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Intermediate.lean",
+        "expected": "4e58bd871a7749b9b94aef4710dd7852fb0bd042",
+        "actual": "4e58bd871a7749b9b94aef4710dd7852fb0bd042",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group512ValidationLeaf19_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf19.lean",
+        "expected": "12d6fcf606f6546db38d3e51f977dfda667590d2",
+        "actual": "12d6fcf606f6546db38d3e51f977dfda667590d2",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group512ValidationLeaf20_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf20.lean",
+        "expected": "2dc078ae9a4c269ddf34a9ca0db6b1ddcd5d6814",
+        "actual": "2dc078ae9a4c269ddf34a9ca0db6b1ddcd5d6814",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group512ValidationLeaf21_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf21.lean",
+        "expected": "c3fcd021803fd5ed1d0ca97274d0d090025cfa51",
+        "actual": "c3fcd021803fd5ed1d0ca97274d0d090025cfa51",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group512ValidationLeaf22_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf22.lean",
+        "expected": "e493b8e2f9e5461177e18e3b9ba7f9966a324ded",
+        "actual": "e493b8e2f9e5461177e18e3b9ba7f9966a324ded",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group512CloseGroup8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group512/Validation/CloseGroup.lean",
+        "expected": "a9bb5059022756efaf4b42470aef882b951c8d31",
+        "actual": "a9bb5059022756efaf4b42470aef882b951c8d31",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H2_R1",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Intermediate.lean",
+        "expected": "3c977ee0503c46c2d3def306b2bd8d316fe39719",
+        "actual": "3c977ee0503c46c2d3def306b2bd8d316fe39719",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group657ValidationLeaf23_Df99",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf23.lean",
+        "expected": "cd09525f0676fa98eae403cd38e422b4e77621ec",
+        "actual": "cd09525f0676fa98eae403cd38e422b4e77621ec",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group657ValidationLeaf24_Df99",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf24.lean",
+        "expected": "1036cb731cc6e861e4be91a0f87c9843b2533068",
+        "actual": "1036cb731cc6e861e4be91a0f87c9843b2533068",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group657ValidationLeaf25_Df99",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf25.lean",
+        "expected": "1f8d7ab69904b40f3e92214420d00af7a4cf749e",
+        "actual": "1f8d7ab69904b40f3e92214420d00af7a4cf749e",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group657ValidationLeaf26_Df99",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf26.lean",
+        "expected": "3e4a246e39af91c6f9e4d8445f62cde3cb621bcd",
+        "actual": "3e4a246e39af91c6f9e4d8445f62cde3cb621bcd",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group657CloseDf99",
+        "path": "lemmas/E107SessionDf99/PacketGroups/Group657/Validation/CloseGroup.lean",
+        "expected": "c4a63f6a637ddfcde8f75c9548873446bf70a42f",
+        "actual": "c4a63f6a637ddfcde8f75c9548873446bf70a42f",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H3_R2_H3_R1",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group716/Intermediate.lean",
+        "expected": "8e82c02f3e2fc82194ce4352cd5df1e221697668",
+        "actual": "8e82c02f3e2fc82194ce4352cd5df1e221697668",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group716ValidationLeaf27_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf27.lean",
+        "expected": "0177a0749491d703f2717626de0efe5c80aee363",
+        "actual": "0177a0749491d703f2717626de0efe5c80aee363",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group716ValidationLeaf28_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf28.lean",
+        "expected": "53ff424fd972d252f2e487cd0b09615d67d04795",
+        "actual": "53ff424fd972d252f2e487cd0b09615d67d04795",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group716ValidationLeaf29_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf29.lean",
+        "expected": "1e5c84c500508407ccb2b960a30f44462d427991",
+        "actual": "1e5c84c500508407ccb2b960a30f44462d427991",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group716CloseGroup8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group716/Validation/CloseGroup.lean",
+        "expected": "9a69f1865632d54b28b0fd3265641ae5bf0953c9",
+        "actual": "9a69f1865632d54b28b0fd3265641ae5bf0953c9",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Quadrant3Close5a57",
+        "path": "lemmas/E107Session5a57/Assemblies/Quadrant3/CloseQuadrant.lean",
+        "expected": "d6e393cf71347290dea7b9fc925adb771f84d49d",
+        "actual": "d6e393cf71347290dea7b9fc925adb771f84d49d",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Quadrant3Audit5a57",
+        "path": "lemmas/E107Session5a57/Assemblies/Quadrant3/ExactTypes.lean",
+        "expected": "9865f33042d7b9963cfae313abc98cb0c405663b",
+        "actual": "9865f33042d7b9963cfae313abc98cb0c405663b",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Quadrant.lean",
+        "expected": "8924f77ea9437107efc70c1f58cdbba11f53800c",
+        "actual": "8924f77ea9437107efc70c1f58cdbba11f53800c",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H1_R1",
+        "path": "lemmas/E107Session8738/PacketGroups/Group768/Intermediate.lean",
+        "expected": "07f0bde1498e552343315a2ac45a890ee8a4449e",
+        "actual": "07f0bde1498e552343315a2ac45a890ee8a4449e",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H4_R2_H2_R1",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Intermediate.lean",
+        "expected": "ebc1da8dad1fdace0a322917aeacacbb04606fab",
+        "actual": "ebc1da8dad1fdace0a322917aeacacbb04606fab",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group768ValidationLeaf30_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group768/Validation/Leaf30.lean",
+        "expected": "f627290cd78a1799a78d3961b96fd837f8c4a751",
+        "actual": "f627290cd78a1799a78d3961b96fd837f8c4a751",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group768ValidationLeaf31_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group768/Validation/Leaf31.lean",
+        "expected": "cb043f6a53fab426aebea2858a2bcbbb2b4eb158",
+        "actual": "cb043f6a53fab426aebea2858a2bcbbb2b4eb158",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group768ValidationLeaf32_8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group768/Validation/Leaf32.lean",
+        "expected": "c66f168021b5c321a7b3504bad25494f9b61d57f",
+        "actual": "c66f168021b5c321a7b3504bad25494f9b61d57f",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group768CloseGroup8738",
+        "path": "lemmas/E107Session8738/PacketGroups/Group768/Validation/CloseGroup.lean",
+        "expected": "9f738b0b6e0d4559e0e24cb5920df66f907aa92a",
+        "actual": "9f738b0b6e0d4559e0e24cb5920df66f907aa92a",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group883ValidationLeaf33_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf33.lean",
+        "expected": "bc1954233219c99732a208c6d29e693eae08cbdb",
+        "actual": "bc1954233219c99732a208c6d29e693eae08cbdb",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group883ValidationLeaf34_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf34.lean",
+        "expected": "789fe5e841354fe46d4fef70a82640c06d119914",
+        "actual": "789fe5e841354fe46d4fef70a82640c06d119914",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group883ValidationLeaf35_8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf35.lean",
+        "expected": "0d929a705e0a06c08d6172f5d1dd25ce0633da06",
+        "actual": "0d929a705e0a06c08d6172f5d1dd25ce0633da06",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Group883CloseGroup8f15",
+        "path": "lemmas/E107Session8f15/PacketGroups/Group883/Validation/CloseGroup.lean",
+        "expected": "897777d018bf62de4e28f0fb943f53cfa0d1f84e",
+        "actual": "897777d018bf62de4e28f0fb943f53cfa0d1f84e",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Quadrant4Close5a57",
+        "path": "lemmas/E107Session5a57/Assemblies/Quadrant4/CloseQuadrant.lean",
+        "expected": "309d09a4aadd80dd0ffb70cca52cc2d5bcc9a2a1",
+        "actual": "309d09a4aadd80dd0ffb70cca52cc2d5bcc9a2a1",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "E107Quadrant4Audit5a57",
+        "path": "lemmas/E107Session5a57/Assemblies/Quadrant4/ExactTypes.lean",
+        "expected": "c511ba5f6ea2ade3afbccb082a9f9bc1a4947202",
+        "actual": "c511ba5f6ea2ade3afbccb082a9f9bc1a4947202",
+        "match": true,
+        "error": false
+      },
+      {
+        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+        "expected": "a111e207cb9128fe355e83d803b4b190c0b5250e",
+        "actual": "a111e207cb9128fe355e83d803b4b190c0b5250e",
+        "match": true,
+        "error": false
+      }
+    ]
+  },
+  "preserved_gate": {
+    "q3": {
+      "modules": 27,
+      "command_families": 55,
+      "literal_type_and_axiom_reports": 5,
+      "target": "E107Quadrant3_5a57.closed"
+    },
+    "q4": {
+      "modules": 20,
+      "command_families": 41,
+      "literal_type_and_axiom_reports": 4,
+      "target": "E107Quadrant4_5a57.closed"
+    },
+    "preserved": "All runtime, execution, strict compiler/kernel, literal audit, theorem, target and upstream bindings are unchanged. Only one source module is relocated in each complete request graph. All dependency edges and module identities are unchanged. The frozen original artifacts retain their failure status.",
+    "maps": "Revised maps are controls-commit records; their source_checkpoint pins the actual Lean source snapshot. The complete request.modules graph is what the driver validates and compiles. The canonical derivation is explicit in request metadata and survives into the receipt.",
+    "driver_delta": "Only SOURCE_COMMIT changes from reviewed repaired driver d89ad11579089beeac85e81317aefc092800acd9.",
+    "reader_delta": "Only the PINS JSON line changes from reviewed reader 0cfcc493a37c2d4430ce7a169f3691f9bf7dd6a0; acceptance logic is byte-identical.",
+    "workflows_delta": "Only source checkout ref changes and owned compatibility Lean source plus provenance JSON are added to sparse checkout. Hidden artifact files remain included."
+  },
+  "limitations": {
+    "executor": "Offline during this review. JavaScript byte comparisons, SHA256 computations, JSON/map checks and actual GitHub immutable-source readbacks were performed; no local Python syntax test or Lean run is claimed.",
+    "activation": "This review covers disabled requests. Enabling is authorized only as the enabled Boolean toggle without other content changes, with exact immutable control readback.",
+    "proof": false,
+    "upstream_submission": false,
+    "root_theorem": false
+  }
+}
