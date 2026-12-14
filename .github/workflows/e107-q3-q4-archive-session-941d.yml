@@ -1,0 +1,63 @@
+{
+  "name": "E107 original Q3 Q4 ZIP archive session 941d",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2"
+      ],
+      "paths": [
+        ".github/workflows/e107-q3-q4-archive-session-941d.yml"
+      ]
+    },
+    "workflow_dispatch": {}
+  },
+  "permissions": {
+    "contents": "write",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e107-q3-q4-original-zips-session-941d",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "archive": {
+      "if": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 30,
+      "steps": [
+        {
+          "name": "Check out immutable reviewed archival control",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "cb75b73765915a1670df14443a74a33bd1df73f8",
+            "persist-credentials": false,
+            "sparse-checkout": "verification/e107-reduced-9538/session-941d/q3-q4-closeout/archive-controls",
+            "sparse-checkout-cone-mode": false
+          }
+        },
+        {
+          "name": "Authenticate immutable archiver bytes",
+          "shell": "bash",
+          "run": "python3 -I - <<'PY_ARCHIVER_ID'\nimport hashlib,pathlib\np=pathlib.Path(\"verification/e107-reduced-9538/session-941d/q3-q4-closeout/archive-controls/archive_original_zips.py\")\nb=p.read_bytes()\nassert len(b)==23857\nassert hashlib.sha256(b).hexdigest()==\"4983439aa58f00673b8c77962c28a3017d19079d0a6139a17166e228819b2444\"\ncompile(b,str(p),'exec')\nprint('Exact archival source authenticated; no proof execution')\nPY_ARCHIVER_ID"
+        },
+        {
+          "name": "Preserve original ZIP bytes through guarded native pull and CAS",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I verification/e107-reduced-9538/session-941d/q3-q4-closeout/archive-controls/archive_original_zips.py --publish --output archive-publication.json"
+        },
+        {
+          "name": "Retain actual archival receipt",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "e107-q3-q4-original-zips-941d-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "archive-publication.json",
+            "if-no-files-found": "warn"
+          }
+        }
+      ]
+    }
+  }
+}
