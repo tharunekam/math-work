@@ -1,0 +1,217 @@
+--- a/verification/erdos1052/session-b3e8/hosted-glue/check.py
++++ b/verification/erdos1052/session-b3e8/hosted-glue/check.py
+@@ -55,6 +55,53 @@
+     return subprocess.check_output(["git", "-C", str(repo), *args], text=True).strip()
+ 
+ 
++def host_memory():
++    """Read-only physical-memory snapshot; no resource configuration changes."""
++    raw = Path("/proc/meminfo").read_text()
++    values = {}
++    for line in raw.splitlines():
++        key, rest = line.split(":", 1)
++        if key in {"MemTotal", "MemAvailable"}:
++            fields = rest.split()
++            need(len(fields) == 2 and fields[1] == "kB", "unexpected /proc/meminfo units")
++            values[key] = int(fields[0])
++    need(set(values) == {"MemTotal", "MemAvailable"}, "host memory counters missing")
++    return {"source": "/proc/meminfo", "total_kib": values["MemTotal"],
++            "available_kib": values["MemAvailable"]}
++
++
++def compile_memory_options(module):
++    # Accepted 0366 semantic prefix: no -M; measured compile RSS 8068752 KiB.
++    if module in {"H3SemanticTailB3e8", "H3GlueTypeGuardB3e8"}:
++        return []
++    return ["-M3500"]
++
++
++def save_memory_policy():
++    write_json("memory-policy.json", {
++        "init_only_modules": ["PureNumericDefault", "IndexedRowsB3e8", "SemanticRowsTypeGuardB3e8"],
++        "init_only_compile_options": ["-M3500"],
++        "mathlib_modules": ["H3SemanticTailB3e8", "H3GlueTypeGuardB3e8"],
++        "mathlib_compile_options": [], "optional_dependency_compile_options": [],
++        "kernel_options_unchanged": ["-v"],
++        "time_limits_unchanged": True,
++        "baseline": {
++            "run_id": 48893127142, "job_id": 150364609183,
++            "evidence_commit": "9065dd28374e9b0cb7c9455c510a7a0b0852a76c",
++            "commands_git_blob": "cf0918faaa405f4d14b0a8da87733f41e8bd5275",
++            "compile_resources_git_blob": "37823b8f3ae83423385f33ffaad53e8e7a0241c2",
++            "kernel_resources_git_blob": "bedb41714d2db0ca69e925b3d366f132b1cbdf35",
++            "compile_maximum_resident_kib": 8068752,
++            "kernel_maximum_resident_kib": 7072048,
++            "explicit_Lean_M_option": None},
++        "failed_attempt": {"run_id": 49229323219, "job_id": 151449262319,
++            "artifact_id": 16723933900, "tail_option": "-M3500", "tail_exit_code": 134,
++            "artifact_sha256": "7531fbe4ee71052db1fe86263311b74f288b76647480703fd000ccdbc2a49cfc"},
++        "host_memory_at_source": host_memory(),
++        "scope": "Restore the documented no-M semantic baseline; Init-only checks retain -M3500.",
++        "rss_is_not_identical_to_Lean_internal_memory_accounting": True})
++
++
+ def command(name, argv, seconds, cwd=FORMAL, env=None):
+     """Every invoked checker/build command retains raw streams and its real exit."""
+     RESULT.mkdir(exist_ok=True)
+@@ -65,13 +112,15 @@
+     actual = ["/usr/bin/time", "-v", "-o", str(stats), "timeout", "--kill-after=30s",
+               str(seconds) + "s", *map(str, argv)]
+     started = datetime.now(timezone.utc).isoformat()
++    memory_start = host_memory()
+     begin = time.monotonic()
+     with out.open("wb") as stdout, err.open("wb") as stderr:
+         process = subprocess.run(actual, cwd=cwd, env=env, stdout=stdout, stderr=stderr)
+     row = {"name": name, "argv": list(map(str, argv)), "executed_argv": actual,
+            "cwd": str(cwd), "started_utc": started, "elapsed_seconds": time.monotonic() - begin,
+            "exit_code": process.returncode, "stdout": record(out), "stderr": record(err),
++           "resources": record(stats), "LEAN_PATH": (env or os.environ).get("LEAN_PATH"),
++           "host_memory_at_start": memory_start, "host_memory_at_end": host_memory()}
+-           "resources": record(stats), "LEAN_PATH": (env or os.environ).get("LEAN_PATH")}
+     rows.append(row)
+     write_json("commands.json", rows)
+     print(json.dumps(row), flush=True)
+@@ -118,6 +167,7 @@
+ 
+ def source():
+     RESULT.mkdir(exist_ok=True)
++    save_memory_policy()
+     need(os.environ.get("GITHUB_REPOSITORY") == MANIFEST["repository"], "repository binding")
+     need(os.environ.get("GITHUB_REF") == "refs/heads/" + MANIFEST["branch"], "branch binding")
+     head = git(HARNESS, "rev-parse", "HEAD")
+@@ -291,7 +341,7 @@
+         object_path = MODULES / (module + ".olean")
+         need(not object_path.exists(), "preexisting module object: " + module)
+         command("compile-" + module, ["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true",
++                *compile_memory_options(module), "--json", "-o", object_path, source_path], 1200, cwd=MODULES, env=env)
+-                "-M3500", "--json", "-o", object_path, source_path], 1200, cwd=MODULES, env=env)
+         audits.extend(check_messages(module))
+         need(object_path.is_file() and object_path.stat().st_size > 0, "missing module object")
+         command("kernel-" + module, ["leanchecker", "-v", module], 1200, cwd=MODULES, env=env)
+@@ -304,6 +354,7 @@
+         "dependency_pins_sha256": sha(RESULT / "dependency-pins.json"),
+         "native_imports_sha256": sha(RESULT / "native-imports.json"),
+         "commands_sha256_at_acceptance": sha(RESULT / "commands.json"),
++        "memory_policy_sha256": sha(RESULT / "memory-policy.json"),
+         "canonical_H3_type": MANIFEST["required_type"], "original_mode_row_obligations": 922,
+         "concrete_row_closures_supplied": 0, "all_row_premises_remain_explicit": True,
+         "strict_warning_check": True, "synchronous_elaboration": True, "axiom_audits": audits,
+@@ -320,13 +371,105 @@
+     env = lean_environment()
+     env["H3_DEPENDENCY_OUTPUT"] = str(RESULT / "constant-dependencies.json")
+     command("constant-dependencies", ["lean", "-j1", "-DElab.async=false", "-DwarningAsError=true",
++            MODULES / source_path.name], 600, cwd=MODULES, env=env)
+-            "-M3500", MODULES / source_path.name], 600, cwd=MODULES, env=env)
+     output = json.loads((RESULT / "constant-dependencies.json").read_text())
+     need(output["missing_constants"] == [], "incomplete dependency closure")
+     write_json("dependency-tooling-receipt.json", {"tooling_only": True, "source": record(source_path),
+                "output": record(RESULT / "constant-dependencies.json"), "source_pruning_performed": False})
+ 
+ 
++def emit_text_evidence(stage):
++    """Transport exact bounded receipt text; acceptance remains in the real checks."""
++    need(stage in {"check", "dependencies"}, "unhandled evidence stage")
++    maximum_bytes = 1024 * 1024
++    names = {"commands.json", "memory-policy.json", "lean-version.stdout"}
++    if stage == "check":
++        names.update({"source-binding.json", "dependency-pins.json", "native-imports.json",
++                      "conditional-glue.json", "failure-check.json"})
++    else:
++        names.update({"dependency-tooling-receipt.json", "failure-dependencies.json"})
++        receipt_path = RESULT / "dependency-tooling-receipt.json"
++        if receipt_path.exists():
++            receipt = json.loads(receipt_path.read_text())
++            graph_path = RESULT / "constant-dependencies.json"
++            need(sha(graph_path) == receipt["output"]["sha256"], "dependency graph receipt hash")
++            graph = json.loads(graph_path.read_text())
++            need(graph["missing_constants"] == [], "dependency graph has missing constants")
++            projection = {
++                "scope": "Relevant constants and direct edges projected from the full retained graph",
++                "full_graph_sha256": sha(graph_path),
++                "roots": [{"root": row["root"], "relevant_constants": row["relevant_constants"],
++                           "missing_constants": row["missing_constants"]} for row in graph["roots"]],
++                "relevant_direct_edges": graph["relevant_direct_edges"],
++                "missing_constants": graph["missing_constants"],
++                "source_pruning_performed": False}
++            write_json("constant-dependencies.relevant.json", projection)
++            names.add("constant-dependencies.relevant.json")
++    command_rows = json.loads((RESULT / "commands.json").read_text())
++    for row in command_rows:
++        selected = (row["name"].startswith(("compile-", "kernel-")) or row["name"] == "lean-version") if stage == "check" else row["name"] in {"constant-dependencies", "lean-version"}
++        if not selected:
++            continue
++        for field in ("stdout", "stderr", "resources"):
++            item = row[field]
++            path = Path(item["path"]).resolve()
++            need(path.is_relative_to(RESULT.resolve()), "receipt stream outside result")
++            need(path.stat().st_size == item["bytes"] and sha(path) == item["sha256"],
++                 "recorded command stream changed: " + row["name"] + "." + field)
++            names.add(str(path.relative_to(RESULT.resolve())))
++    acceptance = RESULT / "conditional-glue.json"
++    if stage == "check" and acceptance.exists():
++        passed = json.loads(acceptance.read_text())
++        for field, name in {
++            "source_binding_sha256": "source-binding.json",
++            "dependency_pins_sha256": "dependency-pins.json",
++            "native_imports_sha256": "native-imports.json",
++            "commands_sha256_at_acceptance": "commands.json",
++            "memory_policy_sha256": "memory-policy.json"}.items():
++            need(sha(RESULT / name) == passed[field], "acceptance binding changed: " + name)
++    files, index = {}, {}
++    for name in sorted(names):
++        path = RESULT / name
++        if not path.exists():
++            continue
++        need(path.is_file() and not path.is_symlink(), "nonregular evidence file")
++        raw = path.read_bytes()
++        text = raw.decode("utf-8")
++        need(text.encode("utf-8") == raw, "receipt text is not lossless UTF-8")
++        files[name] = text
++        index[name] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
++    need("commands.json" in files, "missing command evidence")
++    payload = {"schema": "h3-glue-evidence-v1", "stage": stage,
++               "session_id": MANIFEST["session_id"],
++               "github_run_id": os.environ.get("GITHUB_RUN_ID"),
++               "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
++               "github_sha": os.environ.get("GITHUB_SHA"),
++               "files": files, "index": index, "transport_changes_verdict": False,
++               "full_H3_proof": False, "stock_verdict": None}
++    encoded = json.dumps(payload, ensure_ascii=True, sort_keys=True, separators=(",", ":"))
++    prefix = "H3_GLUE_EVIDENCE_JSON=" if stage == "check" else "H3_GLUE_DEPENDENCY_EVIDENCE_JSON="
++    line = prefix + encoded
++    size = len(line.encode("utf-8")) + 1
++    index_name = "text-evidence-check-index.json" if stage == "check" else "constant-dependencies.transport-index.json"
++    write_json(index_name, {
++        "stage": stage, "maximum_transport_bytes": maximum_bytes, "actual_transport_bytes": size,
++        "payload_json_sha256": hashlib.sha256(encoded.encode("utf-8")).hexdigest(),
++        "files": index, "within_limit": size <= maximum_bytes})
++    need(size <= maximum_bytes, "text evidence exceeds the 1 MiB transport cap")
++    print(line, flush=True)
++
++
++def transport_or_fail(stage):
++    try:
++        emit_text_evidence(stage)
++    except Exception as error:
++        failure_name = "failure-transport-check.json" if stage == "check" else "constant-dependencies.transport-failure.json"
++        write_json(failure_name, {
++            "stage": stage, "transport_error": repr(error), "transport_changes_verdict": False,
++            "full_H3_proof": False, "stock_verdict": None})
++        raise
++
++
+ if __name__ == "__main__":
+     need(__debug__, "do not run optimized Python")
+     if len(sys.argv) == 3 and sys.argv[1] == "draft":
+@@ -340,4 +483,11 @@
+     except Exception as error:
+         write_json("failure-" + sys.argv[1] + ".json", {"stage": sys.argv[1], "error": repr(error),
+                    "full_H3_proof": False, "stock_verdict": None})
++        if sys.argv[1] in {"check", "dependencies"}:
++            try:
++                transport_or_fail(sys.argv[1])
++            except Exception as transport_error:
++                print("H3_GLUE_TRANSPORT_FAILURE=" + repr(transport_error), flush=True)
+         raise
++    if sys.argv[1] in {"check", "dependencies"}:
++        transport_or_fail(sys.argv[1])

@@ -1,0 +1,35 @@
+{
+  "schema": "e1052-numeric-suffix-transport-review-v2",
+  "session_id": "sess-20261214-0606-b3e8",
+  "previous_driver": {
+    "git_blob": "a2b6637f32d20a7f4abf89d922bf6f68609914ff",
+    "bytes": 26700,
+    "sha256": "f8c9933bdac3a1e03205db5618d160dd8eb6773ca6a8b9044a7c761ec01f6728"
+  },
+  "driver": {
+    "git_blob": "017f4ea62bd930f9e734d302cc6760d7528361b5",
+    "bytes": 27899,
+    "sha256": "862713abc8999e496a54cabfd5c69fc3da898e1bfb78c2202b88bfad0a135f2a"
+  },
+  "changed_scope": "collect() only",
+  "proof_gate_source_unchanged": true,
+  "changes": [
+    "Read raw bytes and strictly decode/re-encode UTF-8 without universal-newline conversion.",
+    "Publish per-file byte counts and SHA256 hashes for every transported text file.",
+    "Match every stdout, stderr, and resource receipt against commands.json before transport.",
+    "Include the index receipt in the exact marker envelope.",
+    "Raise on an envelope exceeding 1,000,000 bytes. The always-run artifact step retains full evidence; the existing proof status is unchanged."
+  ],
+  "independent_review": {
+    "agent": "/root/swarm_audit",
+    "verdict": "The previous driver's source/event pins, complete identity/type/axiom gates, and twelve actual compile/kernel exit requirements were reviewed as sound. Requested transport hardening implemented; final confirmation pending."
+  },
+  "validation": {
+    "equivalent_JavaScript_source_audit": "passed all 25 decoders, 922 scalar identities, 24 table identities and every scalar dependency",
+    "Python_execution": "not run; local workspace offline",
+    "Lean_execution": "hosted gate not yet run"
+  },
+  "identities_verified_by_Lean": false,
+  "full_H3_proof": false,
+  "stock_verdict": null
+}
