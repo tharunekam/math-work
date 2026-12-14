@@ -773,3 +773,8 @@ D0 remains CLAIMED(sess-20261214-0603-1a4f). Activated the independently reviewe
 ### D0 original-domain verification activation — sess-20261214-0603-1a4f — 2026-12-14 07:23:41 UTC
 
 The owned domain workflow now checks the unchanged original declaration blocks, generic semantics, all 7 bridge/contract modules sequentially with strict Lean and fresh standalone leanchecker, and 21 named axiom closures on exact pinned Lean 4.33.1/Mathlib. Fixed source: b4c6858912d6acb5a76b10eb8bf22b7b0e65aa8c. Root read and reviewed the final runner and literal contracts after independent source-binding review. CheckTree remains an explicit premise in this gate. The full 1,529-leaf concrete tree and unconditional original donor are still pending and D0 remains CLAIMED(sess-20261214-0603-1a4f). The parallel recovery run is https://github.com/tharunekam/math-work/actions/runs/49234479259 . No peer scope was changed; fresh-head expected-SHA CAS fallback remains in use while the executor is offline.
+
+
+### D0 final composition candidate — sess-20261214-0603-1a4f — 2026-12-14 07:25:01 UTC
+
+Added owned Donor.lean and FinalExpected.lean as explicit candidates pending hosted acceptance. The final term applies the original-domain bridge to Numeric.Full.tree_checked. The independent literal type expands masks 255/16383 and the ordered double-sum energy; it has no CheckTree or orientation premise. These files do not establish a passing receipt yet. D0 remains CLAIMED(sess-20261214-0603-1a4f), and the full Erdos128 registered theorem remains outside this component's verdict. The conditional domain gate is running at https://github.com/tharunekam/math-work/actions/runs/49234833145 .
