@@ -1,0 +1,128 @@
+# Prepared workflow only; this file is inert outside .github/workflows/.
+# Activate only after the final request.json and the three new sources are reviewed.
+name: Erdős 1052 minimal endpoint kernels qx4d
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean'
+      - 'lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean'
+      - 'lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean'
+      - 'verification/erdos1052/session-qx4d/endpoints/gate/check.py'
+      - 'verification/erdos1052/session-qx4d/endpoints/gate/request.json'
+      - '.github/workflows/e1052-endpoints-qx4d.yml'
+permissions:
+  contents: read
+concurrency:
+  group: e1052-endpoints-qx4d
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [UnitaryEndpointExclusions, UnitaryNextSeedBounds]
+    steps:
+      - name: Check out exact candidate sources and verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052SessionQx4d/EndpointFoundationQx4d.lean
+            /lemmas/E1052SessionQx4d/UnitaryOrdinaryPaths.lean
+            /lemmas/E1052SessionQx4d/UnitaryNextSeedBounds.lean
+            /verification/erdos1052/session-qx4d/endpoints/gate/
+      - name: Require a finalized source manifest
+        id: pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile evidence/verification/erdos1052/session-qx4d/endpoints/gate/check.py
+          python3 - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          path = Path("evidence/verification/erdos1052/session-qx4d/endpoints/gate/request.json")
+          request = json.loads(path.read_text())
+          assert request["state"] == "READY"
+          assert request["session"] == "sess-20261214-0559-qx4d"
+          assert re.fullmatch(r"[0-9a-f]{40}", request["canonical_commit"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("canonical_commit=" + request["canonical_commit"] + "\n")
+          PY
+      - name: Check out frozen original endpoint inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/UnitaryEndpointA0bd/
+            /verification/erdos1052/session-a0bd/endpoints/request.json
+            /verification/erdos1052/session-a0bd/endpoints/type-audit.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out only the canonical root reduction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ steps.pins.outputs.canonical_commit }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R1.lean
+      - name: Authenticate and install the original pinned runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C original rev-parse HEAD)" = 799c7dd7f2886677f1eb020a5b80d16c00c88f06
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(git -C canonical rev-parse HEAD)" = '${{ steps.pins.outputs.canonical_commit }}'
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 original/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh | sha256sum --check
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash original/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
+          while read -r package revision; do
+            test "$(git -C "formal/.lake/packages/$package" rev-parse HEAD)" = "$revision"
+          done < results/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile all sources, audit eight types, and run one fresh kernel gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/erdos1052/session-qx4d/endpoints/gate/check.py \
+            --evidence evidence --original original --formal formal \
+            --canonical canonical --results results \
+            --module '${{ matrix.module }}'
+      - name: Preserve exact sources, new objects, and real command results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-endpoints-qx4d-${{ matrix.module }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
