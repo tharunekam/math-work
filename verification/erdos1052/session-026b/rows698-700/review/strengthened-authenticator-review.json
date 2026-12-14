@@ -1,0 +1,36 @@
+{
+  "schema": "e1052-postgate-reader-strengthening-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "status": "STATIC_REVIEW_PASSED",
+  "proof_accepted": false,
+  "rows": [
+    {
+      "row": 698,
+      "path": "authentication/authenticate.py",
+      "bytes": 59283,
+      "sha256": "2f9dc3c1933c2acdc5127028b265029e5ae4e191e5eb23d7ebe33888cebca675",
+      "git_blob": "9b69614a9bfbed4e67c41a502d6f43bd0c6ae877",
+      "baseline_bytes": 59233,
+      "baseline_sha256": "0236929da5d061203c37e4c5918f2e3edbb36e0b8d326024f90af79d33841edc",
+      "change": "Exactly two additional conjuncts report[\"row\"] == 698, in successful generation receipt and failed-generation prefix."
+    },
+    {
+      "row": 700,
+      "path": "authentication/authenticate-v2.py",
+      "bytes": 59495,
+      "sha256": "c52c2ea6ba44b26fd9316370216020b234d6778914b013503a9786c8b4bfce10",
+      "git_blob": "dfc77e31599f882c379410a37f52c9daac9f7378",
+      "baseline_bytes": 59317,
+      "baseline_sha256": "8a0485c0c320f4920085e6b168d356781ea0d6610d6e4363ac21b06ecfbad052",
+      "change": "Exactly two additional need(report[\"row\"] == 700, ...) statements, in successful generation receipt and failed-generation prefix."
+    }
+  ],
+  "checks": [
+    "Each final file parsed and syntax-checked by its author; exact final bytes independently read and SHA256/Git blob recomputed.",
+    "Removing only the two additional row checks recovers the respective previously reviewed source bytes exactly.",
+    "No native command plan, strict compiler flags, module inventory, source/runtime pins, permitted axiom set, raw-stream parsing, object-header validation, or independent replay condition was relaxed.",
+    "Row698 final reader is also bound by independent core-review-698.json; row700 original frozen packet and running workflow were not edited.",
+    "These are read-only artifact authenticators and do not execute proof artifacts or rerun Lean."
+  ],
+  "native_outcome": "Pending actual archive authentication; no proof verdict inferred from this static review."
+}

@@ -1,33 +1,33 @@
-# Exact original E1052 row698 candidate packet
+# Original E1052 packet 698 — proved and released
 
-Session sess-20261214-0607-026b owns only h3_ordinary14437_row698_segmented_026b
-under claim2371f445a9a0c571596c75f0f8bcd59681b55cf8. The unchanged original
-target is ordinary14437, tableindex429, exponent53, original packetrow698.
+Session `sess-20261214-0607-026b`; scope `h3_ordinary14437_row698_segmented_026b`.
 
-Status: frozen controls and independent literal contracts; native generation,
-strict compilation, kernel replay and postgate authentication are PENDING.
-No proof, completeH3, stock-checker, upstream publication or merge is claimed.
+The exact ordinary cell at table index 429, base 14437 and exponent 53 is proved with its unchanged original certificate and three original theorem types. The independent literal contract adds no premises or candidate-defined target aliases. This row's ownership is released.
 
-The original782-action stream gives25 planned fuel32 segments. Every generated
-boundary retains the complete pending worklist, state, depths and code. The
-generator must reach exactly([],0); any residual frontier fails generation.
-The canonical source checkpoint and fresh gate then require31 source modules,
-27 candidate modules,48 named standard-only axiom reports and67 real commands.
-The original target input is also bound, giving32 staged Lean files.
+## Assembly handoff
 
-The accepted3811-entry runtime manifest remains SHA256
-58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a.
-The runtime installer, canonical verify.py, original3dependencies and official
-native-header source remain byte-identical to accepted row736 controls at
-d3f55602a683ddc1590e36f31061cbe872a90f53. All trust, warning, one-thread,
-3500MiB/300second command and resource gates are preserved.
+Import `lemmas.E1052Session026b.Row698.Final`.
 
-harness/prepared-workflow.yml is an inert template. The root coordinator
-activates reviewed exact bytes at .github/workflows/e1052-row698-026b.yml.
-The controlled publisher checks current exact ownership, pulls with rebase
-before every push, never forces, and only writes this packet and Row698 files.
-Failures and raw artifacts remain retained; the authenticator runs no archived
-program and grants only source-bound transcript authentication.
+| Original declaration in E1052H3Ced9.Remaining.Ordinary14437 | Verified replacement |
+| --- | --- |
+| position | E1052Session026b.Row698.position |
+| accepted | E1052Session026b.Row698.accepted |
+| closed | E1052Session026b.Row698.closed |
 
-Preserve original Witeg/PureNumericDefault, d425,324f,ced9,f2f3,7a76 attribution
-and accepted session026b row736 methods. Independent contract by audit_prs.
+Assembly owner b3e8 can use `.closed` directly. The shared assembly was not edited here. Original source: `61fa3e91347285df3e135ed9ecc204f34b9a0f56:lemmas/E1052H3Ced9/remaining/CellOrdinary14437.lean`, blob `44d7ba148dad903eaf5e30a631dcb189368f2715`.
+
+## Native proof and authenticated evidence
+
+[Run 49241117710](https://github.com/tharunekam/math-work/actions/runs/49241117710), job151487611482, passed all65 canonical commands. Workflow `f8a67a6580a9799240050d4f72b285de3769c9cf` committed the exact sources at `d7d4829d0bb55f77669baa71ba0f85fc0e05120a` before verification. The782 original actions form25 fuel32 transitions and26 complete cursors, terminating exactly at `([],0)`. Every full transition was proved and composed through the unchanged residual interface with all four original configuration guards.
+
+All31 source modules compiled with `--trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500`, then underwent separate target kernel replay and the full named audit. All48 axiom reports contain only propext, Classical.choice and Quot.sound. No placeholder or custom/unsound axiom is introduced. Ordinary compiler diagnostics are empty. Peak recorded RSS was993193984 bytes; the slowest command took14.695629835 seconds, within the unchanged3500MiB/300-second bounds. Lean4.33.1 and the exact accepted3811-entry runtime58c5 were used; this source closure imports only Init.
+
+Evidence commit `15915268b6d809d26d413f544851ce144f152000` preserves the full archive `runs/49241117710-1/row698-complete.tar.gz`:7656614 bytes, SHA-256 `99134eb4732d4ff5492e15e958d0bd607e0b15ad672faaca961a0350ae8f7b37`.
+
+The final independently reviewed reader ran once with `--require-pass`, exiting0 with empty stderr. It checked gzip CRC and all365 tar members/342 regular files,32 literal sources, the3 original contracts,65 native command records,48 named axiom reports and32 native objects/replay markers, including exact source/workflow/script/Git bindings. It did not execute archived programs or rerun Lean.
+
+The detailed report `runs/49241117710-1/independent/independent-authentication.json` is78375 bytes, SHA-256 `69b5f92bc00e87ba1fefd5e538739a58a2a952c4d78de241830a1c61ddd1e78d`. Raw final run/jobs/joblog/artifact metadata, the actual authentication command/exit/streams and file bindings are preserved beside it. The Actions ZIP's API digest is separate from the directly authenticated Git tar archive.
+
+## Scope and attribution
+
+This proves original packet698 only, with zero remaining obligations in this scope. It does not assert completion of all922 semantic cells, fullH3 or the registered problem, and it has no stock-checker verdict, upstream PR or merge claim. Original Witeg/d425/324f/ced9 contributions, f2f3's residual semantics and7a76's segmentation method retain credit.

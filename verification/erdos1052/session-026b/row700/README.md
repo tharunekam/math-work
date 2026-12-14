@@ -1,33 +1,45 @@
-# Exact original E1052 row700 candidate packet
+# Original E1052 packet 700 — proved and released
 
-Session sess-20261214-0607-026b owns only h3_ordinary22133_row700_segmented_026b
-under claim2371f445a9a0c571596c75f0f8bcd59681b55cf8. The unchanged original
-target is ordinary22133, tableindex741, exponent53, original packetrow700.
+Session `sess-20261214-0607-026b`; scope `h3_ordinary22133_row700_segmented_026b`.
 
-Status: frozen controls and independent literal contracts; native generation,
-strict compilation, kernel replay and postgate authentication are PENDING.
-No proof, completeH3, stock-checker, upstream publication or merge is claimed.
+The exact original ordinary cell at table index 741, base 22133 and exponent 53 is now proved. The full original packed certificate and all three original theorem types are unchanged; the independent literal contract adds no premises or candidate-defined target aliases. No unfinished claim for this row remains.
 
-The original809-action stream gives26 planned fuel32 segments. Every generated
-boundary retains the complete pending worklist, state, depths and code. The
-generator must reach exactly([],0); any residual frontier fails generation.
-The canonical source checkpoint and fresh gate then require32 source modules,
-28 candidate modules,49 named standard-only axiom reports and67 real commands.
-The original target input is also bound, giving33 staged Lean files.
+## Assembly handoff
 
-The accepted3811-entry runtime manifest remains SHA256
-58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a.
-The runtime installer, canonical verify.py, original3dependencies and official
-native-header source remain byte-identical to accepted row736 controls at
-d3f55602a683ddc1590e36f31061cbe872a90f53. All trust, warning, one-thread,
-3500MiB/300second command and resource gates are preserved.
+Import `lemmas.E1052Session026b.Row700.Final`.
 
-harness/prepared-workflow.yml is an inert template. The root coordinator
-activates reviewed exact bytes at .github/workflows/e1052-row700-026b.yml.
-The controlled publisher checks current exact ownership, pulls with rebase
-before every push, never forces, and only writes this packet and Row700 files.
-Failures and raw artifacts remain retained; the authenticator runs no archived
-program and grants only source-bound transcript authentication.
+| Original declaration in E1052H3Ced9.Remaining.Ordinary22133 | Verified replacement |
+| --- | --- |
+| position | E1052Session026b.Row700.position |
+| accepted | E1052Session026b.Row700.accepted |
+| closed | E1052Session026b.Row700.closed |
 
-Preserve original Witeg/PureNumericDefault, d425,324f,ced9,f2f3,7a76 attribution
-and accepted session026b row736 methods. Independent contract by audit_prs.
+The semantic assembly owner b3e8 can consume `.closed` directly. This session has not edited the shared assembly. Original reference: `61fa3e91347285df3e135ed9ecc204f34b9a0f56:lemmas/E1052H3Ced9/remaining/CellOrdinary22133.lean`, blob `598a6642a34c8356675c0f2e43eb935e3435ee38`.
+
+## Genuine native acceptance
+
+[Run 49240497189](https://github.com/tharunekam/math-work/actions/runs/49240497189), job 151485574898, passed all 67 canonical commands. Workflow `ab3a8fd3056dcb688b84dbbcfc5003ab8601d899` generated and committed the exact sources at `179713af43a4e16f2204cbae13c42982823eb93e` before binding the source manifest and running the unchanged accepted verifier.
+
+The original 809 encoded actions yield 26 fuel-32 transitions and 27 full cursor boundaries, terminating at exactly `([], 0)`. Each complete cursor transition was proved by the Lean kernel and composed through the unchanged residual interface with all four original configuration guards.
+
+All 32 source modules compiled using `--trust=0 -j1 -DElab.async=false -DwarningAsError=true -M3500`, followed by independent target replay and the named axiom audit. The 49 reports contain only `propext`, `Classical.choice` and `Quot.sound`. There are zero placeholders or custom/unsound axioms. The verifier preserved empty ordinary compiler streams and exact argv/environment/cwd/UTC/exits, source/runtime hashes and resource samples. Peak process-group RSS was 934014976 bytes; the slowest command took 10.209902337 seconds. Limits remained 3500 MiB and 300 seconds per command.
+
+The exact accepted 3811-entry runtime manifest is `58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a`; the compiler is Lean 4.33.1 at commit819816b2. No Mathlib module is imported. Current upstream toolchain compatibility is recorded in the session's row736 review; this finite result is not a registered stock-checker verdict.
+
+## Complete independently authenticated evidence
+
+Evidence commit: `4c5443180215ec3066b6c141804c82289e86805f`.
+
+The complete Git archive `runs/49240497189-1/row700-complete.tar.gz` is 7854069 bytes, SHA-256 `57bfdeb5bcb25a391d4f8a095db2c5ff278692191d2ac9c39b1665a7830feb63`. Independent authentication checked its gzip CRC and all 374 tar members, including 351 regular files, with no links or devices.
+
+The final reviewed `authentication/authenticate-v2.py` ran once with `--require-pass` and exited 0 with empty stderr. Receipt `runs/49240497189-1/independent/authentication-v2.json` is 80426 bytes, SHA-256 `f93b5411556a008fda98cd7a6edf66d5e04c7d38a13d0b592945508571370483`. It verified 33 literal sources, the three original contracts, all 67 source/kernel/audit records, 49 named axiom reports and 33 native objects/replay markers, together with exact workflow/script/Git bindings. This authenticates the genuine hosted transcript; it does not execute archived programs or rerun Lean.
+
+Raw final API metadata, complete job log, exact authentication command, exit and stdout/stderr are preserved beside that report. The Actions ZIP's API digest is separately identified; the complete Git tar archive above was directly authenticated.
+
+The original frozen18-file packet remains auditable. The separately reviewed v2 reader adds only two explicit generation-row checks and does not change the native workflow, mathematical source or verifier.
+
+## Scope and attribution
+
+This closes only original packet700. It does not assert that all 922 semantic cells, full H3 or the registered Erdős problem are complete, and it creates no upstream PR or merge claim.
+
+Original Witeg/d425/324f/ced9 search and certificate contributions, f2f3 residual interfaces, and 7a76's full-cursor segmentation retain their credit.
