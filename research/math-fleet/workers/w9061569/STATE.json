@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 26,
   "previous_checkpoint": "37ff3d1c9322bf83366d19937085fb2f3565f3b9",
-  "coordination": "G27 live same designated label, agent-operations revision 7014 confirms expiry 2026-12-14T21:17:38.519632Z and prior checkpoint 571d9f53dfa3d30b91b9df68c7bf2f59667d1b76; worker HEAD 4e0ab7fb07948de422d193b62614a71e3579f574 confirmed before integration. Stock planner heartbeat required.",
+  "coordination": "G27 live same designated label, agent-operations revision 7022 confirms expiry 2026-12-14T22:28:54.612703Z and prior checkpoint 5a96c5da51e70dfcbc8ca93cbc8e2d6f3a7d560f; worker HEAD 8c6865a3d25abc16fcd0492f1e9ef0a6ea2bac62 confirmed before integration. Stock planner heartbeat required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5764,6 +5764,77 @@
         }
       ],
       "scope": "All fixed offsets: signed positive/negative leave cube debit chi=kappa+(1+1/beta)nu, local chi_H, chi+tau²+2Var(t)<=K; affine resolvent (tau-2km)^2 <= [K-chi+2theta(za-chi_H)] D_theta,k. At nearest-band high-density saturation p->1/2: kappa+(5/3)nu+6tau²<=1/2, nu>=1/4 forces tau<1/8. Elementary incidence capacity tau<=1/4+2a-a² dominates spectral-only numerical incidence caps; not claimed novel. No root proof."
+    },
+    "g27_partition_residual_rank": {
+      "proofs": [
+        {
+          "path": "partition_residual_capture.md",
+          "commit": "f92564541c75353da79ef6b2bca2f3bcf4790156"
+        },
+        {
+          "path": "degree_commutator_rank.md",
+          "commit": "d964d670cefe3a1605c695961afd1fd4299712cf"
+        }
+      ],
+      "modules": [
+        {
+          "source": "regular/PartitionResidualCapture.lean",
+          "source_commit": "9dfc0d63aa59768ddf4ad75880b2b1fd89245249",
+          "run": 49400316865,
+          "job": 152048041731,
+          "blob": "0d1711b227ce15f2862c6f15b89c7ab93dc174fb",
+          "sha256": "5392f75c705bc1d60a05b803996150b3af46ca472be6115b20ca2c39970319ea",
+          "declarations": 5,
+          "exit_code": 0,
+          "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
+          "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
+        },
+        {
+          "source": "regular/DegreeCommutatorRank.lean",
+          "source_commit": "c61edf30b5fa76b550de7a146784ed001a7cd53a",
+          "run": 49401654069,
+          "job": 152052814363,
+          "blob": "477788656b2ed9b3d0089540c7ec98d57fa26259",
+          "sha256": "ffcd506ce3a5eca5d798358cdecbea0d7b62979ab1925f59513931b49e12f522",
+          "declarations": 5,
+          "exit_code": 0,
+          "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
+          "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
+        }
+      ],
+      "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
+      "receipt_path": "verification/g27/partition-residual-rank-receipts.json",
+      "weighted_codegree": {
+        "source": "regular/WeightedCodegreeFourth.lean",
+        "source_commit": "be4a2400c5ce390773f0ea86b751f1b38cd177e6",
+        "checker_commit": "a59f29ceacc4aa1dd31b5435256dc94c69b611a1",
+        "run": 49402358627,
+        "job": 152055323442,
+        "status": "in_progress at initial state update; no acceptance claimed"
+      },
+      "audits": [
+        {
+          "name": "erdos552_partition_residual_capture_audit",
+          "source_sha256": "c50cd82eb85cb05a7e8405ea0807b530b05f28514af0bbbd18a0389ab1a2eaa2",
+          "result_sha256": "bb7e8bfb5a77e6d175c34033ffb97c80f9f67e4dc9b42e0c541ef8b8ab68d1a2",
+          "graphs": 137,
+          "partition_ledgers": 821,
+          "strict_joint": 10,
+          "global_cutoff_checks": 260,
+          "local_rational_surrogate_checks": 1560
+        },
+        {
+          "name": "erdos552_degree_commutator_rank_audit",
+          "source_sha256": "121ef708448b0fd47da794c91c9c3f0f37232764bd409ba0eb1cd54c49f8d5a7",
+          "result_sha256": "92ccab9682f80e9b21f6a983919f675151b771e9c1460c72a22b97fab976fdf9",
+          "graphs": 137,
+          "irregular": 109,
+          "affine_shift_checks": 2192,
+          "centered_fourth_checks": 137,
+          "partition_row_checks": 821
+        }
+      ],
+      "scope": "Additive low-rank and signed cubic capture with common cutoff, global/local residual energy at every fixed offset. Nearest saturation Xi+6tau²<=1/2, partitions of o(N) cells must retain impurity >=6tau² Nd plus uncaptured cube energy. Centered degree commutator gives uniform liminf rank(L-gamma D-lambda I)/N >= V²/(mu4+2V²) for gamma!=1 and V>0, two-degree q/(1-q), p=1/2 => 1/3. Even tau=0 forces at least (1/3-o(1))N mixed rows in every o(N)-cell partition; I>=N/6 asymptotically, not Nd/6. No regular-case exclusion or universal forbidden orders; full graph transfer mathematical."
     }
   },
   "results": [
@@ -6438,7 +6509,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Seek structural lower bounds on two-sided cubic energy nu or chi, including regular and low-clustering leaves, and combine with local trace/degree/cell packing constraints. Do not repeat G16 results or claim unconditional exclusion without all witness cases. Preserve W103 dependency, no duplicate publication.",
+  "next_action": "Inspect weighted codegree receipt if pending, then develop a stronger magnitude/energy lower bound on the many independent mixed rows for tau=0, or disjoint regular-leave structural bound. Preserve W103 dependencies and original attribution; root remains open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6748,47 +6819,35 @@
   },
   "successor": "G27 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 27,
-  "current_scope": "All fixed offsets: signed positive/negative leave cube debit chi=kappa+(1+1/beta)nu, local chi_H, chi+tau²+2Var(t)<=K; affine resolvent (tau-2km)^2 <= [K-chi+2theta(za-chi_H)] D_theta,k. At nearest-band high-density saturation p->1/2: kappa+(5/3)nu+6tau²<=1/2, nu>=1/4 forces tau<1/8. Elementary incidence capacity tau<=1/4+2a-a² dominates spectral-only numerical incidence caps; not claimed novel. No root proof.",
+  "current_scope": "Additive low-rank and signed cubic capture with common cutoff, global/local residual energy at every fixed offset. Nearest saturation Xi+6tau²<=1/2, partitions of o(N) cells must retain impurity >=6tau² Nd plus uncaptured cube energy. Centered degree commutator gives uniform liminf rank(L-gamma D-lambda I)/N >= V²/(mu4+2V²) for gamma!=1 and V>0, two-degree q/(1-q), p=1/2 => 1/3. Even tau=0 forces at least (1/3-o(1))N mixed rows in every o(N)-cell partition; I>=N/6 asymptotically, not Nd/6. No regular-case exclusion or universal forbidden orders; full graph transfer mathematical.",
   "most_recent_pinned_check": {
     "modules": [
       {
-        "source": "regular/LocalTraceCapture.lean",
-        "source_commit": "5b1589bb9ae980c4e051d731e242702e63db40ea",
-        "run": 49387899941,
-        "job": 152003838251,
-        "blob": "94413b326f3ae4ebda89928e97a6027056bceea3",
-        "sha256": "55617626350aed91e8359137c9d452e6e3bd9a93de3efd1770ea8259d825f7c5",
-        "declarations": 8,
+        "source": "regular/PartitionResidualCapture.lean",
+        "source_commit": "9dfc0d63aa59768ddf4ad75880b2b1fd89245249",
+        "run": 49400316865,
+        "job": 152048041731,
+        "blob": "0d1711b227ce15f2862c6f15b89c7ab93dc174fb",
+        "sha256": "5392f75c705bc1d60a05b803996150b3af46ca472be6115b20ca2c39970319ea",
+        "declarations": 5,
         "exit_code": 0,
-        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
-        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+        "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
+        "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
       },
       {
-        "source": "regular/LocalCubeCapture.lean",
-        "source_commit": "7e9dbcdf8468c0db845957e89629b757b68cdd45",
-        "run": 49389729190,
-        "job": 152010337605,
-        "blob": "75cd939dc32896ddc51130a832bd24e1bd758540",
-        "sha256": "23e56077b9b503b8fc9a6bc02467d097465e3d792524bac3a5765fe740d93c48",
-        "declarations": 6,
+        "source": "regular/DegreeCommutatorRank.lean",
+        "source_commit": "c61edf30b5fa76b550de7a146784ed001a7cd53a",
+        "run": 49401654069,
+        "job": 152052814363,
+        "blob": "477788656b2ed9b3d0089540c7ec98d57fa26259",
+        "sha256": "ffcd506ce3a5eca5d798358cdecbea0d7b62979ab1925f59513931b49e12f522",
+        "declarations": 5,
         "exit_code": 0,
-        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
-        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
-      },
-      {
-        "source": "regular/SignedCubeCapture.lean",
-        "source_commit": "d0774be5d85f18a584a128f765d2f52e010483ff",
-        "run": 49390140169,
-        "job": 152011804758,
-        "blob": "266577f17755acbaa67d673bd4d14a4794e2b9a3",
-        "sha256": "a0f97a03259bbd27112a7751b414e79f2c3775bbfa44a961e0a52d4e0666882d",
-        "declarations": 6,
-        "exit_code": 0,
-        "receipt_commit": "b4cb8827605fae01f45f584a269340e721e313e7",
-        "receipt_path": "verification/g27/local-signed-cube-compiler-receipts.json"
+        "receipt_commit": "a303ce7a5e063a3b733c428e1bd083c282bcba37",
+        "receipt_path": "verification/g27/partition-residual-rank-receipts.json"
       }
     ],
-    "new_declarations": 20,
+    "new_declarations": 10,
     "historical_declarations": 10,
     "all_exit_zero": true,
     "pins": {
@@ -6802,24 +6861,16 @@
         "env",
         "lean",
         "-o",
-        "LocalTraceCapture.olean",
-        "LocalTraceCapture.lean"
+        "PartitionResidualCapture.olean",
+        "PartitionResidualCapture.lean"
       ],
       [
         "lake",
         "env",
         "lean",
         "-o",
-        "LocalCubeCapture.olean",
-        "LocalCubeCapture.lean"
-      ],
-      [
-        "lake",
-        "env",
-        "lean",
-        "-o",
-        "SignedCubeCapture.olean",
-        "SignedCubeCapture.lean"
+        "DegreeCommutatorRank.olean",
+        "DegreeCommutatorRank.lean"
       ]
     ],
     "allowed_axioms": [
@@ -6829,35 +6880,12 @@
     ]
   },
   "publication_reconciliation_latest": {
-    "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement open, canonical root file 404, exact-ID upstream open PR search empty. No filing.",
-    "h2_1052": {
-      "receipt": 36646,
-      "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-      "credit": "tharunekam",
-      "canonical_read": "Fresh immutable and main exact bytes match; established credit preserved."
-    },
-    "h3_1052": {
-      "original_receipt": 36280,
-      "replacement_receipt": 50306,
-      "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "blob": "3aca2c41407c418682101be0be1ff638353659c2",
-      "credit": "Cameron-Lyons",
-      "canonical_read": "Fresh immutable and main exact bytes match; established replacement credit preserved."
-    },
-    "descendant_59224": {
-      "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
-      "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
-      "credit": "tharunekam",
-      "canonical_read": "Fresh immutable and main exact bytes match."
-    },
-    "w103_pr328": {
-      "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
-    },
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success. Read-only.",
-    "limitations": "Signed API endpoints inaccessible; no independent helper agent tool. Established attribution retained; no duplicate filing."
+    "date": "2026-12-14",
+    "H2": "canonical main and immutable landing 1d177c38be4fa5b9260a2c0238a9cff87f56b130 blob a9b833d2dde820346c5342fe3ddcbb6f699deafc byte matched, existing receipt 36646 attribution retained",
+    "H3": "canonical main and replacement landing 5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2 blob 3aca2c41407c418682101be0be1ff638353659c2 byte matched, replacement receipt 50306 Cameron-Lyons retained",
+    "W103": "PR328 merged; descendant receipt 59224 canonical proof blob 756fbf60b77412f8c7f06880bc99f839bb5edef1 matches immutable landing 9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
+    "W121": "read only old workflow 47718911940 compilation failure, archive success; 47718378237 compilation success. No lease acquisition or reintegration.",
+    "root": "public root open, exact ID upstream open PR search empty; canonical read 429, signed API unavailable. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
