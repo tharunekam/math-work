@@ -1,0 +1,24 @@
+{
+  "schema": "e1052-row699-reviewed-activation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "utc": "2026-12-14 08:13:53 UTC",
+  "claim": "ce25eb5a7ade3baaf12436da6cd0b7464ded0941",
+  "preparation": "f4fc6a79341122f4aad38e207ff12f2ad05c6ece",
+  "all18_preparation_files_read_back": true,
+  "producer_review": "ea8f175e306ce7ae42daedaba13362f8e7d7eddd",
+  "enabled_request": "a4297ec6c20e2db593523efe6127846c6082b43e",
+  "workflow": "984812fd2c3aa02fb7d36def8dd2e0c9cf388d7c",
+  "enabled_only_boolean_delta": true,
+  "native_pull": {
+    "stage": "row699-activation-native-pull",
+    "exit_code": 0,
+    "head": "247629a54cba9582b7fed1375963ab901f837e25",
+    "ledger": "9409de28e76f745a3e28ede8107190deafa3e485",
+    "clean": true
+  },
+  "native_pull_command": "swarm_e1052_branch='swarm/problem-Erdos1052.erdos_1052'\nmkdir -p /workspace/scratch/4a9587a81800\nswarm_e1052_dir=$(mktemp -d /workspace/scratch/4a9587a81800/persistent-e1052-5a57-XXXXXX)\nexport SWARM_E1052_SYNC_DIR=\"$swarm_e1052_dir\"\ntimeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch \"$swarm_e1052_branch\" https://github.com/tharunekam/math-work.git \"$swarm_e1052_dir\"\ngit -C \"$swarm_e1052_dir\" sparse-checkout init --no-cone\ngit -C \"$swarm_e1052_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$swarm_e1052_dir\" checkout \"$swarm_e1052_branch\"\ntimeout 60s git -C \"$swarm_e1052_dir\" pull --rebase --no-stat origin \"$swarm_e1052_branch\"\npython3 -c 'import json,os,subprocess; p=os.environ[\"SWARM_E1052_SYNC_DIR\"]; g=lambda *a:subprocess.check_output([\"git\",\"-C\",p,*a],text=True).strip(); print(json.dumps({\"stage\":\"row699-activation-native-pull\",\"exit_code\":0,\"head\":g(\"rev-parse\",\"HEAD\"),\"ledger\":g(\"rev-parse\",\"HEAD:SWARM_STATE.md\"),\"clean\":g(\"status\",\"--porcelain\")==\"\"}))'\n",
+  "proof_accepted": false,
+  "actual_cursors_pending": true,
+  "source_only_fresh_kernel_gate_required": true,
+  "root_or_stock_or_publication": false
+}
