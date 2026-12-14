@@ -1,0 +1,553 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "status": "PROVED_COMPLETED_RELEASED",
+  "completed_utc": "2026-12-14 10:23:44 UTC",
+  "scope": "Original E1052 ordinary packets 760/761/762: exact packed position, Boolean acceptance, original semantic closure and independent literal contracts; not the complete registered H3 or Erdős1052 problem.",
+  "claim_commit": "15f773d1f87486078eec33cbef1b1bdee9593c0a",
+  "control_commit": "0645c8be4f13685b71ef1ce205fc226fe7cc73af",
+  "producer_commit": "58f88e0f09164c99b7549792cb24b9fec29095ca",
+  "literal_origin_commit": "f1cd2b0d2e54c04ccda6ea4634bc06363aea3395",
+  "activation_commit": "d4c213fbcc83487df1cf569d484c36e537e158b7",
+  "workflow_git_blob": "a9f3f3af1528728fbc7e635e2b4a9b6e12e03c7b",
+  "run_id": 49262015801,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/49262015801",
+  "original_source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+  "toolchain": {
+    "lean": "4.33.1",
+    "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "FormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "imports": "Init-only numeric proof closure; Mathlib is not imported by these row proofs.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "required_verification": {
+    "strict_flags": [
+      "--trust=0",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-M3500"
+    ],
+    "compile_seconds": 300,
+    "kernel_seconds": 300,
+    "memory_mib": 3500,
+    "kernel_replay": "Separate leanchecker --verbose for each custom module and the axiom audit; not --fresh transitive replay.",
+    "all_ordinary_compile_stdout_stderr_empty": true,
+    "all_recorded_commands_exit_zero": true,
+    "source_snapshot_and_runtime_ids_unchanged": true
+  },
+  "credit": [
+    "Witeg original numeric search and packed certificates",
+    "d425 prior semantic witnesses, including row3637",
+    "324f/ced9 original row decomposition",
+    "f2f3 residual composition and cached segmented adapter",
+    "7a76 complete-cursor segmentation method"
+  ],
+  "source_reviews": {
+    "producer_literal_harness": "1b2f1627071f536750a7ac881a2229c327780f79",
+    "producer_config_workflow": "d07ccc6273244f2c76dbf38e797c436caa87a967",
+    "all_actual_source_cursor_reports": "0c63166821ec853b0b84306c69648d50e2662100",
+    "reviewed_and_actual_source_reference_bindings_match": 229,
+    "ordered_axiom_targets_match": 286
+  },
+  "assembly": {
+    "owner": "sess-20261214-0606-b3e8",
+    "action": "Use the exact immutable module closures and original compatibility exports for registered H3 assembly. Preserve dependency identities; avoid importing both old monolithic original cells and these replacement declarations.",
+    "remaining_session_claims": [],
+    "whole_registered_H3_proved": false,
+    "whole_Erdos1052_proved": false,
+    "upstream_PR": null,
+    "publication_claim": null,
+    "note": "Preserve the active registered H3 assembly owner, whose fresh heartbeat is 2026-12-14 10:07:39 UTC. This handoff makes exact immutable row closures available without transferring assembly ownership or asserting a stock/upstream verdict."
+  },
+  "rows": [
+    {
+      "packet": 760,
+      "mode": "ordinary",
+      "base": 5897,
+      "ordinary_index": 103,
+      "search_exponent": 53,
+      "owned_lemma": "h3_ordinary5897_row760_segmented_941d",
+      "status": "PROVED_COMPLETED_RELEASED",
+      "source_placeholders": 0,
+      "unproved_scoped_goals": 0,
+      "segments": 68,
+      "full_cursors": 69,
+      "proof_modules": 74,
+      "commands": 151,
+      "objects": 75,
+      "named_axiom_reports": 94,
+      "original_source": {
+        "row": 760,
+        "base": 5897,
+        "index": 103,
+        "mode": "ordinary",
+        "exponent": 53,
+        "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary5897.lean",
+        "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+        "git_blob": "f93fe53853fe0f0b7bd585242de20616f3143aa0",
+        "sha256": "a7eefa56c4679de58393a0c8bcaece4f727bf479ccb48617eb964d793db9d614",
+        "bytes": 1361,
+        "certificate": "0x3b400756fe8d75f7f46bafbfafaea00f5adbaeebba9b1b757fd5f51daf7f5ae00009b5dadba00eb89b75a75ed71d7b5dfabdedd0ddb7ed7fd44ddafbb5bbbfefefffbfafffb501f7d5dadbfafad7fdab6df5aeed1d6d18f563ed8fb6036ddd6ebaea376bb5ad77fab5dbb7db6b1fafadf57b7d5befebfb7780875f7eda000e0fbfa00926d1eb6dfbfafeb7ffdec75ff51db7af7af5f5f577afafeafffbfff6df6edef7d5a3b6803dbd5d0183a3a03a369bbb6ef575d5f6c75ddb1fbeaebadd5d5b33",
+        "source": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary5897\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[103]? = some 5897 ∧\n    ordinaryCells[103]? = some 0x3b400756fe8d75f7f46bafbfafaea00f5adbaeebba9b1b757fd5f51daf7f5ae00009b5dadba00eb89b75a75ed71d7b5dfabdedd0ddb7ed7fd44ddafbb5bbbfefefffbfafffb501f7d5dadbfafad7fdab6df5aeed1d6d18f563ed8fb6036ddd6ebaea376bb5ad77fab5dbb7db6b1fafadf57b7d5befebfb7780875f7eda000e0fbfa00926d1eb6dfbfafeb7ffdec75ff51db7af7af5f5f577afafeafffbfff6df6edef7d5a3b6803dbd5d0183a3a03a369bbb6ef575d5f6c75ddb1fbeaebadd5d5b33 := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 5897 0x3b400756fe8d75f7f46bafbfafaea00f5adbaeebba9b1b757fd5f51daf7f5ae00009b5dadba00eb89b75a75ed71d7b5dfabdedd0ddb7ed7fd44ddafbb5bbbfefefffbfafffb501f7d5dadbfafad7fdab6df5aeed1d6d18f563ed8fb6036ddd6ebaea376bb5ad77fab5dbb7db6b1fafadf57b7d5befebfb7780875f7eda000e0fbfa00926d1eb6dfbfafeb7ffdec75ff51db7af7af5f5f577afafeafffbfff6df6edef7d5a3b6803dbd5d0183a3a03a369bbb6ef575d5f6c75ddb1fbeaebadd5d5b33 = true := by decide +kernel\n\ntheorem closed : (searchMode 5897 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary5897\n",
+        "original_failure_record": {
+          "classification": "OTHER_OR_UNAVAILABLE",
+          "collector_failure": {
+            "index": 760,
+            "reason": "row was not accepted",
+            "row_id": "ordinary-103-5897"
+          },
+          "compile_stderr": "",
+          "compile_stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":457,\"line\":13},\"fileName\":\"CellOrdinary5897.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":443,\"line\":13},\"severity\":\"error\"}\n",
+          "index": 760,
+          "original_compile_command": {
+            "LEAN_NUM_THREADS": "1",
+            "argv": [
+              "lean",
+              "-j1",
+              "-M5000",
+              "-s65536",
+              "--json",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "-o",
+              "CellOrdinary5897.olean",
+              "CellOrdinary5897.lean"
+            ],
+            "cwd": "/home/runner/work/math-work/math-work/native",
+            "exit_code": 1,
+            "lean_heap_mib": 5000,
+            "memory_limit_hit": false,
+            "peak_sampled_rss_kib": 5121044,
+            "rss_limit_kib": 5632000,
+            "rss_limit_mib": 5500,
+            "rss_poll_seconds": 0.05,
+            "seconds": 66.761849,
+            "started_utc": "2026-12-12T01:32:44.162318+00:00",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "fd477e83d5521efc5b29401018ca6a6f716663f6197003f259a046a7f6604b58",
+            "timed_out": false,
+            "timeout_seconds": 300
+          },
+          "original_record": {
+            "index": 760,
+            "reason": "command failed: CellOrdinary5897.compile",
+            "row": {
+              "base": 5897,
+              "certificate": "0x3b400756fe8d75f7f46bafbfafaea00f5adbaeebba9b1b757fd5f51daf7f5ae00009b5dadba00eb89b75a75ed71d7b5dfabdedd0ddb7ed7fd44ddafbb5bbbfefefffbfafffb501f7d5dadbfafad7fdab6df5aeed1d6d18f563ed8fb6036ddd6ebaea376bb5ad77fab5dbb7db6b1fafadf57b7d5befebfb7780875f7eda000e0fbfa00926d1eb6dfbfafeb7ffdec75ff51db7af7af5f5f577afafeafffbfff6df6edef7d5a3b6803dbd5d0183a3a03a369bbb6ef575d5f6c75ddb1fbeaebadd5d5b33",
+              "id": "ordinary-103-5897",
+              "mode": "ordinary",
+              "module": "CellOrdinary5897",
+              "original_index": 103,
+              "position_theorem": "E1052H3Ced9.Remaining.Ordinary5897.position",
+              "semantic_theorem": "E1052H3Ced9.Remaining.Ordinary5897.closed",
+              "theorem": "E1052H3Ced9.Remaining.Ordinary5897.accepted"
+            },
+            "stock_verdict": null,
+            "verified": false
+          },
+          "shard": 16
+        }
+      },
+      "candidate_source_commit": "9c570726b37f2c0d6a829b2e83e4e7b56bda0080",
+      "source_manifest_sha256": "18a581195a0ff82bf7c6e5baf48e80c42da704c5a204d0d660e72d09bbf54852",
+      "receipt_commit": "4e0d804331ab6ec99ef6e8a8383b82b2a284cfba",
+      "job_id": 151558117157,
+      "actual_verification": {
+        "status": "passed",
+        "started_utc": "2026-12-14T10:11:30.932988+00:00",
+        "finished_utc": "2026-12-14T10:14:39.571592+00:00",
+        "commands_passed": 151,
+        "commands_total": 151,
+        "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "kernel_replay_semantics": "A separate leanchecker --verbose process checks each newly built module; this is not --fresh transitive replay.",
+        "peak_sampled_group_rss_bytes": 774742016,
+        "longest_command_seconds": 11.032740725999986,
+        "result_sha256": "6463ef7025b6a690ed4d85eac51cea1e2332766499e1108e722fdbeeb24bf982",
+        "commands_sha256": "3e7e82e20f01a8044491cbac3ad457abdc7d8ae67b61bf902fd8bbf9c409afa1"
+      },
+      "complete_archive": {
+        "bytes": 5249245,
+        "git_blob": "ede932252cd1f3b3d6afd35aa36c9d4102eeb1f8",
+        "local_path": "evidence-export-run-49262015801-attempt-1-complete.tar.gz",
+        "repository_path": "verification/erdos1052/session-941d/rows760-762/row760/receipts/run-49262015801-attempt-1/run-49262015801-attempt-1-complete.tar.gz",
+        "sha256": "16f5e466b6726680b7f43df446f1c0e2c693d2a7c1d04ea43d06a4f9ed10ab19"
+      },
+      "source_cursor_audit": {
+        "commit": "0c63166821ec853b0b84306c69648d50e2662100",
+        "path": "verification/erdos1052/session-941d/rows760-762/row760/review/run-49262015801-independent-source-cursor-audit.json",
+        "bytes": 45125,
+        "sha256": "9b4ac2d47cf1f609d016bf5f75816040a6039ac21fafb5f15cf03fc1c6379e3d",
+        "git_blob": "bb7f64f869f9188eb1a7f486ca4a7446918ded05",
+        "full_cursor_binding": {
+          "path": "verification/erdos1052/session-941d/rows760-762/row760/generated/full-cursors.json",
+          "bytes": 141286,
+          "git_blob": "2c1f8ee3d5bab58c1dd8c356642705644cbc7c0a",
+          "sha256": "78c2c14e805904c3011620899c9f46ac020e168a06d0142fa5d5f8b226aaf091"
+        },
+        "zero_code_nonterminal_boundaries": [],
+        "note": "All complete ordered pending-state fields and instruction suffixes are preserved; exact termination is ([],0). Absence of a nonterminal zero-code boundary does not imply no zero-code operations inside a segment."
+      },
+      "archive_audit": {
+        "commit": "533f1c842170cce192dc4b827fd6db67759f88a8",
+        "path": "verification/erdos1052/session-941d/rows760-762/review/row760-archive-audit-audit-prs.json",
+        "bytes": 26219,
+        "sha256": "0314857b3148edc02442e7675e1639781d1c0bb36daf3a4f064cbc91fd915b2b",
+        "git_blob": "6200aeedddde69627901d8be23561172cdd850e4"
+      },
+      "exports": {
+        "main_import": "lemmas.E1052Session941d.Row760.Final",
+        "literal_import": "lemmas.E1052Session941d.Row760.Literal",
+        "main": [
+          "E1052Session941d.Row760.position",
+          "E1052Session941d.Row760.accepted",
+          "E1052Session941d.Row760.closed"
+        ],
+        "original_compatibility": [
+          "E1052H3Ced9.Remaining.Ordinary5897.position",
+          "E1052H3Ced9.Remaining.Ordinary5897.accepted",
+          "E1052H3Ced9.Remaining.Ordinary5897.closed"
+        ],
+        "independent_literals": [
+          "E1052Session941d.Row760Literal.position_literal",
+          "E1052Session941d.Row760Literal.accepted_literal",
+          "E1052Session941d.Row760Literal.closed_literal"
+        ]
+      }
+    },
+    {
+      "packet": 761,
+      "mode": "ordinary",
+      "base": 11689,
+      "ordinary_index": 315,
+      "search_exponent": 53,
+      "owned_lemma": "h3_ordinary11689_row761_segmented_941d",
+      "status": "PROVED_COMPLETED_RELEASED",
+      "source_placeholders": 0,
+      "unproved_scoped_goals": 0,
+      "segments": 71,
+      "full_cursors": 72,
+      "proof_modules": 77,
+      "commands": 157,
+      "objects": 78,
+      "named_axiom_reports": 97,
+      "original_source": {
+        "row": 761,
+        "base": 11689,
+        "index": 315,
+        "mode": "ordinary",
+        "exponent": 53,
+        "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary11689.lean",
+        "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+        "git_blob": "85b127be97eec5f485db046b7d45875f4e5f34e9",
+        "sha256": "07f81bc55ee1f181c2fe59fb3e7753106b95bdbb6bed422be1f2fb043df7f6e5",
+        "bytes": 1366,
+        "certificate": "0xfffadbffb776af7ff7ff7ff7ff56f5ffdfff7f7f56ebd7b47bd6000003d680df756f41f54ed77b5d6fbfbfea3ebef7d5ff7fd756878f5da3a09d75b0746ebbbdadebdb6f8275d6b6defdbbd6b7ddefdbb7fb7faffffbfffeab758ed01d18fafc1daebaf6fafbd5fdfd7f6ac75ef7a8ffffb776bead1b49f4778eefafbd5fdfd7f6addeaeb71f5baff5efaead7d5d7ef7a0301b8eebb56dba3abb5d7af7aeeb6f5eddfdfeff7bdf7fb04ffffad75af5beb7bfef7fdbfef5683da031ed6fbedbab5b31",
+        "source": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary11689\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[315]? = some 11689 ∧\n    ordinaryCells[315]? = some 0xfffadbffb776af7ff7ff7ff7ff56f5ffdfff7f7f56ebd7b47bd6000003d680df756f41f54ed77b5d6fbfbfea3ebef7d5ff7fd756878f5da3a09d75b0746ebbbdadebdb6f8275d6b6defdbbd6b7ddefdbb7fb7faffffbfffeab758ed01d18fafc1daebaf6fafbd5fdfd7f6ac75ef7a8ffffb776bead1b49f4778eefafbd5fdfd7f6addeaeb71f5baff5efaead7d5d7ef7a0301b8eebb56dba3abb5d7af7aeeb6f5eddfdfeff7bdf7fb04ffffad75af5beb7bfef7fdbfef5683da031ed6fbedbab5b31 := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 11689 0xfffadbffb776af7ff7ff7ff7ff56f5ffdfff7f7f56ebd7b47bd6000003d680df756f41f54ed77b5d6fbfbfea3ebef7d5ff7fd756878f5da3a09d75b0746ebbbdadebdb6f8275d6b6defdbbd6b7ddefdbb7fb7faffffbfffeab758ed01d18fafc1daebaf6fafbd5fdfd7f6ac75ef7a8ffffb776bead1b49f4778eefafbd5fdfd7f6addeaeb71f5baff5efaead7d5d7ef7a0301b8eebb56dba3abb5d7af7aeeb6f5eddfdfeff7bdf7fb04ffffad75af5beb7bfef7fdbfef5683da031ed6fbedbab5b31 = true := by decide +kernel\n\ntheorem closed : (searchMode 11689 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary11689\n",
+        "original_failure_record": {
+          "classification": "OTHER_OR_UNAVAILABLE",
+          "collector_failure": {
+            "index": 761,
+            "reason": "row was not accepted",
+            "row_id": "ordinary-315-11689"
+          },
+          "compile_stderr": "",
+          "compile_stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":458,\"line\":13},\"fileName\":\"CellOrdinary11689.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":444,\"line\":13},\"severity\":\"error\"}\n",
+          "index": 761,
+          "original_compile_command": {
+            "LEAN_NUM_THREADS": "1",
+            "argv": [
+              "lean",
+              "-j1",
+              "-M5000",
+              "-s65536",
+              "--json",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "-o",
+              "CellOrdinary11689.olean",
+              "CellOrdinary11689.lean"
+            ],
+            "cwd": "/home/runner/work/math-work/math-work/native",
+            "exit_code": 1,
+            "lean_heap_mib": 5000,
+            "memory_limit_hit": false,
+            "peak_sampled_rss_kib": 5121116,
+            "rss_limit_kib": 5632000,
+            "rss_limit_mib": 5500,
+            "rss_poll_seconds": 0.05,
+            "seconds": 76.267676,
+            "started_utc": "2026-12-12T01:32:20.595016+00:00",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "13a275d35ebc7b2c316d66f3b227350695d32c7f5f01375458b3a9a4338648c4",
+            "timed_out": false,
+            "timeout_seconds": 300
+          },
+          "original_record": {
+            "index": 761,
+            "reason": "command failed: CellOrdinary11689.compile",
+            "row": {
+              "base": 11689,
+              "certificate": "0xfffadbffb776af7ff7ff7ff7ff56f5ffdfff7f7f56ebd7b47bd6000003d680df756f41f54ed77b5d6fbfbfea3ebef7d5ff7fd756878f5da3a09d75b0746ebbbdadebdb6f8275d6b6defdbbd6b7ddefdbb7fb7faffffbfffeab758ed01d18fafc1daebaf6fafbd5fdfd7f6ac75ef7a8ffffb776bead1b49f4778eefafbd5fdfd7f6addeaeb71f5baff5efaead7d5d7ef7a0301b8eebb56dba3abb5d7af7aeeb6f5eddfdfeff7bdf7fb04ffffad75af5beb7bfef7fdbfef5683da031ed6fbedbab5b31",
+              "id": "ordinary-315-11689",
+              "mode": "ordinary",
+              "module": "CellOrdinary11689",
+              "original_index": 315,
+              "position_theorem": "E1052H3Ced9.Remaining.Ordinary11689.position",
+              "semantic_theorem": "E1052H3Ced9.Remaining.Ordinary11689.closed",
+              "theorem": "E1052H3Ced9.Remaining.Ordinary11689.accepted"
+            },
+            "stock_verdict": null,
+            "verified": false
+          },
+          "shard": 17
+        }
+      },
+      "candidate_source_commit": "df1dbe865292e754c41032705d5a9f6cd4817840",
+      "source_manifest_sha256": "a28d8e764d86d487f71e0795e08cf6c71a4e6410cb379d587fc822eed2ea3a60",
+      "receipt_commit": "74f4d64f3ab8c06d47fbf1fbc1eeef2172ce50f9",
+      "job_id": 151558117148,
+      "actual_verification": {
+        "status": "passed",
+        "started_utc": "2026-12-14T10:11:54.067938+00:00",
+        "finished_utc": "2026-12-14T10:15:58.196985+00:00",
+        "commands_passed": 157,
+        "commands_total": 157,
+        "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "kernel_replay_semantics": "A separate leanchecker --verbose process checks each newly built module; this is not --fresh transitive replay.",
+        "peak_sampled_group_rss_bytes": 796631040,
+        "longest_command_seconds": 14.82937261799998,
+        "result_sha256": "779cd05c554276c518cc0054bbf02fbdd834e9e51f23485996a14362138794e1",
+        "commands_sha256": "b812ee4c4aef62687b1eac0c3ddefa6ec41ddd9417bbcdb4b32a106a9061672e"
+      },
+      "complete_archive": {
+        "bytes": 5357313,
+        "git_blob": "c4482dd3619f1ee28714dfe53ad3498686097b1a",
+        "local_path": "evidence-export-run-49262015801-attempt-1-complete.tar.gz",
+        "repository_path": "verification/erdos1052/session-941d/rows760-762/row761/receipts/run-49262015801-attempt-1/run-49262015801-attempt-1-complete.tar.gz",
+        "sha256": "08f70b84620714ba85c5119f19739412738867d12ad4db2b2033bb394b4de370"
+      },
+      "source_cursor_audit": {
+        "commit": "0c63166821ec853b0b84306c69648d50e2662100",
+        "path": "verification/erdos1052/session-941d/rows760-762/row761/review/run-49262015801-independent-source-cursor-audit.json",
+        "bytes": 46530,
+        "sha256": "be2f8c5c6ef5b169d29b5abdc08e361905de0e2b83715cc259919e13b1843b5c",
+        "git_blob": "ed6391745603196db71e47dd2ef2eee72c505340",
+        "full_cursor_binding": {
+          "path": "verification/erdos1052/session-941d/rows760-762/row761/generated/full-cursors.json",
+          "bytes": 154227,
+          "git_blob": "0e6a0cbb730b7b170214a40e78956c58f2f81ee5",
+          "sha256": "69aadf38a594dc124feb8992bf62aa6406653127e2c0a06aa7680a40b1de7a98"
+        },
+        "zero_code_nonterminal_boundaries": [],
+        "note": "All complete ordered pending-state fields and instruction suffixes are preserved; exact termination is ([],0). Absence of a nonterminal zero-code boundary does not imply no zero-code operations inside a segment."
+      },
+      "archive_audit": {
+        "commit": "d859d80975091a5b5ac5bf3c89f1e8ca39694cb3",
+        "path": "verification/erdos1052/session-941d/rows760-762/review/row761-archive-audit-session-941d.json",
+        "bytes": 5741,
+        "git_blob": "6e15893275dbd7c744bc0a32f0cb5a7993648091",
+        "sha256": "9877bfd61e416fe6314732b0af389bccccab90c307bd1b97f20a8bba6ddf8f4c"
+      },
+      "exports": {
+        "main_import": "lemmas.E1052Session941d.Row761.Final",
+        "literal_import": "lemmas.E1052Session941d.Row761.Literal",
+        "main": [
+          "E1052Session941d.Row761.position",
+          "E1052Session941d.Row761.accepted",
+          "E1052Session941d.Row761.closed"
+        ],
+        "original_compatibility": [
+          "E1052H3Ced9.Remaining.Ordinary11689.position",
+          "E1052H3Ced9.Remaining.Ordinary11689.accepted",
+          "E1052H3Ced9.Remaining.Ordinary11689.closed"
+        ],
+        "independent_literals": [
+          "E1052Session941d.Row761Literal.position_literal",
+          "E1052Session941d.Row761Literal.accepted_literal",
+          "E1052Session941d.Row761Literal.closed_literal"
+        ]
+      }
+    },
+    {
+      "packet": 762,
+      "mode": "ordinary",
+      "base": 21617,
+      "ordinary_index": 716,
+      "search_exponent": 53,
+      "owned_lemma": "h3_ordinary21617_row762_segmented_941d",
+      "status": "PROVED_COMPLETED_RELEASED",
+      "source_placeholders": 0,
+      "unproved_scoped_goals": 0,
+      "segments": 69,
+      "full_cursors": 70,
+      "proof_modules": 75,
+      "commands": 153,
+      "objects": 76,
+      "named_axiom_reports": 95,
+      "original_source": {
+        "row": 762,
+        "base": 21617,
+        "index": 716,
+        "mode": "ordinary",
+        "exponent": 53,
+        "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary21617.lean",
+        "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+        "git_blob": "17e5c8ce96f79e6a8e26edb5f9332c29c218d9c0",
+        "sha256": "d769a4a341d36e6afdf935264dc962904ddfa2a4e194e921dfbfd778275512f7",
+        "bytes": 1368,
+        "certificate": "0x3a00ebebadeb6bdfa83abd4f68fa37daefafdfbf6bed018eb5ebfbfbdafef6bed5eae0000e8e8eedfb63e837d5b77aebf6c7fd5b7dea3efb53daeaddeda3b68dfb701d6f5d6f5b01d7d1beb5eb77d1d1d1ddbf6c7d06fab6ef5d7ed8ffab6fbd7df6fbf7ef6f6fbdbdf7df6f5fda80fbeaeb6edaf5ff6ad8f7f575dafafadaedb475b46ed5ddbdbd7778003eda26ededafb6bdb68ed7a02075756dafbfdafb5afb5d6b7f7b1ddebf5eafeff6ddeddef7d5a3b5daef6deafb60f51b1d6d75adaeadd31",
+        "source": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary21617\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[716]? = some 21617 ∧\n    ordinaryCells[716]? = some 0x3a00ebebadeb6bdfa83abd4f68fa37daefafdfbf6bed018eb5ebfbfbdafef6bed5eae0000e8e8eedfb63e837d5b77aebf6c7fd5b7dea3efb53daeaddeda3b68dfb701d6f5d6f5b01d7d1beb5eb77d1d1d1ddbf6c7d06fab6ef5d7ed8ffab6fbd7df6fbf7ef6f6fbdbdf7df6f5fda80fbeaeb6edaf5ff6ad8f7f575dafafadaedb475b46ed5ddbdbd7778003eda26ededafb6bdb68ed7a02075756dafbfdafb5afb5d6b7f7b1ddebf5eafeff6ddeddef7d5a3b5daef6deafb60f51b1d6d75adaeadd31 := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 21617 0x3a00ebebadeb6bdfa83abd4f68fa37daefafdfbf6bed018eb5ebfbfbdafef6bed5eae0000e8e8eedfb63e837d5b77aebf6c7fd5b7dea3efb53daeaddeda3b68dfb701d6f5d6f5b01d7d1beb5eb77d1d1d1ddbf6c7d06fab6ef5d7ed8ffab6fbd7df6fbf7ef6f6fbdbdf7df6f5fda80fbeaeb6edaf5ff6ad8f7f575dafafadaedb475b46ed5ddbdbd7778003eda26ededafb6bdb68ed7a02075756dafbfdafb5afb5d6b7f7b1ddebf5eafeff6ddeddef7d5a3b5daef6deafb60f51b1d6d75adaeadd31 = true := by decide +kernel\n\ntheorem closed : (searchMode 21617 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary21617\n",
+        "original_failure_record": {
+          "classification": "OTHER_OR_UNAVAILABLE",
+          "collector_failure": {
+            "index": 762,
+            "reason": "row was not accepted",
+            "row_id": "ordinary-716-21617"
+          },
+          "compile_stderr": "",
+          "compile_stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":459,\"line\":13},\"fileName\":\"CellOrdinary21617.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":445,\"line\":13},\"severity\":\"error\"}\n",
+          "index": 762,
+          "original_compile_command": {
+            "LEAN_NUM_THREADS": "1",
+            "argv": [
+              "lean",
+              "-j1",
+              "-M5000",
+              "-s65536",
+              "--json",
+              "-DElab.async=false",
+              "-DwarningAsError=true",
+              "-o",
+              "CellOrdinary21617.olean",
+              "CellOrdinary21617.lean"
+            ],
+            "cwd": "/home/runner/work/math-work/math-work/native",
+            "exit_code": 1,
+            "lean_heap_mib": 5000,
+            "memory_limit_hit": false,
+            "peak_sampled_rss_kib": 5120960,
+            "rss_limit_kib": 5632000,
+            "rss_limit_mib": 5500,
+            "rss_poll_seconds": 0.05,
+            "seconds": 64.063117,
+            "started_utc": "2026-12-12T01:32:37.809024+00:00",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stdout_sha256": "03448bfba1d58c25448718bb23210b279d8bef961a6914711211b9a2581c1a42",
+            "timed_out": false,
+            "timeout_seconds": 300
+          },
+          "original_record": {
+            "index": 762,
+            "reason": "command failed: CellOrdinary21617.compile",
+            "row": {
+              "base": 21617,
+              "certificate": "0x3a00ebebadeb6bdfa83abd4f68fa37daefafdfbf6bed018eb5ebfbfbdafef6bed5eae0000e8e8eedfb63e837d5b77aebf6c7fd5b7dea3efb53daeaddeda3b68dfb701d6f5d6f5b01d7d1beb5eb77d1d1d1ddbf6c7d06fab6ef5d7ed8ffab6fbd7df6fbf7ef6f6fbdbdf7df6f5fda80fbeaeb6edaf5ff6ad8f7f575dafafadaedb475b46ed5ddbdbd7778003eda26ededafb6bdb68ed7a02075756dafbfdafb5afb5d6b7f7b1ddebf5eafeff6ddeddef7d5a3b5daef6deafb60f51b1d6d75adaeadd31",
+              "id": "ordinary-716-21617",
+              "mode": "ordinary",
+              "module": "CellOrdinary21617",
+              "original_index": 716,
+              "position_theorem": "E1052H3Ced9.Remaining.Ordinary21617.position",
+              "semantic_theorem": "E1052H3Ced9.Remaining.Ordinary21617.closed",
+              "theorem": "E1052H3Ced9.Remaining.Ordinary21617.accepted"
+            },
+            "stock_verdict": null,
+            "verified": false
+          },
+          "shard": 18
+        }
+      },
+      "candidate_source_commit": "329ada526f0c4a88cb8a75fb77b50f115c2bbee8",
+      "source_manifest_sha256": "4da042d941d532c0e522d895b4389f29e71629e570c06c9b08976407e1a53c35",
+      "receipt_commit": "8fe0c41d37cadb55f08e77d2c97264b015ecc241",
+      "job_id": 151558116546,
+      "actual_verification": {
+        "status": "passed",
+        "started_utc": "2026-12-14T10:11:50.119512+00:00",
+        "finished_utc": "2026-12-14T10:15:17.477571+00:00",
+        "commands_passed": 153,
+        "commands_total": 153,
+        "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+        "kernel_replay_semantics": "A separate leanchecker --verbose process checks each newly built module; this is not --fresh transitive replay.",
+        "peak_sampled_group_rss_bytes": 783249408,
+        "longest_command_seconds": 14.370861566999963,
+        "result_sha256": "1c2b7879e0299893a21aac69324b3d79fe667f932d8ab3e281bc782773114dc4",
+        "commands_sha256": "1ff4e26a96a616af52bf0b3ae67eedf3fa52ee5f7c37d9d66bf746ef87dc3551"
+      },
+      "complete_archive": {
+        "bytes": 5247361,
+        "git_blob": "09028bee2400f527f4c068159acbbb3e1ca8177e",
+        "local_path": "evidence-export-run-49262015801-attempt-1-complete.tar.gz",
+        "repository_path": "verification/erdos1052/session-941d/rows760-762/row762/receipts/run-49262015801-attempt-1/run-49262015801-attempt-1-complete.tar.gz",
+        "sha256": "da0ece5a5b87af6011d14556b31f946674bcd74cd9494854bc1d67d90d65d68e"
+      },
+      "source_cursor_audit": {
+        "commit": "0c63166821ec853b0b84306c69648d50e2662100",
+        "path": "verification/erdos1052/session-941d/rows760-762/row762/review/run-49262015801-independent-source-cursor-audit.json",
+        "bytes": 45777,
+        "sha256": "bcc8ae84c7a457a0d6144171f57586dcf895596af7523fc97841dea85dec34f0",
+        "git_blob": "c97940fd71a0826d454727c91af8a97f4fbf8cf0",
+        "full_cursor_binding": {
+          "path": "verification/erdos1052/session-941d/rows760-762/row762/generated/full-cursors.json",
+          "bytes": 145711,
+          "git_blob": "9295dd5600505ee41a3488e9d6924030fff13a66",
+          "sha256": "915b61ff6232fe1cceb266f1f9cd6cbbf7b80eef2a5db7c10455b33cc14ef568"
+        },
+        "zero_code_nonterminal_boundaries": [
+          {
+            "index": 68,
+            "pending_items": 1
+          }
+        ],
+        "note": "All complete ordered pending-state fields and instruction suffixes are preserved; exact termination is ([],0). Absence of a nonterminal zero-code boundary does not imply no zero-code operations inside a segment."
+      },
+      "exports": {
+        "main_import": "lemmas.E1052Session941d.Row762.Final",
+        "literal_import": "lemmas.E1052Session941d.Row762.Literal",
+        "main": [
+          "E1052Session941d.Row762.position",
+          "E1052Session941d.Row762.accepted",
+          "E1052Session941d.Row762.closed"
+        ],
+        "original_compatibility": [
+          "E1052H3Ced9.Remaining.Ordinary21617.position",
+          "E1052H3Ced9.Remaining.Ordinary21617.accepted",
+          "E1052H3Ced9.Remaining.Ordinary21617.closed"
+        ],
+        "independent_literals": [
+          "E1052Session941d.Row762Literal.position_literal",
+          "E1052Session941d.Row762Literal.accepted_literal",
+          "E1052Session941d.Row762Literal.closed_literal"
+        ]
+      },
+      "archive_audit": {
+        "commit": "d35491054d8933386a478a498103b7ed70551a58",
+        "path": "verification/erdos1052/session-941d/rows760-762/review/row762-archive-audit-gpath-source.json",
+        "bytes": 3524,
+        "git_blob": "60ddf6150d90e5871092c24e4754b428c9bcdc05",
+        "sha256": "902eee935afa88a4544fcce90fadb49193b832dfc3c7d5913f1c926ba578a2f4"
+      }
+    }
+  ],
+  "total": {
+    "rows": 3,
+    "segments": 208,
+    "compiled_source_invocations": 226,
+    "commands": 461,
+    "normal_kernel_replays": 229,
+    "named_axiom_reports": 286,
+    "objects": 229,
+    "unproved_scoped_goals": 0,
+    "remaining_session_claims": 0
+  },
+  "audit_history": {
+    "row760": "The first actual archive audit passed. Persistence required one native pull retry before the successful clean pull/CAS; no proof or archive rerun.",
+    "row761": "A preliminary root JavaScript metadata assertion incorrectly compared the publisher publication-manifest hash with the verifier source-manifest hash and rejected before any native audit or proof execution. The two manifests have different scopes. The native data auditor binds the verifier source manifest to its authenticated result, independently audited source records, and complete archive; no manifest or proof byte was changed.",
+    "row762": "The shell refused the first here-document before auditor execution because of ENOSPC. Only the reviewer's reproducible public mirror was removed; the first actual data-auditor execution then passed. No Lean rerun."
+  }
+}
