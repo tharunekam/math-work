@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "scope": "Original finite H3 packet715 only, ordinary index447/base14929",
+  "claim_commit": "97a5570f75684c55ec0033ec43190987707490bb",
+  "control_commit": "f826e2150f4469490dc75a4694920b8ee1c42588",
+  "producer_commit": "a55336d04e7c7078b5a2326e5f3629aa75d5493c",
+  "activation_commit": "8c20864d19fdcbdfb408ee06bc535a1379a908ca",
+  "candidate_source_commit": "276adb322867d77f5959939546627467cb9944a1",
+  "original_source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+  "run_id": 49245632774,
+  "job_id": 151502702120,
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/49245632774",
+  "toolchain": {
+    "lean": "4.33.1",
+    "compiler": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "FormalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "imports": "Init-only numeric proof closure; Mathlib is not imported by these row proofs.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "required_verification": {
+    "strict_flags": [
+      "--trust=0",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "-M3500"
+    ],
+    "compile_seconds": 300,
+    "kernel_seconds": 300,
+    "memory_mib": 3500,
+    "kernel_replay": "Separate leanchecker --verbose for each custom module and the axiom audit; not --fresh transitive replay.",
+    "all_ordinary_compile_stdout_stderr_empty": true,
+    "all_recorded_commands_exit_zero": true,
+    "source_snapshot_and_runtime_ids_unchanged": true
+  },
+  "credit": [
+    "Witeg original numeric search and packed certificates",
+    "d425 prior semantic witnesses, including row3637",
+    "324f/ced9 original row decomposition",
+    "f2f3 residual composition and cached segmented adapter",
+    "7a76 complete-cursor segmentation method"
+  ],
+  "assembly": {
+    "owner": "sess-20261214-0600-b3e8",
+    "action": "Use the exact immutable module closures and original compatibility exports for registered H3 assembly. Preserve dependency identities; avoid importing both old monolithic original cells and these replacement declarations.",
+    "remaining_session_claims": [],
+    "whole_registered_H3_proved": false,
+    "whole_Erdos1052_proved": false,
+    "upstream_PR": null,
+    "publication_claim": null
+  },
+  "source_reviews": {
+    "producer_literal_harness": "d6043b7ea62931af77f67a8b0b73928be4ca96e3",
+    "producer_config_workflow": "cfdd47340ae95221c40b440356657d091c4f177d"
+  },
+  "status": "PROVED_COMPLETED_RELEASED",
+  "row": {
+    "packet": 715,
+    "mode": "ordinary",
+    "base": 14929,
+    "ordinary_index": 447,
+    "search_exponent": 53,
+    "segments": 53,
+    "full_cursors": 54,
+    "proof_modules": 59,
+    "commands": 121,
+    "objects": 60,
+    "named_axiom_reports": 79,
+    "source_placeholders": 0,
+    "unproved_scoped_goals": 0,
+    "ownership": "RELEASED",
+    "original_source": {
+      "row": 715,
+      "base": 14929,
+      "index": 447,
+      "mode": "ordinary",
+      "exponent": 53,
+      "encoded_actions": 843,
+      "certificate_cutoff_exponent": 47,
+      "source_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+      "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary14929.lean",
+      "git_blob": "768edb978c560ff5d5a63331fb2e39335deb3547",
+      "bytes": 1184,
+      "sha256": "1d90b07433c8c6b24a74a99dc06719fc7518d75b88400e80c854782db74fda58",
+      "certificate": "0x3bf7f5dd77ac01f6badbf5d5b6ebadf577680000eb6ed076b06eddf6fead01dddb5fd6b06dbfaac60f68ebd7b7edfbdfeae8eb68c7c0741f6ad021f569fe877efdfb5ffff56b803aebb410debbddbfab47faac6fbf7eaebdf7bd7ae8ffb5600febeb5f5707f5f5afab1f47adb77deaef7f5f58fd5efbed6fbfafedfd7bffef7bfedf5dbb7efbfedff7ab47baeedf6db7ddbab5b2f",
+      "source": "import PureNumericDefault\n\nnamespace E1052H3Ced9.Remaining.Ordinary14929\nopen WitegForest WitegNumericInstructions WitegRejectedCover\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem position : ordinaryRows[447]? = some 14929 ∧\n    ordinaryCells[447]? = some 0x3bf7f5dd77ac01f6badbf5d5b6ebadf577680000eb6ed076b06eddf6fead01dddb5fd6b06dbfaac60f68ebd7b7edfbdfeae8eb68c7c0741f6ad021f569fe877efdfb5ffff56b803aebb410debbddbfab47faac6fbf7eaebdf7bd7ae8ffb5600febeb5f5707f5f5afab1f47adb77deaef7f5f58fd5efbed6fbfafedfd7bffef7bfedf5dbb7efbfedff7ab47baeedf6db7ddbab5b2f := by decide +kernel\n\nset_option maxRecDepth 100000 in\nset_option maxHeartbeats 30000000 in\ntheorem accepted : test .ordinary 14929 0x3bf7f5dd77ac01f6badbf5d5b6ebadf577680000eb6ed076b06eddf6fead01dddb5fd6b06dbfaac60f68ebd7b7edfbdfeae8eb68c7c0741f6ad021f569fe877efdfb5ffff56b803aebb410debbddbfab47faac6fbf7eaebdf7bd7ae8ffb5600febeb5f5707f5f5afab1f47adb77deaef7f5f58fd5efbed6fbfafedfd7bffef7bfedf5dbb7efbfedff7ab47baeedf6db7ddbab5b2f = true := by decide +kernel\n\ntheorem closed : (searchMode 14929 53 .ordinary).unresolved = 0 :=\n  single _ _ _ accepted\n\nend E1052H3Ced9.Remaining.Ordinary14929\n"
+    }
+  },
+  "receipt_commit": "91aaa58420fcd5c5ae0bc918a3e45db2e5470fd1",
+  "source_manifest_sha256": "c3bb86fa27eaf17d03e3b9cb2ef2c79b7a7a9277f10ea720ec64275240ff396f",
+  "actual_verification": {
+    "status": "passed",
+    "started_utc": "2026-12-14T08:36:57.855417+00:00",
+    "finished_utc": "2026-12-14T08:39:13.048180+00:00",
+    "commands_passed": 121,
+    "commands_total": 121,
+    "compiler_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "kernel_replay_semantics": "A separate leanchecker --verbose process checks each newly built module; this is not --fresh transitive replay.",
+    "peak_sampled_group_rss_bytes": 849850368,
+    "longest_command_seconds": 9.52733209600001,
+    "result_sha256": "586afb18b297cf1ed0b250dc105a2c0067a2b5c4cf8f0df27919de4e390695eb",
+    "commands_sha256": "e02b025228614d96742c50d12d30bba9a123c649a0086e609b564732d0c6e429"
+  },
+  "complete_archive": {
+    "bytes": 5060129,
+    "git_blob": "079cd90b609fc769704ad0e871c191dc674cce9c",
+    "local_path": "evidence-export-run-49245632774-attempt-1-complete.tar.gz",
+    "repository_path": "verification/erdos1052/session-941d/rows715/row715/receipts/run-49245632774-attempt-1/run-49245632774-attempt-1-complete.tar.gz",
+    "sha256": "b09c737f3ba4bdd411f2aad52be19f181a3cd3a1dfa07a57ffd920fbac6d2bd0"
+  },
+  "source_cursor_audit": {
+    "commit": "896711196fb14c8dd96603b06aaad0180941d5a6",
+    "path": "verification/erdos1052/session-941d/rows715/row715/review/run-49245632774-independent-source-cursor-audit.json",
+    "sha256": "3d3ffbc2ad36831916eec84736d9dfb679ea225dcddb07982942ed24eadaf689",
+    "checks": {
+      "row": 715,
+      "base": 14929,
+      "index": 447,
+      "cutoff": "140737488355328",
+      "encoded_actions": 843,
+      "cursor_count": 54,
+      "segment_count": 53,
+      "pending_item_count": 606,
+      "states": 606,
+      "none_items": 0,
+      "natural_fields": 6194,
+      "max_numeral_digits": 805,
+      "max_pending": 23,
+      "zero_code_nonterminal_cursors": 0,
+      "full_cursor_literal_match": true,
+      "original_instruction_suffix_match": true,
+      "all_segment_obligations_match": true,
+      "full_residual_composition_match": true,
+      "exact_original_contract_aliases_match": true,
+      "lean_execution_performed_by_this_audit": false,
+      "candidate_source_commit": "276adb322867d77f5959939546627467cb9944a1",
+      "control_commit": "f826e2150f4469490dc75a4694920b8ee1c42588",
+      "producer_commit": "a55336d04e7c7078b5a2326e5f3629aa75d5493c",
+      "activation_commit": "8c20864d19fdcbdfb408ee06bc535a1379a908ca",
+      "run_id": 49245632774,
+      "source_bindings_checked": 60,
+      "compiled_source_modules": 59,
+      "axiom_targets": 79,
+      "exact_ordered_module_inventory": true,
+      "exact_ordered_axiom_inventory": true,
+      "independent_literal_unchanged": true,
+      "cursor_binding": {
+        "row": 715,
+        "candidate": "276adb322867d77f5959939546627467cb9944a1",
+        "segments": 53,
+        "cursors": 54,
+        "cursor_bytes": 111577,
+        "cursor_git_blob": "0b2c477c295fef4767ae87ef0e7d93b1b2fc9b15",
+        "cursor_sha256": "e7e997a6dfbcc01b03b9f2cf3e46592bdc2d063c6ae3b65b1178fd3b51d9365a",
+        "expected_compiled_modules": 59,
+        "expected_commands": 121,
+        "expected_axiom_targets": 79
+      },
+      "status": "INDEPENDENT_SOURCE_CURSOR_AUDIT_PASS_NO_LEAN_ACCEPTANCE_INFERRED"
+    }
+  },
+  "exports": {
+    "main_import": "lemmas.E1052Session941d.Row715.Final",
+    "literal_import": "lemmas.E1052Session941d.Row715.Literal",
+    "main": [
+      "E1052Session941d.Row715.position",
+      "E1052Session941d.Row715.accepted",
+      "E1052Session941d.Row715.closed"
+    ],
+    "original_compatibility": [
+      "E1052H3Ced9.Remaining.Ordinary14929.position",
+      "E1052H3Ced9.Remaining.Ordinary14929.accepted",
+      "E1052H3Ced9.Remaining.Ordinary14929.closed"
+    ],
+    "independent_literals": [
+      "E1052Session941d.Row715Literal.position_literal",
+      "E1052Session941d.Row715Literal.accepted_literal",
+      "E1052Session941d.Row715Literal.closed_literal"
+    ]
+  },
+  "upstream_observation": {
+    "main_commit": "498eea4a2421db8976a8059ab6f8c613ba0ba252",
+    "registered_H3_target": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3",
+    "exact_registered_H3_proof_present": false
+  },
+  "archive_audit": {
+    "commit": "db7f144dafe8bc9bcade063c246ee7db6f9e98c1",
+    "path": "verification/erdos1052/session-941d/rows715/review/row715-archive-audit-audit-prs.json",
+    "git_blob": "889f11b4ec906ce53b40528c3f5caacfb461b4a9",
+    "bytes": 18209,
+    "sha256": "0d74d2f381364897a7fefdef15dfea1223b53682434de995791dbc814649bd31"
+  },
+  "completed_utc": "2026-12-14 08:48:09 UTC"
+}
