@@ -684,3 +684,46 @@ theorem boundary_gap_ratio :
   norm_num
 
 end W57.BoundaryGapCharge
+
+
+/-! Scalar interfaces for BOUNDARY-NORMAL-MEASURE-CUBIC-CHARGE.md.
+The support-function measure, cutoff and geometric comparison are
+hypotheses external to these arithmetic lemmas. -/
+namespace W57.BoundaryNormalMeasure
+
+/-- Bound the cutoff enlargement and the derivative-energy term.
+Here s is sqrt(D), u is (j*D)^(2/3), c and w are the two errors. -/
+theorem angular_error_cap {s u c w : ℝ}
+    (hs : 40 ≤ s) (hu : 0 ≤ u)
+    (hc : s*c ≤ (s+12)*u) (hw : w^2 ≤ 9*u^2) :
+    c+w ≤ 5*u := by
+  have hc' : c ≤ 2*u := by
+    by_contra! hbad
+    have h1 := mul_pos (show 0 < s by linarith) (sub_pos.mpr hbad)
+    have h2 := mul_nonneg (show 0 ≤ s-12 by linarith) hu
+    nlinarith only [h1,h2,hc]
+  have hw' : w ≤ 3*u := by
+    by_contra! hbad
+    have hp := mul_pos (sub_pos.mpr hbad)
+      (show 0 < w+3*u by linarith)
+    nlinarith only [hp,hw]
+  linarith only [hc',hw']
+
+/-- Positive cubic charge is dominated by the original segment length. -/
+theorem positive_charge_le_length {l D : ℝ}
+    (hl : 0 ≤ l) (hD : 0 < D) :
+    max 0 (l-l^3/(28*D)) ≤ l := by
+  have h : 0 ≤ l^3/(28*D) := by positivity
+  exact max_le hl (by linarith)
+
+/-- The signed cubic comparison and the angular capacity together
+give a necessary lower bound on the covered angular-length budget. -/
+theorem angular_charge_floor {n k D eta J S C M R a s u gamma : ℝ}
+    (hn : 1+k*D^2+gamma*D ≤ n)
+    (hupper : n ≤ k*D^2+2*k*eta*D+J+S)
+    (hSC : S ≤ C) (hCM : C ≤ M+R)
+    (hM : M ≤ (D/2+6*s)*a+5*u) :
+    (gamma-2*k*eta)*D+1-J ≤ (D/2+6*s)*a+5*u+R := by
+  nlinarith only [hn,hupper,hSC,hCM,hM]
+
+end W57.BoundaryNormalMeasure
