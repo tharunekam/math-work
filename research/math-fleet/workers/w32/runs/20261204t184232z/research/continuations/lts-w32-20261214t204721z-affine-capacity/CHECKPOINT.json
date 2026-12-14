@@ -1,10 +1,92 @@
 {
-  "classification": "RESEARCH_ONLY",
+  "kind": "research-only continuation checkpoint",
   "target": "Erdos661.erdos_661",
   "run_id": "lts-w32-20261214t204721z-affine-capacity",
   "generation": 188,
-  "base": "28be1be0a3f2cfbdae3d2abacc58467e8e64e75a",
-  "acquisition": "7f676552f43f711d7f39ba9339ee8a0eb1dc2879",
-  "verified_previous_run": 49379503806,
-  "root_accepted": false
+  "classification": "RESEARCH_ONLY",
+  "status": "IN_PROGRESS",
+  "base_worker_head": "28be1be0a3f2cfbdae3d2abacc58467e8e64e75a",
+  "operations_acquisition": "7f676552f43f711d7f39ba9339ee8a0eb1dc2879",
+  "research_head": "f346e202dc48fbf16407f6d31039f7f05fc7c61b",
+  "source_commits": [
+    "a87a20e3fbcb13f4f540cf3cd997315714889c5c",
+    "a2c4088c480b20dfaf193c8310953943dbed9be9",
+    "50a0a60bc10af4b03e19c1191144d644995af54a",
+    "085029465dc6b61008dcba61754bd615472475a4",
+    "1ad754f9a73927c063ab6eab247b315e7b8b9336",
+    "f346e202dc48fbf16407f6d31039f7f05fc7c61b"
+  ],
+  "verified": {
+    "run": 49379503806,
+    "job": 151973982969,
+    "commit": "6670bb451335a3a53b9c042ac850074fc4416f9f",
+    "sha256": "2cf434bb3ae1937effd30e52b477093896ea22fac287e12fa1189f0d7b4babb4",
+    "declarations": 1478,
+    "warnings": 0,
+    "errors": 0,
+    "axiom_free": 75,
+    "receipt": "research/math-fleet/workers/w32/runs/20261204t184232z/research/continuations/lts-w32-20261214t204721z-affine-capacity/checker-49379503806-log-audit.json",
+    "artifact_zip_downloaded": false,
+    "source_sha256_recomputed": true
+  },
+  "candidate": {
+    "run": 49390111420,
+    "job": 152011700392,
+    "commit": "085029465dc6b61008dcba61754bd615472475a4",
+    "sha256": "4b55f05c3a713689913081798f0b76db229d4d0c0b32ea6dd9ac1a7ebd11bf50",
+    "declarations": 1489,
+    "status": "in_progress",
+    "conclusion": null,
+    "classification": "RESEARCH_ONLY"
+  },
+  "original_imbalance_jobs": [
+    {
+      "run": 47454568642,
+      "job": 145464643391,
+      "conclusion": "success"
+    },
+    {
+      "run": 47457039329,
+      "job": 145472991187,
+      "conclusion": "success"
+    }
+  ],
+  "full_root_accepted": false,
+  "official_checker_run": false,
+  "submission_eligible": false,
+  "site_lease": "not authenticated; public target still open",
+  "results": {
+    "pair_difference": "K(K−1)≥(|V−V|−1) ceil(t/2) for parallel affine offset cells modulo Q with unit offset difference",
+    "vector_capacity": "K≥m_cell+n_cell−1 if 4X<PQ; half if 3X<PQ²; angular cap otherwise",
+    "star_mismatch": "For primitive spectrum, P divides product of mismatch products of largest-cell star pairs. At least one Q≥P^(1/(s+t−1)). Uniform conditional obstruction for bounded tag counts.",
+    "offset_scopes": 12,
+    "offset_configurations": 36,
+    "offset_edges": 40320,
+    "offset_pair_incidences": 124992,
+    "offset_pair_classes": 9852,
+    "offset_primitive_finals": 12,
+    "offset_all_active_finals": 10,
+    "strict_fixed": 7,
+    "strict_flexible": 2,
+    "vector_cells": 360,
+    "vector_injective": 360,
+    "vector_strict_bound_comparisons": 36,
+    "wrapped_scopes": 18,
+    "wrapped_edges": 2569065,
+    "wrapped_primitive": 18,
+    "wrapped_all_active": 18,
+    "wrapped_injection_threshold_failures": 37,
+    "wrapped_two_cap_threshold_failures": 26,
+    "wrapped_actual_collision_cells": 34,
+    "wrapped_max_fiber": 4,
+    "exact_height_replay": 72,
+    "python_witness_edges": 64
+  },
+  "limitations": [
+    "Ordinary proofs only for analytic statements; 11 staged Lean declarations not yet reconciled. Same-worker independent arithmetic and witness replay, no external reviewer.",
+    "Worker-selected pools, offsets, quotas, search budgets and controls. Two optimized offset finals miss activity of a selected prime; all 12 primitive and subperiod. All compact controls win; no divergent weighted prime mass.",
+    "Initial height tests used number arithmetic; wrapped thresholds and angular caps subsequently rechecked exactly with BigInt. Actual palettes all enumerated. No global optimality.",
+    "Local Lean/lake absent, direct Git DNS unavailable, site claim unavailable. Previous artifact ZIP not downloaded; actual JSON compiler log and source hash audited. No official acceptance/filing."
+  ],
+  "next_step": "Reconcile 1489 research checker 49390111420; repair actual diagnostics if any. Parallel fixed-offset masks now have star mismatch obstruction, and actual wrapped masks lose to compact grids. Investigate genuinely growing tag supports and nonparallel or multi-residue affine cells, aiming for complete fixed-positive-proportion scalar palette compression rather than divisor coverage."
 }
