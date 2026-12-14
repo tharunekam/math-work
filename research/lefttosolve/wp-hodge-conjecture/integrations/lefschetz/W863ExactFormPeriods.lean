@@ -37,6 +37,7 @@ theorem class_eq_zero (hX : SmoothProj n d X)
   obtain ⟨c, hx, hs, hz, hclass⟩ :=
     W863OrdinaryHodge.exists_smooth_representative hX (j+1) z
   rw [← hclass, ha c hx hs hz, exact_period_zero primitive hprimitive c hs hz]
-  simp only [map_zero, LinearMap.zero_apply]
+  simp only [map_zero]
+  rfl
 
 end W863ExactFormPeriods
