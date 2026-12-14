@@ -17,7 +17,7 @@ MODULE = "lemmas.E1052SessionQx4d.Row701"
 OUT = ROOT / "lemmas" / "E1052SessionQx4d" / "Row701"
 LIMITS = "set_option maxRecDepth 100000\nset_option maxHeartbeats 30000000\n"
 CREDIT = """/-!
-Exact original E1052 H3 manifest row701, ordinary4253, position504.
+Exact original E1052 H3 manifest row701, ordinary4253, position48.
 Session: sess-20261214-0559-qx4d.
 The original numerical search/certificate retains the credits in
 PureNumericDefault.  Residual composition and cached adapter are by f2f3.
