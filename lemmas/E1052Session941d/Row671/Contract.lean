@@ -1,0 +1,27 @@
+import lemmas.E1052Session941d.Row671.Final
+
+set_option autoImplicit false
+
+namespace E1052Session941d.Row671Contract
+
+theorem position_exact : _root_.WitegRejectedCover.ordinaryRows[136]? = some 6761 ∧
+    _root_.WitegNumericInstructions.ordinaryCells[136]? = some 0x371f4007a26fabeb7ff7ffd5f6f7d5dafaa1fa3ebeb47beb7ebdff5ffffff7fffffd57d5d7debdaeda00003d00768f6bd7401bbd7afb1bafb77baeef7f5f6ef7eff5dfffffffeffffbfffffffffffffffebbfffdffffffff5ffffffff7fffffffffffffffeabb5bea376aeededebbbddef7d5a3b1dafb6d6beaed2c :=
+  _root_.E1052Session941d.Row671.position
+
+theorem accepted_exact : _root_.WitegNumericInstructions.test .ordinary 6761 0x371f4007a26fabeb7ff7ffd5f6f7d5dafaa1fa3ebeb47beb7ebdff5ffffff7fffffd57d5d7debdaeda00003d00768f6bd7401bbd7afb1bafb77baeef7f5f6ef7eff5dfffffffeffffbfffffffffffffffebbfffdffffffff5ffffffff7fffffffffffffffeabb5bea376aeededebbbddef7d5a3b1dafb6d6beaed2c = true :=
+  _root_.E1052Session941d.Row671.accepted
+
+theorem closed_exact : (_root_.WitegForest.searchMode 6761 53 .ordinary).unresolved = 0 :=
+  _root_.E1052Session941d.Row671.closed
+
+theorem original_position_exact : _root_.WitegRejectedCover.ordinaryRows[136]? = some 6761 ∧
+    _root_.WitegNumericInstructions.ordinaryCells[136]? = some 0x371f4007a26fabeb7ff7ffd5f6f7d5dafaa1fa3ebeb47beb7ebdff5ffffff7fffffd57d5d7debdaeda00003d00768f6bd7401bbd7afb1bafb77baeef7f5f6ef7eff5dfffffffeffffbfffffffffffffffebbfffdffffffff5ffffffff7fffffffffffffffeabb5bea376aeededebbbddef7d5a3b1dafb6d6beaed2c :=
+  _root_.E1052H3Ced9.Remaining.Ordinary6761.position
+
+theorem original_accepted_exact : _root_.WitegNumericInstructions.test .ordinary 6761 0x371f4007a26fabeb7ff7ffd5f6f7d5dafaa1fa3ebeb47beb7ebdff5ffffff7fffffd57d5d7debdaeda00003d00768f6bd7401bbd7afb1bafb77baeef7f5f6ef7eff5dfffffffeffffbfffffffffffffffebbfffdffffffff5ffffffff7fffffffffffffffeabb5bea376aeededebbbddef7d5a3b1dafb6d6beaed2c = true :=
+  _root_.E1052H3Ced9.Remaining.Ordinary6761.accepted
+
+theorem original_closed_exact : (_root_.WitegForest.searchMode 6761 53 .ordinary).unresolved = 0 :=
+  _root_.E1052H3Ced9.Remaining.Ordinary6761.closed
+
+end E1052Session941d.Row671Contract
