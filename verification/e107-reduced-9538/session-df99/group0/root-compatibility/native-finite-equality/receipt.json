@@ -1,0 +1,121 @@
+{
+  "session_id": "sess-20261214-0410-df99",
+  "scope": "finite atom-table extraction, equality, compilation and kernel replay only",
+  "canonical_root_import_closure_checked": false,
+  "official_stock_checker_accepted": false,
+  "geometric_problem_proved": false,
+  "started_utc": "2026-12-14T04:42:51.255334+00:00",
+  "cwd": "/workspace/scratch/81a636f26174/audit/root-compaction-df99-kernel",
+  "extraction_manifest_sha256": "2042877eed70b2a304480a146fdaa3d46cad8ad55a17f822569f06da2265bb9f",
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "extra_environment": {},
+      "started_utc": "2026-12-14T04:42:51.255477+00:00",
+      "elapsed_seconds": 0.056816,
+      "exit_code": 0,
+      "stdout": {
+        "file": "lean-version.stdout",
+        "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+      },
+      "stderr": {
+        "file": "lean-version.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "compile",
+      "argv": [
+        "lean",
+        "--root=.",
+        "-j1",
+        "-M2048",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "--json",
+        "-o",
+        "TableEquality.olean",
+        "TableEquality.lean"
+      ],
+      "extra_environment": {},
+      "started_utc": "2026-12-14T04:42:51.312646+00:00",
+      "elapsed_seconds": 13.876829,
+      "exit_code": 0,
+      "stdout": {
+        "file": "compile.stdout",
+        "sha256": "d89b5d0098e4bceaef526c79b0a4f6fb1adb29ffc4061a80f935398f14aafbb3"
+      },
+      "stderr": {
+        "file": "compile.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "kernel",
+      "argv": [
+        "leanchecker",
+        "-v",
+        "TableEquality"
+      ],
+      "extra_environment": {
+        "LEAN_PATH": "."
+      },
+      "started_utc": "2026-12-14T04:43:05.190127+00:00",
+      "elapsed_seconds": 1.927879,
+      "exit_code": 0,
+      "stdout": {
+        "file": "kernel.stdout",
+        "sha256": "6e0ffd84cdb1a1fdf09f52d3afa6643b1d20162b0bf8e11dfc38fc76c71f8acd"
+      },
+      "stderr": {
+        "file": "kernel.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "reported_axioms": {
+    "OMA.E107ReachCNF.complete_atom_table_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.complete_lookup_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.complete_fastTab_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.complete_entries_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.complete_table_count_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.complete_array_to_compacted_table_eq": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.Original.tabRead_eq_fastTab": [
+      "propext"
+    ],
+    "OMA.E107ReachCNF.Compacted.tabRead_eq_fastTab": [
+      "propext"
+    ]
+  },
+  "status": "FINITE_EXTRACTION_KERNEL_VERIFIED",
+  "generated_outputs": {
+    "TableEquality.lean": {
+      "bytes": 159834,
+      "sha256": "4424d0377fa13a6eb7132d9a11c11bc40ee9ab1b4d12e01c3e0cda2808b934cd"
+    },
+    "TableEquality.olean": {
+      "bytes": 8801128,
+      "sha256": "5fd2b9569452e96fce78a8ba545efb0ac337e14febccb4bf0002b53526cd1190"
+    }
+  },
+  "finished_utc": "2026-12-14T04:43:07.133303+00:00"
+}
