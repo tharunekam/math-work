@@ -1,0 +1,56 @@
+# Primitive two-slot occupancy and actual anchored biclique peeling (research only)
+
+## 1. Actual graph certificate
+
+Let W be any finite set of distinct planar points, and let G be its **actual** simple allowed-distance graph, with an edge iff its squared distance is in a prescribed allowed family. This may be defined by divisor coverage but is computed on physical pairs, not on congruence candidates. A disjoint balanced mask A,B of size n with all mixed labels allowed is a K_{n,n} in G.
+
+Write N(a) for the current graph neighborhood and c(a,u)=|N(a)∩N(u)| for codegree. For an oriented edge (a,b), define
+  U(a,b)={u∈N(b): u=a or c(a,u)≥n},
+  V(a,b)=U(b,a).
+If (a,b) belongs to an n-by-n biclique, every vertex of its A side lies in U, since the B side is a common neighborhood of a and any other A vertex; likewise B lies in V. Hence |U|,|V|≥n. Delete an edge if this fails in either direction; ordinary degree peeling is also valid. Induction over simultaneous deletion rounds preserves every edge of every K_{n,n}. Empty terminal graph is a certificate of nonexistence, not a construction or a lower bound on all distance palettes.
+
+If the gcd of the actual squared integer mixed labels must be one, then for every anchor edge in such a biclique the gcd of the labels of **all current edges** in U×V must be one: that rectangle contains all mixed edges of the biclique. Thus one can additionally delete an anchor edge when this gcd is >1. Equivalently for every prime dividing its anchor label there must be a prime-free witness in the rectangle. This rule only concerns primitive integral spectra; it is not invariant under arbitrary rescaling. The same induction proves soundness. A nonempty terminal graph is necessary only, not sufficient.
+
+The two independent enumeration implementations (first integer Eisenstein norm/matrix; second doubled Cartesian BigInt norm and adjacency sets) agree on 5,436,336 ambient unordered pairs, 90 degree/support scopes (37 additional empty cores beyond degree peeling, independently replayed), and all 4,840 mixed edges of the 26 best masks and eight separately stored primitive masks. Primitive peeling eliminates two additional scopes with nonempty ordinary codegree core: ci=1,n=48 (2847 retained edges before primitive peeling) and ci=8,n=4 (60 before). The latter is the 1608-point punctured disk with blocks {7,13},{61,67}; no primitive 4+4 complete cover inside that ambient disk. These are exact restricted certificates, not universal impossibility. A sparse greedy search returned eight primitive configurations. The ci=9 4+4 seed has actual labels {217,259,403,589}, gcd one, with every edge covered in each block {7,13,19},{31,37,43}; it is not an optimal size-four record (the earlier C4 construction has two labels). Most greedy best masks are nonprimitive; their raw divisor-cover mechanism is not a normalized construction.
+
+## 2. Uniform primitive two-slot cover theorem
+
+Use the Eisenstein ring Z[ω], ω²+ω+1=0, norm N(x+yω)=x²-xy+y². Let disjoint nonempty finite A,B lie in disks of radii R_A,R_B (arbitrary centers). Suppose the gcd of their full positive mixed squared norms is 1. For disjoint blocks J_j of k_j rational split primes p≡1 mod 3, require each mixed norm to be divisible by at least one prime from each block. Set m_j=2k_j, q_j=min J_j.
+
+For a block, there are m=2k oriented slots, the two residue maps for each p. A mixed norm is divisible by one of the block primes exactly when the two points match at one slot. Fix b₀∈B.
+
+* If no slot is constant on B, select once for each slot s a pin b_s∈B whose s residue differs from that of b₀. Every a∈A matches b₀ at some s and matches b_s at a different slot t. Consequently A is contained in a union of at most m(m-1) two-slot residue intersections, with each ordered pair (s,t) specifying exactly one intersection. Each is a coset of a product of two **distinct** prime ideals, even if the slots are conjugate orientations of the same rational prime. Its index is p_s p_t≥q².
+* If some slot s is constant on B with residue v, the primitive hypothesis ensures that some a₀∈A mismatches v at s (otherwise its rational prime divides every mixed norm). Every b∈B has that fixed s residue and must match a₀ at a different t. Hence B is contained in at most m-1 such two-slot cosets.
+* In either case the other side is contained in a union of at most m one-slot cosets, by taking any single opposite pin. No choice of arbitrary points from residue envelopes is asserted.
+
+Across blocks the CRT combines the selected cosets. Assign t_{A,j},t_{B,j}∈{1,2}, with one side 2 and the other 1, according to the preceding proof. Let D_i=∏ q_j^{t_{i,j}} and M_i be the corresponding product of m_j or m_j(m_j-1) upper bounds. Then
+  |A| ≤ M_A (1+2R_A/√D_A)²,
+  |B| ≤ M_B (1+2R_B/√D_B)²,
+  D_A D_B = ∏ q_j³,    M_A M_B ≤ ∏ m_j²(m_j-1).
+Indeed the Eisenstein ring is a Euclidean domain, each product ideal of index D has minimum nonzero length √D, and disjoint disks of radius √D/2 about its points give the packing bound by comparing with the disk of radius R+√D/2. Different prime ideals are comaximal, so the index product is exact. For a sharper numerical budget replace the uniform minimum index by each actual product of slot norms and sum the packing bounds over the coset list.
+
+In particular take b two-prime blocks {p_j,q'_j} with p_j≤q'_j≤C p_j and P=∏ p_j q'_j, and assume R_A,R_B≤c√P, |A|=|B|=n. Both D_i≤P, so (1+2R_i/√D_i)≤(1+2c)√(P/D_i). Thus
+  n ≤ (1+2c)² (√48 C^(3/4))^b P^(1/4).
+When b=o(log P), this gives n≤P^(1/4+o(1)). This is an **occupancy** obstruction for primitive complete pair coverage; it is not a lower bound on actual distinct distances. It applies without a prescribed support template, arbitrary holes, or independent masks. It does not cover all divisor alphabets or incomplete coverage.
+
+The exact local slot choices were replayed on 16 primitive selected configurations from this continuation, 15,476 point-constraint checks. The proof uses actual cross agreement, not a density extrapolation.
+
+## 3. Sharp exponent construction, with actual mixed palettes
+
+Choose a fixed orientation π_p for each split rational prime and partition the two-prime blocks into two roles with the products of their rational pair norms logarithmically balanced: each role product has logarithm (1/2+o(1)) log P. This is possible by greedy balancing when max_j log(p_j q'_j)=o(log P). Assume q'_j/p_j≤C, b=o(log P).
+
+For color A, in each A-double block every point is divisible by π_p π_q; in each B-double block use one of π_p,π_q. Take two global types (all first choices or all second choices in the single blocks), with generators u₀,u₁. For B reverse the roles, generators v₀,v₁. Thus each generator norm is P^(3/4+o(1)). The common ideal of any opposite type pair has norm P^(1/2+o(1)) (one oriented factor per block); hence every **actual** mixed norm is divisible by some block prime in each block.
+
+For A take points from the even sublattices 2u_t Z[ω]; for B take points v_t(1+2Z[ω]). Since all generator norms are odd, the latter points are nonzero mod 2 while the former are zero mod 2, so the colors are disjoint. In radius R=c√P for fixed 0<c<1/2 each individual type contains ≍R²/N(generator) points: this follows, for example, by fitting coefficient squares of side comparable to R/√N(generator) into the disk; parity takes a fixed positive proportion. Consequently choose equal n=P^(1/4+o(1)), retaining 0,2u_t,4u_t in A and v_t in B (both types), which fit for sufficiently large P. To prove primitiveness, a common rational prime of all mixed norms would divide both N(v₀) and N(v₁) from the edges at 0, hence must belong to a B-double block. Choose A type u_t omitting that prime and fix v₀. The polynomial N(2j u_t-v₀) in j has degree two modulo that prime with leading coefficient 4N(u_t) nonzero. It cannot vanish at j=0,1,2 (all selected primes ≥7). Contradiction. Both conjugate full-period residue maps are injective on the union, since 2R<√P and the kernel of either is an ideal of norm P.
+
+This attains the occupancy exponent up to subpower factors. It can support arbitrarily separated macroblocks of split primes with divergent sum log(p)/p: take disjoint intervals [X_j,2X_j] with arbitrarily large separation and enough primes p≡1 mod 3, pair adjacent primes within each interval (discard at most one), and balance the roles. The prime number theorem in arithmetic progressions gives sum log(p)/p→(log 2)/2 per interval; discarded terms tend to zero. Each pair has ratio ≤2; distinct growing primes imply b=o(log P), and the many primes in the largest macroblock imply max log(p_j q'_j)=o(log P). We require coverage in every pair, stronger than coverage merely in each macroblock. The statement does not claim the weighted mass diverges if the *individual two-prime* pairs are arbitrarily widely separated.
+
+This is **not** the root construction. In the eight exact tests of four- and six-pair sets, all primitive and subperiod, n=128 complete palettes range 8126–8420 versus compact parity control 60; n=256 palettes 29834–32684 versus 114. All 327,680 mixed edges, 1,638,400 block-divisor checks, and histogram checksums were independently replayed using the doubled Cartesian norm; each row has an injective actual pin. Four smaller two-pair radius/role attempts have fewer than four points on one side and are explicitly recorded as skipped. The coefficient enumeration is capped at 32 and selected sizes at 128/256, so finite available counts are not full ambient counts when the cap binds.
+
+One can rigorously arrange an asymptotic pinned obstruction for this sharp occupancy construction itself. Fix a pin 2u₀. For B type v_s let h_s be the oriented common generator of u₀ and v_s, norm H_s, and let w=v_s/h_s, a=2u₀/h_s. Then a is coprime to w, whose factors are squarefree split primes with only one orientation. Equality N(a-wz)=N(a-wz') gives, modulo each oriented prime π|w, a·conj(w)·(conj(z)-conj(z'))=0, hence z-z' divisible by conj(w). Nonzero coefficient differences have length at least √N(w). If we choose
+  R=min(c√P, min_s N(v_s)/(4√H_s)),
+then 2R/√N(v_s)≤(1/2)√N(w), so each B type has injective actual labels at this pin. Its full palette has K≥n/2, even if both types overlap in labels. This radius is still P^(1/2+o(1)), so the occupancy exponent and preserved primitive witnesses are unchanged. This uses the earlier primitive quotient decoding principle; it is not a new general scalar-palette lower bound. To exploit the occupancy extremizers for the root one would have to depart from the small-coefficient/primitive-pin regime and obtain true, large pinned multiplicity. The tests did not do so.
+
+## 4. Scope
+
+The graph proof and two-slot theorem have been reviewed separately for loops, conjugate slots of the same p, common residue, unequal radii, parity, primitive polynomial witnesses, and terminal nonempty cores. The calculations are exact; the searches are heuristic and not optimal. All review and separate implementations are by the same worker, no external independent reviewer. The Lean interfaces cover the abstract anchor/rectangle witnesses, double-slot selection, and explicit 4+4 integer seed; they do not formalize the full CRT asymptotic theorem. Root remains open; no official root acceptance or publication.
