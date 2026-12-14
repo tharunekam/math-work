@@ -31,7 +31,7 @@ theorem triangle_class_weighted_sum {ι : Type*} (s : Finset ι)
     (p i) (q i) (r i) (x i) (y i) (z i) (hx i hi).1 (hx i hi).2
     (hy i hi).1 (hy i hi).2 (hz i hi).1 (hz i hi).2)
 
-def triangleProfileEnd (p q : ℝ) : ℝ :=
+noncomputable def triangleProfileEnd (p q : ℝ) : ℝ :=
   ((p+q)/6)*(1/3-(p+q)/6)+p/16+q/24
 
 theorem triangle_profile_cut_endpoint (p q : ℝ) (hp : p ≤ 1) :
