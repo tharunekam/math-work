@@ -803,3 +803,38 @@ theorem paired_gap_budget {ι : Type*} (S : Finset ι)
       rw [Finset.sum_sub_distrib, Finset.mul_sum]
 
 end W57.DiameterAnchoredAngularCapacity
+
+
+/-! Arithmetic interfaces for PAIRED-GAP-BOUNDARY-ARITHMETIC.md.
+The geometric gap assignment, cycle matching, and angular pairing are
+explicit inputs rather than kernel-verified geometry here. -/
+namespace W57.PairedGapBoundaryArithmetic
+
+theorem nonunit_tradeoff {D k s m : ℝ}
+    (hk : D ≤ k) (hm : k-s-1 ≤ 2*m) :
+    (D-s-1)/2 ≤ m := by
+  linarith only [hk,hm]
+
+theorem nonunit_branch {D k b m : ℝ}
+    (hD : 160 ≤ D) (hk : D ≤ k)
+    (hb : k/2 ≤ b) (hm : b-1 ≤ 2*m) :
+    D/5 ≤ m := by
+  linarith only [hD,hk,hb,hm]
+
+theorem retained_pairs {D p b r : ℝ}
+    (hD : 160 ≤ D) (hp : D/8-1 ≤ p)
+    (hb : b ≤ D/16) (hr : p ≤ b+r) :
+    D/20 ≤ r := by
+  linarith only [hD,hp,hb,hr]
+
+/-- A positive rational squared difference with numerator at least one
+cannot have denominator below the quadratic scale. -/
+theorem quadratic_denominator {D q x a : ℝ}
+    (hD : 0 < D) (hq : 0 ≤ q)
+    (hx : x*D^2 ≤ a^2) (hn : 1 ≤ q*x) :
+    D^2 ≤ q*a^2 := by
+  have h1 := mul_le_mul_of_nonneg_left hx hq
+  have h2 := mul_le_mul_of_nonneg_right hn (sq_nonneg D)
+  nlinarith only [h1,h2]
+
+end W57.PairedGapBoundaryArithmetic
