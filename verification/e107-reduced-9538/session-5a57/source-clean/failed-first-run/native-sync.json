@@ -1,0 +1,21 @@
+{
+  "schema": "e107-failure-checkpoint-sync-v1",
+  "session": "sess-20261214-0558-5a57",
+  "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-failure-checkpoint-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\n",
+  "launch": {
+    "chunk_id": "bb832d",
+    "wall_time_seconds": 1.000388562,
+    "session_id": 10741,
+    "original_token_count": 21,
+    "output": "Cloning into '/workspace/scratch/4a9587a81800/native-failure-checkpoint-5a57'...\n"
+  },
+  "completion": {
+    "chunk_id": "a51d30",
+    "wall_time_seconds": 0.000032237,
+    "exit_code": 0,
+    "original_token_count": 111,
+    "output": "Already on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nYour branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\nFrom https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\nAlready up to date.\n8794cced2f5dfef6bf88af35163cd574b9373927\n3aea14a476eca42693b509aa7ad95172d2b0cab4\n"
+  },
+  "parent": "8794cced2f5dfef6bf88af35163cd574b9373927",
+  "ledgerSha": "3aea14a476eca42693b509aa7ad95172d2b0cab4"
+}
