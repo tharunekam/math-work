@@ -1,0 +1,26 @@
+{
+  "schema": "e107-native-binding-sync-v1",
+  "session": "sess-20261214-0558-5a57",
+  "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-runbinding-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\n",
+  "launch": {
+    "chunk_id": "940390",
+    "wall_time_seconds": 1.001423214,
+    "session_id": 17098,
+    "original_token_count": 19,
+    "output": "Cloning into '/workspace/scratch/4a9587a81800/native-runbinding-5a57'...\n"
+  },
+  "completion": {
+    "exit_code": 0,
+    "output": "Already on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nYour branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\nFrom https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\nAlready up to date.\n59ff13fb0ad1df2f92243c6cb54efac0cd84fcf8\ndfa9d77ba433c84a60dc1fced30ddcc1cba1dd6c\n"
+  },
+  "parent": "59ff13fb0ad1df2f92243c6cb54efac0cd84fcf8",
+  "ledger_blob": "dfa9d77ba433c84a60dc1fced30ddcc1cba1dd6c",
+  "raw_binding_generation": {
+    "chunk_id": "65d52d",
+    "wall_time_seconds": 0.000058011,
+    "exit_code": 0,
+    "original_token_count": 691,
+    "output": "{\"3\": {\"content\": \"{\\n  \\\"schema\\\": \\\"e107-source-clean-binding/v1\\\",\\n  \\\"quadrant\\\": 3,\\n  \\\"repository\\\": \\\"tharunekam/math-work\\\",\\n  \\\"branch\\\": \\\"swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\\\",\\n  \\\"head_sha\\\": \\\"4e1349345f75f0dfa8704617e82e92633752f255\\\",\\n  \\\"run_id\\\": 49227056220,\\n  \\\"run_attempt\\\": 1,\\n  \\\"job_id\\\": 151441867082,\\n  \\\"workflow_id\\\": 453080244,\\n  \\\"controls\\\": {\\n    \\\"verification/e107-reduced-9538/session-5a57/source-clean/check.py\\\": {\\n      \\\"bytes\\\": 22590,\\n      \\\"sha256\\\": \\\"6650c7717699c03085684dba795cfb2408b6fab93baf1b3882df60dd831da531\\\",\\n      \\\"git_blob\\\": \\\"3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0\\\"\\n    },\\n    \\\"verification/e107-reduced-9538/session-5a57/source-clean/quadrant3.request.json\\\": {\\n      \\\"bytes\\\": 17053,\\n      \\\"sha256\\\": \\\"87746a03d9827cf952ec216c66862b7f8ae2b9f09a32132f75c4234ba87eb4f0\\\",\\n      \\\"git_blob\\\": \\\"0f6ba014a9a81c6513f3a9e3b8f5f76fa1fae944\\\"\\n    },\\n    \\\".github/workflows/e107-quadrant3-5a57.yml\\\": {\\n      \\\"bytes\\\": 7339,\\n      \\\"sha256\\\": \\\"29534e99309928722ebd995e065aebdc502b83c5193ea94bd23076011b9fd767\\\",\\n      \\\"git_blob\\\": \\\"668d034ab39de30e1a934d7a44ee5844ffe85dfa\\\"\\n    }\\n  }\\n}\\n\", \"fingerprint\": {\"bytes\": 1101, \"sha256\": \"e9b5d4d2e71467a160f3b5222302700af1aeadba759b19b6710de8941ad8d0d5\", \"git_blob\": \"c0024701be2008d778ce53a18324699cf4fd252e\"}}, \"4\": {\"content\": \"{\\n  \\\"schema\\\": \\\"e107-source-clean-binding/v1\\\",\\n  \\\"quadrant\\\": 4,\\n  \\\"repository\\\": \\\"tharunekam/math-work\\\",\\n  \\\"branch\\\": \\\"swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\\\",\\n  \\\"head_sha\\\": \\\"4e1349345f75f0dfa8704617e82e92633752f255\\\",\\n  \\\"run_id\\\": 49227056240,\\n  \\\"run_attempt\\\": 1,\\n  \\\"job_id\\\": 151441867002,\\n  \\\"workflow_id\\\": 453080245,\\n  \\\"controls\\\": {\\n    \\\"verification/e107-reduced-9538/session-5a57/source-clean/check.py\\\": {\\n      \\\"bytes\\\": 22590,\\n      \\\"sha256\\\": \\\"6650c7717699c03085684dba795cfb2408b6fab93baf1b3882df60dd831da531\\\",\\n      \\\"git_blob\\\": \\\"3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0\\\"\\n    },\\n    \\\"verification/e107-reduced-9538/session-5a57/source-clean/quadrant4.request.json\\\": {\\n      \\\"bytes\\\": 13129,\\n      \\\"sha256\\\": \\\"6d1d69e12823293c20bdf599dba6af1f98c5604c91753607f12d7aa749324361\\\",\\n      \\\"git_blob\\\": \\\"350880400198055743c12262ce1170d8ca9c87cb\\\"\\n    },\\n    \\\".github/workflows/e107-quadrant4-5a57.yml\\\": {\\n      \\\"bytes\\\": 6773,\\n      \\\"sha256\\\": \\\"d893fbb450620646a7bb6deb9fa5f916214f46d4feb567234ee70f4894388d83\\\",\\n      \\\"git_blob\\\": \\\"82f41a8dc4371f9d673f2a1db2404479dc739db7\\\"\\n    }\\n  }\\n}\\n\", \"fingerprint\": {\"bytes\": 1101, \"sha256\": \"e8b6a5b4f32892ce8316b7a444ccd110c66cb2c72985034d58fd84e863166f54\", \"git_blob\": \"678067a3a214cab9a563afcf8560d09a5341ba62\"}}}\n"
+  },
+  "note": "Initial REST records bind actual pending runs only; no successful proof outcome is inferred."
+}
