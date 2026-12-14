@@ -1,0 +1,13 @@
+# Exact H3 semantic assembly interface
+
+Session `sess-20261214-0606-b3e8`; owned scope `h3_registered_assembly_b3e8`.
+
+`IndexedRowsB3e8.rowsClosed_of_semantic_blocks` is proved and independently kernel-replayed on exact Lean 4.33.1. It joins complete contiguous proof blocks into the original `WitegRejectedCover.RowsClosed`, retaining all 849 ordinary and 73 six-hole rows. It accepts the existing optimized rows through their exact `searchMode w 53 mode` semantic conclusions; no repeated original Boolean test is required for a row already proved semantically. `block_append` checks the consecutive index boundary. The independent expanded type guard and review confirm complete original coverage.
+
+The unchanged 350,975-byte `PureNumericDefault` source compiled strictly in 26.503 seconds and passed separate native kernel replay in 11.784 seconds. The new bridge compiled strictly in 2.697 seconds and passed native kernel replay in 1.142 seconds. The expanded guard compiled strictly in 0.894 seconds. Actual command streams, hashes and receipts are preserved; all accepted streams have empty stderr and only the standard allowed axiom reports. No local row search was performed. Every original mathematical contributor retains authorship.
+
+The semantic tail is prepared as an exact source split, importing the common numeric module instead of redeclaring its constants. Its full canonical Mathlib compilation is pending. Source compatibility review confirms all nine canonical reduction inputs unchanged at upstream c73ac288; current checker/lint/catalog changed, so final acceptance requires the fresh original checker.
+
+The final standalone source has a real size constraint: a straightforward 922-row assembly exceeds 524,288 bytes. The separate literal codec development preserves all 922 exact natural numbers and saves about 53 KiB of source. Its definitions compiled, but the first complete-table kernel equality attempt was killed by signal9. This is an explicit failed resource attempt, not accepted compression or a row-proof failure. A cheaper definitional decoder is under investigation.
+
+**Registered H3 remains OPEN.** The two full semantic proof blocks must still be supplied, source-bound current row coverage must be integrated from owner9464, and the unchanged final stock checker must accept the complete candidate. This checkpoint adds zero newly closed concrete rows, no submission, no merge and no leaderboard credit. Peer9464 owns the314-row reconciliation,9a73 owns row841/frontier,7a76 owns row607,a4gm owns the packed residual bridge,qx4d owns endpoint replay. This session retains only final assembly and its disjoint source-presentation work.

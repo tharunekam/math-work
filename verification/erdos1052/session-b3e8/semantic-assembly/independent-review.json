@@ -1,0 +1,215 @@
+{
+  "session_id": "sess-20261214-0606-b3e8",
+  "reviewer": "swarm_audit",
+  "observed_utc": "2026-12-14T06:25:03.111716+00:00",
+  "status": "APPROVED_CONDITIONAL_SEMANTIC_ASSEMBLY",
+  "scope": "Independent mathematical/source review and authentication of existing local strict compiler and kernel evidence; no new Lean run or remote write.",
+  "source_commit_context": "9065dd28374e9b0cb7c9455c510a7a0b0852a76c",
+  "reviewed_files": [
+    {
+      "path": "h3-inputs/PureNumericDefault.lean",
+      "bytes": 350975,
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    {
+      "path": "h3-inputs/PureNumericDefault.olean",
+      "bytes": 9561520,
+      "sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9"
+    },
+    {
+      "path": "h3-work/runtime_review/IndexedRowsB3e8.lean",
+      "bytes": 5869,
+      "sha256": "7426938fa3de5d053af563f9af5c1c5faeea7770589b6f4693f5928fa0dccdcd"
+    },
+    {
+      "path": "h3-work/runtime_review/IndexedRowsB3e8.olean",
+      "bytes": 127904,
+      "sha256": "e3c926503373dfd077ef37fdde7653130c7cb9749332311b030b0366c37e8fc0"
+    },
+    {
+      "path": "h3-work/runtime_review/SemanticRowsTypeGuardB3e8.lean",
+      "bytes": 1312,
+      "sha256": "22f4429d67f7baecffa9e96c714fafadc48dd217e639b8dc53613023c5f41e8b"
+    },
+    {
+      "path": "h3-work/runtime_review/SemanticRowsTypeGuardB3e8.olean",
+      "bytes": 11712,
+      "sha256": "5971ffb004ab888079d1d851228e1a2d83be758dec841fe0203293a92ba1a21e"
+    },
+    {
+      "path": "h3-work/runtime_review/H3SemanticTailB3e8.lean",
+      "bytes": 147514,
+      "sha256": "07a8a2c88fac7c5326f49fc444fcde1d7d861728576fbaf8514a54c1b6656957"
+    }
+  ],
+  "coverage": {
+    "original_tables": {
+      "ordinaryRows": {
+        "length": 849,
+        "unique_within_mode": 849,
+        "first": 2633,
+        "last": 24989,
+        "original_literal_source_sha256": "a93faae9da64e15f5fd21657cc214d3e75fe461fe01696682f6dcde4b5487396",
+        "same_original_source": true
+      },
+      "sixHoleRows": {
+        "length": 73,
+        "unique_within_mode": 73,
+        "first": 2689,
+        "last": 24481,
+        "original_literal_source_sha256": "997ad23c99ee1cd4e3787ef3fc4e0aa70773a40333b85baa4a3d492f834638a0",
+        "same_original_source": true
+      }
+    },
+    "total_mode_row_obligations": 922,
+    "mode_row_pairs_unique": true,
+    "cross_mode_same_prime_count": 0,
+    "original_rows_removed": 0,
+    "literal_row_sources_unchanged": true,
+    "exact_849_73_size_theorem_strictly_compiled": true,
+    "full_input_length_required_in_both_final_block_premises": true,
+    "concrete_row_results_newly_proved_by_this_module": 0
+  },
+  "mathematical_review": [
+    {
+      "item": "entry default",
+      "result": "The fallback 0 exists only to totalize lookup. The semantic consumer inducts on the original list and accesses index0 only for cons, shifting i+1 with i<tail.length. Every supplied index is within the original row list; fallback cannot substitute for a missing row."
+    },
+    {
+      "item": "Block coverage",
+      "result": "Block P first count contains P at every index first through first+count-1. block_each proves this by induction, and block_append requires the second block to start at first+left. Final contracts fix first=0 and count to each complete original list length."
+    },
+    {
+      "item": "certificate-length checks",
+      "result": "The syntactic TestAt/verify route explicitly requires ws.length=cs.length and proves verify by simultaneous list structure. It cannot pad a short certificate list with the default. The semantic route does not need certificates because its exact premise is the original searchMode closure for every row."
+    },
+    {
+      "item": "semantic target",
+      "result": "ClosedAt uses original WitegForest.searchMode, exponent53, unchanged ordinary/sixHoles modes and unchanged original row lists. It concludes the original RowProofs and RowsClosed. No strengthened hypothesis or weakened goal is hidden."
+    },
+    {
+      "item": "expanded type guard",
+      "result": "exact_semantic_contract explicitly spells out both forall w in original list conclusions. original_table_sizes is the inherited kernel-decided 849/73 statement. Seven named axiom reports are standard-only; the size theorem is axiom-free."
+    },
+    {
+      "item": "numeric/source seam",
+      "result": "Compared entire numeric source to exact0366 prefix: only imports/doc and seven proof-body lines differ; no definitions, theorem statements, row tables or numeric certificates change. The semantic tail after its documented import/doc prefix is byte-for-byte identical to original0366."
+    }
+  ],
+  "numeric_proof_only_line_adaptations": [
+    {
+      "before": "  apply value_le (by omega) (by omega)",
+      "after": "  apply value_le (by change 0 < 2*x-4; omega) (by change 0 < x-4; omega)"
+    },
+    {
+      "before": "  | nil => simp [priced,Fraction.ratProduct,pos]",
+      "after": "  | nil => simp [priced,Fraction.ratProduct,pos,Rat.mul_one]"
+    },
+    {
+      "before": "  · rw [zero,Rat.mkRat_zero]",
+      "after": "  · rw [zero,Rat.mkRat_zero]; exact Rat.le_refl"
+    },
+    {
+      "before": "    rw [List.filter_cons]; split <;> simp_all [prodBy]",
+      "after": "    rw [List.filter_cons]; split <;> simp_all [prodBy,Rat.one_mul]"
+    },
+    {
+      "before": "    simp only [List.filterMap_cons,prodBy]; cases g x <;> simp [prodBy,ih]",
+      "after": "    simp only [List.filterMap_cons,prodBy]; cases g x <;> simp [prodBy,ih,Rat.one_mul]"
+    },
+    {
+      "before": "        congr 1; omega",
+      "after": "        congr 1 <;> omega"
+    },
+    {
+      "before": "    rw [ih,scan]",
+      "after": "    rw [ih,scan] <;> (split <;> cases trial L d v P <;> rfl)"
+    }
+  ],
+  "native_evidence": {
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "pure_strict_compile_seconds": 26.50304187100005,
+    "pure_kernel_seconds": 11.78385907300003,
+    "bridge_strict_compile_seconds": 2.6973840099999506,
+    "bridge_kernel_seconds": 1.141696907000096,
+    "typeguard_strict_compile_seconds": 0.8941392280000855,
+    "all_five_recorded_exit_codes": 0,
+    "warning_as_error_and_synchronous_flags_checked": true,
+    "actual_source_and_object_hashes_recomputed": true,
+    "all_five_stderr_files_empty": true,
+    "raw_bridge_guard_streams_match_receipts": true,
+    "axiom_reports": [
+      {
+        "declaration": "E1052H3B3e8.IndexedRows.block_each",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "E1052H3B3e8.IndexedRows.block_append",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "E1052H3B3e8.IndexedRows.verify_of_block",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "E1052H3B3e8.IndexedRows.rowsClosed_of_blocks",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "E1052H3B3e8.IndexedRows.rowsClosed_of_semantic_blocks",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      {
+        "declaration": "E1052H3B3e8.TypeGuard.original_table_sizes",
+        "axioms": []
+      },
+      {
+        "declaration": "E1052H3B3e8.TypeGuard.exact_semantic_contract",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      }
+    ],
+    "typeguard_separate_kernel_replay_observed": false,
+    "kernel_replay_mode": "leanchecker -v; no --fresh claim"
+  },
+  "failed_attempt_preserved": {
+    "receipt": "attempt-1-compile-receipt.json",
+    "exit_code": 1,
+    "source_sha256": "09902ff0e1acbe6d82cf7a9d184454e8f7bd3723dd741348d359b03b194fbc26",
+    "contains_sorryAx_from_failed_elaboration": true,
+    "superseding_source_sha256": "7426938fa3de5d053af563f9af5c1c5faeea7770589b6f4693f5928fa0dccdcd",
+    "not_relabelled_as_acceptance": true
+  },
+  "limits": {
+    "new_lean_execution_by_reviewer": false,
+    "all_922_concrete_rows_proved": false,
+    "registered_H3_proved": false,
+    "full_canonical_mathlib_tail_compiled_in_this_session": false,
+    "current_stock_checker_verdict": null,
+    "pure_compression_source_reviewed": false,
+    "publication_or_remote_mutation": false
+  },
+  "next_required_gate": "Supply independently checked semantic row closures covering the complete849+73 original entries, then assemble the unchanged canonical semantic tail and verify exact eligible single-file source with current upstream stock checker. Review any subsequent source compression separately."
+}

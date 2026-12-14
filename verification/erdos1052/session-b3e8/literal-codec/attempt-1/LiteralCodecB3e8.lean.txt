@@ -1,0 +1,21 @@
+import Init
+import Init.Data.String.Basic
+import Init.Data.List.Basic
+
+/- Pure source-literal codec for exactly the inherited natural-number values.
+   Session sess-20261214-0606-b3e8. No search predicate or proof rule changes. -/
+namespace E1052H3B3e8.LiteralCodec
+
+def digit (c : Char) : Nat :=
+  let n := c.toNat
+  if 65 ≤ n ∧ n ≤ 90 then n - 65
+  else if 97 ≤ n ∧ n ≤ 122 then n - 71
+  else if 48 ≤ n ∧ n ≤ 57 then n + 4
+  else if n = 43 then 62
+  else if n = 95 then 63
+  else 0
+
+def value (s : String) : Nat :=
+  s.toList.foldl (fun n c => n * 64 + digit c) 0
+
+end E1052H3B3e8.LiteralCodec
