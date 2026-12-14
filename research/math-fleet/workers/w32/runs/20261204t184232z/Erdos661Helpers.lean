@@ -14628,3 +14628,137 @@ theorem paired_normalized_weight (a b c d t : ℤ) :
         t^4*((a^2+b^2)*(c^2+d^2)) := by ring
 
 end W32AdjacentPairCode
+
+namespace W32EisensteinLift
+
+def hexNorm (a b : ℤ) : ℤ := a*a-a*b+b*b
+
+theorem norm_mul (a b c d : ℤ) :
+    hexNorm (a*c-b*d) (a*d+b*c-b*d) =
+      hexNorm a b * hexNorm c d := by
+  unfold hexNorm
+  ring
+
+theorem norm_conjugate (a b : ℤ) :
+    hexNorm (a-b) (-b) = hexNorm a b := by
+  unfold hexNorm
+  ring
+
+theorem norm_double (a b : ℤ) :
+    hexNorm (2*a) (2*b) = 4 * hexNorm a b := by
+  unfold hexNorm
+  ring
+
+theorem norm_positive_identity (a b : ℤ) :
+    4 * hexNorm a b = (2*a-b)^2 + 3*b^2 := by
+  unfold hexNorm
+  ring
+
+theorem palette_b2 : (19^2-3^2)/8 - 2*2 + 2 - 16*(2*1/2) = (26 : ℕ) := by decide
+theorem palette_b3 : (19^3-3^3)/8 - 2*3 + 2 - 16*(3*2/2) = (802 : ℕ) := by decide
+theorem palette_b4 : (19^4-3^4)/8 - 2*4 + 2 - 16*(4*3/2) = (16178 : ℕ) := by decide
+
+end W32EisensteinLift
+
+namespace Fleet661EisensteinGrouped
+
+def normForm (a b : ℤ) : ℤ := a*a - a*b + b*b
+
+theorem norm_mul (a b c d : ℤ) :
+    normForm (a*c-b*d) (a*d+b*c-b*d) =
+      normForm a b * normForm c d := by
+  unfold normForm
+  ring
+
+theorem norm_add (a b c d : ℤ) :
+    normForm (a+c) (b+d) =
+      normForm a b + normForm c d + (2*a*c-a*d-b*c+2*b*d) := by
+  unfold normForm
+  ring
+
+theorem norm_conj (a b : ℤ) :
+    normForm (a-b) (-b) = normForm a b := by
+  unfold normForm
+  ring
+
+theorem norm_mod_two_zero (a b : ZMod 2) :
+    a*a - a*b + b*b = 0 ↔ a = 0 ∧ b = 0 := by
+  fin_cases a <;> fin_cases b <;> decide
+
+theorem inner_seed_norms :
+    normForm 10 1 = 91 ∧ normForm 9 (-1) = 91 := by
+  norm_num [normForm]
+
+theorem grouped_winner_norms :
+    normForm (-163) 102 = 53599 ∧
+    normForm (-122) 145 = 53599 ∧
+    normForm (-267) (-145) = 53599 ∧
+    normForm (-265) (-102) = 53599 := by
+  norm_num [normForm]
+
+theorem energy_arithmetic (m : ℚ) :
+    m^2 + m*(m-1) + 4*(m*(m-1)*(m-2)/6) = (2*m^3+m)/3 := by
+  ring
+
+theorem fingerprint_norm_roots (a b c d : ℤ)
+    (hs : a+b=c+d) (hp : a*b=c*d) :
+    (a-c)*(a-d)=0 := by
+  calc
+    (a-c)*(a-d) = a*a-a*(c+d)+c*d := by ring
+    _ = a*a-a*(a+b)+a*b := by rw [← hs, ← hp]
+    _ = 0 := by ring
+
+end Fleet661EisensteinGrouped
+
+namespace W32GeometricEisenstein
+
+theorem entropy_gap_certificate : (7 : ℕ)^42 > 2^109 := by norm_num
+
+theorem entropy_tenth_certificate : (7 : ℕ)^420 > 2^1139 := by norm_num
+
+theorem local_representation_mass : 7 + 6*4 + 6*2 + 6 = (49 : ℕ) := by decide
+
+theorem local_norm_mean : (6*4 + 6*2*3 + 6*4 : ℚ)/49 = 12/7 := by norm_num
+
+def hn (p : ℤ × ℤ) : ℤ := p.1*p.1-p.1*p.2+p.2*p.2
+
+def ha (p q : ℤ × ℤ) : ℤ × ℤ := (p.1+q.1,p.2+q.2)
+
+def hs (p q : ℤ × ℤ) : ℤ × ℤ := (p.1-q.1,p.2-q.2)
+
+def hm (p q : ℤ × ℤ) : ℤ × ℤ :=
+  (p.1*q.1-p.2*q.2,p.1*q.2+p.2*q.1-p.2*q.2)
+
+theorem norm_mul (p q : ℤ × ℤ) : hn (hm p q) = hn p * hn q := by
+  unfold hn hm
+  ring
+
+def seedHex : Finset (ℤ × ℤ) :=
+  {(0,0),(1,0),(-1,0),(0,1),(0,-1),(1,1),(-1,-1)}
+
+def seedCloud : Finset (ℤ × ℤ) :=
+  (seedHex ×ˢ seedHex).image fun p => ha (hm (3,-2) p.1) (hm (5,2) p.2)
+
+def seedA : Finset (ℤ × ℤ) :=
+  (seedCloud.filter fun p => p.1 % 2 = 0).erase (0,0)
+
+def seedB : Finset (ℤ × ℤ) :=
+  seedCloud.filter fun p => p.1 % 2 = 1
+
+def seedPalette : Finset ℤ :=
+  (seedA ×ˢ seedB).image fun p => hn (hs p.1 p.2)
+
+set_option maxRecDepth 12000 in
+theorem seedA_card : seedA.card = 24 := by decide
+
+set_option maxRecDepth 12000 in
+theorem seedB_card : seedB.card = 24 := by decide
+
+set_option maxRecDepth 12000 in
+theorem seed_disjoint : Disjoint seedA seedB := by decide
+
+set_option maxRecDepth 12000 in
+set_option maxHeartbeats 4000000 in
+theorem seed_palette_card : seedPalette.card = 25 := by decide
+
+end W32GeometricEisenstein
