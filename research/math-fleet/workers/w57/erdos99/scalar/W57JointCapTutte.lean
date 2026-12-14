@@ -762,3 +762,44 @@ theorem tent_quantization {c j r e w : ℝ}
   nlinarith only [h1,h2,h3]
 
 end W57.BoundaryAngularQuantization
+
+
+/-! Scalar and finite-sum interfaces for DIAMETER-ANCHORED-ANGULAR-CAPACITY.md.
+The support-function measure identity and geometric chord bounds are
+explicit inputs, not theorems of this section. -/
+namespace W57.DiameterAnchoredAngularCapacity
+
+/-- A face of the difference body lies in the diameter disk.
+The squared chord bound implies the claimed width deficit. -/
+theorem atom_width_deficit {D w L : ℝ}
+    (hD : 0 < D) (hL : L^2 ≤ 4*(D^2-w^2)) :
+    L^2/(8*D) ≤ D-w := by
+  apply (div_le_iff₀ (show 0 < 8*D by positivity)).2
+  nlinarith only [hL, sq_nonneg (D-w)]
+
+/-- Divide the central-difference mass bound by its positive
+sine-kernel lower bound. The double-angle identity is explicit. -/
+theorem local_window_capacity {D s c delta mass : ℝ}
+    (hs : 0 < s) (hc : 1-c = 2*s^2)
+    (h : s*mass ≤ 2*D*(1-c)+2*delta*c) :
+    mass ≤ 4*D*s+2*delta*c/s := by
+  have hm : mass ≤ (2*D*(1-c)+2*delta*c)/s :=
+    (le_div_iff₀ hs).2 (by nlinarith only [h])
+  have he : (2*D*(1-c)+2*delta*c)/s = 4*D*s+2*delta*c/s := by
+    rw [hc]
+    field_simp
+    <;> ring
+  linarith only [hm,he]
+
+/-- The exact paired-gap budgets preserve the total width deficit. -/
+theorem paired_gap_budget {ι : Type*} (S : Finset ι)
+    (D : ℝ) (g mass deficit : ι → ℝ)
+    (h : ∀ i ∈ S, mass i = D*g i-deficit i) :
+    (∑ i ∈ S, mass i) = D*(∑ i ∈ S, g i)-(∑ i ∈ S, deficit i) := by
+  calc
+    (∑ i ∈ S, mass i) = ∑ i ∈ S, (D*g i-deficit i) :=
+      Finset.sum_congr rfl h
+    _ = D*(∑ i ∈ S, g i)-(∑ i ∈ S, deficit i) := by
+      rw [Finset.sum_sub_distrib, Finset.mul_sum]
+
+end W57.DiameterAnchoredAngularCapacity
