@@ -10,12 +10,15 @@ the registered root, or publication. Source credits are preserved explicitly.
 
 ## Current boundary
 
-The request is disabled. Group163's original archive has an accepted owner report
-pinned to 19e49a62a29d8db737a4f3144834053b67e4be17. Group0 run 49215516278 reached CI
-success, but this candidate deliberately leaves its owner-acceptance binding
-null. No first-quadrant Lean execution has occurred. Python parsing and the
-disabled/unbound-owner exit guards were checked without opening proof archives
-or invoking Lean. Those static checks are not a proof receipt.
+The prepared request is enabled for independent review, with both original
+owner acceptance reports bound. Group163's report remains pinned to
+19e49a62a29d8db737a4f3144834053b67e4be17. Group0's exact owner report from
+c6fe98b6653ab982917c669b5f3b637a3b07b301 is mirrored without byte changes at
+f81f6724c5f58e659fd13981b3bf1157393e59a5; its original artifact is 16721478284.
+The workflow remains an inert template until the root steward completes review
+and activates it. No first-quadrant Lean execution has occurred. Python parsing
+and deliberately disabled/unbound test requests were checked without opening
+proof archives or invoking Lean. Those static checks are not a proof receipt.
 
 The two new sources are CloseQuadrant.lean and Audit.lean under
 lemmas/E107Session8f15/Assemblies/Quadrant1/. They are staged as flat modules
@@ -121,3 +124,15 @@ checks the three exact public input/output types. The theorem, its two inputs,
 and all four named axiom reports are unchanged. This corrected source and driver
 supersede the earlier four-example preparation; no prior native acceptance is
 claimed for either version.
+
+## Numeric module target and complete upload
+
+The genuine dependency setup now invokes
+`lake build '+FormalConjectures.ErdosProblems.«107»'`.
+The exact pinned Lean parser maps an escaped numeric component to a string name;
+the unescaped `107` is a numeric name, which the module-path converter rejects.
+`fc107-setup-correction.json` pins the official source files supporting this
+correction. This is source analysis, not an asserted successful runtime build.
+The workflow still requires the expected 107.olean afterward and a clean tracked
+dependency tree. Upload explicitly includes hidden files so indexed evidence is
+retained in full. No proof source, driver, timeout or runtime pin changed.

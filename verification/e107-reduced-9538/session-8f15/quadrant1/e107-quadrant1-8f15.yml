@@ -230,7 +230,7 @@ jobs:
           set -euo pipefail
           date -u +%Y-%m-%dT%H:%M:%SZ > "$RUNNER_TEMP/quadrant1-setup/fc107-start.txt"
           /usr/bin/time -v -o "$RUNNER_TEMP/quadrant1-setup/fc107.resources" \
-            timeout --kill-after=30s 1200s lake build FormalConjectures.ErdosProblems.107 \
+            timeout --kill-after=30s 1200s lake build '+FormalConjectures.ErdosProblems.«107»' \
             > "$RUNNER_TEMP/quadrant1-setup/fc107.stdout" 2> "$RUNNER_TEMP/quadrant1-setup/fc107.stderr"
           test -f .lake/build/lib/lean/FormalConjectures/ErdosProblems/107.olean
           test -z "$(git diff --name-only HEAD --)"
@@ -257,3 +257,4 @@ jobs:
             driver/verification/e107-reduced-9538/session-8f15/quadrant1/
           retention-days: 30
           if-no-files-found: error
+          include-hidden-files: true

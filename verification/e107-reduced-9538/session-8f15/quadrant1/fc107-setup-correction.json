@@ -1,0 +1,92 @@
+{
+  "schema": "e107-fc107-integration-setup-correction-v1",
+  "session": "sess-20261214-0409-8f15",
+  "status": "SOURCE_ANALYSIS_AND_EXACT_DIFF_REVIEW_ONLY",
+  "scope": [
+    "quadrant1",
+    "quadrant2"
+  ],
+  "old_command": "lake build FormalConjectures.ErdosProblems.107",
+  "corrected_command": "lake build '+FormalConjectures.ErdosProblems.«107»'",
+  "expected_module_path": "FormalConjectures/ErdosProblems/107.lean",
+  "expected_object_path": ".lake/build/lib/lean/FormalConjectures/ErdosProblems/107.olean",
+  "runtime_source_evidence": [
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/lake/Lake/CLI/Build.lean",
+      "git_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+      "lines": [
+        174,
+        192
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/Lake/CLI/Build.lean",
+      "finding": "A leading + selects a module target and converts the remaining CLI text with String.toName."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Init/Meta/Defs.lean",
+      "git_blob": "201680de486432949cac7a2da67f00faabd021da",
+      "lines": [
+        1228,
+        1251
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Init/Meta/Defs.lean",
+      "finding": "An escaped «107» component constructs Name.mkStr n \"107\"; a bare 107 constructs Name.mkNum n 107."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/Lean/Util/Path.lean",
+      "git_blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+      "lines": [
+        45,
+        51
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/Lean/Util/Path.lean",
+      "finding": "Module-path conversion maps Name.str components into filesystem components and panics on Name.num."
+    },
+    {
+      "repository": "leanprover/lean4",
+      "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+      "path": "src/lake/README.md",
+      "git_blob": "2bc9c7832db61b10e78d33cd5e980449e4da13a0",
+      "lines": [
+        239,
+        256
+      ],
+      "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/lake/README.md",
+      "finding": "The supported CLI target syntax explicitly includes +<module>."
+    }
+  ],
+  "reason": "The unescaped numeric final component is an internal Name.num rather than the string component used by the Lean import FormalConjectures.ErdosProblems.«107». The quoted target preserves that string component, and the leading + explicitly selects Lake's module-target resolver. Shell single quotes preserve the literal guillemets.",
+  "upload": {
+    "action": "actions/upload-artifact",
+    "commit": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+    "path": "action.yml",
+    "git_blob": "2a0ecf19e8d0087dd2e5d1785dcf764811e79fae",
+    "default_include_hidden_files": false,
+    "new_include_hidden_files": true,
+    "reason": "Retain all indexed result/setup paths; these integration drivers already copy active workflow provenance under nonhidden basenames. This option conservatively prevents any hidden result member from being omitted."
+  },
+  "unchanged": [
+    "All Lean sources and theorem signatures",
+    "Both integration drivers and strict compiler/kernel flags",
+    "Runtime revisions, binary digests and package locks",
+    "Timeouts and resource caps",
+    "Read-only actions/contents permissions and sanitized credential handling",
+    "Actual prerequisite API/owner-report/archive binding requirements"
+  ],
+  "lean_executed": false,
+  "ci_activated": false,
+  "post_setup_object_existence_assertion_preserved": true,
+  "no_tracked_dependency_changes_assertion_preserved": true,
+  "local_validation": {
+    "prior_workflow_yaml_shell_embedded_python_parsing": "PASS before this two-line delta",
+    "current_delta": "Exactly one shell command argument substitution and one upload-action YAML boolean input per workflow",
+    "fresh_parser_reexecution": false,
+    "reason": "Executor went offline during attempted static refresh; no completed new local parse result is claimed.",
+    "reviewer_independently_read_pinned_runtime_sources": true
+  }
+}

@@ -1,0 +1,278 @@
+# Inert review template; activate only by a separately reviewed copy to request.workflow_path.
+name: E107 second-quadrant exact integration 8f15
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths:
+      - 'verification/e107-reduced-9538/session-8f15/quadrant2/check.py'
+      - 'verification/e107-reduced-9538/session-8f15/quadrant2/request.json'
+      - '.github/workflows/e107-quadrant2-8f15.yml'
+      - 'lemmas/E107Session8f15/Assemblies/Quadrant2/**'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  canonical:
+    name: quadrant2-strict-integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    env:
+      DRIVER: verification/e107-reduced-9538/session-8f15/quadrant2
+      EXPECTED_DRIVER_SHA256: 1ba42517bd3e3b7265283d826ff8daabc0c54557ba9451eec4f7ae20ddd49247
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: '${{ github.sha }}'
+          path: driver
+          persist-credentials: false
+          fetch-depth: 1
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-8f15/quadrant2/
+            /lemmas/E107Session8f15/Root.lean
+            /lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Intermediate.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf06.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf07.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf08.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf09.lean
+            /lemmas/E107Session8738/PacketGroups/Group256/Validation/CloseGroup.lean
+            /lemmas/E107Session82f0/PacketSmoke/Case373/Intermediate.lean
+            /lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf10.lean
+            /lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf11.lean
+            /lemmas/E107Session82f0/PacketGroups/Group366/Validation/Leaf12.lean
+            /lemmas/E107Session82f0/PacketGroups/Group366/Validation/CloseGroup.lean
+            /lemmas/E107Session8f15/PacketGroups/Group376/Intermediate.lean
+            /lemmas/E107Session8f15/PacketGroups/Group376/Validation/Leaf13.lean
+            /lemmas/E107Session8f15/PacketGroups/Group376/Validation/Leaf14.lean
+            /lemmas/E107Session8f15/PacketGroups/Group376/Validation/Leaf15.lean
+            /lemmas/E107Session8f15/PacketGroups/Group376/Validation/CloseGroup.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group434/Intermediate.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group434/Validation/Leaf16.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group434/Validation/Leaf17.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group434/Validation/Leaf18.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group434/Validation/CloseGroup.lean
+            /lemmas/E107Session8f15/Assemblies/Quadrant2/
+            /.github/workflows/e107-quadrant2-8f15.yml
+      - name: Reject disabled or unbound integration before setup
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, importlib.util, json, os, subprocess
+          from pathlib import Path
+          base = Path("driver").resolve()
+          gate = base / os.environ["DRIVER"]
+          data = (gate / "check.py").read_bytes()
+          assert hashlib.sha256(data).hexdigest() == os.environ["EXPECTED_DRIVER_SHA256"], "Unexpected actual driver"
+          spec = importlib.util.spec_from_file_location("quadrant2_driver", gate / "check.py")
+          module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+          request = module.strict_json((gate / "request.json").read_bytes())
+          assert request["schema"] == module.SCHEMA and request["session"] == module.SESSION
+          assert request["enabled"] is True, "Integration request remains disabled"
+          assert all(request["prerequisites"][g]["acceptance"] is not None for g in module.GROUPS), "Missing owner acceptance"
+          assert set(request["prerequisites"]) == set(module.GROUPS), "Wrong current subgroup inventory"
+          assert all(type(request["prerequisites"][g]["run_id"]) is int and request["prerequisites"][g]["run_id"] > 0
+                     and type(request["prerequisites"][g]["job_id"]) is int and request["prerequisites"][g]["job_id"] > 0
+                     and type(request["prerequisites"][g]["workflow_id"]) is int and request["prerequisites"][g]["workflow_id"] > 0
+                     and request["prerequisites"][g]["request"] is not None for g in module.GROUPS), "Unbound current run/job/workflow/request identities"
+          assert request["execution"] == module.EXECUTION and request["target"] == module.ROOT + ".H2"
+          assert request["interval"] == [256, 512] and request["new_premises"] == 0
+          assert os.environ["GITHUB_REPOSITORY"] == "tharunekam/math-work"
+          assert module.revision(base) == os.environ["GITHUB_SHA"]
+          assert len(request["dependencies"]) == 29 and len(request["new_sources"]) == 2
+          checked = {}
+          for row in request["dependencies"] + request["new_sources"]:
+              if row["role"] == "canonical":
+                  continue
+              source = base / module.safe(row["source_path"])
+              assert module.fingerprint(source) == module.pin(row) and row["bytes"] <= 524288
+              assert module.imports(source.read_bytes()) == row["imports"]
+              assert module.git(base, "show", "HEAD:" + row["source_path"]) == source.read_bytes()
+              checked[row["source_path"]] = module.pin(row)
+          assert len(checked) == 25
+          for path in (gate / "check.py", gate / "request.json", base / module.safe(request["workflow_path"])):
+              assert module.git(base, "show", "HEAD:" + str(path.relative_to(base))) == path.read_bytes()
+          setup = Path(os.environ["RUNNER_TEMP"]) / "quadrant2-setup"
+          assert not setup.exists()
+          setup.mkdir()
+          module.write_json(setup / "preflight.json", {
+              "github_sha": os.environ["GITHUB_SHA"], "driver": module.fingerprint(gate / "check.py"),
+              "request": module.fingerprint(gate / "request.json"), "candidate_sources": checked,
+              "enabled": True, "all_four_current_owner_acceptance_bindings_present": True, "lean_executed": False})
+          (setup / "workflow.yml").write_bytes((base / request["workflow_path"]).read_bytes())
+          PY
+      - name: Validate original run metadata and fetch only the four bound artifacts
+        shell: bash
+        env:
+          GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, importlib.util, json, os, subprocess, urllib.request
+          from pathlib import Path
+          base = Path("driver").resolve()
+          gate = base / os.environ["DRIVER"]
+          assert hashlib.sha256((gate / "check.py").read_bytes()).hexdigest() == os.environ["EXPECTED_DRIVER_SHA256"]
+          spec = importlib.util.spec_from_file_location("quadrant2_driver", gate / "check.py")
+          module = importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
+          request = module.strict_json((gate / "request.json").read_bytes())
+          assert request["enabled"] is True and all(request["prerequisites"][g]["acceptance"] is not None for g in module.GROUPS)
+          token = os.environ["GITHUB_TOKEN"]
+          api = "https://api.github.com/repos/tharunekam/math-work"
+          setup = Path(os.environ["RUNNER_TEMP"]) / "quadrant2-setup"
+          inputs = Path(os.environ["RUNNER_TEMP"]) / "quadrant2-inputs"
+          assert not inputs.exists()
+          inputs.mkdir()
+          headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+          def get(path, destination):
+              assert path.startswith("/actions/")
+              req = urllib.request.Request(api + path, headers=headers)
+              with urllib.request.urlopen(req, timeout=60) as response:
+                  raw = response.read()
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              destination.write_bytes(raw)
+              return module.strict_json(raw)
+          for group in module.GROUPS:
+              p = request["prerequisites"][group]
+              a = p["acceptance"]
+              folder = setup / group
+              run = get("/actions/runs/" + str(p["run_id"]) + "/attempts/1", folder / "run-attempt1.json")
+              job = get("/actions/jobs/" + str(p["job_id"]), folder / "job.json")
+              artifact = get("/actions/artifacts/" + str(a["artifact_id"]), folder / "artifact.json")
+              assert run["id"] == p["run_id"] and run["run_attempt"] == 1
+              assert run["head_sha"] == p["activation"] and run["workflow_id"] == p["workflow_id"]
+              assert run["path"] == p["workflow_path"]
+              assert run["repository"]["full_name"] == "tharunekam/math-work"
+              assert run["status"] == "completed" and run["conclusion"] == "success"
+              assert job["id"] == p["job_id"] and job["run_id"] == p["run_id"] and job["run_attempt"] == 1
+              assert job["head_sha"] == p["activation"] and job["name"] == p["job_name"]
+              assert job["status"] == "completed" and job["conclusion"] == "success"
+              assert artifact["id"] == a["artifact_id"] and artifact["expired"] is False
+              assert artifact["workflow_run"]["id"] == p["run_id"]
+              assert artifact["workflow_run"]["head_sha"] == p["activation"]
+              assert artifact["size_in_bytes"] == a["archive_bytes"]
+              assert artifact["digest"] == "sha256:" + a["archive_sha256"]
+              report = a["report"]
+              assert len(report["commit"]) == 40 and all(c in "0123456789abcdef" for c in report["commit"])
+              module.safe(report["path"])
+              # Fetch just each pinned acceptance commit and exact report object; never change HEAD.
+              fetched = subprocess.run(["git", "-C", str(base), "fetch", "--no-tags",
+                                        "--filter=blob:none", "--depth=1", "origin", report["commit"]],
+                                       capture_output=True)
+              assert fetched.returncode == 0, "Cannot fetch pinned acceptance commit"
+              report_bytes = subprocess.check_output(["git", "-C", str(base), "show", report["commit"] + ":" + report["path"]])
+              assert module.identity(report_bytes) == module.pin(report), "Pinned accepted report differs"
+              (folder / "accepted-report.json").write_bytes(report_bytes)
+              destination = inputs / (group + "-original.zip")
+              downloaded = subprocess.run(["curl", "--fail", "--silent", "--show-error", "--location", "--retry", "3",
+                              "--connect-timeout", "30", "--max-time", "600", "-H", "Authorization: Bearer " + token,
+                              "-H", "Accept: application/vnd.github+json", "-H", "X-GitHub-Api-Version: 2022-11-28",
+                              api + "/actions/artifacts/" + str(a["artifact_id"]) + "/zip",
+                              "--output", str(destination)], capture_output=True)
+              assert downloaded.returncode == 0, "Bound original artifact download failed"
+              actual = module.fingerprint(destination)
+              assert actual["bytes"] == a["archive_bytes"] and actual["sha256"] == a["archive_sha256"]
+              # Uses the original owner report and checks the archive/request/summary identity before expensive runtime setup.
+              opened = module.Archive(group, destination, a, p, base)
+              opened.zip.close()
+              module.write_json(folder / "download.json", {"run_id": p["run_id"], "attempt": 1,
+                  "job_id": p["job_id"], "artifact_id": a["artifact_id"], "archive": actual,
+                  "report": module.pin(report), "metadata_validated": True, "original_owner_acceptance_validated": True})
+          assert module.revision(base) == os.environ["GITHUB_SHA"]
+          PY
+      - name: Reserve disposable hosted runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          test ! -e "$RUNNER_TEMP/e107-quadrant2-8f15.swap"
+          sudo fallocate -l 16G "$RUNNER_TEMP/e107-quadrant2-8f15.swap"
+          sudo chmod 600 "$RUNNER_TEMP/e107-quadrant2-8f15.swap"
+          sudo mkswap "$RUNNER_TEMP/e107-quadrant2-8f15.swap"
+          sudo swapon "$RUNNER_TEMP/e107-quadrant2-8f15.swap"
+          free -h | tee "$RUNNER_TEMP/quadrant2-setup/memory.txt"
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/quadrant2-setup/disk.txt"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cd5695750667c5ddd7c080fafdce3c34cffb7bad
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact official Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean-e107.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-e107.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean-e107.tar.zst
+          rm lean-e107.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore genuine pinned package cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee "$RUNNER_TEMP/quadrant2-setup/lean-version.txt"
+          lake exe cache get > "$RUNNER_TEMP/quadrant2-setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/quadrant2-setup/mathlib-cache.log"; exit 1; }
+      - name: Prepare only the genuine pinned external problem module
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          date -u +%Y-%m-%dT%H:%M:%SZ > "$RUNNER_TEMP/quadrant2-setup/fc107-start.txt"
+          /usr/bin/time -v -o "$RUNNER_TEMP/quadrant2-setup/fc107.resources" \
+            timeout --kill-after=30s 1200s lake build '+FormalConjectures.ErdosProblems.«107»' \
+            > "$RUNNER_TEMP/quadrant2-setup/fc107.stdout" 2> "$RUNNER_TEMP/quadrant2-setup/fc107.stderr"
+          test -f .lake/build/lib/lean/FormalConjectures/ErdosProblems/107.olean
+          test -z "$(git diff --name-only HEAD --)"
+          date -u +%Y-%m-%dT%H:%M:%SZ > "$RUNNER_TEMP/quadrant2-setup/fc107-finish.txt"
+      - name: Check only the coherent exact second-quadrant integration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test ! -e "$RUNNER_TEMP/quadrant2-result"
+          python3 -I "driver/$DRIVER/check.py" "driver/$DRIVER/request.json" \
+            --checkout driver --upstream upstream --formal formal \
+            --group256-zip "$RUNNER_TEMP/quadrant2-inputs/group256-original.zip" \
+            --group366-zip "$RUNNER_TEMP/quadrant2-inputs/group366-original.zip" \
+            --group376-zip "$RUNNER_TEMP/quadrant2-inputs/group376-original.zip" \
+            --group434-zip "$RUNNER_TEMP/quadrant2-inputs/group434-original.zip" \
+            --output "$RUNNER_TEMP/quadrant2-result" \
+            > "$RUNNER_TEMP/quadrant2-setup/driver.stdout" 2> "$RUNNER_TEMP/quadrant2-setup/driver.stderr"
+      - name: Retain actual successes and failures
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-quadrant2-8f15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/quadrant2-result/
+            ${{ runner.temp }}/quadrant2-setup/
+            driver/verification/e107-reduced-9538/session-8f15/quadrant2/
+          retention-days: 30
+          if-no-files-found: error
+          include-hidden-files: true
