@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 original designated run ID confirmed registry revision 6963, current expiry 2026-12-14T16:57:21.246571Z, registered checkpoint fd53510130b93edc6945c4ff8cff29304d1d423b. New verified milestone on separate branch ready for guarded fast-forward and stock planner renewal; no unconfirmed extension claimed.",
+  "coordination": "Generation 26 original designated owner confirmed against agent-operations registry revision 6975; live expiry 2026-12-14T17:23:36.987469Z; registered checkpoint 757bb5d2516f0ee6e57ca23728a01341c81144c8. Worker HEAD 067ac115b4e27b21f6f68f7c8b62acf36668e9e1. Verified successor checkpoint ready for expected-SHA fast-forward and stock planner heartbeat; no unconfirmed extension claimed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5520,6 +5520,88 @@
         "byte_identical": true,
         "scope": "Local attachments only; overlapping graph controls, exact integers/Fractions."
       }
+    },
+    "g26_cycle_parity_forest": {
+      "proof": "4bbd24cbaf2e7b73beba633672cf51f079a2a61f",
+      "proof_path": "research/math-fleet/workers/w9061569/cycle_parity_allocation.md",
+      "forest_proof": "d6ae5d46bc747011c43da1595fbc663cf71a90bf",
+      "forest_proof_path": "research/math-fleet/workers/w9061569/forest_residue_allocation.md",
+      "verification_branch": "verification/w9061569-g26-cycle-parity-20261214",
+      "scope": "Actual regular/irregular graphs: paired 3-distinct-class triangle components imply girth-scaled F,O,template slack and combined mod-three residue bounds if every off-template cross count even. Sharp connected mixed regular controls. Independent quotient separations from full fractional triangle allocation, even degrees, total divisible by three; no graph realization asserted. Exact integral Hall criterion on triangle-free even support; forest cut residues force endpoint packets, one ordinary Hall flow after component/edge/vertex checks. End-to-end graph extraction, connectivity, flow remain mathematical. Finite integer improvement, no universal forbidden orders.",
+      "modules": [
+        {
+          "source": "regular/CycleParityAllocation.lean",
+          "source_commit": "5f61a3cca7cdb44d28fed14b111ba5ded1759fc7",
+          "run": 49337445517,
+          "job": 151823036791,
+          "blob": "543b8cd8ee5c0b38b79d3e84a80a060d3fdf156c",
+          "sha256": "94504219affd1e15105a7eea7fbc9a4f0c21a6a17f499b9e3147a4942592393a",
+          "declarations": 7,
+          "exit_code": 0,
+          "receipt_commit": "327404ba101c63c96de5905165a94d51809c267e"
+        },
+        {
+          "source": "regular/CycleParitySlack.lean",
+          "source_commit": "40b004f25e19afce1611ededf74c74d1efdb97a7",
+          "run": 49338742742,
+          "job": 151827747887,
+          "blob": "abb07dc562d3d802bdde7b40f03974ed42bb63da",
+          "sha256": "e2bb591c0c52a1c6aac0eb9a70821803b0ddcbfab7cddab4429b3154689eafd2",
+          "declarations": 4,
+          "exit_code": 0,
+          "failed_run": 49338179909,
+          "repair": "Explicit Nat.mul_assoc normalization, unchanged theorem signatures",
+          "receipt_commit": "98c3d83f9e2b22123bf600f0399875ab7278bf96"
+        },
+        {
+          "source": "regular/ForestResidueAllocation.lean",
+          "source_commit": "35611f48876b47166a7c145206f4ac7297f1fa65",
+          "run": 49339194005,
+          "job": 151829368464,
+          "blob": "37ca9edd6f518d767fecc41a211157be4acbfdce",
+          "sha256": "951331315b7bb6d7fc0106dbe00ab0d0cdb1518c66a05ff119a56535c865e039",
+          "declarations": 7,
+          "exit_code": 0,
+          "receipt_commit": "2e0078f9a7006d1b0f0821078c1ccfcca7f0db01"
+        }
+      ],
+      "audit": {
+        "source_sha256": "78ed9fc28b5088f31e52562ebe6824bf8efd8950e890cdf4da7524e49543f189",
+        "result_sha256": "44a73ea22d741e093a80a6e97c6a03eb5e71cd7a79978621457da58ed59d0d27",
+        "base_graphs": 138,
+        "irregular": 113,
+        "partition_ledgers": 5157,
+        "even_off": 2482,
+        "nonzero_parity_components": 271,
+        "nonzero_odd_support": 121,
+        "positive_template_debit": 45,
+        "sharp_off": 78,
+        "sharp_slack": 79,
+        "sharp_fan_graphs": 37,
+        "mixed_regular_sharp_controls": 8,
+        "independent_off_separations": 96,
+        "independent_slack_separations": 31,
+        "executions": 2,
+        "byte_identical": true,
+        "local_attachments_only": true
+      },
+      "forest_audit": {
+        "source_sha256": "66c8a843689fcc1bcbbf55e15ac993be8e76d505f78eaef9480b61cc692d1394",
+        "result_sha256": "81b642c159012f06f42c5f2832764702fa404ee48028f841e84bd99e3ad451d0",
+        "exact_quotients": 92100,
+        "feasible": 11102,
+        "strict_edge": 2013,
+        "strict_vertex": 836,
+        "strict_packet": 132,
+        "actual_graphs": 126,
+        "actual_forest_ledgers": 3513,
+        "actual_nonempty_forest": 1744,
+        "executions": 2,
+        "byte_identical": true,
+        "local_attachments_only": true
+      },
+      "historical_receipt_commit": "98c3d83f9e2b22123bf600f0399875ab7278bf96",
+      "historical_declarations": 10
     }
   },
   "results": [
@@ -6192,7 +6274,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use exact class-triangle allocation and simultaneous consistency to derive actual graph exclusions outside high-clustering regimes. Seek arithmetic/structural contradictions for regular and irregular low-clustering leaves, not only new scalar caps. Check current live lease, no duplicate publisher filing. Full Ramsey root open.",
+  "next_action": "Exploit actual minimum-degree adjacency/leave structure to force many odd cross-class counts on large-girth templates or forced forest residue obstructions. Fixed small partitions give only finite arithmetic debits; seek genuinely scaling partition/quotient constraints and complementary lower bounds for low-clustering regular and irregular leaves. Honor registry and avoid duplicate publisher submissions; root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6502,56 +6584,58 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Triangle-free class templates, robust subset Hall, all-fractional odd-cycle separation and simultaneous partition consistency; 18 auxiliary declarations kernel accepted and ten historical G16 revalidated. Graph/cone/flow/asymptotic proofs mathematical. Root open.",
+  "current_scope": "Paired-triangle cycle parity and template slack; integer Hall allocation and forest cut residue/packet characterization. 18 new arithmetic/finite-sum Lean declarations accepted, ten G16 historical revalidated. Full graph and flow arguments mathematical, root open.",
   "most_recent_pinned_check": {
     "modules": [
       {
-        "source": "regular/CycleTemplateTransport.lean",
-        "source_commit": "f1c489fa7694ffa9f9604f31cb245c2c45c6d5b0",
-        "run": 49325040293,
-        "job": 151778448911,
-        "blob": "3002a87059d2c98a51cd8521d45b626f44a5f242",
-        "sha256": "f436f74152edacd46cd1fe0f08765cca36193ca92c0c5bf9ea7f3ef16c97410c",
-        "declarations": 10,
+        "source": "regular/CycleParityAllocation.lean",
+        "source_commit": "5f61a3cca7cdb44d28fed14b111ba5ded1759fc7",
+        "run": 49337445517,
+        "job": 151823036791,
+        "blob": "543b8cd8ee5c0b38b79d3e84a80a060d3fdf156c",
+        "sha256": "94504219affd1e15105a7eea7fbc9a4f0c21a6a17f499b9e3147a4942592393a",
+        "declarations": 7,
         "exit_code": 0,
-        "failed_run": 49324469045,
-        "repair": "noncomputable annotation of real division definition; theorem signatures unchanged"
+        "receipt_commit": "327404ba101c63c96de5905165a94d51809c267e"
       },
       {
-        "source": "regular/TemplateHall.lean",
-        "source_commit": "ed8738ca09667b9ecc00563c4b8b9c8e5ffe8249",
-        "run": 49325861877,
-        "job": 151781363308,
-        "blob": "8196d49ec6909f4c967df4e3974a78010b3987d7",
-        "sha256": "737bc81b7a75254164f17518b19fec40a165c5ba782bef26c511fcf2eded22e5",
+        "source": "regular/CycleParitySlack.lean",
+        "source_commit": "40b004f25e19afce1611ededf74c74d1efdb97a7",
+        "run": 49338742742,
+        "job": 151827747887,
+        "blob": "abb07dc562d3d802bdde7b40f03974ed42bb63da",
+        "sha256": "e2bb591c0c52a1c6aac0eb9a70821803b0ddcbfab7cddab4429b3154689eafd2",
         "declarations": 4,
-        "exit_code": 0
+        "exit_code": 0,
+        "failed_run": 49338179909,
+        "repair": "Explicit Nat.mul_assoc normalization, unchanged theorem signatures",
+        "receipt_commit": "98c3d83f9e2b22123bf600f0399875ab7278bf96"
       },
       {
-        "source": "regular/PartitionConsistency.lean",
-        "source_commit": "1e0e5905ac9b18ba3e2c95ee915a7e5ed602500c",
-        "run": 49326503386,
-        "job": 151783689902,
-        "blob": "be55b59cfb2410d5e70ff79141940e7f9982a90b",
-        "sha256": "52160133fa0d9aac4bbf063ac4159f16d22b65bd2c8ab11dc342ede77864d9ef",
-        "declarations": 4,
-        "exit_code": 0
+        "source": "regular/ForestResidueAllocation.lean",
+        "source_commit": "35611f48876b47166a7c145206f4ac7297f1fa65",
+        "run": 49339194005,
+        "job": 151829368464,
+        "blob": "37ca9edd6f518d767fecc41a211157be4acbfdce",
+        "sha256": "951331315b7bb6d7fc0106dbe00ab0d0cdb1518c66a05ff119a56535c865e039",
+        "declarations": 7,
+        "exit_code": 0,
+        "receipt_commit": "2e0078f9a7006d1b0f0821078c1ccfcca7f0db01"
       }
     ],
     "new_declarations": 18,
-    "receipt": "35859787fcecb9596d8c6b743b6f0f60cdae2289",
-    "historical": "845443f47d9e91b75991bec301f19adeaa2ac24d",
+    "historical": "98c3d83f9e2b22123bf600f0399875ab7278bf96",
     "all_exit_zero": true
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public page open; exact Lean signature read; root canonical proof path HTTP 404; exact-ID upstream open-PR search empty. No new submission.",
+    "root": "Fresh public exact Lean statement open; canonical root file read 429; exact-ID upstream open-PR search empty. No new submission.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current exact bytes match; attribution retained from existing receipt record"
+      "canonical_read": "fresh immutable/current exact bytes match"
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -6559,20 +6643,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "fresh immutable/current exact bytes match; replacement attribution retained from existing receipt record"
+      "canonical_read": "fresh main blob matches recorded immutable landing; landing commit explicitly credits Cameron-Lyons"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current exact bytes match; public result page confirms @tharunekam attribution"
+      "canonical_read": "fresh main blob matches recorded landing; actual landing commit credit confirmed"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success; read-only.",
-    "limitations": "Signed API endpoints inaccessible; H2/H3 public step pages inaccessible, existing attribution records preserved; independent helper agents unavailable. No duplicate filing."
+    "w121": "47718911940 compile failure and archive success; 47718378237 compile success; read-only.",
+    "limitations": "Signed API endpoints inaccessible; root canonical read rate-limited; H3/descendant fresh full immutable content read incomplete, matching current blob and immutable landing metadata preserved. No independent parallel helper agents available. No duplicate submission."
   },
   "formalization": {
     "g23_binary_rank_profile": {
