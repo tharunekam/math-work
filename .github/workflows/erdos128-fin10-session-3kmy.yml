@@ -1,0 +1,73 @@
+{
+  "name": "E128 Fin10: original geometry closure",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-fin10-session-3kmy.yml",
+        "verification/erdos128/session-3kmy/harness/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e128-fin10-session-3kmy-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "geometry": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 180,
+      "env": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-3kmy/harness"
+          }
+        },
+        {
+          "name": "Bind the reviewed immutable geometry request",
+          "id": "request",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/harness/bind.py --repository control"
+        },
+        {
+          "name": "Fetch the exact source commit",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.request.outputs.source }}'"
+        },
+        {
+          "name": "Prepare the original compiler and exact nine-package closure",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e128-3kmy-toolchain\" --formal-dir \"$RUNNER_TEMP/e128-3kmy-formal\" --output \"$GITHUB_WORKSPACE/e128-3kmy-environment\""
+        },
+        {
+          "name": "Compile the geometry, literal contracts and fresh kernel checks",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/harness/run.py --repository control --request 'control/${{ steps.request.outputs.path }}' --runtime e128-3kmy-environment/runtime.json --output e128-3kmy-verification",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e128-fin10-geometry-3kmy-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-3kmy-environment\ne128-3kmy-verification\ncontrol/verification/erdos128/session-3kmy/harness/",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}
