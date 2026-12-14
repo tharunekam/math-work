@@ -6,6 +6,16 @@ This packet checks the finite low-annulus occupied-count and actual late-annular
 good-horizon criterion. It does not establish the registered Erdős 1191 H2 or
 root conjecture and does not produce an upstream stock-checker verdict.
 
+## Completed native gate
+
+Both scoped finite obligations are PROVED and RELEASED. Actual hosted run
+[49226991103](https://github.com/tharunekam/math-work/actions/runs/49226991103)
+passed on source `996d97af63af7e7c82037c411ec6dbbdf9f209cd`; the complete
+archive, actual REST metadata, exact command streams, native objects and
+independent raw-evidence authentication are preserved under
+`runs/49226991103/`. See [COMPLETION.md](COMPLETION.md) and
+[receipt.json](receipt.json) for scope, source pins and the remaining frontier.
+
 ## Exact gate
 
 The new source modules are staged as `LowAnnulus`, `LateAnnularCriterion`, and
