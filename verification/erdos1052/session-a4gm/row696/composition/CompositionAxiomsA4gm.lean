@@ -1,0 +1,6 @@
+import lemmas.E1052SessionA4gm.Row696.Composition
+
+#print axioms E1052SessionA4gm.Row696.packedAdvance_nil
+#print axioms E1052SessionA4gm.Row696.packedAdvance_add
+#print axioms E1052SessionA4gm.Row696.packedAdvance_of_segments
+#print axioms E1052SessionA4gm.Row696.packedAdvance_of_checkPackedSegment
