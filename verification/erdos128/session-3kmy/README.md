@@ -47,3 +47,11 @@ Source411 diagnostic49263563017 separately passed the exact imports-only and top
 Current-run s04 and s14 are fully authenticated in addition to s07/s15:472 disjoint numerical checks and28 fresh strict compile/kernel pairs are now durable, including exact repaired Root552 and original Root840. All eight original receipt/object ZIPs are preserved. The final same-run gate remains pending.
 
 The reviewed diagnostic now adds exact prefixes through linkedChunk00 and linkedChunk10 to the two prior prefixes. New source sizes are7578 and14121 bytes; all four are derived from unchanged source411. Each diagnostic compiler/kernel has300 seconds, the five original proof commands retain1800 seconds, and the240-minute job retains50 minutes beyond the190-minute sum of command caps. Prefix success cannot replace original HeavyMesh or original named audits. See diagnostics/heavy-isolation4/.
+
+## Seven current workers and finite-row prototype (2026-12-14T10:39:53Z)
+
+Authenticated s04/s05/s07/s11/s12/s14/s15 now cover826 disjoint numerical kernels and49 fresh strict compile/kernel pairs. All14 original receipt/object ZIPs are retained under full-harness/receipts/49256521557/; the full same-run gate remains pending.
+
+The separate uncompiled source `lemmas/E128Session3kmy/Prototypes/FiniteLinksPrototype3kmy.lean` contains four opaque archive equalities and40 explicit column witnesses for the first four rows/cells436,437,492,493. Its four-row child theorem is a closed candidate. Its186-row assembly still explicitly assumes the other182rows. The original HeavyMesh, assignments, signatures, manifest and full verifier are unchanged. Exact generator,1860data memberships, reviews and limitations are retained in geometry/finite-row-prototype/. A separate strict/compiler-kernel/axiom/resource check will decide whether the method is viable.
+
+A live Brave DOM check of the problem index still lists Erdős128 as open, with$250 prize andFC9097 footer pin; the site reports delayed proof publication. This check changes no ownership and claims no registered completion.
