@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 26,
   "previous_checkpoint": "37ff3d1c9322bf83366d19937085fb2f3565f3b9",
-  "coordination": "Stock planner G27 acquired expired G26 under same designated run label, workflow 49363535677, registry head 80d51404c604159e9bd84f979800c88069cd9460 rev6992, expiry 2026-12-14T20:12:58.929382Z. Ownership reread before integration. G26 rooted/dense receipts integrated guarded; G27 low-leave capture ready for guarded fast-forward and stock heartbeat.",
+  "coordination": "G27 live designated label, agent-operations revision 7002 confirmed expiry 2026-12-14T20:31:10.074866Z before guarded integration. Existing G27 checkpoint f5c1b9ce6b3419b1144108cdd0fb78311f2f01fd, worker HEAD ad467106c7158becf7c697eb79779d76ed43105e. New verified checkpoint to be recorded by stock planner.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5680,6 +5680,46 @@
       },
       "baseline": "G26 high_mean_fourth.md d96f6382cd879f7d8b44fde8f18bb520374742f4; previously proved saturated 5/6 concentration not claimed new. W103 rounded cuts remain attributed.",
       "result": "For H of common degree D with h leave isolates, dim ker(A^2-(D-1)I)>=h-1+rank(XP). Finite signed cubic B0^2<=E0 R0. Fixed j, beta=2j+3/2, alpha=mean surplus, common degree d+r class density z, a=beta-r-alpha, q=z(1-z), K=beta-2alpha. For gamma>0 bad spectral mass <=M=min(1,1-z+za/gamma-(q-4za/gamma)_+^2/(q(1-q))). Triangle-free original incidence tau<=sqrt(gamma)+sqrt(K M). At a=0 tau^2<=K(1-z)^3/(1-z+z^2). Nearest band p in [4999/10000,1/2] forces tau<11/25; saturated p=1/2 tau^2<=1/12. No universal forbidden orders."
+    },
+    "g27_resolvent_capture": {
+      "proof": "9a0542924e95a1f39ad9c2cb8c8cd59832b179cf",
+      "proof_path": "research/math-fleet/workers/w9061569/resolvent_capture.md",
+      "verification_branch": "verification/w9061569-g27-resolvent-capture-20261214",
+      "baseline": "G27 low_leave_capture.md and G26 involution_fourth.md; W103 rounded cut attribution preserved.",
+      "scope": "Exact finite weighted trace Cauchy for symmetric involution U, commuting symmetric T, rank-h projection P and R=UPU. W=I+theta(P+R), tr(T)^2 <= (tr(T²)+2theta tr(T²P)) tr W^-1. Sharp two-overlap-moment resolvent majorant via quadratic Hermite interpolation. All fixed Ramsey offsets, tau² <= (K+2theta z a) R_theta(z), where R_theta=1-2z+z[(1-w)f(q)+wf(1)], f=2(1+theta)/((1+theta)^2-theta²x), q=z(1-z), w=z²/(1-q). Near-band p>=.49 gives tau<.41, p>=.499 gives tau<.322, p>=.4999 gives tau<.301 (prior .44). a=0 recovers prior bound. No universal forbidden orders. Graph, moment and limit arguments mathematical. Nine supporting declarations kernel verified first actual compilation, ten historical revalidated.",
+      "module": {
+        "source": "regular/ResolventCapture.lean",
+        "source_commit": "d617c31907092432356561c169e708c0535a699d",
+        "checker_head": "58281719847a266f6dab3d705201747f6ea048e3",
+        "run": 49375626087,
+        "job": 151960030433,
+        "blob": "3fe06afd764135bf92e450b50cf012e966597e05",
+        "sha256": "74e138b0518d58c42ea052598115f30008b46040d38394a05903026e87a17a88",
+        "declarations": 9,
+        "exit_code": 0,
+        "receipt_commit": "be86b7fb6de2ab0dbf21438c2110149203f74c27",
+        "receipt_path": "verification/g27/resolvent-capture-compiler-receipts.json"
+      },
+      "audit": {
+        "source_commit": "c9c109f5c4a80e8d398b2d119f94bd7cd04f48ac",
+        "result_commit": "f13527348c94378eb9ec24dc5cfecbb5d418f2a2",
+        "source_blob": "23808201812e358e007846ebbfc3dfdc6bd49020",
+        "result_blob": "cd57ed63e46182f5dbb84994ff36c7a38dfe73b0",
+        "source_sha256": "1fae3e14d484f13f093aeccc0cfe86e2cff222f24caab6f9821941d9fc626de7",
+        "result_sha256": "4e617fb0fc140f6af9498c117efa32c4c5588a13bcba89f9c16b63b8ad5dfa01",
+        "graphs_examined": 94,
+        "actual_integral_graphs": 11,
+        "irregular": 6,
+        "exact_projection_ledgers": 255,
+        "two_moment_equalities": 249,
+        "strict_weighted_improvements": 142,
+        "hermite_rational_checks": 12726,
+        "moment_profiles": 4995,
+        "uniform_checks": 3003,
+        "repeat_byte_identical": true,
+        "archive_blobs_match_local": true,
+        "scope": "Actual small integral-spectrum graph controls; 83 nonintegral graphs skipped for exact spectral portion, not failed. Actual C6 nearest-band control old squared budget 54, new 39, actual 9. Irregular star16 old 4352, new 9472/3, actual 256. Scalar controls not large witness realizations."
+      }
     }
   },
   "results": [
@@ -5740,7 +5780,8 @@
     "G26 sharp central reflection support: unconditional nearest-band max unmatched >=1/4+alpha/5, sharp even on abstract full mixed-sign conjugate sets; five further kernel-accepted declarations.",
     "G26 opposed-reflection boundary algebraic rigidity: at q→9/20 and interior square-root residue, asymptotically all nonprincipal roots belong to mixed-sign nonlinear irreducible factors; at irrational residue bounded-degree factors have equal positive and negative root counts. New exact energy-tail and half-lattice trace-debit inequalities retain discarded energy and apply to irregular as well as regular graphs.",
     "G26 sharp integral opposed support: all fixed offsets two residue-sensitive planes and all m supporting planes; nearest asymptotically integral spectra require q≥(10+sqrt(46))/36; 17 total new auxiliary declarations kernel accepted, 10 historical G16 revalidated.",
-    "G27: actual common-degree leave isolate squared-eigenspace rank gain, exact finite signed cubic moment, low-leave class quantitative spectral tail for positive defect and signed triangle-free incidence cap. Nearest near-saturation p>=0.4999 forces tau<0.44; p=1/2 forces tau<=1/sqrt(12). Eight new auxiliary Lean declarations accepted on first attempt."
+    "G27: actual common-degree leave isolate squared-eigenspace rank gain, exact finite signed cubic moment, low-leave class quantitative spectral tail for positive defect and signed triangle-free incidence cap. Nearest near-saturation p>=0.4999 forces tau<0.44; p=1/2 forces tau<=1/sqrt(12). Eight new auxiliary Lean declarations accepted on first attempt.",
+    "G27 resolvent capture: weighted inverse-trace bound with exact optimal two-moment Hermite majorant; near-saturation p>=.49, .499, .4999 gives tau<.41, .322, .301 respectively. Nine new scalar Lean declarations kernel accepted on first attempt; full graph proof mathematical. Root open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -6353,7 +6394,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Seek lower bound on triangle-free incidence or alternative structural debit that combines low-leave capture with dense far transport, especially for nonsaturated regular/irregular degree regimes; optimize quantitative capture and force a genuine graph-family contradiction. No universal root claim. Honor stock lease and avoid duplicate submissions.",
+  "next_action": "Seek structural lower bound on tau or competing energy debit (especially low-incidence and regular regimes); consider multi-class simultaneous weighted projections and actual private-cell triangle packing, not repeated G16 classifications. Use the new resolvent bound with the dense transport theorem. Root open, avoid duplicate filings.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6663,25 +6704,24 @@
   },
   "successor": "G27 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 27,
-  "current_scope": "Actual common-degree class centered leave residual and finite exact squared-eigenspace dimension gain via cross-block rank; quantitative low-leave spectral tail away from mean saturation and signed cubic triangle-free incidence cap. Eight new finite-sum/scalar Lean declarations accepted; graph and asymptotic proof mathematical. G26 dense transport six pending declarations accepted; historical ten revalidated. Root open.",
+  "current_scope": "Exact finite weighted trace Cauchy for symmetric involution U, commuting symmetric T, rank-h projection P and R=UPU. W=I+theta(P+R), tr(T)^2 <= (tr(T²)+2theta tr(T²P)) tr W^-1. Sharp two-overlap-moment resolvent majorant via quadratic Hermite interpolation. All fixed Ramsey offsets, tau² <= (K+2theta z a) R_theta(z), where R_theta=1-2z+z[(1-w)f(q)+wf(1)], f=2(1+theta)/((1+theta)^2-theta²x), q=z(1-z), w=z²/(1-q). Near-band p>=.49 gives tau<.41, p>=.499 gives tau<.322, p>=.4999 gives tau<.301 (prior .44). a=0 recovers prior bound. No universal forbidden orders. Graph, moment and limit arguments mathematical. Nine supporting declarations kernel verified first actual compilation, ten historical revalidated.",
   "most_recent_pinned_check": {
     "modules": [
       {
-        "source": "regular/LowLeaveCapture.lean",
-        "source_commit": "32eeb1f196a0f9dc86efd59370cb8e0d71a98984",
-        "checker_head": "ced49800b3b90305bc71b317a5f564524b48bb79",
-        "run": 49365809781,
-        "job": 151925039856,
-        "blob": "77a3a502a4bf412a22c820bd7679cf4111ff0f8c",
-        "sha256": "c8b434d9ae1b1639178b7d35c440b4d9fa54679a9979a1961dd906d9096a88e8",
-        "declarations": 8,
+        "source": "regular/ResolventCapture.lean",
+        "source_commit": "d617c31907092432356561c169e708c0535a699d",
+        "checker_head": "58281719847a266f6dab3d705201747f6ea048e3",
+        "run": 49375626087,
+        "job": 151960030433,
+        "blob": "3fe06afd764135bf92e450b50cf012e966597e05",
+        "sha256": "74e138b0518d58c42ea052598115f30008b46040d38394a05903026e87a17a88",
+        "declarations": 9,
         "exit_code": 0,
-        "receipt_commit": "196f72a17d88f05139b38e34266b85b749d6d5e9",
-        "receipt_path": "verification/g27/low-leave-capture-compiler-receipt.json"
+        "receipt_commit": "be86b7fb6de2ab0dbf21438c2110149203f74c27",
+        "receipt_path": "verification/g27/resolvent-capture-compiler-receipts.json"
       }
     ],
-    "new_declarations": 8,
-    "previous_pending_dense_declarations": 6,
+    "new_declarations": 9,
     "historical_declarations": 10,
     "all_exit_zero": true,
     "pins": {
@@ -6689,7 +6729,7 @@
       "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
       "lean": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
     },
-    "command": "lake env lean -o LowLeaveCapture.olean LowLeaveCapture.lean",
+    "command": "lake env lean -o ResolventCapture.olean ResolventCapture.lean",
     "allowed_axioms": [
       "Classical.choice",
       "Quot.sound",
@@ -6698,13 +6738,13 @@
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement still open; canonical root file read 429; exact-ID upstream open-PR search empty. No new submission.",
+    "root": "Public exact statement open, canonical root file 404, exact-ID upstream open PR search empty. No filing.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "Fresh immutable landing receipt and credit confirmed; main and immutable file content reads both 429, prior exact-byte match preserved, not freshly revalidated."
+      "canonical_read": "Fresh immutable and main exact bytes match; established credit preserved."
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -6712,20 +6752,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "Fresh immutable/current exact Git blob match, landing receipt 50306 credits Cameron-Lyons."
+      "canonical_read": "Fresh immutable and main exact bytes match; established replacement credit preserved."
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "Fresh immutable/current exact Git blob match, landing receipt credits tharunekam."
+      "canonical_read": "Fresh immutable and main exact bytes match."
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "47718911940 compile failure and archive success; 47718378237 compile success; read-only.",
-    "limitations": "Signed API endpoints inaccessible; H2 and root canonical content rate-limited; no independent parallel helper agent tool. No duplicate submission."
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success. Read-only.",
+    "limitations": "Signed API endpoints inaccessible; no independent helper agent tool. Established attribution retained; no duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -8505,6 +8545,26 @@
       "result_sha256": "144130efccdd0caa40e046e07b04cc0c8179c7768b8d206c994bffc0a6f113fd",
       "archive_blob_match": true,
       "scope": "Exact actual small graph and separate rational scalar checks. Odd-prime polarity controls attain rank lower bound; N=133, D=12, h=55, rank=54, squared-eigenspace multiplicity 108. No large Ramsey-band realization."
+    },
+    "g27_resolvent_capture": {
+      "source_commit": "c9c109f5c4a80e8d398b2d119f94bd7cd04f48ac",
+      "result_commit": "f13527348c94378eb9ec24dc5cfecbb5d418f2a2",
+      "source_blob": "23808201812e358e007846ebbfc3dfdc6bd49020",
+      "result_blob": "cd57ed63e46182f5dbb84994ff36c7a38dfe73b0",
+      "source_sha256": "1fae3e14d484f13f093aeccc0cfe86e2cff222f24caab6f9821941d9fc626de7",
+      "result_sha256": "4e617fb0fc140f6af9498c117efa32c4c5588a13bcba89f9c16b63b8ad5dfa01",
+      "graphs_examined": 94,
+      "actual_integral_graphs": 11,
+      "irregular": 6,
+      "exact_projection_ledgers": 255,
+      "two_moment_equalities": 249,
+      "strict_weighted_improvements": 142,
+      "hermite_rational_checks": 12726,
+      "moment_profiles": 4995,
+      "uniform_checks": 3003,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true,
+      "scope": "Actual small integral-spectrum graph controls; 83 nonintegral graphs skipped for exact spectral portion, not failed. Actual C6 nearest-band control old squared budget 54, new 39, actual 9. Irregular star16 old 4352, new 9472/3, actual 256. Scalar controls not large witness realizations."
     }
   }
 }
