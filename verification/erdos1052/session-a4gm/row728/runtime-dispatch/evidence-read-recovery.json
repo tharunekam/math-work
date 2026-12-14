@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0603-a4gm",
+  "claim_commit": "4b348dc5ab605a120d4fa4de85095d257e9b871b",
+  "source_commit": "20f8468a6020090d04729e5e19a282c1af3fece4",
+  "scope": "Post-generation read-only evidence capture; no Lean process or proof gate launched by this failed command",
+  "status": "DISPATCH_FAILED_THEN_READ_CAPTURE_RECOVERED",
+  "proof_execution": false,
+  "accepted_row": false,
+  "requested_command": "python3 reading row728/generation-attempt1 into a JSON text bundle",
+  "workdir": "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm",
+  "failed_tool_response": {
+    "chunk_id": "4e9f4e",
+    "wall_time_seconds": 0.000036741,
+    "exit_code": 1,
+    "original_token_count": 23,
+    "output": "bwrap: Can't create file /workspace/scratch/423311be99f4/.agents: No space left on device\n"
+  },
+  "recovery": {
+    "exit_code": 0,
+    "chunk_id": "26b859",
+    "wall_time_seconds": 0.000037141,
+    "output": {
+      "sha256": "facf225c271f6f4b99367825abf71b73584e8b3b6a13d142595df5df9d0e994b",
+      "bytes": 53992
+    }
+  },
+  "diagnosis": "bwrap reported ENOSPC while creating the scratch .agents path before the requested read command ran. A later identical read succeeded. No further causal explanation is asserted.",
+  "generation_repeated": false,
+  "numerical_generation_results": [
+    {
+      "row": 728,
+      "status": "GENERATED_UNTRUSTED_WITNESSES_ONLY",
+      "finished_utc": "2026-12-14T08:50:12.570165+00:00",
+      "generate_exit_code": 0
+    },
+    {
+      "row": 730,
+      "status": "GENERATED_UNTRUSTED_WITNESSES_ONLY",
+      "finished_utc": "2026-12-14T08:50:13.889445+00:00",
+      "generate_exit_code": 0
+    },
+    {
+      "row": 729,
+      "status": "GENERATED_UNTRUSTED_WITNESSES_ONLY",
+      "finished_utc": "2026-12-14T08:50:15.354712+00:00",
+      "generate_exit_code": 0
+    }
+  ]
+}
