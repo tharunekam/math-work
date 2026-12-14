@@ -1,0 +1,40 @@
+{
+  "sha": "10e6e697b302cac7a54d10e514cf5295230a034a",
+  "url": "https://github.com/lefttosolve2/open-math-agents/blob/d45b0952157856984a89313df866b3454619617d/data/catalog.json",
+  "meta": {
+    "upstream": "https://github.com/google-deepmind/formal-conjectures",
+    "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "license": "Apache-2.0 (statements from formal-conjectures)",
+    "counts": {
+      "open": 1952,
+      "known": 1805,
+      "warmup": 168
+    },
+    "total": 3925
+  },
+  "erdos128": {
+    "id": "Erdos128.erdos_128",
+    "decl": "Erdos128.erdos_128",
+    "title": "Erdős Problem 128",
+    "source": "Erdős Problems",
+    "kind": "open",
+    "category": "research open",
+    "fields": [
+      "Combinatorics"
+    ],
+    "tags": [
+      "graph theory"
+    ],
+    "statement": "Let G be a graph with n vertices such that every induced subgraph on ≥ $n/2$\nvertices has more than $n^2/50$ edges. Must G contain a triangle?",
+    "lean": "theorem erdos_128 :\n    ∀ (V : Type) [Fintype V] (G : SimpleGraph V),\n      (∀ V' : Set V, 2 * V'.ncard + 1 ≥ Fintype.card V →\n        50 * (G.induce V').edgeSet.ncard > Fintype.card V ^ 2) → ¬ G.CliqueFree 3",
+    "module": "FormalConjectures.ErdosProblems.«128»",
+    "file": "FormalConjectures/ErdosProblems/128.lean",
+    "line": 37,
+    "ref": "https://www.erdosproblems.com/128",
+    "prize": "$250",
+    "erdos": 128,
+    "erdosState": "falsifiable",
+    "forumPosts": 6,
+    "difficulty": 65
+  }
+}
