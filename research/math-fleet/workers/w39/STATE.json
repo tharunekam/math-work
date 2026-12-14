@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261214t1707z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T17:13:00Z",
+  "updated_at": "2026-12-14T17:16:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Complete the in-progress disjoint two-coordinate class census (run 49344505899); next contiguous untested 50025600983041. Full theorem remains open; exact global best 3 unchanged.",
+  "next_action": "Investigate exact global early-wheel minimization by branch-and-bound (union-bound and pair-bucket pruning) on the 2^51 plateau, then classify any new extremal classes without overlap; alternatively target the three-witness historical seeds at a lower untested plateau. Next contiguous untested 50025600983041. Full theorem remains open; exact global best 3 unchanged.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-adaptive-tail/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-two-coordinate-lifts/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -15562,5 +15562,531 @@
     "official_checked": false,
     "lean_checked": false,
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-adaptive-tail/RECEIPT.json"
+  },
+  "generation95_two_coordinate_lifts": {
+    "generation": 95,
+    "run_id": "w39-recovery-20261214t1707z",
+    "parent": "92b774fdef23394099cb028295c3c85664f7c1c6",
+    "claim_commit": "27bb17f8ab19b087d8ddcdf9ca1b562acfe76b72",
+    "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "scope": "Rank all distinct two-coordinate CRT neighbors of five previously certified low-count seeds, excluding all 821 G94 classes. Exhaustively classify every feasible lift of 512 best new classes (not all classes or enclosing interval).",
+    "theory": "For two coordinates p,q, with S the shifts surviving all other coordinates, let A_u,B_v be residue bucket counts and C_uv their intersection count. Exactly |S|-A_u-B_v+C_uv survive. This is the G93 inclusion-exclusion identity applied to enumerate two-coordinate neighborhoods, with independent additive CRT and allowed-bitset intersection audit for the entire class ranking.",
+    "interval": [
+      "2181018628898148",
+      "2307211761580027"
+    ],
+    "modulus": "200560490130",
+    "seeds": [
+      "2305715713784847",
+      "2195845545585055",
+      "2243563418681575",
+      "2293702344549463",
+      "2227040415665275"
+    ],
+    "ranked_classes": 45320,
+    "selected_classes": 512,
+    "excluded_prior_classes": 821,
+    "best_early_score": 115,
+    "cutoff_early_score": 130,
+    "classes_disjoint": true,
+    "independent_lift_count": 322137,
+    "exact_targets": 322137,
+    "indexed_representations": 7658423,
+    "distinct_occurrences": 7611109,
+    "min": 4,
+    "max": 50,
+    "zero": 0,
+    "primality_tests": 18076018,
+    "min_targets": [
+      "2269008913377625"
+    ],
+    "histogram": [
+      [
+        0,
+        0
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        8,
+        13
+      ],
+      [
+        9,
+        39
+      ],
+      [
+        10,
+        130
+      ],
+      [
+        11,
+        286
+      ],
+      [
+        12,
+        606
+      ],
+      [
+        13,
+        1302
+      ],
+      [
+        14,
+        2383
+      ],
+      [
+        15,
+        3966
+      ],
+      [
+        16,
+        6484
+      ],
+      [
+        17,
+        9365
+      ],
+      [
+        18,
+        13152
+      ],
+      [
+        19,
+        17332
+      ],
+      [
+        20,
+        21260
+      ],
+      [
+        21,
+        24560
+      ],
+      [
+        22,
+        27120
+      ],
+      [
+        23,
+        28548
+      ],
+      [
+        24,
+        28429
+      ],
+      [
+        25,
+        26889
+      ],
+      [
+        26,
+        24543
+      ],
+      [
+        27,
+        21180
+      ],
+      [
+        28,
+        17493
+      ],
+      [
+        29,
+        13771
+      ],
+      [
+        30,
+        10568
+      ],
+      [
+        31,
+        7736
+      ],
+      [
+        32,
+        5318
+      ],
+      [
+        33,
+        3664
+      ],
+      [
+        34,
+        2508
+      ],
+      [
+        35,
+        1466
+      ],
+      [
+        36,
+        903
+      ],
+      [
+        37,
+        514
+      ],
+      [
+        38,
+        294
+      ],
+      [
+        39,
+        141
+      ],
+      [
+        40,
+        84
+      ],
+      [
+        41,
+        47
+      ],
+      [
+        42,
+        17
+      ],
+      [
+        43,
+        9
+      ],
+      [
+        44,
+        4
+      ],
+      [
+        45,
+        2
+      ],
+      [
+        46,
+        1
+      ],
+      [
+        47,
+        2
+      ],
+      [
+        50,
+        1
+      ]
+    ],
+    "score_histogram": [
+      [
+        31,
+        3
+      ],
+      [
+        32,
+        1
+      ],
+      [
+        33,
+        5
+      ],
+      [
+        34,
+        8
+      ],
+      [
+        35,
+        33
+      ],
+      [
+        36,
+        48
+      ],
+      [
+        37,
+        81
+      ],
+      [
+        38,
+        171
+      ],
+      [
+        39,
+        297
+      ],
+      [
+        40,
+        440
+      ],
+      [
+        41,
+        708
+      ],
+      [
+        42,
+        1135
+      ],
+      [
+        43,
+        1717
+      ],
+      [
+        44,
+        2437
+      ],
+      [
+        45,
+        3626
+      ],
+      [
+        46,
+        4903
+      ],
+      [
+        47,
+        6553
+      ],
+      [
+        48,
+        8452
+      ],
+      [
+        49,
+        10445
+      ],
+      [
+        50,
+        12853
+      ],
+      [
+        51,
+        15249
+      ],
+      [
+        52,
+        17462
+      ],
+      [
+        53,
+        19009
+      ],
+      [
+        54,
+        20737
+      ],
+      [
+        55,
+        21730
+      ],
+      [
+        56,
+        22114
+      ],
+      [
+        57,
+        21850
+      ],
+      [
+        58,
+        20642
+      ],
+      [
+        59,
+        19390
+      ],
+      [
+        60,
+        17480
+      ],
+      [
+        61,
+        15278
+      ],
+      [
+        62,
+        13194
+      ],
+      [
+        63,
+        10829
+      ],
+      [
+        64,
+        8899
+      ],
+      [
+        65,
+        6960
+      ],
+      [
+        66,
+        5263
+      ],
+      [
+        67,
+        3891
+      ],
+      [
+        68,
+        2772
+      ],
+      [
+        69,
+        1978
+      ],
+      [
+        70,
+        1255
+      ],
+      [
+        71,
+        844
+      ],
+      [
+        72,
+        558
+      ],
+      [
+        73,
+        365
+      ],
+      [
+        74,
+        227
+      ],
+      [
+        75,
+        106
+      ],
+      [
+        76,
+        56
+      ],
+      [
+        77,
+        33
+      ],
+      [
+        78,
+        26
+      ],
+      [
+        79,
+        14
+      ],
+      [
+        80,
+        7
+      ],
+      [
+        81,
+        2
+      ],
+      [
+        82,
+        1
+      ]
+    ],
+    "min_target_rough": 34,
+    "min_target_rough_rank_bounds": [
+      10,
+      17
+    ],
+    "certificate": {
+      "n": "2269008913377625",
+      "pairs": 2143,
+      "distinct": 2134,
+      "indexed": 4,
+      "tally": {
+        "even": 1319,
+        "divisor": 781,
+        "fermat": 30,
+        "extra_divisor": 0,
+        "prime": 4
+      },
+      "winners": [
+        {
+          "p": "2199475362461011",
+          "s": 15,
+          "t": 27
+        },
+        {
+          "p": "2268955587391607",
+          "s": 53,
+          "t": 15
+        },
+        {
+          "p": "2268052181656739",
+          "s": 59,
+          "t": 15
+        },
+        {
+          "p": "2267460904621691",
+          "s": 60,
+          "t": 4
+        }
+      ],
+      "nonbaseLucasNodes": 43,
+      "extraDivisors": 0
+    },
+    "combined_G94_G95": {
+      "classes": 1333,
+      "exact_targets": 838727,
+      "indexed_representations": 20661863,
+      "distinct_occurrences": 20507891,
+      "min": 4,
+      "min_targets": [
+        "2269008913377625"
+      ],
+      "zero": 0
+    },
+    "execution_commit": "23e3fd02d46d01e5f03bc79c090ea2f96ab60806",
+    "workflow_run": 49344505899,
+    "job": 151848519893,
+    "artifact": {
+      "id": 16788196103,
+      "bytes": 39365711,
+      "digest": "sha256:45447359d498cd1aa2ef3050826a589a19a767a698a0eb8cc51098c0a624091a",
+      "metadata_verified": true,
+      "zip_bytes_downloaded": false
+    },
+    "sha256": {
+      "rank.cpp": "b863f79212ecbd64158d3edc75406e223a4734c36697fa4610eb6d81010221bd",
+      "certify.py": "3103e1d8f92d05c45b7db524b44b61f27c3b049813afeb72c0c261052d8db477",
+      "prior-classes.tsv": "284795bb1746a9272c89ad95c4e379c28477ebec8c75b7e9b3bcef1f60ff0e83",
+      "already-adaptive.tsv": "43719c957933b65cc97437087ffe8b5241b47f47c65e6e985767bbc07393b7f5",
+      "primary-class-rank.tsv": "171945a7e0944b4b524e3840db56b35ad7038825e15cb000b4f75f31f829b852",
+      "audit-class-rank.tsv": "171945a7e0944b4b524e3840db56b35ad7038825e15cb000b4f75f31f829b852",
+      "classes.tsv": "79dda337f7621c351c4a49e9efcc2a7a306e4fc29d04d6565fd608fd00f64895",
+      "primary-scores.tsv": "7310904316a3066a9b0d3ef36a5c2a63104c700060a66234078eec2359272f57",
+      "audit-scores.tsv": "7310904316a3066a9b0d3ef36a5c2a63104c700060a66234078eec2359272f57",
+      "primary.tsv": "153de605dc09598a5844c660aa2b77dba75055262e8528b57f6791e6abcbe3ca",
+      "audit.tsv": "153de605dc09598a5844c660aa2b77dba75055262e8528b57f6791e6abcbe3ca",
+      "primary.log": "1e7f685bb815092b623af78efb7d7857502695af3d8bfb8f6fec7ae2d45ae995",
+      "audit.log": "1e7f685bb815092b623af78efb7d7857502695af3d8bfb8f6fec7ae2d45ae995",
+      "lucas.json": "d1dff2503ff9fad1a2c2e9c41717c211014fe69ee1a967e7909321f24d35b884",
+      "verify.log": "ee64bbb53d56ecff94bcdbef06b87a3109deac75ec761fb52db2833ae035ceae"
+    },
+    "source_blobs": {
+      "rank.cpp": "e501e765d060c912763956b2ff73a34646bb25ff",
+      "certify.py": "4ab9c201b7fed76062c36dd589f0af918a14936d",
+      "prior-classes.tsv": "631c66f2b62e7591b699c227369904df62c745f3",
+      "already-adaptive.tsv": "d5d9964b4ef5ed46a3c162588fbd534b0ebb42a8"
+    },
+    "wall_seconds": {
+      "primary": 83.31,
+      "audit": 112.26
+    },
+    "verification": "Full class-rank streams, exact lift-score streams and prime-shift witness streams byte-identical. Primary pair inclusion-exclusion, CRT construction and progression marking; audit additive CRT, bitset intersection and direct residual screening, alternate deterministic primality arithmetic; shared C++ translation unit. Standalone Lucas/divisor/Fermat certificate independently verified by JavaScript BigInt and separate Python process.",
+    "limitations": [
+      "Selected odd classes only; no exhaustive historical deduplication against older scattered searches; all 1333 classes within this G94/G95 plateau are disjoint.",
+      "Hosted artifact metadata and logged digests verified; ZIP bytes not downloaded. Compact evidence retained on worker branch.",
+      "No new Lean or human independent review or canonical checker acceptance."
+    ],
+    "root_proved": false,
+    "official_checked": false,
+    "lean_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation95-two-coordinate-lifts/RECEIPT.json"
   }
 }
