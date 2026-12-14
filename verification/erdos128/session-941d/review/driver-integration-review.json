@@ -1,0 +1,145 @@
+{
+  "caveats": [
+    "No local Lean or kernel process was run for this review.",
+    "The new session workflow did not exist at the reviewed integration commit; the two checkout/aggregation requirements must be satisfied by its workflow wiring.",
+    "Authentic real-shard 0 was inspected; the remaining eleven real archives were not downloaded for this review.",
+    "The exact tested source/helper bindings are recorded below; later revisions require their own review."
+  ],
+  "checked_areas": [
+    {
+      "area": "stage paths",
+      "finding": "run.py supplies work/reuse and evidence/reuse. The caller requires empty work; stage creates distinct reuse-source, reuse-objects and reuse-downloads. Returned Path objects are used consistently. Recorder evidence directories are distinct from object staging."
+    },
+    {
+      "area": "module dependencies",
+      "finding": "The source-plan validator reconstructs every node and its DFS shard postorder. Each selected shard contains GPRealBase plus its assigned nodes. Final joins are in the original postorder. The nine new modules follow their direct import dependencies: GPHeavyPath; Interpolation; W160Mask; SupportLift; GPathSupport.Defs; GPathSupport.Maps; GPathSupport.Bridge; GPathLiteral; GPathAdapter."
+    },
+    {
+      "area": "object lookup",
+      "finding": "The authenticated private object directory is the first LEAN_PATH entry and is the checker/compile working directory. Module-to-path conversion preserves dotted namespace directories. Compiling over any preexisting family is rejected."
+    },
+    {
+      "area": "sidecar bindings",
+      "finding": "All historical tar members are authenticated. check() binds primary and available server/private/IR files before and after replay. Its rejection of private-without-server agrees with the pinned checker loader, which only examines private after finding server. Actual old shard 0 has only primary .olean files."
+    },
+    {
+      "area": "checker stdout",
+      "finding": "Pinned LeanChecker.lean prints exactly replaying <module> with --verbose for each selected module and no success stderr. The reviewed target names have no dotted child module candidates, so the one-line exact stdout gate is consistent. Nonzero exit and unexpected stdout/stderr are rejected."
+    },
+    {
+      "area": "source and plan authentication",
+      "finding": "Exact API metadata and ZIP digests bind the historical archives. The full source tar is authenticated to the exact plan digest; all 2909 names/hashes and reconstructed shard/final partition are checked. Historical compile bindings cover exactly the requested real modules. New modules are retrieved with git show at the exact request source commit and checked for bytes/SHA256."
+    },
+    {
+      "area": "axiom reporting",
+      "finding": "The final source audit requires exactly the requested five theorem names, rejects duplicate/missing reports, and restricts axioms to the pinned permitted set. This supplements the literal endpoint type guard; it does not itself replay imported custom modules."
+    },
+    {
+      "area": "scope wording",
+      "finding": "The driver accurately labels ordinary pinned Mathlib import trust and does not describe normal leanchecker as --fresh. The resulting mathematics remains the original heavy-path donor plus fourteen-container adapter, with explicit selected positive-support-container hypothesis; no registered Erdos 128 closure is claimed."
+    }
+  ],
+  "checker_source": {
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "git_blob": "48cb20f85c581365e425e803b2cb9352d07eb29b",
+    "path": "src/LeanChecker.lean",
+    "repository": "leanprover/lean4",
+    "sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f",
+    "url": "https://github.com/leanprover/lean4/blob/819816b2e0a3bf405af45ae5c7af2491d8f5bee6/src/LeanChecker.lean"
+  },
+  "followup": {
+    "change": "stage(..., *, keep_archives=False) deletes each authenticated source/shard ZIP after its full receipt and exact original manifest/plan are written. keep_archives=True retains them.",
+    "helper_sha256": "2b754e144b31588b1c002d2ebaf87c266f93c02ec4eee73010b7ede397fbddcf",
+    "mathematical_verdict_changed": false,
+    "parser_test_count": 47,
+    "test_report_path": "verification/erdos128/session-941d/harness/reuse-tests.json"
+  },
+  "helper_followup_commit": "0f86c9e6c5c2ac7d84f951a82d9b66d7924042ac",
+  "integration_requirements": [
+    {
+      "reason": "Final mode reuses old objects and explicitly replays only 89 joins and 9 new modules. Its pass alone does not establish the old leaf/base replays. Aggregate acceptance must bind all kernel_shard_pass results to the same workflow and pins.",
+      "requirement": "All twelve shard kernel jobs must pass, in addition to final mode."
+    },
+    {
+      "reason": "The driver uses git show <request.source_commit>:<path>. A depth-one checkout of a later workflow head does not guarantee that object is present; explicitly fetch the requested source commit or check out that commit.",
+      "requirement": "The --repository checkout must contain ffb06b9def8dfcff70f44932e993b714bc80d278."
+    },
+    {
+      "reason": "Deleting ZIPs removes 3.825 GiB accumulation, but the measured shard-0 expansion ratio extrapolates to approximately 11.32 GiB of extracted old objects before environment and transient ZIP/tar space. Exact all-shard expansion and runtime RSS were not measured in this review.",
+      "requirement": "Provision disk for extracted objects plus the pinned Lean/Mathlib environment."
+    }
+  ],
+  "kernel_coverage_accounting": {
+    "base_replays_across_shards": 12,
+    "final_checker_invocations": 98,
+    "final_join_nodes": 89,
+    "new_modules": 9,
+    "note": "GPRealBase is repeated across the twelve independent jobs and its duplicate artifact bytes are required to match.",
+    "old_tree_nodes": 1453,
+    "shard_checker_invocations": 1376,
+    "shard_nodes": 1364,
+    "unique_custom_modules": 1463
+  },
+  "resource_analysis": {
+    "all_real_zip_bytes": 4106746564,
+    "all_real_zip_gib": 3.82470578327775,
+    "extrapolated_all_shard_member_bytes": 12151689641.618544,
+    "extrapolation_caveat": "One-shard compression ratio only; base duplication is small. This is not an exact twelve-shard sum.",
+    "measured_expanded_member_bytes": 965274351,
+    "measured_shard": 0,
+    "memory_behavior": "Archive streams are processed in 1 MiB blocks. common.binding reads a whole object and constructs an additional Git-blob hashing buffer; the largest measured shard-0 object is 21338520 bytes, so this binding step is modest for that measured shard. Lean compiler/kernel import/replay RSS was not measured.",
+    "source_zip_bytes": 10332512,
+    "staging_behavior": "Shards are downloaded/extracted sequentially. Staged object files are moved from scratch, not copied into a second permanent object set. Each scratch inner tar is deleted on exit. The coordinated helper followup deletes verified ZIPs after evidence is written."
+  },
+  "review_commit": "1536519c5fb370babedc6cc2efac7bc085139819",
+  "reviewed_files": [
+    {
+      "bytes": 4367,
+      "git_blob": "64db92112a918ce8772be3b557944fd5eef1d6f9",
+      "path": "verification/erdos128/session-941d/harness/common.py",
+      "sha256": "c9e352b13118dfb2bb8576673ab78f655bc114b2f64fd9e07ed4ab79f172bff5"
+    },
+    {
+      "bytes": 7464,
+      "git_blob": "fa9ca3bce20a977bbea15122e388acc48ae5ef2e",
+      "path": "verification/erdos128/session-941d/harness/prepare.py",
+      "sha256": "b8a7cee47e07d93065d5dac742c78b467ff3bed795efc02a3fb27823bb867b73"
+    },
+    {
+      "bytes": 12426,
+      "git_blob": "a485cd03f270c6ac6c263e3d7acf48dfa97acc9b",
+      "path": "verification/erdos128/session-941d/harness/run.py",
+      "sha256": "513ce309c233a6d558a43eb97bf0d9a3c88ebf93fb03dd92deba711729816a7a"
+    },
+    {
+      "bytes": 1436,
+      "git_blob": "3afd31ad88ed459f25f8f8ed8622927dba7ccb4f",
+      "path": "verification/erdos128/session-941d/harness/pins.json",
+      "sha256": "a70d9235cab993c831ba217d4bb70f63cd753d75aededa71a02fc3399034120b"
+    },
+    {
+      "bytes": 5670,
+      "git_blob": "f1e1cddcd34f7f838572bb41e10057e15a9f259a",
+      "path": "verification/erdos128/session-941d/harness/request.json",
+      "sha256": "ca539c0816d0ef3d1efb8060af468856c907d83fe4ff7ba1be93621e90b215ae"
+    },
+    {
+      "bytes": 2823,
+      "git_blob": "596c58a03e8566dd1f73920547ce0f5642bbf608",
+      "path": "verification/erdos128/session-941d/harness/artifacts.json",
+      "sha256": "efdb8ba397a63042f2e8a9fe2096b6b793da98b3a3fbb8ef9befb1bd08b44b47"
+    },
+    {
+      "bytes": 23424,
+      "git_blob": "0ad460ef5f8868499b18289b589b17d15798d6f5",
+      "path": "verification/erdos128/session-941d/harness/reuse.py",
+      "sha256": "a607336bc77253be6257f30942e0296b2452f201b0c761619454a7d9d0b23304"
+    }
+  ],
+  "reviewer": "gpath_source",
+  "schema": 1,
+  "scope": "Read-only driver/helper review, authenticated original archive inspection, and previously recorded parser tests. This is not a Lean/kernel execution receipt.",
+  "session": "sess-20261214-0559-941d",
+  "source_checkout_workflow_reviewed": false,
+  "status": "NO_STATIC_BLOCKER_FOUND_WITH_INTEGRATION_REQUIREMENTS"
+}
