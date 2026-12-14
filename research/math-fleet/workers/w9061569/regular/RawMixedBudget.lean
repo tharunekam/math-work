@@ -52,7 +52,7 @@ theorem raw_mixed_caps (n u u0 u1 defect0 e tau E Emax lo hi : ℝ)
   · nlinarith only [hh,hth,hEl,mul_nonneg (sub_nonneg.mpr h0) hn]
 
 theorem raw_mixed_cell_contradiction (tau n b k u0 v0 cap hi : ℝ)
-    (hn : 0 ≤ n) (hother : 0 ≤ 1-n-b) (hb : b ≤ k) (hc : n ≤ cap)
+    (hn : 0 ≤ n) (_hother : 0 ≤ 1-n-b) (hb : b ≤ k) (hc : n ≤ cap)
     (huv : u0 ≤ v0) (hv : 0 ≤ v0)
     (hraw : u0*n+v0*(1-n-b) ≤ tau) (ht : tau ≤ hi)
     (hcert : hi < v0*(1-k)-(v0-u0)*cap) : False := by
@@ -89,16 +89,16 @@ set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
 theorem raw_mixed_certificate_220 :
-    rawMixedCover 7 (11/50) (7/100) 0 (1/2) (1/2) 1 = true := by decide
+    rawMixedCover 7 (11/50) (7/100) 0 (1/2) (1/2) 1 = true := by decide +kernel
 
 theorem raw_mixed_certificate_223 :
-    rawMixedCover 8 (223/1000) (3/100) 0 (1/2) (1/2) 1 = true := by decide
+    rawMixedCover 8 (223/1000) (3/100) 0 (1/2) (1/2) 1 = true := by decide +kernel
 
 theorem raw_mixed_certificate_224 :
-    rawMixedCover 8 (28/125) (3/200) 0 (1/2) (1/2) 1 = true := by decide
+    rawMixedCover 8 (28/125) (3/200) 0 (1/2) (1/2) 1 = true := by decide +kernel
 
 theorem raw_mixed_certificate_225 :
-    rawMixedCover 11 (9/40) (1/250) 0 (1/2) (1/2) 1 = true := by decide
+    rawMixedCover 11 (9/40) (1/250) 0 (1/2) (1/2) 1 = true := by decide +kernel
 
 end Erdos552
 
