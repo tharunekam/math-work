@@ -1,0 +1,46 @@
+# INERT until reviewed activation under .github/workflows/.
+# Session: sess-20261214-0559-qx4d. Exports existing bytes only.
+name: Export verified endpoint streams qx4d
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/session-qx4d/endpoints/collector/export_verified_streams.py'
+      - '.github/workflows/e1052-endpoints-qx4d-export.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: e1052-endpoints-qx4d-export
+  cancel-in-progress: false
+jobs:
+  export:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out reviewed byte exporter
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-qx4d/endpoints/collector/export_verified_streams.py
+      - name: Authenticate existing collection and export original bytes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m py_compile driver/verification/erdos1052/session-qx4d/endpoints/collector/export_verified_streams.py
+          python3 -I driver/verification/erdos1052/session-qx4d/endpoints/collector/export_verified_streams.py --results exported
+      - name: Preserve exact export and retrieval provenance
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-endpoints-qx4d-streams-${{ github.run_id }}-${{ github.run_attempt }}
+          path: exported/
+          if-no-files-found: error
+          retention-days: 30
