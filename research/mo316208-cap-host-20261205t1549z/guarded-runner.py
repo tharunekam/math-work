@@ -10,7 +10,7 @@ W09_HEAD="29e09a853d2525b3fd034023e294cbe5d5860701"
 OLD_CHECKPOINT={"commit":"fd9225cfcc304fefbfa4b1b2c3aaeaac71ce7ab8","path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261214-crt-automaton-96/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261214-gf2-affine-97"
+RUN="mo316208-cap-auto-20261214-gf2-affine-97-preflight-recovery"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -90,6 +90,7 @@ def guard(ops,legacy,now,claim):
         if not any(w["id"]==49285865171 and w["head_sha"]=="ce3d58e1ba397dee209a564d52d4f5ecfcc2b73a" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Generation 94 terminal evidence changed")
         if not any(w["id"]==49306926220 and w["head_sha"]=="74057a88782f0c1bf31f6b511497e9684df6e0e1" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 95 terminal evidence changed")
         if not any(w["id"]==49320147755 and w["head_sha"]=="1f01f48efeb66f4ed79403a3b9ce66db2d7b46c0" and w["status"]=="completed" and w["conclusion"]=="success" for w in own_runs):raise RuntimeError("Generation 96 terminal evidence changed")
+        if not any(w["id"]==49346275460 and w["head_sha"]=="e72a9cd813ee8a500d0fa47c802acefc9d5c1ce9" and w["status"]=="completed" and w["conclusion"]=="failure" for w in own_runs):raise RuntimeError("Preclaim failed attempt terminal evidence changed")
         runs=api("actions/runs?branch="+urllib.parse.quote(known.removeprefix("refs/heads/"),safe="")+"&per_page=10")["workflow_runs"]
         if any(w["status"]!="completed" for w in runs) or not any(w["id"]==47513069389 and w["head_sha"]=="4c7526068458e96c35fbaf01b305277047e1f297" and w["conclusion"]=="success" for w in runs):raise RuntimeError("Retired parent host terminal evidence changed")
     record=ops["tasks"][KEY]
@@ -658,7 +659,10 @@ with tempfile.TemporaryDirectory() as work:
     assert git(research,"rev-parse","ab4b18e658a2f878b07773ed92a4673413cd1a7a^").stdout.strip()=="c131aa11820aac3e9c75105a4157ad4a22e2f52c"
     assert git(research,"rev-parse","e825eaaae43609bf7a70cee460017d2d4a637d58^").stdout.strip()=="ab4b18e658a2f878b07773ed92a4673413cd1a7a"
     assert git(research,"rev-parse","499b561fcb22349f4e1d43ea32f58d2d06349ac5^").stdout.strip()=="e825eaaae43609bf7a70cee460017d2d4a637d58"
-    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="499b561fcb22349f4e1d43ea32f58d2d06349ac5"
+    # The previous host run 49346275460 failed before claim or search here.
+    # Preserve the exact ancestry fence across both intervening commits.
+    assert git(research,"rev-parse","1247b87e521ca4179d63b8aa86ab2027be026892^").stdout.strip()=="499b561fcb22349f4e1d43ea32f58d2d06349ac5"
+    assert git(research,"rev-parse",BASE+"^").stdout.strip()=="1247b87e521ca4179d63b8aa86ab2027be026892"
     latest85=root/"cap-search"/"successor-20261214-c92-85"
     for rel,h in json.loads((latest85/"MANIFEST.json").read_text()).items():
         raw=(research/rel).read_bytes()
