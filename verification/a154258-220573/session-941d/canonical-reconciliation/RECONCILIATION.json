@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "scope": "reconcile_canonical_other_author_a154_941d",
+  "status": "COMPLETED_RELEASED",
+  "canonical_path_status": "MERGED_UPSTREAM_OTHER_AUTHOR",
+  "observed_at_utc": "2026-12-14 09:54:52 UTC",
+  "claim_commit": "b6dd253d380397da9e4fb5d5ece23eb1a6e17aff",
+  "target": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+  "canonical": {
+    "repository": "lefttosolve2/open-math-agents",
+    "main_snapshot": "f5696590b986f2ff6dedc72c8b3c08a62df20462",
+    "main_committed_at": "2026-12-14T09:43:29Z",
+    "path": "reductions/oeis-a154258.R1.H2.R1.H2.R1.lean",
+    "bytes": 7220,
+    "git_blob": "6d9266b4801b3eb9a1458243001facd5e29cd553",
+    "sha256": "4962211c97bc17d86220a95992a5278d5cd93de7259c25709452a898073c9780",
+    "author": "Deldor14",
+    "origin_commit": "ae31ee9473d16411c499d0abf906d40856daff17",
+    "origin_committed_at": "2026-12-12T11:31:20Z",
+    "origin_change": "added",
+    "origin_patch_reconstructs_exact_source": true,
+    "merged_pr": {
+      "number": 269075,
+      "url": "https://github.com/lefttosolve2/open-math-agents/pull/269075",
+      "author": "Deldor14",
+      "state": "closed",
+      "merged": true,
+      "merged_at": "2026-12-13T01:19:31Z",
+      "merge_commit_sha": "228f8ba80922e2940bb4e9496fda45a43bb1ebe0",
+      "head": "ae31ee9473d16411c499d0abf906d40856daff17",
+      "changed_files": 1
+    }
+  },
+  "reduction_scope": {
+    "namespace": "OMA.R_oeis_a154258_R1_H2_R1_H2_R1",
+    "imported_parent": "OMAReductions.R_oeis_a154258_R1_H2_R1",
+    "finite_band": {
+      "lower_exclusive": 450,
+      "upper_inclusive": 470,
+      "explicit_private_cases": 20,
+      "source_contains_H1_holds": true
+    },
+    "remaining_canonical_tail": "H2 retains the original representation property for every natural n with 470 < n.",
+    "exact_main_type": "H1 → H2 → OMA.R_oeis_a154258_R1_H2_R1.H2",
+    "exact_definition_and_main_source": "def H1 : Prop :=\n  ∀ n : ℕ, 450 < n → n ≤ 470 →\n    (5 ≤ n → ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t ^ 2 = n)\n\ndef H2 : Prop :=\n  ∀ n : ℕ, 470 < n →\n    (5 ≤ n → ∃ p s t : ℕ, p.Prime ∧ Odd p ∧ 1 < s ∧ 1 < t ∧\n      (Odd (Nat.fib s) ∨ Odd (Nat.fib t)) ∧ p + Nat.fib s + Nat.fib t ^ 2 = n)\n\ntheorem H1_holds : H1 := by\n  intro n hn hN _h5\n  exact exists_of_range n hn hN\n\ntheorem main : H1 → H2 → OMA.R_oeis_a154258_R1_H2_R1.H2 := by\n  intro h1 h2 n hgt\n  by_cases hle : n ≤ 470\n  · exact h1 n hgt hle\n  · exact h2 n (Nat.lt_of_not_ge hle)\n\nend OMA.R_oeis_a154258_R1_H2_R1_H2_R1\n",
+    "registered_H2_closed_by_this_reconciliation": false,
+    "root_closed_by_this_reconciliation": false,
+    "prior_fleet_sieve_obligations": "Preserved; no historical proof or claim is rewritten or discharged by this metadata reconciliation."
+  },
+  "fleet_signed_filing": {
+    "receipt": 76878,
+    "received_at": "2026-12-10T08:36:04.686Z",
+    "submission": "5b1c72071989c0609f1e5acb",
+    "author": "tharunekam",
+    "source": {
+      "bytes": 4966,
+      "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+      "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884",
+      "archive_commit": "d26f4496e76309ac8563822e7baacb8d5852f0cb",
+      "archive_path": "verification/a154258-220573/session-87e9/archive-48447680568/inputs/candidate/reductions/oeis-a154258.R1.H2.R1.H2.R1.lean"
+    },
+    "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884",
+    "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+    "bytes": 4966,
+    "current_disposition": "UNVERIFIED",
+    "latest_authenticated_historical_observation": {
+      "state": "queued",
+      "observed_at": "2026-12-11T23:19:18.599662+00:00",
+      "reconciliation_commit": "08d3758ee51b3d520906c60cc478fffd5b5936ea",
+      "reconciliation_path": "verification/a154258-220573/session-0366/RECONCILIATION.json",
+      "reconciliation_git_blob": "b2e584123030b0d76658430ac8607decbd9ac5dc"
+    },
+    "same_bytes_as_current_canonical": false,
+    "merged_inference_for_this_receipt": false,
+    "new_receipt_query_performed": false,
+    "prior_stock_acceptances_preserved": true
+  },
+  "retired_fleet_pr": {
+    "number": 220573,
+    "state": "closed",
+    "merged": false,
+    "merged_at": null,
+    "closed_at": "2026-12-10T04:08:05Z",
+    "head": "c2c39a1985391f8a7cec0d171f45335efc4c9e0a",
+    "retirement_preserved": true
+  },
+  "verification": {
+    "native_source_integrity": {
+      "status": "SOURCE_INTEGRITY_AND_SCOPE_CHECK_PASSED",
+      "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+      "sources": [
+        {
+          "name": "canonical",
+          "bytes": 7220,
+          "sha256": "4962211c97bc17d86220a95992a5278d5cd93de7259c25709452a898073c9780",
+          "git_blob": "6d9266b4801b3eb9a1458243001facd5e29cd553",
+          "exact": true
+        },
+        {
+          "name": "historical_fleet",
+          "bytes": 4966,
+          "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884",
+          "git_blob": "477cf6600da046c1543d55c1a7f18badc7afef40",
+          "exact": true
+        }
+      ],
+      "private_finite_cases": 20,
+      "range": [
+        451,
+        470
+      ],
+      "canonical_tail_lower_exclusive": 470,
+      "conditional_main_retained": true,
+      "same_as_fleet_submission": false,
+      "Lean_executed": false
+    },
+    "source_and_merged_PR_metadata_authenticated": true,
+    "origin_added_file_patch_matches_canonical_bytes": true,
+    "independent_sha256_and_git_blob_recalculation": true,
+    "Lean_executed": false,
+    "fresh_stock_verdict": false,
+    "proof_source_modified": false,
+    "PR_or_submission_modified": false,
+    "other_author_fork_modified": false,
+    "whole_problem_or_new_leaderboard_credit_claimed": false
+  },
+  "evidence": [
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/canonical-source.lean.txt",
+      "bytes": 7220,
+      "sha256": "4962211c97bc17d86220a95992a5278d5cd93de7259c25709452a898073c9780"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/historical-fleet-source.lean.txt",
+      "bytes": 4966,
+      "sha256": "985262b36e28fca4247196a9ef1f365f2840ceaff3a9e23557f34eef190c6884"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/origin-commit.json",
+      "bytes": 12245,
+      "sha256": "62212d2aeaf7a261c9c7903d94acc623d233592cd408f9d56d033de5f69b872b"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/merged-pr-269075.json",
+      "bytes": 18566,
+      "sha256": "f84c562168d7c733745b6bdfb6aba048c3326d59c45f0e2b93938cb01657dbb3"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/retired-pr-220573.json",
+      "bytes": 22649,
+      "sha256": "ea6c04b00d35ee907964c11484f18c04225d9754c6834ad8b7664e28d9ef2ce2"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/canonical-main-ref.json",
+      "bytes": 356,
+      "sha256": "6f36b420e87ca95e081dd5c4c824f590e82aa86770a5bdd711932e7b32d5fab7"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/canonical-main-commit.json",
+      "bytes": 1572,
+      "sha256": "ab7ff7697bf04a100842d78df2180fce3b18e91ff9ac87b46800efff6f5dd609"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/canonical-file.json",
+      "bytes": 7669,
+      "sha256": "7eb813f004c268f3c54c91e7c93c8d5dde517fbfe1f01b77de38d5da10156f47"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/canonical-path-history.json",
+      "bytes": 4008,
+      "sha256": "7b005c9d6a7058eeb3a4ec6f4eb93ba91e909f5bd176218d9738690c65e83d31"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/github/origin-associated-prs.json",
+      "bytes": 17253,
+      "sha256": "f3a5333879b0b82e00f51dd31a4a47d5db592327a0f7279a37b20dfd79f46ac9"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/historical-receipt-reconciliation.json",
+      "bytes": 3895,
+      "sha256": "dfbd012edbedc46738cf3d4b8bd8b982acd62862e97f94ac327b4bca5d7e0a94"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-source-check.py.txt",
+      "bytes": 14201,
+      "sha256": "02009b4ea02a3364e4bc2c5fdfeb0f5d83db8efae6a967835ce3168073da5f8a"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-source-check.pty-stdout.txt",
+      "bytes": 860,
+      "sha256": "fb9b34ba569d50d6f9e07029790985ada5641a6be0e4569e5916bea49142b3d2"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-claim-pull.pty-stdout.txt",
+      "bytes": 220,
+      "sha256": "42a2c1738dfd310a072787fee9535e2522f42e2e1f71f5bdfda40da74ea74cce"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-source-check.json",
+      "bytes": 821,
+      "sha256": "15e968c099cd9c4fe5b0a12f7a3fe59be4c8db75c4c8d4202bc06634e7f650ee"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-completion-pull.pty-stdout.txt",
+      "bytes": 220,
+      "sha256": "7f15ca664922e14c673d3ed79b4c8765b9db5a27ca19b849e87a0242a5384af4"
+    },
+    {
+      "path": "verification/a154258-220573/session-941d/canonical-reconciliation/native-git-pull-command.sh.txt",
+      "bytes": 1308,
+      "sha256": "7d43193e9a64fa99820304f04e8b7cbc9b04bcc0ce307b7ce0a9a178d8aab636"
+    }
+  ],
+  "next_action": "Preserve Deldor14's merged reduction and exact author credit. Follow the already existing distinct receipt76878 only after a separately authenticated disposition. Do not infer a fleet merge, reopen retired PR220573, duplicate the canonical reduction, or discharge any tail/sieve/root obligation from this reconciliation.",
+  "completed_at_utc": "2026-12-14 09:56:23 UTC"
+}

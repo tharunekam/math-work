@@ -1,0 +1,23 @@
+python3 -I - <<'A154_941D_PULL'
+import os,subprocess,json
+from pathlib import Path
+repo=Path('/workspace/scratch/c3a704db0d3a/audit_swarm_941d_a154258')
+env={k:v for k,v in os.environ.items() if not (k.startswith('GIT_') or k in {'GH_TOKEN','GITHUB_TOKEN'})}
+env['GIT_TERMINAL_PROMPT']='0'
+env['GIT_CONFIG_NOSYSTEM']='1'
+env['GIT_CONFIG_GLOBAL']='/dev/null'
+def git(*args):
+ r=subprocess.run(['git','-c','credential.helper=',*args],env=env,capture_output=True,text=True)
+ if r.returncode:
+  raise RuntimeError('git returned '+str(r.returncode)+': '+r.stderr[-3000:])
+ return r.stdout
+if not repo.exists():
+ git('clone','--filter=blob:none','--depth','1','--sparse','--single-branch','--branch','swarm/problem-oeis-a154258.R1.H2.R1.H2','https://github.com/tharunekam/math-work.git',str(repo))
+ git('-C',str(repo),'sparse-checkout','set','verification/a154258-220573/session-941d')
+pull=git('-C',str(repo),'pull','--rebase','--no-autostash','--quiet','origin','swarm/problem-oeis-a154258.R1.H2.R1.H2')
+head=git('-C',str(repo),'rev-parse','HEAD').strip()
+tree=git('-C',str(repo),'rev-parse','HEAD^{tree}').strip()
+clean=not git('-C',str(repo),'status','--porcelain').strip()
+assert clean
+print(json.dumps({'mirror':str(repo),'pull_stdout':pull,'head':head,'tree':tree,'clean':clean}),flush=True)
+A154_941D_PULL
