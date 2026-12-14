@@ -1,0 +1,52 @@
+name: W39 G94 lift-aware exact ranking
+on:
+  push:
+    branches: [research/math-fleet/w39-g94-lift-ranking-20261214t1607z]
+permissions:
+  contents: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Full rough-score enumeration and independent exact selected census
+        shell: bash
+        working-directory: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -Wall -Wextra rank.cpp -lgmpxx -lgmp -o rank
+          /usr/bin/time -p ./rank search > primary.log
+          cat primary.log
+          /usr/bin/time -p ./rank audit > audit.log
+          cat audit.log
+          cmp primary-scores.tsv audit-scores.tsv
+          cmp primary.tsv audit.tsv
+          echo FULL_SCORE_AND_SELECTED_WITNESS_STREAMS_IDENTICAL
+          python3 -m venv cert-env
+          cert-env/bin/pip -q install sympy==1.14.0
+          cert-env/bin/python certify.py generate > verify.log
+          python3 -I certify.py verify > verify2.log
+          cmp verify.log verify2.log
+          cat verify.log
+          sha256sum rank.cpp certify.py classes.tsv primary-scores.tsv audit-scores.tsv primary.tsv audit.tsv primary.log audit.log lucas.json verify.log
+          wc -c classes.tsv primary-scores.tsv primary.tsv lucas.json
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          for name in ['classes.tsv','primary.log','audit.log','lucas.json','verify.log']:
+              raw=base64.b64encode(Path(name).read_bytes()).decode()
+              for i in range(0,len(raw),2000):
+                  print(f'G94_FILE {name} {i//2000:04d} {raw[i:i+2000]}')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w39-g94-lift-ranking
+          path: |
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking/rank.cpp
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking/certify.py
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking/*.tsv
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking/*.log
+            research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation94-lift-ranking/lucas.json
+          if-no-files-found: error
