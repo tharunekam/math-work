@@ -1,0 +1,17 @@
+import lemmas.E1052Session3beb.Row697.Assembly
+
+open WitegForest WitegNumericInstructions WitegRejectedCover
+
+example : ordinaryRows[359]? = some 12689 ∧
+    ordinaryCells[359]? = some 0x1eb6bb1dafbdbeac01d75ff5ed776d7fdfff51f57ebb7d5daebbf7777eefbf5df7dfeaf56ee803a000277740741baddfe021c19eff8ff7fdff5746baba3b5de3bc0768f7d5f7fabad800faeb7df68813c7faa7afbeaed4f5f6bbafaba03f5ff7fdd5d75bb41fdaed6d1b7b7aef7d5bdeb7defedbbdf7aeef7bdbefdefbfd5a0307afb5adfb6fab5b2c :=
+  E1052H3Ced9.Remaining.Ordinary12689.position
+
+example : test .ordinary 12689 0x1eb6bb1dafbdbeac01d75ff5ed776d7fdfff51f57ebb7d5daebbf7777eefbf5df7dfeaf56ee803a000277740741baddfe021c19eff8ff7fdff5746baba3b5de3bc0768f7d5f7fabad800faeb7df68813c7faa7afbeaed4f5f6bbafaba03f5ff7fdd5d75bb41fdaed6d1b7b7aef7d5bdeb7defedbbdf7aeef7bdbefdefbfd5a0307afb5adfb6fab5b2c = true :=
+  E1052H3Ced9.Remaining.Ordinary12689.accepted
+
+example : (searchMode 12689 53 .ordinary).unresolved = 0 :=
+  E1052H3Ced9.Remaining.Ordinary12689.closed
+
+#print axioms E1052H3Ced9.Remaining.Ordinary12689.position
+#print axioms E1052H3Ced9.Remaining.Ordinary12689.accepted
+#print axioms E1052H3Ced9.Remaining.Ordinary12689.closed
