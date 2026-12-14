@@ -1,0 +1,47 @@
+{
+  "status": "UNVERIFIED_ELABORATION_REPAIR",
+  "source_commit": "ab1b5197e8cc26bd344bb393ce58f6a686db6365",
+  "source_blob": "050f2f5748f5938a4dab5652068a472e08cf982e",
+  "original_sha256": "49fb24c99e4e83ed6ab8898d30b8ec583b0c05a71f1b14d1094a9e20450ae111",
+  "sha256": "42e62e53c82ad16b2167812406554d59b04ed796a0fb042f06f98f582b83c2e1",
+  "bytes": 357463,
+  "prior_run": 49387541103,
+  "prior_job": 152002578953,
+  "prior_artifact": 16809501880,
+  "prior_artifact_sha256": "992286795735df2ded6bb57d1c7c54de17223c8ddea59af9b22940b104bdafa6",
+  "prior_exit": 1,
+  "prior_verdict": "rejected; dependent-index elaboration failures and unreduced decide; sorryAx in rejected file",
+  "prior_command": "OMA_FC=/d/a/math-work/math-work/formal bash tools/check.sh proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H3.lean /d/a/math-work/math-work/result/check-3/verdict.json",
+  "canonical_base": "64eeefc69e4afd73a9d56aa26f72e54bbb370e52",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "unchanged_packet_and_final_statement": true,
+  "replacements": [
+    {
+      "old": "namespace W402.LongestPath.Fixed.LocalCertificate.Capacity\nopen SimpleGraph\n\ndef blocked",
+      "newText": "namespace W402.LongestPath.Fixed.LocalCertificate.Capacity\nopen SimpleGraph\n\nattribute [reducible] PackedBoard.diagram\n\nprivate theorem full_range {V : Type} [Fintype V] {n : Nat}\n    (f : Fin n ↪ V) (bound : Fintype.card V ≤ n) :\n    (Finset.univ : Finset (Fin n)).map f = Finset.univ := by\n  apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)\n  simpa only [Finset.card_map, Finset.card_univ, Fintype.card_fin] using bound\n\ndef blocked",
+      "count": 1
+    },
+    {
+      "old": "  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by\n    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)\n    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]\n    exact size",
+      "newText": "  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ :=\n    full_range real.name size",
+      "count": 2
+    },
+    {
+      "old": "  have full : (Finset.univ : Finset (Fin d.size)).map real.name = Finset.univ := by\n    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)\n    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]\n    exact size",
+      "newText": "  have full : (Finset.univ : Finset (Fin d.size)).map real.name = Finset.univ :=\n    full_range real.name size",
+      "count": 1
+    },
+    {
+      "old": "    have good : upperPrecheck b u v.val = true := by\n      simp [upperPrecheck, v.isLt, ne, clear]",
+      "newText": "    have good : upperPrecheck b u v.val = true := by\n      have inside : v.val < b.size := v.isLt\n      unfold upperPrecheck\n      rw [dif_pos inside]\n      exact decide_eq_true ⟨ne, clear⟩",
+      "count": 1
+    },
+    {
+      "old": "        let a : Fin b.diagram.size := ⟨u,uv.1⟩\n        let c : Fin b.diagram.size := ⟨v,uv.2⟩\n        let available := fastUpperRow b a",
+      "newText": "        let a : Fin b.size := ⟨u,uv.1⟩\n        let c : Fin b.size := ⟨v,uv.2⟩\n        let available := fastUpperRow b a",
+      "count": 1
+    }
+  ],
+  "note": "No change to checker or proof certificate. Final decide failure may persist independently of type repairs. No Lean acceptance or publication readiness claimed. Isolated verification branch only; protected worker ownership unchanged."
+}

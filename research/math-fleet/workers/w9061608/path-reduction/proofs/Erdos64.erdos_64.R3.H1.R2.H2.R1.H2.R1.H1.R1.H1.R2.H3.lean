@@ -3116,6 +3116,14 @@ end W402.LongestPath.Fixed.LocalCertificate
 namespace W402.LongestPath.Fixed.LocalCertificate.Capacity
 open SimpleGraph
 
+attribute [reducible] PackedBoard.diagram
+
+private theorem full_range {V : Type} [Fintype V] {n : Nat}
+    (f : Fin n ↪ V) (bound : Fintype.card V ≤ n) :
+    (Finset.univ : Finset (Fin n)).map f = Finset.univ := by
+  apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
+  simpa only [Finset.card_map, Finset.card_univ, Fintype.card_fin] using bound
+
 def blocked (d : Diagram) (forced : Finset (Fin d.size)) (v : Fin d.size) : Bool :=
   decide ((v ∈ forced ∧ 2 ≤ (d.knownRow v).card) ∨
     (3 ≤ (d.knownRow v).card ∧ ∃ w : Fin d.size, d.edge v.val w.val = true ∧
@@ -3266,10 +3274,8 @@ theorem spanning_excluded (order : Nat) (board : PackedBoard) (spans : 21 ≤ bo
   intro V _ G _ a b rules _ live
   obtain ⟨real⟩ := live
   have size : Fintype.card V ≤ board.size := rules.cap.trans spans
-  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by
-    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
-    exact size
+  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ :=
+    full_range real.name size
   refine contradiction_of_dead real rules Finset.univ ?_ k dead
   intro _ _ w _
   have mem : w ∈ (Finset.univ : Finset (Fin board.size)).map real.name := by
@@ -3285,10 +3291,8 @@ theorem spanning_named_excluded (order : Nat) (board : PackedBoard) (spans : 21 
   intro V _ G _ a b rules _ live
   obtain ⟨real⟩ := live
   have size : Fintype.card V ≤ board.size := rules.cap.trans spans
-  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by
-    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
-    exact size
+  have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ :=
+    full_range real.name size
   have covers : ∀ u ∈ (Finset.univ : Finset (Fin board.size)), ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w := by
     intro _ _ w _
     have mem : w ∈ (Finset.univ : Finset (Fin board.size)).map real.name := by
@@ -3349,10 +3353,8 @@ theorem spanning_covers (span : d.size = 21) (u : Fin d.size) :
   have size : Fintype.card V ≤ d.size := by
     rw [span]
     exact rules.cap
-  have full : (Finset.univ : Finset (Fin d.size)).map real.name = Finset.univ := by
-    apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
-    exact size
+  have full : (Finset.univ : Finset (Fin d.size)).map real.name = Finset.univ :=
+    full_range real.name size
   have member : w ∈ (Finset.univ : Finset (Fin d.size)).map real.name := by
     rw [full]
     exact Finset.mem_univ w
@@ -3434,7 +3436,10 @@ theorem upperRow_subset_fast (b : PackedBoard) (u : Fin b.size) :
   · refine Or.inr (Or.inr ?_)
     have ne : u.val ≠ v.val := fun h => unequal (Fin.ext h)
     have good : upperPrecheck b u v.val = true := by
-      simp [upperPrecheck, v.isLt, ne, clear]
+      have inside : v.val < b.size := v.isLt
+      unfold upperPrecheck
+      rw [dif_pos inside]
+      exact decide_eq_true ⟨ne, clear⟩
     have present := b.diagram.namedMask_bit (upperPrecheck b u) v good
     change (upperKeep b u).testBit v.val = true
     unfold upperKeep
@@ -3518,8 +3523,8 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
     else none
   | .edge u v => if span : b.size = 21 then
       if uv : u < b.size ∧ v < b.size then
-        let a : Fin b.diagram.size := ⟨u,uv.1⟩
-        let c : Fin b.diagram.size := ⟨v,uv.2⟩
+        let a : Fin b.size := ⟨u,uv.1⟩
+        let c : Fin b.size := ⟨v,uv.2⟩
         let available := fastUpperRow b a
         if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then
           some (single (fast_edge_step n b span a c ok.1 ok.2))
