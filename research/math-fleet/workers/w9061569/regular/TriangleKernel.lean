@@ -28,7 +28,7 @@ private theorem triangle_split_ordered (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b
   rw [heq] at hmul
   have hmon : Real.log (2 * a) ≤ Real.log (a + b) :=
     Real.strictMonoOn_log.monotoneOn (by exact mul_pos (by norm_num) hap)
-      (by positivity) (by linarith)
+      (by exact add_pos hap hbp) (by linarith)
   rw [Real.log_mul (by norm_num : (2 : ℝ) ≠ 0) hap.ne'] at hmon
   have hamul := mul_le_mul_of_nonneg_left hmon ha
   nlinarith
