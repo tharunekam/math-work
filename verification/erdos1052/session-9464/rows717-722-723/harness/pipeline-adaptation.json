@@ -1,0 +1,71 @@
+{
+  "original_blob": "18de9385d7c60c0552171c90568b5464d6686f51",
+  "changes": [
+    {
+      "old": "\"\"\"Untrusted full-cursor generation followed by the frozen Row607 proof gate.\"\"\"",
+      "nu": "\"\"\"Untrusted full-cursor generation followed by the frozen Row607 proof gate.\n\nAdapted by session9464 from the accepted b74a pipeline at bbe2747430151940b2d69afb0a8ab9116a577c22.\nThe original verifier and resource policy are unchanged; actual complete-cursor segment counts are bounded.\n\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "SESSION = \"sess-20261214-0559-b74a\"",
+      "nu": "SESSION = \"sess-20261214-0558-9464\"",
+      "count": 1
+    },
+    {
+      "old": "CLAIM = \"4521bf4e1049b56d3041401fbeafe291642ce2f5\"",
+      "nu": "CLAIM = \"0ca4b287d8c8206ba5a4d4104fc78fab18f0b4b3\"",
+      "count": 1
+    },
+    {
+      "old": "ROW_IDS = {656: (11617,310,702), 667: (23021,770,691), 668: (12437,348,675)}",
+      "nu": "ROW_IDS = {717: (3041,13,851,\"ordinary\"), 722: (13249,382,840,\"ordinary\"), 723: (7517,24,856,\"sixHoles\")}",
+      "count": 1
+    },
+    {
+      "old": "(row[\"base\"],row[\"position\"],row[\"actions\"])==ROW_IDS[row[\"packet\"]]\n                and row[\"fuel\"]==32 and row[\"segments\"]==22, \"Changed row or segmentation\"",
+      "nu": "(row[\"base\"],row[\"position\"],row[\"actions\"],row[\"mode\"])==ROW_IDS[row[\"packet\"]]\n                and row[\"exponent\"]==53 and row[\"fuel\"]==32 and row[\"max_segments\"]==256,\n                \"Changed row or bounded segmentation\"",
+      "count": 1
+    },
+    {
+      "old": "E1052SessionB74a",
+      "nu": "E1052Session9464",
+      "count": 2
+    },
+    {
+      "old": "    require(generated[\"original_manifest_index\"]==packet",
+      "nu": "    segment_count=generated[\"segments\"]\n    require(type(segment_count) is int\n            and (row[\"actions\"]+31)//32 <= segment_count <= row[\"max_segments\"],\n            \"Actual complete-cursor segment count outside the fixed bound\")\n    require(generated[\"original_manifest_index\"]==packet",
+      "count": 1
+    },
+    {
+      "old": "and generated[\"segment_fuel\"]==32 and generated[\"segments\"]==22,",
+      "nu": "and generated[\"segment_fuel\"]==32 and generated[\"max_segments\"]==row[\"max_segments\"]\n            and generated[\"original_source_sha256\"]==row[\"original_sha256\"],",
+      "count": 1
+    },
+    {
+      "old": "range(22)",
+      "nu": "range(segment_count)",
+      "count": 2
+    },
+    {
+      "old": "    original_path=f\"original/CellOrdinary{row['base']}.lean\"",
+      "nu": "    original_path=\"original/\"+PurePosixPath(row[\"original_path\"]).name",
+      "count": 1
+    },
+    {
+      "old": "    require(f\"ordinaryRows[{row['position']}]? = some {row['base']}\" in text\n            and f\"ordinaryCells[{row['position']}]?\" in text\n            and f\"test .ordinary {row['base']} {row['packed']} = true\" in text\n            and f\"(searchMode {row['base']} 53 .ordinary).unresolved = 0\" in text,\n            \"Original literal signature differs\")",
+      "nu": "    row_table=\"ordinaryRows\" if row[\"mode\"]==\"ordinary\" else \"sixHoleRows\"\n    cell_table=\"ordinaryCells\" if row[\"mode\"]==\"ordinary\" else \"sixHolesCells\"\n    require(f\"{row_table}[{row['position']}]? = some {row['base']}\" in text\n            and f\"{cell_table}[{row['position']}]?\" in text\n            and f\"test .{row['mode']} {row['base']} {row['packed']} = true\" in text\n            and f\"(searchMode {row['base']} 53 .{row['mode']}).unresolved = 0\" in text,\n            \"Original literal signature differs\")",
+      "count": 1
+    },
+    {
+      "old": "f\"Exact original H3 packet row {packet} only, ordinary index {row['position']}, base {row['base']}, unchanged position/accepted/closed. No whole H3, root, stock or upstream verdict.\"",
+      "nu": "f\"Exact original H3 packet row {packet} only, {row['mode']} index {row['position']}, base {row['base']}, unchanged position/accepted/closed. No whole H3, root, stock or upstream verdict.\"",
+      "count": 1
+    },
+    {
+      "old": "        source_manifest=make_proof_manifest(bundle,manifest,row,candidate,args.input_commit)",
+      "nu": "        source_manifest=make_proof_manifest(bundle,manifest,row,candidate,args.input_commit)\n        generated=json.loads((candidate/f\"row{args.row}-generated-manifest.json\").read_bytes())\n        summary[\"encoded_actions\"]=row[\"actions\"]\n        summary[\"actual_segments\"]=generated[\"segments\"]\n        summary[\"segment_fuel\"]=row[\"fuel\"]\n        summary[\"max_segments\"]=row[\"max_segments\"]",
+      "count": 1
+    }
+  ],
+  "resource_policy_unchanged": true
+}
