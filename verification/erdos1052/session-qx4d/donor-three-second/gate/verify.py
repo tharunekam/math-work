@@ -544,7 +544,7 @@ def main() -> int:
         audit = EXPECTED["type_audit"]
         (stage / (audit["module"] + ".lean")).write_bytes((repos[audit["repository"]] / audit["path"]).read_bytes())
         named_audit = "".join("import " + module["module"] + "\n" for module in EXPECTED["modules"])
-        named_audit += "\n" + "".join("#print axioms " + name + "\n" for name in all_names)
+        named_audit += "\n/-!\n# Named donor theorem axiom audit\n\nSession sess-20261214-0559-qx4d.\nThis file requests the exact eight named declarations in the frozen source manifest.\n-/\n\n" + "".join("#print axioms " + name + "\n" for name in all_names)
         (stage / "NamedAxiomsQx4d.lean").write_text(named_audit)
         staged_sources = source_snapshot(stage)
         receipt["staged_sources_before"] = staged_sources
