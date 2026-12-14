@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Fresh agent-operations revision 6897 confirms same designated G26 label and expiry 2026-12-14T09:24:22.220140Z at pre-integration base a0c69418f5562573a4277cf1da66f75ffb691b2f. Legacy math-fleet-control revision 1792 has no matching assignment. Integrate only under exact worker-head guard, then use stock planner to renew.",
+  "coordination": "Registry revision 6909 live G26 at 2026-12-14T10:32:32.057200Z, worker base e55a6f733c42d7bc357f40997fa847d7b96025df. Integrate only under expected SHA. Legacy revision 1792 no matching assignment.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5007,6 +5007,42 @@
       "new_declarations": 17,
       "historical_declarations": 10,
       "scope": "Actual six compiler job logs and all 27 declaration outputs, exact commands/pins/allowed axioms/zero exit; immutable/current source bytes matched and independently SHA-256 hashed. Two exact audits each executed twice with identical output, archive blobs matched. Graph samples may overlap; synthetic controls not graph witnesses."
+    },
+    "g26_leave_neighborhood_rounding": {
+      "proof": "fb2a668518e1e8a775546e4aff86132540bc32b8",
+      "proof_path": "research/math-fleet/workers/w9061569/leave_neighborhood_rounding.md",
+      "verification_branch": "verification/w9061569-g26-leave-neighborhood-rounding-20261214",
+      "scope": "Actual regular and irregular C4-free graphs: exact integer AL-column diagonal and known-zero coordinate rounding; improves plain W103 cut by k(k+1)g_v+(b_v-k)(b_v-k-1). All fixed offsets joint leave triangle count + squared triangle-free incidence + fractional lattice cost <= beta-2alpha. Nearest band p cap 5/4-2p+p², class conditional Jensen correction. Regular triangle-free exact local cap (ell-d)(ell-d+1); asymptotic kappa<=1/4. Scalar separation from listed separate bounds only. Full Ramsey root open.",
+      "module": {
+        "source": "regular/LeaveNeighborhoodRounding.lean",
+        "source_commit": "6f5172b20099828d25072d5df7d32de9c232958d",
+        "blob": "d247440eed1291219c55e10566557ac11da2aa9c",
+        "run": 49265169179,
+        "job": 151568913756,
+        "status": "repair checker in progress; not yet accepted",
+        "failed_run": 49264762783,
+        "repair": "Finite-sum normalization via nlinarith; no theorem signatures changed."
+      },
+      "audit": {
+        "graphs": 148,
+        "irregular": 114,
+        "local_ledgers": 1764,
+        "exact_gaps": 8820,
+        "equalities": 1361,
+        "strict_plain_cut_improvements": 8195,
+        "positive_diagonal_debits": 2878,
+        "regular_triangle_free": 793,
+        "repeat_byte_identical": true,
+        "source_sha256": "94611b9e4c5c6dc810a6d94f099f8a6b3e2fc390127b3803cfebf97b12943d28",
+        "result_sha256": "ace386ce3e2002443ca1423d3fe4301df3cca16193a909c437c69428c685d090",
+        "scope": "Executed local Python twice; source/result attachments, not claimed remote archive. 12 actual near-band executions including repeats. Scalar control not graph."
+      },
+      "historical_receipts": {
+        "commit": "6c4c9c4aea13ce3dbb9a196ac9267f91f67656aa",
+        "path": "research/math-fleet/workers/w9061569/verification/g26/leave-neighborhood-historical-receipts.json",
+        "declarations": 10,
+        "current_immutable_match": true
+      }
     }
   },
   "results": [
@@ -5679,7 +5715,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Seek graph-incidence constraints outside the reflection-boundary regime (large unmatched fractions evade these bounds); exploit sign-balanced high-degree algebraic factors and near-regular triangle/leave incidence with a genuinely new argument, or complete an authorized exact descendant. No partial prize submission.",
+  "next_action": "Read actual run 49265169179, repair if necessary, record strict receipt only on success. Use new joint cap to exclude structured high-clustering regular/irregular leaves; unrestricted root remains open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5989,7 +6025,7 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Actual minimum-degree C4-free graphs: opposed-reflection stability including nonlinear conjugacy and sharp integral residue supporting planes, all fixed offsets where specified. Seventeen new supporting declarations kernel accepted and ten historical receipts revalidated; no unrestricted forbidden-order proof.",
+  "current_scope": "Original-graph leave-neighborhood rounding and fixed-offset joint triangle/clustering cap; exact mathematical proof and repeated audit. Repaired pinned checker pending.",
   "most_recent_pinned_check": {
     "runs": [
       49248459566,
@@ -6007,34 +6043,27 @@
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact statement open, canonical main proof path 404, exact-ID upstream open PR search empty.",
-    "w103_pr328": {
-      "merged": true,
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
-    },
+    "root": "Public exact statement open; canonical main proof path returned 404.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_match": true
+      "canonical_read": "rate limited; immutable landing metadata confirmed"
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_match": true
+      "canonical_read": "rate limited; immutable landing metadata confirmed"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
-      "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_match": true
+      "canonical_read": "rate limited; immutable landing metadata confirmed"
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no intervention.",
-    "limitations": "Signed API submissions inaccessible. No independent parallel helper agent facility. No duplicate filing. Canonical H2/H3/descendant bytes freshly matched to immutable landing; actual landing metadata attribution preserved."
+    "w121": "47718911940 compile failure/archive success; 47718378237 compile success. Read-only.",
+    "limitations": "Signed API endpoints inaccessible; no duplicate filing. Independent helper agents unavailable."
   },
   "formalization": {
     "g23_binary_rank_profile": {
