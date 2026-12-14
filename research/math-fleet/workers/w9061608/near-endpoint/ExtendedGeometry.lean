@@ -113,13 +113,15 @@ private theorem no_named_edge {f : Data} (fail : ¬ Satisfies (values G real z f
 
 private theorem labeled_two {f : Data} (fail : ¬ Satisfies (values G real z f) f.clause)
     (u : Fin n) (h : f.seen false (.two u.val) = true) : G.degree (real.name u) = 2 := by
-  have yes := of_decide_eq_true (seen_value G real z fail false (.two u.val) h)
-  simpa only [named_label G real z u] using yes
+  have yes : G.degree ((pathDiagram n).label real z u.val) = 2 :=
+    of_decide_eq_true (seen_value G real z fail false (.two u.val) h)
+  exact Eq.mp (congrArg (fun v : V => G.degree v = 2) (named_label G real z u)) yes
 
 private theorem labeled_large {f : Data} (fail : ¬ Satisfies (values G real z f) f.clause)
     (u : Fin n) (h : f.seen false (.high u.val) = true) : 4 ≤ G.degree (real.name u) := by
-  have yes := of_decide_eq_true (seen_value G real z fail false (.high u.val) h)
-  simpa only [named_label G real z u] using yes
+  have yes : 4 ≤ G.degree ((pathDiagram n).label real z u.val) :=
+    of_decide_eq_true (seen_value G real z fail false (.high u.val) h)
+  exact Eq.mp (congrArg (fun v : V => 4 ≤ G.degree v) (named_label G real z u)) yes
 
 private def placed {f : Data} (fail : ¬ Satisfies (values G real z f) f.clause) :
     (f.diagram n).Real G.Adj (fun v => G.degree v) where
@@ -141,8 +143,10 @@ private theorem degree_lower {a b : V} (rules : LocalHypotheses G a b) {f : Data
   · rw [if_neg high]
     by_cases ordinary : f.seen true (.two u.val) = true
     · rw [if_pos ordinary]
-      have no := of_decide_eq_false (seen_value G real z fail true (.two u.val) ordinary)
-      have noTwo : G.degree (real.name u) ≠ 2 := by simpa only [named_label G real z u] using no
+      have no : G.degree ((pathDiagram n).label real z u.val) ≠ 2 :=
+        of_decide_eq_false (seen_value G real z fail true (.two u.val) ordinary)
+      have noTwo : G.degree (real.name u) ≠ 2 :=
+        Eq.mp (congrArg (fun v : V => G.degree v ≠ 2) (named_label G real z u)) no
       have floor := rules.floor (real.name u)
       omega
     · rw [if_neg ordinary]
@@ -170,9 +174,16 @@ private theorem covered_bound {a b : V} (rules : LocalHypotheses G a b) {f : Dat
     have adj := (G.mem_neighborFinset _ _).mp member
     obtain ⟨j,rfl⟩ := covers w adj
     exact Finset.mem_map.mpr ⟨j,named_allowed G real z rules fail u j adj,rfl⟩
-  have bound := Finset.card_le_card sub
-  rw [card_neighborFinset_eq_degree,Finset.card_map] at bound
-  exact bound
+  let e : Fin n ↪ V := real.name
+  have bound : (G.neighborFinset (real.name u)).card ≤ ((f.allowed n u).map e).card :=
+    Finset.card_le_card sub
+  have mapped : ((f.allowed n u).map e).card = (f.allowed n u).card :=
+    Finset.card_map
+  calc
+    G.degree (real.name u) = (G.neighborFinset (real.name u)).card :=
+      (card_neighborFinset_eq_degree G (real.name u)).symm
+    _ ≤ ((f.allowed n u).map e).card := bound
+    _ = (f.allowed n u).card := mapped
 
 
 end
@@ -245,18 +256,23 @@ theorem reason_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
     · rw [if_neg two] at tooMany
       by_cases small : f.seen true (.high u.val) = true
       · rw [if_pos small] at tooMany
-        have no := of_decide_eq_false (seen_value G real z fail true (.high u.val) small)
-        have noLarge : ¬ 4 ≤ G.degree (real.name u) := by simpa only [named_label G real z u] using no
+        have no : ¬ 4 ≤ G.degree ((pathDiagram n).label real z u.val) :=
+          of_decide_eq_false (seen_value G real z fail true (.high u.val) small)
+        have noLarge : ¬ 4 ≤ G.degree (real.name u) :=
+          Eq.mp (congrArg (fun v : V => ¬ 4 ≤ G.degree v) (named_label G real z u)) no
         omega
       · rw [if_neg small] at tooMany
         have all : ((f.diagram n).knownRow u).card ≤ n := by
-          simpa only [Fintype.card_fin] using Finset.card_le_univ ((f.diagram n).knownRow u)
+          let s : Finset (Fin n) := (f.diagram n).knownRow u
+          have h : s.card ≤ Fintype.card (Fin n) := Finset.card_le_univ s
+          exact h.trans_eq (Fintype.card_fin n)
         omega
   | short u =>
     obtain ⟨hit,low⟩ := of_decide_eq_true checked
     have yes := seen_value G real z fail false (.covered u.val) hit
     have cov : coverage G real (real.name u) = true := by
-      simpa only [observe,named_label G real z u] using yes
+      change coverage G real ((pathDiagram n).label real z u.val) = true at yes
+      exact Eq.mp (congrArg (fun v : V => coverage G real v = true) (named_label G real z u)) yes
     have bound := covered_bound G real z rules fail u ((coverage_iff G real _).mp cov)
     exact (Nat.not_lt_of_ge (degree_lower G real z rules fail u)) (bound.trans_lt low)
   | outside u front =>
@@ -265,7 +281,8 @@ theorem reason_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
       W9061608.LongestExtension.covered_of_check G live n u front path maximal rules.floor rules.free
     have no := seen_value G real z fail true (.covered u.val) flag
     have zero : coverage G real (real.name u) = false := by
-      simpa only [observe,named_label G real z u] using no
+      change coverage G real ((pathDiagram n).label real z u.val) = false at no
+      exact Eq.mp (congrArg (fun v : V => coverage G real v = false) (named_label G real z u)) no
     have one := (coverage_iff G real _).mpr yes
     simp [zero] at one
   | expose u prefixList =>
@@ -276,7 +293,8 @@ theorem reason_sound {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
       exact ⟨j,same⟩
     have no := seen_value G real z fail true (.covered u.val) flag
     have zero : coverage G real (real.name u) = false := by
-      simpa only [observe,named_label G real z u] using no
+      change coverage G real ((pathDiagram n).label real z u.val) = false at no
+      exact Eq.mp (congrArg (fun v : V => coverage G real v = false) (named_label G real z u)) no
     have one := (coverage_iff G real _).mpr yes
     simp [zero] at one
   | cycle u v =>
