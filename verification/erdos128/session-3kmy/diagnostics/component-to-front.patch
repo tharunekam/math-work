@@ -1,0 +1,170 @@
+--- probe_fin10_components.py
++++ probe_fin10_front.py
+@@ -1,9 +1,10 @@
+ #!/usr/bin/env python3
+-"""Targeted diagnostic continuation, never full Fin10 or registered acceptance.
+-
+-Import exactly 54 authenticated successful objects from one failed geometry run.
+-Compile and independently kernel-check four geometry and seven uncompiled components.
+-The production geometry and full donor verifiers are unchanged.
++"""Front-only diagnostic evidence; never full Fin10 or registered acceptance.
++
++Authenticate the unchanged 54-object staging used by the component diagnostic.
++Strictly compile and independently check only the six upfront modules and RouterFinal.
++Audit seven exact declarations, then finish so the workflow uploads before HeavyMesh.
++The existing eleven-module, geometry and full-donor verifiers remain unchanged.
+ """
+ import argparse
+ import io
+@@ -108,7 +109,9 @@
+ ]
+ TARGETS = GEOMETRY_TARGETS + [entry["module"] for entry in EXTRA_SOURCES]
+ COMPILE_TARGETS = ["MeshFifteen", "CoversUnion", "W160Mask", "SupportLift",
+-                   "TenSupportHom", "TenSupportTable"] + GEOMETRY_TARGETS + ["FifteenAssembly"]
++                   "TenSupportHom", "TenSupportTable", "RouterFinal"]
++NOT_RUN = ["HeavyMesh", "OriginalSparseMesh", "GeometryContracts3kmy", "FifteenAssembly"]
++DERIVED_FROM_COMPONENT_HELPER_BLOB = "d5a096b09c77587fef4fae48c596a567a642cab6"
+ FROZEN_FULL_REQUEST = {
+     "bytes": 111770,
+     "sha256": "5b06d30a759ad385e124a3e10d6ab1160bf28b54c779c97b116c8ad9e70c584a",
+@@ -138,7 +141,15 @@
+     "W160FifteenAssembly.good_of_991",
+     "W160FifteenAssembly.sparse_of_991"
+ ]
+-AUDIT_THEOREMS = GEOMETRY_THEOREMS + EXCEPTIONAL_THEOREMS + ["W160TenTables.mask_of_table"]
++AUDIT_THEOREMS = [
++    "W160MeshFifteen.signs",
++    "W160MeshFifteen.excludes",
++    "W160CoversUnion.closed_covers",
++    "W160CoversUnion.closed_union",
++    "W160CoversUnion.boundary",
++    "W160TenTables.mask_of_table",
++    "W160RouterFinal.finish",
++]
+ DIAGNOSTIC = re.compile(rb"\b(?:error|warning):|sorryAx|declaration uses .sorry.")
+ KERNEL_BAD = re.compile(rb"\berror:|sorryAx|declaration uses .sorry.")
+ SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir")
+@@ -163,7 +174,7 @@
+     build.mkdir()
+     result = {
+         "schema_version": 1,
+-        "kind": "TARGETED_FIN10_COMPONENTS_DIAGNOSTIC_PROBE",
++        "kind": "TARGETED_FIN10_FRONT_DIAGNOSTIC_PROBE",
+         "status": "running", "started_at_utc": utc(),
+         "session_id": "sess-20261214-0602-3kmy",
+         "source_commit": args.source_commit,
+@@ -171,13 +182,18 @@
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "registered_stock_verdict": None, "full_donor_acceptance": None,
+-        "scope": "54 prior successful objects; 11 fresh geometry/exceptional/generic-support modules; "
+-                 "15 named axiom audits. The original 1006 Good, 991 ordinary Good, and Target "
+-                 "premises remain. No OriginalTenClass donor, full donor, or registered acceptance. "
+-                 "The full mandatory verifier remains required.",
++        "scope": "54 prior successful objects; exactly seven fresh front modules and seven named "
++                 "axiom audits. HeavyMesh and the three later continuation modules are not run. "
++                 "The original mathematical hypotheses remain; no OriginalTenClass donor, "
++                 "full donor or registered acceptance is claimed. The mandatory verifiers remain required.",
+         "extra_source_reference_request": FROZEN_FULL_REQUEST,
+-        "targets": TARGETS, "stages": [], "sources": [], "objects": [],
++        "targets": COMPILE_TARGETS, "not_run": NOT_RUN,
++        "protected_unaccepted_targets": TARGETS,
++        "stages": [], "sources": [], "objects": [],
+         "probe_source": binding(Path(__file__)),
++        "derived_from_component_helper_blob": DERIVED_FROM_COMPONENT_HELPER_BLOB,
++        "github_workflow_ref": os.environ.get("GITHUB_WORKFLOW_REF"),
++        "github_job": os.environ.get("GITHUB_JOB"),
+     }
+     try:
+         check(args.source_commit == SOURCE_COMMIT, "Unreviewed patched source commit")
+@@ -395,8 +411,13 @@
+ 
+         check(len(EXTRA_SOURCES) == 7 and len(TARGETS) == len(set(TARGETS)) == 11,
+               "Changed additional source/target coverage")
+-        check(len(AUDIT_THEOREMS) == len(set(AUDIT_THEOREMS)) == 15,
+-              "Changed expanded named axiom coverage")
++        check(len(COMPILE_TARGETS) == len(set(COMPILE_TARGETS)) == 7
++              and len(NOT_RUN) == len(set(NOT_RUN)) == 4
++              and set(COMPILE_TARGETS).isdisjoint(NOT_RUN)
++              and set(COMPILE_TARGETS) | set(NOT_RUN) == set(TARGETS),
++              "Changed front-only compilation boundary")
++        check(len(AUDIT_THEOREMS) == len(set(AUDIT_THEOREMS)) == 7,
++              "Changed front-only named axiom coverage")
+         write_json(rec.root / "extra-source-bindings.json", {
+             "reference_request": FROZEN_FULL_REQUEST,
+             "source_commit": SOURCE_COMMIT, "source_tree": SOURCE_TREE,
+@@ -430,17 +451,33 @@
+                   "Forbidden compile diagnostic or absent object: " + module)
+             result["stages"].append({"kind": "strict_compile", "module": module,
+                                       "command_index": len(rec.commands) - 1, "exit": 0})
+-            result["objects"].append({"module": module, **binding(obj)})
++            compiled_object = {"module": module, **binding(obj)}
+             _, stdout, stderr = rec.run("kernel-" + module, [checker, "--verbose", module],
+                                        cwd=build, env=env, timeout=1800)
+             check(not KERNEL_BAD.search(stdout + stderr), "Forbidden kernel diagnostic: " + module)
++            require_binding(obj, compiled_object)
+             result["stages"].append({"kind": "fresh_kernel", "module": module,
+                                       "command_index": len(rec.commands) - 1, "exit": 0})
++            result["objects"].append(compiled_object)
+             check_basis()
+             write_json(rec.root / "progress.json", result)
+-        audit = build / "E128Fin10ComponentsProbeAxioms3kmy.lean"
+-        audit.write_text("".join("import " + m + "\n" for m in names) + "\n"
++        expected_front_stages = [(kind, module) for module in COMPILE_TARGETS
++                                 for kind in ("strict_compile", "fresh_kernel")]
++        check([(stage["kind"], stage["module"]) for stage in result["stages"]]
++              == expected_front_stages, "Missing or unexpected front proof stage")
++        check([entry["module"] for entry in result["objects"]] == COMPILE_TARGETS,
++              "Missing or unexpected front object")
++        check(all(not (build / (module + ".olean")).exists() for module in NOT_RUN),
++              "An excluded continuation module was compiled or imported")
++        audit_imports = deps + COMPILE_TARGETS
++        check(len(audit_imports) == len(set(audit_imports)) == 61
++              and set(audit_imports).isdisjoint(NOT_RUN),
++              "Axiom audit crosses the front-only import boundary")
++        result["audit_imports"] = audit_imports
++        audit = build / "E128Fin10FrontProbeAxioms3kmy.lean"
++        audit.write_text("".join("import " + m + "\n" for m in audit_imports) + "\n"
+                          + "".join("#print axioms " + n + "\n" for n in AUDIT_THEOREMS))
++        result["axiom_audit_source"] = binding(audit)
+         _, stdout, stderr = rec.run("named-axioms",
+             [compiler, "-j1", "-DElab.async=false", "-DwarningAsError=true", audit.name],
+             cwd=build, env=env, timeout=1800)
+@@ -462,22 +499,29 @@
+         check_basis()
+         for entry in result["objects"]:
+             require_binding(build / (entry["module"] + ".olean"), entry)
+-        result.update(status="passed_targeted_probe", named_axioms=axioms,
+-                      fresh_compile_count=11, fresh_kernel_count=11,
+-                      interpretation="Eleven continuation/component modules passed strict compilation and independent kernels. "
++        for entry in result["sources"]:
++            require_binding(build / (entry["module"] + ".lean"), entry)
++        require_binding(audit, result["axiom_audit_source"])
++        check(all(not (build / (module + ".olean")).exists() for module in NOT_RUN),
++              "Excluded continuation object appeared during the audit")
++        result.update(status="passed_front_probe", named_axioms=axioms,
++                      fresh_compile_count=7, fresh_kernel_count=7,
++                      named_axiom_count=7,
++                      interpretation="The seven named front modules passed strict compilation, independent kernels "
++                                     "and the seven-declaration standard-axiom audit. "
+                                      "54 dependency objects retain authenticated previous successes. "
+-                                     "The Target and 991 ordinary Good hypotheses remain. "
+-                                     "This diagnostic probe is not a complete fresh geometry, full donor, or registered gate.")
++                                     "HeavyMesh and the later continuation modules were not run. "
++                                     "No complete fresh geometry, Fin10 donor or registered gate is established.")
+     except Exception as error:
+-        result.update(status="failed_targeted_probe", error=type(error).__name__ + ": " + str(error))
++        result.update(status="failed_front_probe", error=type(error).__name__ + ": " + str(error))
+     finally:
+         result["ended_at_utc"] = utc()
+         write_json(rec.root / "verdict.json", result)
+         rec.index()
+-    if result["status"] != "passed_targeted_probe":
++    if result["status"] != "passed_front_probe":
+         print(result["error"], file=sys.stderr, flush=True)
+         return 1
+-    print("E128_TARGETED_FIN10_COMPONENTS_DIAGNOSTIC_PROBE_PASSED", flush=True)
++    print("E128_TARGETED_FIN10_FRONT_DIAGNOSTIC_PROBE_PASSED", flush=True)
+     return 0
+ 
+ 

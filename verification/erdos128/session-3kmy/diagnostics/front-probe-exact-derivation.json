@@ -1,0 +1,71 @@
+{
+  "new": {
+    "bytes": 28421,
+    "git_blob": "f646a2f52d58b4bcac0cc847f3ce7250b6684458",
+    "sha256": "60dfb993e1b96b8422dcef1cbc3a885357336215f7d8c12ac8d811235d6860c7"
+  },
+  "original": {
+    "bytes": 25909,
+    "git_blob": "d5a096b09c77587fef4fae48c596a567a642cab6",
+    "sha256": "3304bed3d00a57386446d4e652b98a737cb40d30c25b3a260c1b8f528592781b"
+  },
+  "replacements": [
+    {
+      "new": "\"\"\"Front-only diagnostic evidence; never full Fin10 or registered acceptance.\n\nAuthenticate the unchanged 54-object staging used by the component diagnostic.\nStrictly compile and independently check only the six upfront modules and RouterFinal.\nAudit seven exact declarations, then finish so the workflow uploads before HeavyMesh.\nThe existing eleven-module, geometry and full-donor verifiers remain unchanged.\n\"\"\"",
+      "old": "\"\"\"Targeted diagnostic continuation, never full Fin10 or registered acceptance.\n\nImport exactly 54 authenticated successful objects from one failed geometry run.\nCompile and independently kernel-check four geometry and seven uncompiled components.\nThe production geometry and full donor verifiers are unchanged.\n\"\"\""
+    },
+    {
+      "new": "COMPILE_TARGETS = [\"MeshFifteen\", \"CoversUnion\", \"W160Mask\", \"SupportLift\",\n                   \"TenSupportHom\", \"TenSupportTable\", \"RouterFinal\"]\nNOT_RUN = [\"HeavyMesh\", \"OriginalSparseMesh\", \"GeometryContracts3kmy\", \"FifteenAssembly\"]\nDERIVED_FROM_COMPONENT_HELPER_BLOB = \"d5a096b09c77587fef4fae48c596a567a642cab6\"",
+      "old": "COMPILE_TARGETS = [\"MeshFifteen\", \"CoversUnion\", \"W160Mask\", \"SupportLift\",\n                   \"TenSupportHom\", \"TenSupportTable\"] + GEOMETRY_TARGETS + [\"FifteenAssembly\"]"
+    },
+    {
+      "new": "AUDIT_THEOREMS = [\n    \"W160MeshFifteen.signs\",\n    \"W160MeshFifteen.excludes\",\n    \"W160CoversUnion.closed_covers\",\n    \"W160CoversUnion.closed_union\",\n    \"W160CoversUnion.boundary\",\n    \"W160TenTables.mask_of_table\",\n    \"W160RouterFinal.finish\",\n]",
+      "old": "AUDIT_THEOREMS = GEOMETRY_THEOREMS + EXCEPTIONAL_THEOREMS + [\"W160TenTables.mask_of_table\"]"
+    },
+    {
+      "new": "\"kind\": \"TARGETED_FIN10_FRONT_DIAGNOSTIC_PROBE\",",
+      "old": "\"kind\": \"TARGETED_FIN10_COMPONENTS_DIAGNOSTIC_PROBE\","
+    },
+    {
+      "new": "        \"scope\": \"54 prior successful objects; exactly seven fresh front modules and seven named \"\n                 \"axiom audits. HeavyMesh and the three later continuation modules are not run. \"\n                 \"The original mathematical hypotheses remain; no OriginalTenClass donor, \"\n                 \"full donor or registered acceptance is claimed. The mandatory verifiers remain required.\",",
+      "old": "        \"scope\": \"54 prior successful objects; 11 fresh geometry/exceptional/generic-support modules; \"\n                 \"15 named axiom audits. The original 1006 Good, 991 ordinary Good, and Target \"\n                 \"premises remain. No OriginalTenClass donor, full donor, or registered acceptance. \"\n                 \"The full mandatory verifier remains required.\","
+    },
+    {
+      "new": "        \"targets\": COMPILE_TARGETS, \"not_run\": NOT_RUN,\n        \"protected_unaccepted_targets\": TARGETS,\n        \"stages\": [], \"sources\": [], \"objects\": [],\n        \"probe_source\": binding(Path(__file__)),\n        \"derived_from_component_helper_blob\": DERIVED_FROM_COMPONENT_HELPER_BLOB,\n        \"github_workflow_ref\": os.environ.get(\"GITHUB_WORKFLOW_REF\"),\n        \"github_job\": os.environ.get(\"GITHUB_JOB\"),",
+      "old": "        \"targets\": TARGETS, \"stages\": [], \"sources\": [], \"objects\": [],\n        \"probe_source\": binding(Path(__file__)),"
+    },
+    {
+      "new": "        check(len(COMPILE_TARGETS) == len(set(COMPILE_TARGETS)) == 7\n              and len(NOT_RUN) == len(set(NOT_RUN)) == 4\n              and set(COMPILE_TARGETS).isdisjoint(NOT_RUN)\n              and set(COMPILE_TARGETS) | set(NOT_RUN) == set(TARGETS),\n              \"Changed front-only compilation boundary\")\n        check(len(AUDIT_THEOREMS) == len(set(AUDIT_THEOREMS)) == 7,\n              \"Changed front-only named axiom coverage\")",
+      "old": "        check(len(AUDIT_THEOREMS) == len(set(AUDIT_THEOREMS)) == 15,\n              \"Changed expanded named axiom coverage\")"
+    },
+    {
+      "new": "        expected_front_stages = [(kind, module) for module in COMPILE_TARGETS\n                                 for kind in (\"strict_compile\", \"fresh_kernel\")]\n        check([(stage[\"kind\"], stage[\"module\"]) for stage in result[\"stages\"]]\n              == expected_front_stages, \"Missing or unexpected front proof stage\")\n        check([entry[\"module\"] for entry in result[\"objects\"]] == COMPILE_TARGETS,\n              \"Missing or unexpected front object\")\n        check(all(not (build / (module + \".olean\")).exists() for module in NOT_RUN),\n              \"An excluded continuation module was compiled or imported\")\n        audit_imports = deps + COMPILE_TARGETS\n        check(len(audit_imports) == len(set(audit_imports)) == 61\n              and set(audit_imports).isdisjoint(NOT_RUN),\n              \"Axiom audit crosses the front-only import boundary\")\n        result[\"audit_imports\"] = audit_imports\n        audit = build / \"E128Fin10FrontProbeAxioms3kmy.lean\"\n        audit.write_text(\"\".join(\"import \" + m + \"\\n\" for m in audit_imports) + \"\\n\"\n                         + \"\".join(\"#print axioms \" + n + \"\\n\" for n in AUDIT_THEOREMS))\n        result[\"axiom_audit_source\"] = binding(audit)",
+      "old": "        audit = build / \"E128Fin10ComponentsProbeAxioms3kmy.lean\"\n        audit.write_text(\"\".join(\"import \" + m + \"\\n\" for m in names) + \"\\n\"\n                         + \"\".join(\"#print axioms \" + n + \"\\n\" for n in AUDIT_THEOREMS))"
+    },
+    {
+      "new": "        for entry in result[\"sources\"]:\n            require_binding(build / (entry[\"module\"] + \".lean\"), entry)\n        require_binding(audit, result[\"axiom_audit_source\"])\n        check(all(not (build / (module + \".olean\")).exists() for module in NOT_RUN),\n              \"Excluded continuation object appeared during the audit\")\n        result.update(status=\"passed_front_probe\", named_axioms=axioms,\n                      fresh_compile_count=7, fresh_kernel_count=7,\n                      named_axiom_count=7,\n                      interpretation=\"The seven named front modules passed strict compilation, independent kernels \"\n                                     \"and the seven-declaration standard-axiom audit. \"\n                                     \"54 dependency objects retain authenticated previous successes. \"\n                                     \"HeavyMesh and the later continuation modules were not run. \"\n                                     \"No complete fresh geometry, Fin10 donor or registered gate is established.\")",
+      "old": "        result.update(status=\"passed_targeted_probe\", named_axioms=axioms,\n                      fresh_compile_count=11, fresh_kernel_count=11,\n                      interpretation=\"Eleven continuation/component modules passed strict compilation and independent kernels. \"\n                                     \"54 dependency objects retain authenticated previous successes. \"\n                                     \"The Target and 991 ordinary Good hypotheses remain. \"\n                                     \"This diagnostic probe is not a complete fresh geometry, full donor, or registered gate.\")"
+    },
+    {
+      "new": "result.update(status=\"failed_front_probe\", error=type(error).__name__ + \": \" + str(error))",
+      "old": "result.update(status=\"failed_targeted_probe\", error=type(error).__name__ + \": \" + str(error))"
+    },
+    {
+      "new": "if result[\"status\"] != \"passed_front_probe\":",
+      "old": "if result[\"status\"] != \"passed_targeted_probe\":"
+    },
+    {
+      "new": "print(\"E128_TARGETED_FIN10_FRONT_DIAGNOSTIC_PROBE_PASSED\", flush=True)",
+      "old": "print(\"E128_TARGETED_FIN10_COMPONENTS_DIAGNOSTIC_PROBE_PASSED\", flush=True)"
+    },
+    {
+      "new": "            compiled_object = {\"module\": module, **binding(obj)}",
+      "old": "            result[\"objects\"].append({\"module\": module, **binding(obj)})"
+    },
+    {
+      "new": "            require_binding(obj, compiled_object)\n            result[\"stages\"].append({\"kind\": \"fresh_kernel\", \"module\": module,\n                                      \"command_index\": len(rec.commands) - 1, \"exit\": 0})\n            result[\"objects\"].append(compiled_object)\n            check_basis()",
+      "old": "            result[\"stages\"].append({\"kind\": \"fresh_kernel\", \"module\": module,\n                                      \"command_index\": len(rec.commands) - 1, \"exit\": 0})\n            check_basis()"
+    }
+  ],
+  "reverse_edits_recover_original": true
+}
