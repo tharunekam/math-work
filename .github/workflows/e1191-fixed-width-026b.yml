@@ -1,0 +1,83 @@
+name: Verify Erdos1191 fixed-width lower mass 026b
+on:
+  push:
+    branches: [swarm/problem-Erdos1191.erdos_1191.parts.i]
+    paths: ['.github/workflows/e1191-fixed-width-026b.yml']
+permissions:
+  contents: read
+concurrency:
+  group: e1191-fixed-width-026b
+  cancel-in-progress: false
+jobs:
+  fixed-width:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read exact candidate and frozen source bindings
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e1191-fixed-width-026b.yml
+            /lemmas/E1191Session026b/FixedWidthLowerMass.lean
+            /verification/erdos1191/session-026b/fixed-width-lower-mass/
+            /verification/erdos1191/session-026b/fixed-width-lower-mass/ExpectedTypesFixedWidth026b.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/CodeEnergy.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/DyadicMass.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/EndpointScale.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/EndpointTriangle.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/LowAnnularWeightBridge0366.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/UniformCounts.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/W96-source.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/W96WeightInput.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedHorizonWeightCCA8.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/AssignedProxyWeightCCA8.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/lemmas/EndpointGapInvolution3727.lean
+            /verification/erdos1191/upper-annular/session-0366/deps/prepare_weight_input.py
+      - name: Read original W96 extraction and immutable dependencies
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: f1741d46df71efeb21c63c00227de8857a11f7b3
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/AssignedHorizonWeightCCA8.lean
+            /lemmas/AssignedProxyWeightCCA8.lean
+            /lemmas/EndpointGapInvolution3727.lean
+            /lemmas/LowAnnularWeightBridge0366.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/CodeEnergy.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/DyadicMass.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointScale.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/EndpointTriangle.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/UniformCounts.lean
+            /research/math-fleet/workers/w9061606/h2-dyadic/prepare_weight_input.py
+            /research/math-fleet/workers/w9061606/verification/warning-free/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean
+            /verification/erdos1191/low-annular/session-0366/deps/W96WeightInput.lean
+      - name: Authenticate twelve sources and regenerate original W96 input
+        run: python3 -I -u harness/verification/erdos1191/session-026b/fixed-width-lower-mass/check.py source
+      - name: Read pinned Formal Conjectures environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Authenticate exact Lean executables and pinned package cache
+        run: python3 -I -u harness/verification/erdos1191/session-026b/fixed-width-lower-mass/check.py setup
+      - name: Strict compile named axiom audits and separate native replay
+        run: python3 -I -u harness/verification/erdos1191/session-026b/fixed-width-lower-mass/check.py check
+      - name: Seal every member including any actual failure diagnostics
+        if: always()
+        run: python3 -I -u harness/verification/erdos1191/session-026b/fixed-width-lower-mass/check.py manifest
+      - name: Preserve exact sources objects reports and raw command streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1191-fixed-width-026b-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
