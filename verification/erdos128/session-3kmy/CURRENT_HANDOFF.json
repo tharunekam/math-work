@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "session_id": "sess-20261214-0602-3kmy",
-  "recorded_at_utc": "2026-12-14T08:48:18Z",
+  "recorded_at_utc": "2026-12-14T08:57:14Z",
   "status": "IN_PROGRESS_CLAIMS_ACTIVE",
   "problem": "Erdos128.erdos_128",
   "branch": "swarm/problem-Erdos128.erdos_128",
@@ -282,7 +282,7 @@
   },
   "publishing_status": "NOT_READY_FOR_PUBLISH",
   "infrastructure_recovery": {
-    "status": "FRONT_PROBE_ACTIVATING_BOUNDED_HEAVY_DRAFT_IN_REVIEW",
+    "status": "FRONT_RUNNING_BOUNDED_HEAVY_ACTIVATING",
     "front_probe": "Separate7-module/7-kernel audit ends and uploads before HeavyMesh; cannot establish the Fin10 endpoint.",
     "heavy_probe": "Separate RouterFinal/HeavyMesh probe records host/cgroup memory and caps proof-step child address space below effective budget to preserve a concrete error artifact if resources are exhausted. No OOM diagnosis has been made. Full gates remain unchanged.",
     "owned_workflows": [
@@ -301,7 +301,22 @@
       "bytes": 5116,
       "sha256": "eeeb86f9d708e4465b67f346c1037822b46f145c144a15c99704af9c7e1d7ec4",
       "git_blob": "4b61a1bba0f52caed1b29a79842476324f88f4f9"
-    }
+    },
+    "front_event_commit": "c1e85ed9d137898003e1862bad6d6058b9c2f047",
+    "front_run_id": 49248781783,
+    "heavy_helper": {
+      "path": "verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py",
+      "bytes": 31537,
+      "sha256": "330b894cf41671addcb6c582bfb38ceb41719122e55c18b82d21e3007245c0ef",
+      "git_blob": "6a499679139c79fee41e77c7f34022b837a25375"
+    },
+    "heavy_workflow": {
+      "path": ".github/workflows/erdos128-heavy-mesh-probe-session-3kmy.yml",
+      "bytes": 5230,
+      "sha256": "4d7edbfc016b0f4f3ff4432f5bb8db80f79389080de34d2a214da5c033cb24a2",
+      "git_blob": "83ea9401bfc2a465413018816b4d86c671b32f0a"
+    },
+    "heavy_resource_policy": "Before any network/compiler launch, require complete prior/current Linux physical/cgroup/inherited-budget observations and set both child RLIMIT_AS values to the lower60percent cap. Reject absent or insufficient caps; uploader remains unrestricted. This is a diagnostic protection, not an earlier-OOM finding."
   },
   "cache_cleanup": {
     "record": "diagnostics/owned-cache-cleanup.json",
