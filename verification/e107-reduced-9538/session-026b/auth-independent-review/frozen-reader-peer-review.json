@@ -1,0 +1,79 @@
+{
+  "schema": "e107-026b-independent-authenticator-peer-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "reviewer": "/root/audit_prs",
+  "status": "STATIC_REVIEW_PASS_AND_RETAINED_FAILED_PREFIX_INSPECTED",
+  "scope": "Read-only review; no native Lean execution, workflow activation, branch mutation, or full binary archive download.",
+  "reader": {
+    "path": "e107-026b/contract-review/authenticate_root_gate.py",
+    "bytes": 44328,
+    "sha256": "3ad7261bd439b3171c3ea24522d0ce8d2c3d959291f3ea6203e052edbeb74766",
+    "computed_git_blob": "2415207005242f75d1e896be70b4ffcc08a57924",
+    "remote_upload_independently_verified": false,
+    "syntax": "PASS"
+  },
+  "remote_reader": {
+    "path": "e107-026b/streaming-reader/remote_zip.py",
+    "bytes": 12344,
+    "sha256": "7fb04b8c2a93e186a4ccd49dbc61aa212b4af9af1770379a5eb6eb8b17fadcf5",
+    "computed_git_blob": "0d5371bf324b6047e51314a8b0d8ede9fd08b9b4",
+    "syntax": "PASS",
+    "peer_offline_cases": 41,
+    "offline_cases_rerun_by_this_reviewer": false
+  },
+  "repaired_findings": [
+    "Failed native prefix now binds native schema, GitHub context, runtime, derived request and driver/control byte identities whenever proof commands exist.",
+    "Full original ZIP inspection now requires exact object-family inventory and basenames, rejects adjacent IR, and checks actual source imports against source descriptors and graph.",
+    "Remote reader now rejects non-HTTPS final redirects and binds every ranged block to hashes retained from the authenticated complete response.",
+    "The remote reader source digest is a fixed reviewed constant and must also equal the supplied CLI digest before import."
+  ],
+  "other_checked_gates": [
+    "Exact activation, run, job, workflow and immutable Git controls.",
+    "Complete compact artifact identity, tar CRC and every text member hash.",
+    "Exact ordered successful or failed prefix of strict compiler/kernel commands, argv, limits, raw streams and source hashes.",
+    "Required native/bootstrap/upload steps require presence, not just success among matching steps.",
+    "Six literal root contracts and standard-axiom checks remain mandatory for any successful path.",
+    "The 75-module graph is accurately treated as 69 reused plus 6 fresh modules, giving 12 fresh native commands.",
+    "Full authentication additionally checks 11 original ZIPs, loaded object families, native headers, imports and canonical cohort.",
+    "Missing job-log export is explicitly reported unauthenticated; compact authentication does not imply full native payload authentication.",
+    "No artifact program or Lean binary is executed by the authenticator."
+  ],
+  "actual_failed_prefix": {
+    "run_id": 49245550457,
+    "job_id": 151502427323,
+    "head_sha": "4b3756142ba2068423421c503784e05f8b9a4171",
+    "retained_report": "e107-026b/contract-review/failed-run-authentication-raw.json",
+    "retained_report_sha256": "e0dc51366d7f9c3d80c89468ce73c9b9ca4ede4c2ca8e88a1c9b8115660e35e3",
+    "retained_report_status": "AUTHENTICATED_SOURCE_BOUND_FAILED_PREFIX",
+    "completed_commands": 2,
+    "compiler_exit_code": 0,
+    "kernel_exit_code": 1,
+    "kernel_stderr_bytes": 107,
+    "kernel_stderr_sha256": "ff52793c1359da73e2f47adc053207d541537af68801bd372345a867a5c7651a",
+    "failure": "could not execute external process 'lean'",
+    "native_acceptance": false,
+    "full_binary_payloads_authenticated": false,
+    "original_zip_bytes_authenticated": false,
+    "job_log_export_independently_authenticated": false,
+    "authentication_rerun_by_this_reviewer": false
+  },
+  "path_repair_review": {
+    "status": "EXACT_PROPOSED_ENVIRONMENT_EXPRESSION_REVIEWED; OWNER_COMMITTED_DELTA_PENDING",
+    "compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "official_sources": [
+      {
+        "path": "src/LeanChecker.lean",
+        "git_blob": "48cb20f85c581365e425e803b2cb9352d07eb29b",
+        "relevant_call": "initSearchPath (← findSysroot)"
+      },
+      {
+        "path": "src/Lean/Util/Path.lean",
+        "git_blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+        "relevant_behavior": "findSysroot defaults to external lean --print-prefix on PATH unless LEAN_SYSROOT is set."
+      }
+    ],
+    "exact_proposed_expression": "PATH=str(lean_bin) + os.pathsep + os.environ.get(\"PATH\", \"\")",
+    "proof_source_or_native_gate_relaxation_approved": false
+  },
+  "remaining_boundary": "This is a source review and inspection of a retained failed transcript. It proves no Q1, Q2, registered H2, or upstream theorem. Full binary authentication is reserved for a later successful owner run."
+}

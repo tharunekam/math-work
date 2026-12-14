@@ -1,0 +1,259 @@
+{
+  "schema": "independent-remote-zip-offline-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "passed": true,
+  "cases_total": 41,
+  "cases_passed": 41,
+  "scope": "Injected local HTTPS responses and in-memory ZIPs only; no network, archive extraction, Lean or proof execution.",
+  "source_sha256": "7fb04b8c2a93e186a4ccd49dbc61aa212b4af9af1770379a5eb6eb8b17fadcf5",
+  "test_sha256": "af89c31c35606f7564c2bb2c1daca5c1064e029531e58f9ae8c5692dc577af60",
+  "cases": [
+    {
+      "name": "arbitrary_short_reads_seek_readinto_eof_and_block_hashes",
+      "passed": true,
+      "detail": {
+        "schema": "sha256-etag-bounded-https-file-v1",
+        "full_response_verified": true,
+        "bytes": 4869,
+        "sha256": "59c536c0968594fb374192d210d5c135bc4ff6680474b6165c85e35517a00620",
+        "strong_etag_sha256": "899a1cfe5c7e533c0b5c9f97a1845c6253b4b2b353585c076441b954bf4325fe",
+        "authenticated_block_count": 77,
+        "block_index_sha256": "e62d4e4c6051a3900cdbf6f3f04c15711e3c0de89f24ca00b716273f7b064e79",
+        "range_blocks_bound_to_authenticated_stream": true,
+        "range_requests": 8,
+        "range_bytes": 453,
+        "cache_blocks": 2,
+        "block_size": 64,
+        "max_read": 512,
+        "artifact_code_executed": false
+      }
+    },
+    {
+      "name": "seek_read_tell_receipt_refused_until_whole_digest_verified",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "lru_hits_eviction_and_cache_byte_bound",
+      "passed": true,
+      "detail": {
+        "fetched_blocks": 4,
+        "cache_capacity_bytes": 128
+      }
+    },
+    {
+      "name": "strict_seek_types_bounds_and_maximum_return_buffer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "invalid_constructor_cleanup_is_safe_and_idempotent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero_byte_authenticated_file",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "wrong_full_digest_refused",
+      "passed": true,
+      "detail": "Full response SHA256 mismatch"
+    },
+    {
+      "name": "full_status_not200",
+      "passed": true,
+      "detail": "Full-file request was not a complete HTTP response"
+    },
+    {
+      "name": "full_truncated_body",
+      "passed": true,
+      "detail": "Incomplete full response"
+    },
+    {
+      "name": "full_extra_body",
+      "passed": true,
+      "detail": "Full response exceeds the authenticated size"
+    },
+    {
+      "name": "full_content_length_mismatch",
+      "passed": true,
+      "detail": "Full response length differs from the authenticated size"
+    },
+    {
+      "name": "full_non_ascii_content_length",
+      "passed": true,
+      "detail": "Full response length differs from the authenticated size"
+    },
+    {
+      "name": "full_encoded_body",
+      "passed": true,
+      "detail": "Unexpected HTTP content encoding"
+    },
+    {
+      "name": "full_invalid_etag_None",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'abc'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'W/\"abc\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'\"a\"b\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'\"a b\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'\"a\\tb\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'\"a\\x7fb\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_invalid_etag_'\"\u0100\"'",
+      "passed": true,
+      "detail": "Missing strong immutable-response ETag"
+    },
+    {
+      "name": "full_https_downgrade",
+      "passed": true,
+      "detail": "HTTPS response was redirected to an unsafe location"
+    },
+    {
+      "name": "full_redirect_embedded_credentials",
+      "passed": true,
+      "detail": "HTTPS response was redirected to an unsafe location"
+    },
+    {
+      "name": "range_status200_refused",
+      "passed": true,
+      "detail": "Server did not honor the bounded byte range"
+    },
+    {
+      "name": "range_wrong_content_range_start",
+      "passed": true,
+      "detail": "Incorrect Content-Range"
+    },
+    {
+      "name": "range_wrong_content_range_total",
+      "passed": true,
+      "detail": "Incorrect Content-Range"
+    },
+    {
+      "name": "range_missing_content_range",
+      "passed": true,
+      "detail": "Incorrect Content-Range"
+    },
+    {
+      "name": "range_wrong_content_length",
+      "passed": true,
+      "detail": "Incorrect range response length"
+    },
+    {
+      "name": "range_changed_etag",
+      "passed": true,
+      "detail": "Response changed after full authentication"
+    },
+    {
+      "name": "range_encoded_body",
+      "passed": true,
+      "detail": "Unexpected HTTP content encoding"
+    },
+    {
+      "name": "range_truncated_body",
+      "passed": true,
+      "detail": "Truncated range response"
+    },
+    {
+      "name": "range_extra_body",
+      "passed": true,
+      "detail": "Range response exceeds its exact boundary"
+    },
+    {
+      "name": "range_same_etag_corruption_rejected_by_authenticated_block_hash",
+      "passed": true,
+      "detail": "Range bytes differ from the authenticated complete response"
+    },
+    {
+      "name": "range_https_downgrade",
+      "passed": true,
+      "detail": "HTTPS response was redirected to an unsafe location"
+    },
+    {
+      "name": "optional_content_length_exact_body_and_digest_still_required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "url_in_opener_error_is_redacted",
+      "passed": true,
+      "detail": "HTTPS file transport failed"
+    },
+    {
+      "name": "url_in_http_error_is_redacted",
+      "passed": true,
+      "detail": "HTTP file transport failed: status 403"
+    },
+    {
+      "name": "url_in_stream_error_is_redacted",
+      "passed": true,
+      "detail": "HTTPS response stream failed"
+    },
+    {
+      "name": "transport_cannot_return_above_requested_bound",
+      "passed": true,
+      "detail": "HTTPS stream violated its bounded byte read"
+    },
+    {
+      "name": "real_zipfile_members_decompression_crc_and_seek_integration",
+      "passed": true,
+      "detail": {
+        "zip_bytes": 761,
+        "members": 3,
+        "receipt": {
+          "schema": "sha256-etag-bounded-https-file-v1",
+          "full_response_verified": true,
+          "bytes": 761,
+          "sha256": "8ebf6c9601cc4e1ca6aca86a50ff0defb21216af5c1898b811f54b65a036e41c",
+          "strong_etag_sha256": "899a1cfe5c7e533c0b5c9f97a1845c6253b4b2b353585c076441b954bf4325fe",
+          "authenticated_block_count": 6,
+          "block_index_sha256": "738879fc30c216d385722e9daee73b2f62dc29bf8c22d7e4e13b45c8c921f018",
+          "range_blocks_bound_to_authenticated_stream": true,
+          "range_requests": 17,
+          "range_bytes": 2162,
+          "cache_blocks": 3,
+          "block_size": 128,
+          "max_read": 8192,
+          "artifact_code_executed": false
+        }
+      }
+    },
+    {
+      "name": "bounded_stream_cache_and_return_memory",
+      "passed": true,
+      "detail": {
+        "payload_bytes": 2097152,
+        "measured_peak_bytes": 691525,
+        "cache_byte_limit": 131072,
+        "maximum_transport_read": 65537
+      }
+    }
+  ]
+}
