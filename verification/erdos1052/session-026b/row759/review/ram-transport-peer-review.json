@@ -1,0 +1,49 @@
+{
+  "actual_target": {
+    "evidence_commit": "aec25100fbcb994425e697d8f9cba24b0938106e",
+    "job_id": 151553652219,
+    "native_tar_bytes": 7614641,
+    "native_tar_sha256": "1f6c15fc03ade5a983be0a3ffaa731eaaf6706287ebe4d4b4fefae53db3055ce",
+    "outer_artifact_id": 16738485988,
+    "outer_bytes": 15298394,
+    "outer_sha256": "3d0105004e901faf3017b63d1764557df0c8ad4fd2a4f6e4ff60496c1c33be22",
+    "run_id": 49260701083,
+    "source_commit": "0d2413a39a33a1dd7f3ac282957da4db480c56e7",
+    "workflow_commit": "d34554ef04835b55a3ff2460c86f34f1b0509654"
+  },
+  "artifact_downloaded": false,
+  "blocking_findings": [],
+  "fallback_seal_constants": "Reviewed literal Linux F_ADD_SEALS1033/F_GET_SEALS1034 andrequired bits1|2|4|8; the owner separately checked installed headers and an anonymous-data inheritance probe. This reviewer ran no extra probe.",
+  "native_execution": false,
+  "native_pass_claimed_by_this_source_review": false,
+  "reader_executed": false,
+  "remote_mutation": false,
+  "reviewed_at_utc": "2026-12-14T10:21:44.335967+00:00",
+  "reviewed_boundaries": [
+    "Exact full outer artifact size and SHA256 are checked before any ZIP parsing.",
+    "HTTPS-only initial/final/redirect URLs have no userinfo credentials; download request carries no authorization header; signed URLs are omitted from retained errors and deleted with their temporary config.",
+    "All bounded ZIP member bytes are read with CRC validation and SHA256 inventory; unique expected native tar requires its independently fixed size and SHA256.",
+    "The native tar is copied to a regular anonymous memfd; WRITE,GROW,SHRINK andSEAL seals are applied and read back before invoking the child.",
+    "Child inherits only the sealed archive descriptor via pass_fds and runs the unchanged reviewed reader with the original exact run/source/evidence/serializer inputs and --require-pass.",
+    "No archived Python,shell or Lean program is executed by the transport.",
+    "Command/normal terminal stdout/stderr/reader report are retained and hashed; wrapper success requires genuine reader exit0 and AUTHENTICATED_NATIVE_PASS with whole-root and stock claims false.",
+    "The reader itself still reads and rehashes the archive and executes its complete unchanged source-bound native transcript/object/axiom acceptance gates."
+  ],
+  "reviewer": "audit_prs",
+  "schema": "e1052-026b-row759-ram-transport-peer-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "status": "FOCUSED_SOURCE_REVIEW_PASS_ACTUAL_AUTHENTICATION_PENDING",
+  "transport": {
+    "bytes": 12036,
+    "git_blob": "b443b0723fc8dc108902f098bbbff3ea0a40473d",
+    "path": "e1052-026b/row759/publication/authenticate_in_memory.py",
+    "sha256": "eb2a92a7503e9bd4801dfd129d454eb7dc65a5fde3156c4a82d84ace861c2366"
+  },
+  "transport_executed": false,
+  "unchanged_reader": {
+    "bytes": 59734,
+    "git_blob": "15c76426cd1b8e0844d8d7ffd3b604de387c8ef1",
+    "path": "e1052-026b/row759/authentication/authenticate.py",
+    "sha256": "5dc2d55f421af9607da5a69c63b58571b6851480375d89318725cad647add804"
+  }
+}
