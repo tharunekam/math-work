@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6909 live G26 at 2026-12-14T10:32:32.057200Z, worker base e55a6f733c42d7bc357f40997fa847d7b96025df. Integrate only under expected SHA. Legacy revision 1792 no matching assignment.",
+  "coordination": "Registry revision 6913, live G26 with original run ID and expiry 2026-12-14T12:01:42.886848Z; base e2a712e11eaea0e371ab9c5d02dbd640d53f7d43. Legacy control rev 1792 no assignment. Integrate under expected SHA; stock planner renewal only after verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5048,6 +5048,75 @@
         "declarations": 10,
         "current_immutable_match": true
       }
+    },
+    "g26_far_neighborhood_rounding": {
+      "proof": "e717bb3d2d2d383efab1d38b1907db9fd7ca7284",
+      "proof_path": "research/math-fleet/workers/w9061569/far_neighborhood_rounding.md",
+      "verification_branch": "verification/w9061569-g26-far-neighborhood-rounding-20261214",
+      "scope": "Unconditional finite local theorem for actual regular or irregular C4-free graphs: f=ell-b, s=degree surplus on F, r=degree surplus at v, h=e_L(triangle-covered original neighbors,F), m=N-1-g_v. T+2h <= f²+(2k+1−2kd+2r)f−2(k+1)s+k(k+1)m for all integers k, equality iff shifted slots on F {k+1,k+2}, other retained slots {k,k+1}. Exact commutator cross ledger. Every fixed offset, beta=2j+3/2,a=frac(beta-alpha), tau mean triangle-free incidence. kappa+phi(a)+a*tau+(tau-a)_+ + G_a(tau)<=beta−2alpha, G_a=max(0,a²tau−tau²)/(2(a+1)) when tau<=a, otherwise max(0,(1−a)²(1−tau)−(1−tau)²)/(2(2−a)). Stronger distributional debit H_a(t)=t²+2t(a−t)_++2(1−t)(t−a)_+. G uses actual original-edge subgraph capacity and centered adjacency mixing. Nearest p=alpha<=1/2: RHS after phi=5/4−2p+p², a=1/2−p. Regular tau=2/5 kappa 1.07 passes prior cap but excluded; tau=1/8 kappa=237/200 passes new envelope but excluded by positive mixing debit 1/192. Scalar controls not graphs. Finite inequalities do not universally dominate prior finite bounds. Root open.",
+      "modules": [
+        {
+          "source": "regular/FarNeighborhoodRounding.lean",
+          "source_commit": "065cbdd38f47613ce6ca41142aeb69d17afff310",
+          "run": 49270419339,
+          "job": 151586956957,
+          "blob": "982b69d0933f657b0eb19c3a482567cdd6c0cfea",
+          "sha256": "7bac28a55e980a5b402a58f9d6cbda4cf045166b353c53d4a978cd5fc9adae46",
+          "declarations": 7,
+          "exit_code": 0
+        },
+        {
+          "source": "regular/FarNeighborhoodSlots.lean",
+          "source_commit": "009faeea02d75cbf7c6e001769cca185f2e21126",
+          "run": 49270824874,
+          "job": 151588355134,
+          "blob": "39e0ebfc4e57547fe0339d7e35202831daa1af1b",
+          "sha256": "724fc5b93cecdeb8b9fd809b785d9a9e1749b617d30fba49672e43ade67b1099",
+          "declarations": 5,
+          "exit_code": 0
+        },
+        {
+          "source": "regular/FarNeighborhoodMixing.lean",
+          "source_commit": "a67d0324e4f18618d4e0279714867e8be3380585",
+          "run": 49271148806,
+          "job": 151589431193,
+          "blob": "8dcc3c6079733ecf705dfccd5c35e7504018621d",
+          "sha256": "65192691a3334e1e77c7289ab6572e092ae18f273343b999dda97f074c4e79f5",
+          "declarations": 5,
+          "exit_code": 0
+        }
+      ],
+      "receipt_commit": "8b2279f8537a8c97aaf33885cb9247f67e8ffd09",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/far-neighborhood-receipts.json",
+      "historical_receipt_commit": "811793e6f4797db75022482fb06038721bac673a",
+      "historical_declarations": 10,
+      "audits": {
+        "rounding": {
+          "graphs": 167,
+          "irregular": 114,
+          "local_ledgers": 2208,
+          "exact_gaps": 15801,
+          "equalities": 1456,
+          "positive_cross": 320,
+          "strict_finite_improvements": 4,
+          "strict_mixed": 0,
+          "rational_debits": 10201,
+          "strict_debits": 9900,
+          "source_sha256": "46a5ad8d5c00db48b5478cbbb64baa8242fd0fec94a03e2c0c2517d9924b4c7b",
+          "result_sha256": "975b80a7c39468d4bb180d97cd4c7972d3359f8e22b8dfecfb4798345b85266b"
+        },
+        "mixing": {
+          "regular_graphs": 48,
+          "actual_subgraph_ledgers": 1009,
+          "actual_positive_range_checks": 929,
+          "positive_rhs": 131,
+          "positive_discrepancy": 91,
+          "rational_capacity_ledgers": 35260,
+          "source_sha256": "05628033ab901cdc35c442794f6451a1b2637f43efc258e9c0d2092be4c2e558",
+          "result_sha256": "93de618141797ccbb889bfc8b92b44d9a22b5c72d5904dc7692756bfcf11167c"
+        },
+        "scope": "Both local Python scripts and outputs attached, not claimed remotely archived. Two byte-identical executions each. Overlapping actual graph controls; expanded Petersen mixed-triangle positive controls. Synthetic scalar profiles distinct from graphs."
+      }
     }
   },
   "results": [
@@ -5720,7 +5789,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use joint cap to exclude structured high-clustering regular/irregular leaves; seek unconditional root argument. Do not replay verified checker.",
+  "next_action": "Use far-neighborhood shifted-slot equality rigidity and original adjacency mixing to derive further graph-level lower bounds on leave triangles or forced structure, not just upper caps; pursue universal forbidden orders. Do not replay verified modules.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6030,45 +6099,45 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Original-graph leave-neighborhood rounding and fixed-offset joint triangle/clustering cap; exact mathematical proof, repeated audit, nine supporting Lean declarations kernel accepted.",
+  "current_scope": "Shifted far-neighborhood slot inequality and graph mixing debit at all fixed offsets; no canonical root proof.",
   "most_recent_pinned_check": {
     "runs": [
-      49248459566,
-      49248749111
+      49270419339,
+      49270824874,
+      49271148806
     ],
-    "jobs": [
-      151512222613,
-      151513190053
-    ],
-    "accepted": 17,
-    "historical_revalidated": 10,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-and-integer-support-receipts.json",
-    "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json",
-    "exit_code": 0
+    "status": "all success first compilation",
+    "declarations": 17,
+    "receipt": "8b2279f8537a8c97aaf33885cb9247f67e8ffd09"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement open; canonical main proof path returned 404.",
+    "root": "Public exact Lean statement open.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
+      "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "rate limited; immutable landing metadata confirmed"
+      "canonical_read": "fresh immutable/current match"
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "rate limited; immutable landing metadata confirmed"
+      "canonical_read": "rate limited; historical established attribution preserved"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "credit": "tharunekam",
-      "canonical_read": "rate limited; immutable landing metadata confirmed"
+      "canonical_read": "landing metadata fresh confirmed, byte read rate limited"
+    },
+    "w103_pr328": {
+      "merged": true,
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "47718911940 compile failure/archive success; 47718378237 compile success. Read-only.",
-    "limitations": "Signed API endpoints inaccessible; no duplicate filing. Independent helper agents unavailable."
+    "limitations": "Signed API endpoints inaccessible; no duplicate submission. Independent helper agents unavailable."
   },
   "formalization": {
     "g23_binary_rank_profile": {
