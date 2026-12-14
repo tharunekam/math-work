@@ -18,7 +18,14 @@ Accepted, independent literal ExpectedTypes and an explicit SegmentAxioms
 module: 46 strict compiles and 46 target-only native replays. The exact Lean
 version check makes 93 required proof-tool gates. ExpectedTypes must emit six
 specified axiom reports; SegmentAxioms must emit 33 specified edge reports.
-All reports permit only propext, Classical.choice and Quot.sound.
+The unchanged inherited PackedWorklist module also emits three named reports;
+the gate requires those exact names, for 42 total reports. All reports permit
+only propext, Classical.choice and Quot.sound.
+
+Run 49233087245 stopped after PackedWorklist compiled successfully because the
+initial harness expected empty output. That failed run is preserved unchanged.
+This revision accepts only its three exact ordered standard-axiom reports; no
+proof source, compiler/kernel gate, resource bound or source pin is changed.
 
 The original certificate consumes 805 packed instructions plus seven actions
 with an already zero word, for 812 actions. Seg000..024 each use 32 fuel,
