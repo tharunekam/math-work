@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6924, live G26 original run ID, expiry 2026-12-14T13:19:29.894830Z; base 29fab1b2f42fbb58b05d95a1109099c24ad6dff5. Legacy control rev 1792 no assignment. Expected-SHA integration, stock planner renewal only after verified state.",
+  "coordination": "Live G26 original run ID, registry revision 6927 readback, expiry 2026-12-14T13:35:37.829634Z, checkpoint e67e93494b344a03677658b88a6857a44c26fc8e, base worker head 22edcd89f1a4b0cb7bcf94986a528bc66df1b3dc. Legacy control rev 1792 no exact target assignment. Expected-SHA integration and stock planner renewal after verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5219,6 +5219,57 @@
         },
         "local_attachments_only": true
       }
+    },
+    "g26_balanced_far_transport": {
+      "proof": "be065a87eae84911afc3b3cab895944d08c94eb6",
+      "proof_path": "research/math-fleet/workers/w9061569/regular/balanced-far-transport.md",
+      "verification_branch": "verification/w9061569-g26-balanced-transport-20261214",
+      "scope": "Exact independent fractional-label expectation of binary pair transport; variance lower bound for W via x=B(1-q),y=Cq,x-y=b-Aq. All fixed offsets: kappa<=H+E(a-t)^2+2(a lambda-m)-max(0,(tau+lambda-2m)^2-E(t-lambda)^2)/2. Strengthened weighted min capacity M²+L0 H0<=M-2V and weighted tail bound. Nearest bands with alpha→0,tau→1/2: strict limiting kappa<2239/2500 (0.8956), improves sqrt(7)-7/4. Balanced label constructed with J>=2/25 under contradictory hypothesis, forces kappa<=223/250. Actual regular and irregular graphs; no root proof, no universal forbidden orders. Three-atom scalar separation not graph.",
+      "modules": [
+        {
+          "source": "regular/BalancedFarTransport.lean",
+          "source_commit": "fa238da9dad952fade43b2c65b86c9571b8c9b54",
+          "run": 49285299776,
+          "job": 151638279979,
+          "blob": "c1a511e7a19b8ea5957e968a124ee89555813620",
+          "sha256": "5fc56ae3d7ae4fb902a477017e98e6165817a7c13c42d945c5e249bf5c1e1b01",
+          "declarations": 7,
+          "exit_code": 0,
+          "failed_run": 49284418982,
+          "repair": "mul_nonneg with explicit hypotheses hu hv, statements unchanged"
+        },
+        {
+          "source": "regular/BalancedCentralDebit.lean",
+          "source_commit": "1648235a03bb3322934588e1ac0dded933807bd9",
+          "run": 49284898650,
+          "job": 151636895290,
+          "blob": "d8a75e6e68d2a7ac21f16eb10d2fd6e738fead26",
+          "sha256": "15c4a7bb4df07a3ead79989200a453e2e7e87f6e50123f78eae8f7107e30fae3",
+          "declarations": 6,
+          "exit_code": 0
+        }
+      ],
+      "receipt_commit": "e4388eebd525cbd1e57bee003223aee6b41c01f6",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/balanced-far-transport-receipts.json",
+      "historical_declarations": 10,
+      "audit": {
+        "source_sha256": "beb634c9fbb4b4ff4e5ba4774d198e5eb80543f02c0a3c1906d29d0b1ba69c24",
+        "result_sha256": "4e7ba9aceb9300d67321b821dd717af3687c52a04c3ec1e0302faa2afda7e72d",
+        "graphs": 168,
+        "irregular": 115,
+        "nearest_band": 12,
+        "weighted_transport": 2520,
+        "positive_variance_debits": 474,
+        "variance_equalities": 1014,
+        "min_capacity": 168,
+        "positive_product_capacity": 1,
+        "weighted_tail": 504,
+        "scalar_min": 10201,
+        "feasible_scalar_grid": 45,
+        "executions": 2,
+        "byte_identical": true,
+        "scope": "Local Python source and result attachments only. Exact integer and rational tests; prior rounding helper required. Positive extra product capacity at four GF(5) polarity blocks joined by bridges, N=124,d=5; not target-order witness."
+      }
     }
   },
   "results": [
@@ -5891,7 +5942,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Obtain a positive directed mixed-wedge cut lower bound at fixed-offset orders or exploit exact equality/transport to force structural contradictions, including irregular leaves; pursue universal forbidden orders, not replay of prior cases.",
+  "next_action": "Seek complementary lower bounds for leave clustering or constraints on far-slot residuals away from central incidence; exploit the new variance transport and weighted capacity at arbitrary tau, or a different unconditional original-incidence obstruction. Do not replay existing scalar caps or claim the universal root.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6201,50 +6252,47 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Arbitrary-shift sharp pair debit, directed mixed-wedge transport and regular finite separation; prior cross-extreme mixing and paired slots preserved. Graph and limit deductions mathematical; unrestricted root open.",
+  "current_scope": "Fractional-label variance transport, positive mixed-wedge cut debit, product-capacity strengthening and explicit central-incidence clustering gap. Full graph and limit arguments mathematical; 13 scalar/sum declarations accepted. Root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49278712855,
-      49280397894,
-      49281245444
+      49285299776,
+      49284898650
     ],
-    "status": "first and third passed first compilation; second accepted after positive-factor cancellation repair",
-    "declarations": 22,
-    "receipts": [
-      "2793d7642e2ba9989e1c197b44a516471c9678af",
-      "a85e34432a9cd3a7420e70735d36ebaddddee448",
-      "a4cb94507e0b57982c2437be601d24fc6489cac5"
-    ]
+    "declarations": 13,
+    "historical_revalidated": 10,
+    "status": "both successful; BalancedFarTransport repaired explicit nonnegativity arguments; BalancedCentralDebit first attempt",
+    "receipt": "e4388eebd525cbd1e57bee003223aee6b41c01f6"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact Lean statement open; canonical proof path 404.",
+    "root": "Public exact statement open, canonical proof 404, upstream exact-ID open PR search empty.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current match"
+      "canonical_read": "fresh immutable/current exact match"
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+      "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "429; immutable landing attribution rechecked"
+      "canonical_read": "fresh immutable/current exact match; replacement attribution from actual immutable landing metadata"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current match"
+      "canonical_read": "fresh immutable/current exact match"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
-    "w121": "47718911940 compile failure/archive success; 47718378237 compile success; read-only.",
-    "limitations": "No duplicate submission. No independent helper agent capability."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success; read-only.",
+    "limitations": "Signed submission API inaccessible. No duplicate submission or independent helper agent capability."
   },
   "formalization": {
     "g23_binary_rank_profile": {
