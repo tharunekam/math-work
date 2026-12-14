@@ -1,0 +1,259 @@
+{
+  "name": "E128 original D2 full exact modular verification",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-d2-full-session-46fb.yml",
+        "verification/erdos128/session-46fb/shards/full-d2/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "e128-original-d2-full-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "shards": {
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 180,
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 24,
+        "matrix": {
+          "shard": [
+            "s00",
+            "s01",
+            "s02",
+            "s03",
+            "s04",
+            "s05",
+            "s06",
+            "s07",
+            "s08",
+            "s09",
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "s14",
+            "s15",
+            "s16",
+            "s17",
+            "s18",
+            "s19",
+            "s20",
+            "s21",
+            "s22",
+            "s23"
+          ]
+        }
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/verification/erdos128/session-46fb/harness/\n/verification/erdos128/session-46fb/shards/full-d2/"
+          }
+        },
+        {
+          "name": "Bind immutable full D2 plan and request",
+          "id": "binding",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/control.py --repository control --role ${{ matrix.shard }}"
+        },
+        {
+          "name": "Fetch exact frozen source archive base",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.binding.outputs.base }}'"
+        },
+        {
+          "name": "Materialize exact source Git objects without changing refs",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/source.py --repository control --plan 'control/${{ steps.binding.outputs.plan }}' --output \"$GITHUB_WORKSPACE/e128-full-d2-source\""
+        },
+        {
+          "name": "Prepare exact official Lean and Mathlib closure",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e128-full-d2-toolchain\" --formal-dir \"$RUNNER_TEMP/e128-full-d2-formal\" --output \"$GITHUB_WORKSPACE/e128-full-d2-environment\""
+        },
+        {
+          "name": "Unchanged strict synchronous leaf shard verifier",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/run.py --repository control --request 'control/${{ steps.binding.outputs.request }}' --runtime e128-full-d2-environment/runtime.json --output \"$GITHUB_WORKSPACE/e128-full-d2-shard-proof\""
+        },
+        {
+          "name": "Authenticate raw gates and separate checked objects",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/bundles.py --plan 'control/${{ steps.binding.outputs.plan }}' --shard '${{ matrix.shard }}' --proof e128-full-d2-shard-proof --environment e128-full-d2-environment --materialization e128-full-d2-source --receipt receipt --objects objects"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "success()",
+          "with": {
+            "name": "e12846fulld2-receipt-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "receipt",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "success()",
+          "with": {
+            "name": "e12846fulld2-objects-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "objects",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "failure()",
+          "with": {
+            "name": "e12846fulld2-failure-${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-d2-shard-proof/*.json\ne128-full-d2-shard-proof/*.stdout\ne128-full-d2-shard-proof/*.stderr\ne128-full-d2-shard-proof/SHA256SUMS\ne128-full-d2-shard-proof/objects/**/*.lean\ne128-full-d2-environment\ne128-full-d2-source\nartifact-index.json\ndownload-report.json\nprerequisites.json\ncontrol/verification/erdos128/session-46fb/shards/full-d2/*.py\ncontrol/verification/erdos128/session-46fb/shards/full-d2/requests\ncontrol/verification/erdos128/session-46fb/shards/full-d2/plans\ncontrol/verification/erdos128/session-46fb/harness/run.py\ncontrol/verification/erdos128/session-46fb/harness/prepare.py\ncontrol/verification/erdos128/session-46fb/harness/common.py\ncontrol/verification/erdos128/session-46fb/harness/schema.py\ncontrol/verification/erdos128/session-46fb/harness/contracts.py\ncontrol/verification/erdos128/session-46fb/harness/pins.json\ncontrol/verification/erdos128/session-46fb/harness/originals.json\ncontrol/verification/erdos128/session-46fb/harness/compact14.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    },
+    "assembly": {
+      "needs": "shards",
+      "if": "always()",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 180,
+      "permissions": {
+        "contents": "read",
+        "actions": "read"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/verification/erdos128/session-46fb/harness/\n/verification/erdos128/session-46fb/shards/full-d2/"
+          }
+        },
+        {
+          "name": "Require all24 completed shard gates",
+          "env": {
+            "SHARD_RESULT": "${{ needs.shards.result }}"
+          },
+          "run": "python3 -I - <<'PY'\nimport json,os\nfrom pathlib import Path\nr={'shards_result':os.environ['SHARD_RESULT'],'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'control_commit':os.environ['GITHUB_SHA']}\nPath('prerequisites.json').write_text(json.dumps(r,indent=2)+'\\n')\nif r['shards_result']!='success':raise SystemExit('Final assembly rejected: a shard did not complete successfully')\nPY"
+        },
+        {
+          "name": "Bind immutable full D2 plan and request",
+          "id": "binding",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/control.py --repository control --role assembly"
+        },
+        {
+          "name": "Fetch exact frozen source archive base",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '${{ steps.binding.outputs.base }}'"
+        },
+        {
+          "name": "Materialize exact source Git objects without changing refs",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/source.py --repository control --plan 'control/${{ steps.binding.outputs.plan }}' --output \"$GITHUB_WORKSPACE/e128-full-d2-source\""
+        },
+        {
+          "name": "Bind exact same-run artifact IDs and original ZIP digests",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/artifact_index.py --output artifact-index.json"
+        },
+        {
+          "name": "Verify bounded original ZIPs and extract exact bundles",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/download_bundles.py --index artifact-index.json --destination bundles --report download-report.json"
+        },
+        {
+          "name": "Prepare exact official Lean and Mathlib closure",
+          "run": "python3 -I control/verification/erdos128/session-46fb/harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e128-full-d2-toolchain\" --formal-dir \"$RUNNER_TEMP/e128-full-d2-formal\" --output \"$GITHUB_WORKSPACE/e128-full-d2-environment\""
+        },
+        {
+          "name": "Authenticate imports and verify original donor and row endpoints",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/assemble.py --repository control --plan 'control/${{ steps.binding.outputs.plan }}' --request 'control/${{ steps.binding.outputs.request }}' --runtime e128-full-d2-environment/runtime.json --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output \"$GITHUB_WORKSPACE/e128-full-d2-final-proof\""
+        },
+        {
+          "name": "Reauthenticate and preserve final raw proof evidence",
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/final_receipt.py --plan 'control/${{ steps.binding.outputs.plan }}' --proof e128-full-d2-final-proof --environment e128-full-d2-environment --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output final-receipt --objects-output final-objects"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "success()",
+          "with": {
+            "name": "e12846fulld2-final-receipt-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "final-receipt",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "success()",
+          "with": {
+            "name": "e12846fulld2-final-objects-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "final-objects",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "failure()",
+          "with": {
+            "name": "e12846fulld2-final-failure-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-d2-final-proof/*.json\ne128-full-d2-final-proof/*.stdout\ne128-full-d2-final-proof/*.stderr\ne128-full-d2-final-proof/SHA256SUMS\ne128-full-d2-final-proof/objects/**/*.lean\ne128-full-d2-environment\ne128-full-d2-source\nartifact-index.json\ndownload-report.json\nprerequisites.json\ncontrol/verification/erdos128/session-46fb/shards/full-d2/*.py\ncontrol/verification/erdos128/session-46fb/shards/full-d2/requests\ncontrol/verification/erdos128/session-46fb/shards/full-d2/plans\ncontrol/verification/erdos128/session-46fb/harness/run.py\ncontrol/verification/erdos128/session-46fb/harness/prepare.py\ncontrol/verification/erdos128/session-46fb/harness/common.py\ncontrol/verification/erdos128/session-46fb/harness/schema.py\ncontrol/verification/erdos128/session-46fb/harness/contracts.py\ncontrol/verification/erdos128/session-46fb/harness/pins.json\ncontrol/verification/erdos128/session-46fb/harness/originals.json\ncontrol/verification/erdos128/session-46fb/harness/compact14.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    },
+    "archive": {
+      "needs": [
+        "shards",
+        "assembly"
+      ],
+      "if": "always()",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 30,
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": true,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/verification/erdos128/session-46fb/harness/\n/verification/erdos128/session-46fb/shards/full-d2/"
+          }
+        },
+        {
+          "name": "Persist original raw receipt ZIPs in owned Git paths",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 -I control/verification/erdos128/session-46fb/shards/full-d2/persist_receipts.py --repository control"
+        }
+      ]
+    }
+  }
+}

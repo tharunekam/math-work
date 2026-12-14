@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0605-46fb",
+  "reviewer": "audit_prs",
+  "scope": "read_only_full_D2_runtime_assembly_workflow_review",
+  "status": "no_blocker_found",
+  "files": [
+    {
+      "path": "verification/erdos128/session-46fb/shards/full-d2/assemble.py",
+      "bytes": 18131,
+      "sha256": "bd6ce47609fb20729e366f482b8b7c72e2145d42e3a6dde80cea65e72b056b72"
+    },
+    {
+      "path": "verification/erdos128/session-46fb/shards/full-d2/final_receipt.py",
+      "bytes": 4614,
+      "sha256": "6ebd86f585751f6f7bde88608eab0ab32fabdca59cb16f05ec721660668e1933"
+    },
+    {
+      "path": "verification/erdos128/session-46fb/shards/full-d2/build_workflow.py",
+      "bytes": 7372,
+      "sha256": "c4a7cac2da20990413800d444731e356abd64c2ab80c60f644bd0f473523141e"
+    },
+    {
+      "path": "verification/erdos128/session-46fb/shards/full-d2/persist_receipts.py",
+      "bytes": 5334,
+      "sha256": "14dd208ab3355712397229728096d626a643add01c49bb57f0954b3c17e7c653"
+    }
+  ],
+  "checks": [
+    "Assembly binds plan and request bytes, source commit/tree, activated harness, GitHub run/attempt/control identity, and same-run shard artifact indexes.",
+    "Official compiler, independent kernel checker and lake share pinned release binaries; prepared Mathlib/package Git states and relevant tool/runtime bytes are checked before and after verification.",
+    "All imported source objects originate in authenticated successful same-run shard receipts; their exact source closure and object hashes match the final request. Conflicting shared objects are rejected.",
+    "New final modules compile synchronously with warningAsError, and each receives an independent lean4checker invocation. Only the exact authenticated imported module set skips recompilation.",
+    "Named axiom checks require actual Lean JSON information messages at the expected file and line, with only the fixed allowed foundational axioms.",
+    "Final source/module order and literal endpoint guard remain frozen, including TwoRows followed by Result. No CheckTree witness or conditional core is silently discharged.",
+    "Final receipt reauthenticates raw proof/runtime/source/import identity and retains raw compiler/kernel output. Large imported object bodies are excluded from the raw receipt archive, while new final objects are bound separately.",
+    "Workflow uses 24 non-fail-fast read-only proof jobs. Assembly fails if any shard is unsuccessful, downloads only exact same-run artifacts, and independently verifies their original ZIP digests.",
+    "Only the separate archival job obtains contents:write. It accepts fixed owned receipt/failure artifact names and same-run identities, bounds sizes, verifies exact ZIP digest/length, rejects existing/symlink destinations, and publishes only owned receipt paths.",
+    "Archival metadata explicitly confers no mathematical or registered-stock verdict."
+  ],
+  "limitations": [
+    "Static code review only; this reviewer did not execute these four infrastructure files.",
+    "Successful full Lean verification and any registered-stock submission remain separate gates.",
+    "Materializer/build_plan and complete bundle parsers were separately reviewed by audit_swarm/runtime_audit."
+  ]
+}
