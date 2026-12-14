@@ -1,0 +1,9 @@
+# Complex-linear integration accepted; period surjectivity criterion
+
+Run [49249991966](https://github.com/tharunekam/math-work/actions/runs/49249991966/job/151517344978) compiled the complete module at worker 9904d03610dd530781819316533b78a2bc9af237 and audited W863ClosedIntegrationLinear.exists_linear_integration with exactly propext, Classical.choice, Quot.sound. Strict flags preserved. The 151 preceding pass records match exactly; 152 modules pass, all 373 command exit codes zero. The archive has 977 distinct manifest names. One new theorem, no new definitions. Archive ZIP downloaded and checked separately; no independent Lean execution. See research/lefttosolve/wp-hodge-conjecture/receipts/49249991966/native-receipt.json.
+
+## Next mathematical reduction
+
+Choose any rational homology basis in degree 2k. The verified smooth basis interpolation theorem supplies cycles and unique complex singular cohomology classes with arbitrary prescribed evaluations. The verified linear integration theorem constructs L from a complex-linear family F of smooth tangent-closed forms. If L is onto, interpolate a period vector then lift its class along L. Conversely, given any cohomology class u, use its basis evaluations as a period vector and realize it by F(v). Uniqueness of interpolation gives L(v)=u. This reduces surjectivity to a period realization problem, not an assertion that this realization exists. Candidate 96a2aaeb5071b8351e6ad6660dce9d9545db80a1; strict native verification pending. Neither the converse exact kernel nor de Rham, harmonic, singular-support or divisor comparison is established.
+
+W390 signed receipt 51395 already landed; current canonical blob exact. H2 stock receipt accepted; current canonical path 404; no fresh queue verdict. No duplicate filing or new prize assignment. W390 five/six-path baselines not conflated.
