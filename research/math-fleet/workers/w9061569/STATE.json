@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id; first stock-planner renewal read back revision 6832 at a303ad8c9f3376fd8fd02ad22125d1a8df8f53b5, checkpoint 4f4488c0eae6653054cb340ee811c5f50d565142, expiry 2026-12-14T04:28:50.318978Z. Read again at revision 6833 with same record. Verified second milestone for guarded integration and heartbeat.",
+  "coordination": "G26 same designated run_id. Previous raw-mixed-budget checkpoint heartbeat run 49203143514 initially rejected by a concurrent registry update; failed job rerun succeeded, registry readback commit 3398819267150ddbfaf0f5dbcf47014b587e9868, revision 6835, expiry 2026-12-14T04:41:26.960371Z, checkpoint ea5f9d78123a0d9bc710201fc2c4d07a49c466c6. Rechecked revision 6837 before new guarded integration. No competing ownership.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4634,6 +4634,22 @@
       "audit_source_commit": "a492f5a1709b200e6812f9a1c7b74f8c9388fdd0",
       "audit_result_commit": "a492f5a1709b200e6812f9a1c7b74f8c9388fdd0",
       "scope": "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open."
+    },
+    "g26_deficit_debit": {
+      "proof": "8a3d3c094ea3b86f7fd87f9eb74b48b5fb8f5db4",
+      "proof_path": "research/math-fleet/workers/w9061569/deficit_debit.md",
+      "lean_source": "0f9cea9b5666a6564d09a31061d86c45b21b6aad",
+      "checker_commit": "9c8b044e03830339ccf3292fb1b1a0763c62ab77",
+      "checker_run": 49203970845,
+      "checker_job": 151367784089,
+      "source_blob": "d584281cda6ac463a7dcb497147b78e75020a3d4",
+      "source_sha256": "8baf051d2946e5d26acaaaa14620a7ea0eabaf6f300e1cb7175073365e9b400c",
+      "accepted_declarations": 9,
+      "receipt_commit": "b98d6ae1400ccfee09779c66e4b4762c2b43484d",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/deficit-debit-and-revalidated-receipts.json",
+      "audit_source_commit": "333846ad72895a6e4683a4bbd8b51c600caccc2b",
+      "audit_result_commit": "89f01766315c3b47fc0ef3f0416f148bf897ae3e",
+      "scope": "Pointwise log(y)<=y-1-(1/2)(1-f)_+ for y=f/4+c,c<=1/4, yields one-sign nonlinear characteristic-factor E_S >= (3-4c)M+3D_S-o(N). For dist(sqrt(d),Z)->0 or ->1/2, mixed-sign factor multiplicity >=38.1% or >=42.7% at E1<=.208, and >=20% or >=28.3% at E1<=.225 respectively, every fixed offset, both regular and irregular. Previous uniform .004 at .225 retained for interior residues. Full graph transfer mathematical; root open."
     }
   },
   "results": [
@@ -5223,7 +5239,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json"
     }
   },
-  "next_action": "Use the actual mixed-sign conjugacy lower bounds with irreducible factor trace/arithmetic restrictions and degree-class mixed moments. Formalize the real-domain soundness of adaptive certificates and seek an unconditional forbidden-order contradiction. No prize filing for partial results.",
+  "next_action": "Use full clipped-deficit debit and signed mixed-factor incidence to narrow intermediate square-root residues and exploit irreducible mixed-factor trace restrictions. Formalize real-domain recursive certificate soundness, and pursue unrestricted forbidden orders. No prize filing for partial results.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5533,19 +5549,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open.",
+  "current_scope": "Pointwise log(y)<=y-1-(1/2)(1-f)_+ for y=f/4+c,c<=1/4, yields one-sign nonlinear characteristic-factor E_S >= (3-4c)M+3D_S-o(N). For dist(sqrt(d),Z)->0 or ->1/2, mixed-sign factor multiplicity >=38.1% or >=42.7% at E1<=.208, and >=20% or >=28.3% at E1<=.225 respectively, every fixed offset, both regular and irregular. Previous uniform .004 at .225 retained for interior residues. Full graph transfer mathematical; root open.",
   "most_recent_pinned_check": {
-    "run": 49202791571,
-    "job": 151364020467,
-    "accepted_declarations": 9,
-    "new_total_this_run": 17,
-    "original_ten_revalidated": true,
-    "pins": "Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "archive": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json"
+    "run": 49203970845,
+    "job": 151367784089,
+    "source": "DeficitDebit.lean",
+    "declarations": 9,
+    "exit_code": 0,
+    "receipt": "research/math-fleet/workers/w9061569/verification/g26/deficit-debit-and-revalidated-receipts.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public page open and canonical proofs/Erdos552.erdos_552.parts.ii.lean returned 404.",
+    "root": "Public exact statement open; canonical proof file returned GitHub 404.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5571,8 +5586,8 @@
       "credit": "tharunekam (existing attribution)",
       "canonical_match": true
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no lease or patch reintegration.",
-    "limitations": "Signed submissions and pending API inaccessible; no duplicates. No independent agent helper launcher. Full root still open."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no competing lease.",
+    "limitations": "Signed submissions inaccessible. No duplicate filings. Actual logs for G16 ten historical declarations and seventeen inherited declarations revalidated; no independent parallel agent launcher. Root open."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -7049,6 +7064,28 @@
       ],
       "total_leaf_count": 1285,
       "scope": "Exact rational full-domain adaptive certificates; not numerical sampling or graph realizations. Both local replays byte identical and archive blobs match."
+    },
+    "g26_deficit_debit": {
+      "source_blob": "7d775f4158800f1bb6d6493ceb9fea35c0585e74",
+      "result_blob": "debbbc81511311fe984d711d35e930ff4a872a05",
+      "source_sha256": "ae51b8cbf165a9cbc6554348e1689a4c26d83815655110d99c3f62603c7ada29",
+      "result_sha256": "e14be04202f9c6294b99c28d8d21c1e16b575b432faac0a0e7a5b8537e6498e4",
+      "graphs": 95,
+      "irregular": 90,
+      "graph_one_sign_factors": 6,
+      "graph_checks": 16,
+      "graph_positive_deficit_checks": 10,
+      "synthetic_factors": 60,
+      "synthetic_checks": 180,
+      "synthetic_positive_deficit_checks": 150,
+      "finite_scale_checks": 196,
+      "unscaled_checks": 392,
+      "norms": 392,
+      "scalar_checks": 5225,
+      "tangent_checks": 2002,
+      "endpoint_checks": 6,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true
     }
   },
   "computational_audits": {
