@@ -1,5 +1,13 @@
 import H3ConditionalSuffixB3e8
 
+/-!
+# Original contracts for a conditional E1052 prefix
+
+This verification module checks the canonical conditional H3 type, the original
+row obligations and counts, and all original literal certificate tables.
+It supplies no concrete row closures and does not assert a complete H3 proof.
+-/
+
 set_option autoImplicit false
 set_option maxRecDepth 100000
 

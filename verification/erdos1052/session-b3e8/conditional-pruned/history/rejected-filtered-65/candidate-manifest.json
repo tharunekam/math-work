@@ -1,0 +1,604 @@
+{
+  "session_id": "sess-20261214-0606-b3e8",
+  "status": "UNCOMPILED_PRUNING_CANDIDATE_ONLY",
+  "actual_graph_sha256": "695024e922556aeff7de180ff99c282f50f92a29c99d191289362e0eb3911415",
+  "input_sha256": "3a40781b5f0cdc4f60033205eac76d8c7d4a74563ce6867173dc40263bc7b8fe",
+  "output_sha256": "69ad1042540cdb40ab38693fed38b54fff2c9f18a1a68af299022d2268490866",
+  "input_bytes": 485623,
+  "output_bytes": 457694,
+  "removed_declarations": 65,
+  "bytes_removed": 27929,
+  "exact_inverse_reconstruction": true,
+  "original_table_bodies_untouched": true,
+  "registered_theorem_unchanged": true,
+  "lemma_signatures_not_weakened": true,
+  "lean_gate": "PENDING",
+  "stock_verdict": null,
+  "removals": [
+    {
+      "name": "OrdinaryProduct.initial",
+      "candidate_position_at_removal": 336683,
+      "original_character_start": 348855,
+      "original_character_end": 351128,
+      "bytes": 2419,
+      "sha256": "15c4fd6f3e36dd876c8d98214e36c74934e0834f1cf73fa1d5a05bd51cc97442",
+      "removed_text": "theorem initial {P N : Finset ℕ} {e : ℕ → ℕ} {w z A a : ℕ}\n    (hw : w.Prime) (hz : z.Prime) (hw2 : w ≠ 2) (hz2 : z ≠ 2) (hzw : z ≠ w)\n    (ordinary : ∀ p ∈ P, p.Prime ∧ p ≠ 2 ∧ p ≠ w ∧ p ≠ z)\n    (repeated : ∀ p ∈ N, p = w ∨ p = z) (included : known ⊆ P)\n    (balance : A * (∏ p ∈ P, (p+1)) = 2^a * (∏ p ∈ N, p^(e p)) * (∏ p ∈ P, p)) :\n    (∏ p ∈ P \\ known, strip w z (p+1)) ∣ labels * (∏ p ∈ P \\ known, p) := by\n  let f := strip w z\n  obtain ⟨two, first, second, other⟩ := conditions hw hz hw2 hz2 hzw\n  have fix (p : ℕ) (hp : p ∈ P) : f p = p := by\n    obtain ⟨pr, n2, nw, nz⟩ := ordinary p hp\n    exact other p pr n2 nw nz\n  have cleanSpent : f spent = spent := by\n    have h3 := fix 3 (included (by decide)); have h5 := fix 5 (included (by decide))\n    have h7 := fix 7 (included (by decide)); have h19 := fix 19 (included (by decide))\n    simp only [spent, map_mul, h3, h5, h7, h19]\n  have killed : (∏ p ∈ N, f (p ^ e p)) = 1 := by\n    apply Finset.prod_eq_one\n    intro p hp\n    rcases repeated p hp with h | h\n    · rw [h, map_pow, show f w = 1 from first, one_pow]\n    · rw [h, map_pow, show f z = 1 from second, one_pow]\n  have killed_powers : (∏ p ∈ N, (f p) ^ e p) = 1 := by\n    simpa only [map_pow] using killed\n  have fixed_prod : (∏ p ∈ P, f p) = ∏ p ∈ P, p := Finset.prod_congr rfl fix\n  have all : (∏ p ∈ P, (p+1)) ∣ 2^a * (∏ p ∈ N, p^e p) * (∏ p ∈ P, p) := by\n    rw [← balance]\n    exact dvd_mul_left _ _\n  obtain ⟨q, hq⟩ := all\n  have mapped := congrArg f hq\n  simp only [map_mul, map_pow, map_prod, show f 2 = 1 from two, one_pow,\n    one_mul, killed_powers, fixed_prod] at mapped\n  have splitId := Finset.prod_sdiff included (f := fun p : ℕ => p)\n  have re : (∏ p ∈ known, f (p+1)) = spent := by\n    rw [← map_prod, known_values.1, map_mul, map_pow, show f 2 = 1 from two, one_pow, one_mul, cleanSpent]\n  have mappedSplit := Finset.prod_sdiff included (f := fun p : ℕ => f (p+1))\n  rw [← splitId, known_values.2, ← mappedSplit, re] at mapped\n  refine ⟨f q, ?_⟩\n  apply Nat.eq_of_mul_eq_mul_left (show 0 < spent by decide)\n  calc\n    spent * (labels * (∏ p ∈ P \\ known,p)) = (∏ p ∈ P \\ known,p) * (spent * labels) := by ac_rfl\n    _ = ((∏ p ∈ P \\ known, f (p+1)) * spent) * f q := mapped\n    _ = spent * ((∏ p ∈ P \\ known, f (p+1)) * f q) := by ac_rfl\n"
+    },
+    {
+      "name": "OrdinaryProduct.from_registered",
+      "candidate_position_at_removal": 336754,
+      "original_character_start": 351199,
+      "original_character_end": 353445,
+      "bytes": 2402,
+      "sha256": "6220773e1d5e0805a3688f220cda0832434f9cba3b4f569559ade50218ee0355",
+      "removed_text": "theorem from_registered {n w z : ℕ} (unit : Erdos1052.IsUnitaryPerfect n)\n    (rep : ∀ q, q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n ↔ q=w ∨ q=z)\n    (wlo : 2100 ≤ w) (whi : w ≤ 24989) (zlo : 54525953 ≤ z)\n    (forced : ∀ q ∈ ([3,5,7,19,31,223,607] : List ℕ), q ∣ n)\n    (v : 128 ≤ padicValNat 2 n) :\n    let P := (n.primeFactors.erase 2).filter (fun p => p ∉ ({z,w} : Finset ℕ))\n    (∏ p ∈ P \\ known, strip w z (p+1)) ∣ labels * (∏ p ∈ P \\ known, p) := by\n  let K : Finset ℕ := {z,w}\n  let P := (n.primeFactors.erase 2).filter (fun p => p ∉ K)\n  let N := (n.primeFactors.erase 2).filter (fun p => p ∈ K)\n  have hS (q : ℕ) : q ∈ K ↔ q.Prime ∧ q ≠ 2 ∧ q^2 ∣ n := by\n    simpa [K,or_comm] using (rep q).symm\n  obtain ⟨hw,hw2,_⟩ := (rep w).mpr (Or.inl rfl)\n  obtain ⟨hz,hz2,_⟩ := (rep z).mpr (Or.inr rfl)\n  have simple (p : ℕ) (mp : p ∈ n.primeFactors) (n2 : p ≠ 2) (nk : p ∉ K) :\n      n.factorization p = 1 := by\n    have out : p ≠ z ∧ p ≠ w := by simpa [K] using nk\n    exact OMA.Erdos1052HighSupplier.simple_of_not_kernel unit hS (Nat.prime_of_mem_primeFactors mp)\n      n2 (Nat.dvd_of_mem_primeFactors mp) out.1 out.2\n  have eqn := OMA.R_Erdos1052_erdos_1052_R1_H2_R1.kernel_balance unit\n    (dvd_of_one_le_padicValNat (by omega : 1 ≤ padicValNat 2 n)) simple\n  have ordinary (p : ℕ) (hp : p ∈ P) : p.Prime ∧ p ≠ 2 ∧ p ≠ w ∧ p ≠ z := by\n    obtain ⟨hp',out⟩ := Finset.mem_filter.mp hp\n    have ne : p ≠ z ∧ p ≠ w := by simpa [K] using out\n    exact ⟨Nat.prime_of_mem_primeFactors (Finset.mem_of_mem_erase hp'), Finset.ne_of_mem_erase hp', ne.2, ne.1⟩\n  have members (p : ℕ) (hp : p ∈ N) : p = w ∨ p = z := by\n    simpa [K,or_comm] using (Finset.mem_filter.mp hp).2\n  have incl : known ⊆ P := by\n    intro p hp\n    have vals : p=3 ∨ p=5 ∨ p=7 ∨ p=19 ∨ p=31 ∨ p=223 ∨ p=607 := by simpa [known] using hp\n    have small : p ≤ 607 := by omega\n    have nottwo : p ≠ 2 := by omega\n    have isprime : p.Prime := by\n      rcases vals with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> norm_num1\n    have hdvd := forced p (by simpa using vals)\n    apply Finset.mem_filter.mpr\n    exact ⟨Finset.mem_erase.mpr ⟨nottwo,Nat.mem_primeFactors.mpr ⟨isprime,hdvd,unit.2.ne'⟩⟩,\n      by simp [K]; omega⟩\n  exact initial (e := n.factorization) hw hz hw2 hz2 (by omega) ordinary members incl eqn\n"
+    },
+    {
+      "name": "WitegResidualDonors.donor_allocation",
+      "candidate_position_at_removal": 32892,
+      "original_character_start": 32892,
+      "original_character_end": 34563,
+      "bytes": 1762,
+      "sha256": "a4907f25e76e88a22910163ec2968b9c8bf134ce451fd19f03c65552c36a0821",
+      "removed_text": "theorem donor_allocation (cost : Nat → Nat) {pending pool : List Nat}\n    (distinct : pending.Nodup) (positive : ∀ p ∈ pending, 0 < cost p)\n    (primeSize : ∀ q ∈ pool, 2 ≤ q)\n    (irreducible : ∀ q ∈ pool, ∀ d, d ∣ q → d = 1 ∨ d = q)\n    (ledger : (pending.map cost).prod ∣ pool.prod) :\n    ∃ (assign : Nat → Option Nat) (unused : List Nat),\n      ((pending.filterMap assign) ++ unused).Perm pool ∧\n      (∀ p ∈ pending, assign p = none ↔ cost p = 1) ∧\n      ∀ p ∈ pending, ∀ q, assign p = some q → q ∈ pool ∧ q ∣ cost p := by\n  obtain ⟨f, rest, order, costs⟩ := factor_allocation cost distinct positive primeSize irreducible ledger\n  obtain ⟨extra, split⟩ := split_heads f pending\n  have member (p : Nat) (hp : p ∈ pending) (q : Nat) (hq : q ∈ f p) : q ∈ pool :=\n    order.mem_iff.mp (List.mem_append_left _ (List.mem_flatMap.mpr ⟨p,hp,hq⟩))\n  refine ⟨fun p => (f p).head?, extra ++ rest, ?_, ?_, ?_⟩\n  · simpa only [List.append_assoc] using (split.append_right rest).trans order\n  · intro p hp\n    have eq := costs p hp\n    cases e : f p with\n    | nil => simpa [e] using eq.symm\n    | cons q qs =>\n      have hq := primeSize q (member p hp q (by simp [e]))\n      have qdvd : q ∣ cost p := by rw [← eq,e,List.prod_cons]; exact Nat.dvd_mul_right ..\n      have ne : cost p ≠ 1 := fun one => by\n        rw [one] at qdvd\n        have := Nat.eq_one_of_dvd_one qdvd\n        omega\n      simp [e, ne]\n  · intro p hp q h\n    have eq := costs p hp\n    cases e : f p with\n    | nil => simp [e] at h\n    | cons r rs =>\n      have hr : r = q := by simpa [e] using h\n      subst r\n      exact ⟨member p hp q (by simp [e]), by rw [← eq,e,List.prod_cons]; exact Nat.dvd_mul_right ..⟩\n"
+    },
+    {
+      "name": "WitegOrdinaryCapacity.ordinary_abundance",
+      "candidate_position_at_removal": 343030,
+      "original_character_start": 361392,
+      "original_character_end": 362968,
+      "bytes": 1652,
+      "sha256": "62d82fd85375e777ef003835e6122f71032f57d975f2d2697eecb5b66032a86e",
+      "removed_text": "theorem ordinary_abundance {tags pending : List ℕ} {L Z w z : ℕ} {permit : ℕ → Bool}\n    (hL : 2 ≤ L) (evenL : L % 2 = 0)\n    (hw : w.Prime) (hz : z.Prime) (hw2 : w ≠ 2) (hz2 : z ≠ 2) (hzw : z ≠ w)\n    (zFloor : min L Z ≤ z)\n    (poolDistinct : (tags ++ pending).Nodup)\n    (prime : ∀ q ∈ tags ++ pending, q.Prime)\n    (ledger : (pending.map (fun p => OrdinaryProduct.strip w z (p+1))).prod ∣ tags.prod * pending.prod)\n    (ground : ∀ p ∈ pending, L ≤ p ∧ permit p = true ∧ 2 ∣ p+1) :\n    product (fun p => ratio (max 2 p)) pending ≤\n      product (cost tags fun q => max (max L (2*q-1)) (tagFloor L Z w tags permit q)) tags *\n      product (fun p => if WitegTerminalCoverage.terminal w z p then cap (max 2 p) else 1) pending := by\n  have ready (p : ℕ) (hp : p ∈ pending) :\n      L ≤ p ∧ permit p = true ∧ ∃ k i j : ℕ, 0 < k ∧\n        (w^i * (z^j * OrdinaryProduct.strip w z (p+1))) % 2 = 1 ∧\n        p+1 = 2^k * (w^i * (z^j * OrdinaryProduct.strip w z (p+1))) ∧\n        (0 < j → min L Z ≤ z) := by\n    obtain ⟨lo,permitted,even⟩ := ground p hp\n    obtain ⟨positive,odd,form⟩ := WitegStripSupport.split_successor hw2 hz2 hzw even\n    refine ⟨lo,permitted,(p+1).factorization 2,(p+1).factorization w,(p+1).factorization z,\n      positive,?_,?_,fun _ => zFloor⟩\n    · exact odd\n    · exact form\n  have bound := WitegAllocatedMass.residual_abundance (fun p => OrdinaryProduct.strip w z (p+1))\n    hL evenL hw.two_le poolDistinct (fun q h => (prime q h).two_le)\n    (fun q h d => (Nat.dvd_prime (prime q h)).mp) ledger ready\n  simpa only [stripped_iff_terminal hw hz] using bound\n"
+    },
+    {
+      "name": "WitegResidualDonors.residual_payments",
+      "candidate_position_at_removal": 32892,
+      "original_character_start": 34563,
+      "original_character_end": 35848,
+      "bytes": 1375,
+      "sha256": "a03f5dc9dba3b26ef59089c59d7039df6ca355cae348dd772fb916c273f20af5",
+      "removed_text": "theorem residual_payments (cost : Nat → Nat) {tags pending : List Nat}\n    (poolDistinct : (tags ++ pending).Nodup)\n    (positive : ∀ p ∈ pending, 0 < cost p)\n    (halfCost : ∀ p ∈ pending, 2 * cost p ≤ p + 1)\n    (primeSize : ∀ q ∈ tags ++ pending, 2 ≤ q)\n    (irreducible : ∀ q ∈ tags ++ pending, ∀ d, d ∣ q → d = 1 ∨ d = q)\n    (ledger : (pending.map cost).prod ∣ tags.prod * pending.prod) :\n    ∃ (assign : Nat → Option Nat) (unused : List Nat),\n      ((pending.filterMap assign) ++ unused).Perm (tags ++ pending) ∧\n      (pending.filterMap assign).Nodup ∧\n      (∀ p ∈ pending, assign p = none ↔ cost p = 1) ∧\n      ∀ p ∈ pending, ∀ q, assign p = some q →\n        (q ∈ tags ∨ q ∈ pending) ∧ q ∣ cost p ∧ 2 ≤ q ∧ 2 * q ≤ p + 1 := by\n  obtain ⟨assign, unused, allocation, ends, paid⟩ :=\n    donor_allocation cost (List.nodup_append.mp poolDistinct).2.1 positive primeSize\n      irreducible (by simpa only [List.prod_append] using ledger)\n  refine ⟨assign, unused, allocation, (List.nodup_append.mp (allocation.symm.nodup poolDistinct)).1,\n    ends, ?_⟩\n  intro p hp q edge\n  obtain ⟨mem, dvd⟩ := paid p hp q edge\n  have small := Nat.le_of_dvd (positive p hp) dvd\n  exact ⟨List.mem_append.mp mem, dvd, primeSize q mem,\n    Nat.le_trans (Nat.mul_le_mul_left 2 small) (halfCost p hp)⟩\n"
+    },
+    {
+      "name": "WitegRecordedMass.recorded_prices",
+      "candidate_position_at_removal": 60961,
+      "original_character_start": 63917,
+      "original_character_end": 65133,
+      "bytes": 1269,
+      "sha256": "a1132127a0b4fa795acc96ac5eb0ceba798fe0e1adcad6621a7f4e6bb33b7e4b",
+      "removed_text": "theorem recorded_prices (tags : List Nat) (height : Nat → Nat) (floors : List (Nat × Nat))\n    (members : ∀ q ∈ floors.map Prod.fst, q ∈ tags)\n    (dominates : ∀ q f, (q,f) ∈ floors → 2 ≤ f ∧ f ≤ height q) :\n    0 ≤ product (WitegRefinedPrices.cost tags height) (floors.map Prod.fst) ∧\n    product (WitegRefinedPrices.cost tags height) (floors.map Prod.fst) ≤ floorProduct floors := by\n  induction floors with\n  | nil => exact ⟨(by decide : (0 : Rat) ≤ 1), Rat.le_refl⟩\n  | cons pair rest ih =>\n    obtain ⟨q,f⟩ := pair\n    obtain ⟨floorPos,order⟩ := dominates q f (by simp)\n    obtain ⟨tailPos,tailBound⟩ := ih\n      (fun p hp => members p (List.mem_cons_of_mem _ hp))\n      (fun p g h => dominates p g (List.mem_cons_of_mem _ h))\n    have tag := members q (by simp)\n    have below : cap (max 2 (height q)) ≤ cap f :=\n      cap_antitone floorPos (Nat.le_trans order (Nat.le_max_right _ _))\n    simp only [List.map_cons,product,floorProduct,WitegRefinedPrices.cost,tag,if_true]\n      at tailPos tailBound ⊢\n    exact ⟨Rat.mul_nonneg (cap_nonneg (Nat.le_max_left _ _)) tailPos,\n      Rat.le_trans (Rat.mul_le_mul_of_nonneg_right below tailPos)\n        (Rat.mul_le_mul_of_nonneg_left tailBound (cap_nonneg floorPos))⟩\n"
+    },
+    {
+      "name": "WitegRecordedMass.pending_bound",
+      "candidate_position_at_removal": 60961,
+      "original_character_start": 65133,
+      "original_character_end": 66305,
+      "bytes": 1239,
+      "sha256": "b9c576f2e4e1bcf7683bb428cbd1fd372b34340d68a36a1c7b8ff283f776690e",
+      "removed_text": "theorem pending_bound (stripped : Nat → Nat) {tags pending : List Nat} {L Z w z : Nat}\n    {permit : Nat → Bool} {floors : List (Nat × Nat)}\n    (hL : 2 ≤ L) (evenL : L%2=0) (hw : 2 ≤ w)\n    (pool : (tags ++ pending).Nodup) (sizes : ∀ q ∈ tags ++ pending, 2 ≤ q)\n    (prime : ∀ q ∈ tags ++ pending, ∀ d, d ∣ q → d=1 ∨ d=q)\n    (ledger : (pending.map stripped).prod ∣ tags.prod*pending.prod)\n    (ground : ∀ p ∈ pending, L ≤ p ∧ permit p = true ∧ ∃ k i j : Nat, 0 < k ∧\n      (w^i*(z^j*stripped p))%2=1 ∧ p+1 = 2^k*(w^i*(z^j*stripped p)) ∧ (0<j → min L Z≤z))\n    (keys : floors.map Prod.fst = tags)\n    (dom : ∀ q f, (q,f) ∈ floors → 2 ≤ f ∧\n      f ≤ max (max L (2*q-1)) (tagFloor L Z w tags permit q)) :\n    product (fun p => ratio (max 2 p)) pending ≤ floorProduct floors *\n      product (fun p => if stripped p=1 then cap (max 2 p) else 1) pending := by\n  have actual := WitegAllocatedMass.residual_abundance stripped hL evenL hw pool sizes prime ledger ground\n  have tagBound := (recorded_prices tags _ floors (fun q h => keys ▸ h) dom).2\n  rw [keys] at tagBound\n  exact Rat.le_trans actual (Rat.mul_le_mul_of_nonneg_right tagBound (endpoint_nonneg stripped pending))\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.enumerated_or_omitted",
+      "candidate_position_at_removal": 333229,
+      "original_character_start": 355264,
+      "original_character_end": 356324,
+      "bytes": 1099,
+      "sha256": "3ca9db3510566b73683fa4de6411710a9defc0040119204378e8767631c6a429",
+      "removed_text": "theorem enumerated_or_omitted {w z p K I : ℕ} {possible : ℕ → Bool}\n    (hw : 2 < w) (hz : w < z) (hp : terminal w z p)\n    (evenSucc : 2 ∣ p+1) (accepted : possible p = true) :\n    p ∈ enumerated w K I possible ∨ omitted K I (exponents w z p) := by\n  let x := exponents w z p\n  have hpositive : 0 < x.1 := positive_binary_index (w := w) (z := z) evenSucc\n  have hrec : p+1 = value w z x := reconstruct hw hz hp\n  by_cases hj : 0 < x.2.2\n  · exact Or.inr (Or.inl hj)\n  have hj0 : x.2.2 = 0 := by omega\n  by_cases hi : I < x.2.1\n  · exact Or.inr (Or.inr (Or.inl ⟨hj0, hi⟩))\n  have hi' : x.2.1 ≤ I := by omega\n  by_cases hk : K < x.1\n  · exact Or.inr (Or.inr (Or.inr ⟨hj0, hi', hk⟩))\n  left\n  apply Finset.mem_filter.mpr\n  refine ⟨Finset.mem_image.mpr ⟨(x.1-1,x.2.1), ?_, ?_⟩, accepted⟩\n  · exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),\n      Finset.mem_range.mpr (by omega)⟩\n  · change 2 ^ (x.1 - 1 + 1) * w ^ x.2.1 - 1 = p\n    have hx : x.1 - 1 + 1 = x.1 := by omega\n    rw [hx]\n    simp only [value, hj0, pow_zero, mul_one] at hrec\n    omega\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.sum_le_index_cover",
+      "candidate_position_at_removal": 333229,
+      "original_character_start": 356324,
+      "original_character_end": 357158,
+      "bytes": 878,
+      "sha256": "7f761d8361fe47a32d823a59a3c37db9904e25d1160606aff3037b39c9b3b812",
+      "removed_text": "theorem sum_le_index_cover {w z : ℕ} (hw : 2 < w) (hz : w < z)\n    (donors : Finset ℕ) (cover : Finset Exponents)\n    (supported : ∀ p ∈ donors, terminal w z p)\n    (covered : ∀ p ∈ donors, exponents w z p ∈ cover)\n    {M : Type*} [AddCommMonoid M] [Preorder M] [AddLeftMono M]\n    (weight : Exponents → M) (nonneg : ∀ x ∈ cover, 0 ≤ weight x) :\n    ∑ p ∈ donors, weight (exponents w z p) ≤ ∑ x ∈ cover, weight x := by\n  calc\n    _ = ∑ x ∈ donors.image (exponents w z), weight x := by\n      apply Eq.symm\n      apply Finset.sum_image\n      intro p hp q hq hpq\n      exact index_injOn hw hz (supported p hp) (supported q hq) hpq\n    _ ≤ _ := by\n      apply Finset.sum_le_sum_of_subset_of_nonneg\n      · intro x hx\n        obtain ⟨p, hp, rfl⟩ := Finset.mem_image.mp hx\n        exact covered p hp\n      · exact fun x hx _ => nonneg x hx\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkHeader",
+      "candidate_position_at_removal": 65292,
+      "original_character_start": 70636,
+      "original_character_end": 71390,
+      "bytes": 791,
+      "sha256": "5f6ec604cce73d1b0e5f86c7ad19493f2aa91fb874320472396f017da766ddc7",
+      "removed_text": "def checkHeader (h : Header) : Bool :=\n  let Z := 2^h.zExp\n  let K := max 100 (Z.log2 + 13)\n  let I := max 5 ((Z.log2 + 13) / h.w.log2)\n  let inv := (List.range (I+1)).foldl\n    (fun a i => a.add ⟨1,h.w^i⟩) (⟨0,1⟩ : Ratio)\n  let total : Ratio := ⟨h.w,h.w-1⟩\n  let raw := ((⟨2*h.w,(h.w-1)*(Z-1)⟩ : Ratio).add\n    ((⟨2,1⟩ : Ratio).mul (total.sub inv))).add ((⟨2,2^K⟩ : Ratio).mul inv)\n  let correction : Ratio := if h.residue then ⟨1365,1024*Z⟩ else ⟨0,1⟩\n  let tail := raw.sub correction\n  let fixed := ((factor (2^128)).mul (factor (h.w^32))).mul (factor (Z^2))\n  h.w > 1 && Z > 1 && !(total.lt inv) && correction.lt raw && tail.lt Ratio.one &&\n    h.baseTail.pos && h.terminals.all (· > 1) &&\n    h.baseTail.eqv (fixed.mul ⟨tail.den,tail.den-tail.num⟩)\n"
+    },
+    {
+      "name": "WitegRecordedBlock.fold_value",
+      "candidate_position_at_removal": 70718,
+      "original_character_start": 76816,
+      "original_character_end": 77582,
+      "bytes": 771,
+      "sha256": "a1548316ff24d5b652b8e5073b8b2f6e37c21e1dcd56206d1a0303e30b73e983",
+      "removed_text": "private theorem fold_value (floors : List (Nat × Nat)) (acc : WitegPruneArithmetic.Ratio) :\n    rawValue (floors.foldl (fun v pair => v.mul (WitegPruneArithmetic.ceiling pair.2)) acc) =\n      rawValue acc * floorProduct floors := by\n  induction floors generalizing acc with\n  | nil => exact (Rat.mul_one _).symm\n  | cons entry rest ih =>\n    obtain ⟨q,f⟩ := entry\n    have step : rawValue (acc.mul (WitegPruneArithmetic.ceiling f)) = rawValue acc * cap f := by\n      change mkRat ((acc.num*(f+1) : Nat) : Int) (acc.den*(f-1)) =\n        mkRat acc.num acc.den * cap f\n      have ratioEq : cap f = mkRat (f+1 : Nat) (f-1) := by rw [cap,Rat.mkRat_eq_div]; rfl\n      rw [ratioEq,Rat.mkRat_mul_mkRat,Int.natCast_mul]\n    rw [List.foldl_cons,ih,step,Rat.mul_assoc]\n    rfl\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.reconstruct",
+      "candidate_position_at_removal": 330231,
+      "original_character_start": 353786,
+      "original_character_end": 354513,
+      "bytes": 757,
+      "sha256": "45fea13235ab57d2a96677bc5ad4e70237abf884e65d819af985a2c22846401f",
+      "removed_text": "theorem reconstruct {w z p : ℕ} (hw : 2 < w) (hz : w < z) (hp : terminal w z p) :\n    p+1 = value w z (exponents w z p) := by\n  have h₂w : (2 : ℕ) ≠ w := by omega\n  have h₂z : (2 : ℕ) ≠ z := by omega\n  have hwz : w ≠ z := by omega\n  calc\n    p+1 = ∏ q ∈ (p+1).primeFactors, q ^ (p+1).factorization q :=\n      Nat.prod_primeFactors_pow_factorization (Nat.succ_ne_zero _)\n    _ = ∏ q ∈ ({2,w,z} : Finset ℕ), q ^ (p+1).factorization q := by\n      apply Finset.prod_subset hp\n      intro q _ hq\n      have hzero : (p+1).factorization q = 0 := by\n        apply Finsupp.notMem_support_iff.mp\n        simpa only [Nat.support_factorization] using hq\n      simp [hzero]\n    _ = _ := by simp [value, exponents, h₂w, h₂z, hwz, mul_assoc]\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.observation_at",
+      "candidate_position_at_removal": 66982,
+      "original_character_start": 73080,
+      "original_character_end": 73773,
+      "bytes": 699,
+      "sha256": "4f0ab09a562f1c9230c297d9adcc7fc8f694dcce73dd2770c08a3d4174fc498b",
+      "removed_text": "theorem observation_at {h : Header} {levels : List Level} {l : Level}\n    {b : Block} {o : Observation} (accepted : levels.all (checkLevel h) = true)\n    (levelMem : l ∈ levels) (blockMem : b ∈ l.blocks) (rowMem : o ∈ b.rows) :\n    checkObservation h (2^l.exponent) (blockCap l b) o = true := by\n  have hl := (List.all_eq_true.mp accepted) l levelMem\n  have allBlocks : l.blocks.all (checkBlock h (2^l.exponent) l.price) = true :=\n    (Bool.and_eq_true_iff.mp hl).2\n  have hb := (List.all_eq_true.mp allBlocks) b blockMem\n  have allRows : b.rows.all (checkObservation h (2^l.exponent) (blockCap l b)) = true :=\n    (Bool.and_eq_true_iff.mp hb).2\n  exact (List.all_eq_true.mp allRows) o rowMem\n"
+    },
+    {
+      "name": "WitegRecordedBlock.threshold",
+      "candidate_position_at_removal": 70238,
+      "original_character_start": 77795,
+      "original_character_end": 78478,
+      "bytes": 689,
+      "sha256": "5017a191c840260a2f5fe4c8e72f64863c7c21083a12dcf790533ebf2042ab1a",
+      "removed_text": "theorem threshold {r : Fraction} {block : WitegPruneArithmetic.Ratio}\n    (positive : 0 < r.den)\n    (lt : (r.num*block.num)*target.den < target.num*(r.den*block.den)) :\n    Fraction.value r * rawValue block < Fraction.value target := by\n  have bp : 0 < block.den := by\n    by_cases h : block.den=0\n    · rw [h,Nat.mul_zero,Nat.mul_zero] at lt\n      omega\n    · exact Nat.pos_of_ne_zero h\n  let x : Fraction := ⟨r.num*block.num,r.den*block.den⟩\n  have under : x.lt target = true := decide_eq_true lt\n  have h := (Fraction.value_lt (x:=x) (y:=target) (Nat.mul_pos positive bp) (by decide)).mp under\n  simpa only [Fraction.value,rawValue,x,Rat.mkRat_mul_mkRat,Int.natCast_mul] using h\n"
+    },
+    {
+      "name": "OrdinaryProduct.conditions",
+      "candidate_position_at_removal": 327823,
+      "original_character_start": 348235,
+      "original_character_end": 348855,
+      "bytes": 658,
+      "sha256": "acee65e9c4bad86423cf18a87a55894b4966fd15ec68c89ca3b4c2c4e7118132",
+      "removed_text": "theorem conditions {w z : ℕ} (hw : w.Prime) (hz : z.Prime) (hw2 : w ≠ 2)\n    (hz2 : z ≠ 2) (hzw : z ≠ w) :\n    strip w z 2 = 1 ∧ strip w z w = 1 ∧ strip w z z = 1 ∧\n    ∀ p, p.Prime → p ≠ 2 → p ≠ w → p ≠ z → strip w z p = p := by\n  simp only [strip, MonoidHom.comp_apply]\n  refine ⟨?_, ?_, ?_, ?_⟩\n  · rw [remove_self Nat.prime_two, map_one, map_one]\n  · rw [remove_other Nat.prime_two hw hw2, remove_self hw, map_one]\n  · rw [remove_other Nat.prime_two hz hz2, remove_other hw hz hzw, remove_self hz]\n  · intro p hp hp2 hpw hpz\n    rw [remove_other Nat.prime_two hp hp2, remove_other hw hp hpw, remove_other hz hp hpz]\n"
+    },
+    {
+      "name": "WitegResidualDonors.split_heads",
+      "candidate_position_at_removal": 32255,
+      "original_character_start": 32255,
+      "original_character_end": 32892,
+      "bytes": 657,
+      "sha256": "be9d615b45037d8937eb1132931b7dc699d90903df6f4dc05f547c1c5c923e7f",
+      "removed_text": "private theorem split_heads (f : Nat → List Nat) (ps : List Nat) :\n    ∃ left, ((ps.filterMap (fun p => (f p).head?)) ++ left).Perm (ps.flatMap f) := by\n  induction ps with\n  | nil => exact ⟨[], .nil⟩\n  | cons p ps ih =>\n    obtain ⟨rest, split⟩ := ih\n    cases e : f p with\n    | nil => exact ⟨rest, by simpa [e] using split⟩\n    | cons q qs =>\n      let heads := ps.filterMap fun t => (f t).head?\n      have move := List.perm_append_comm_assoc heads qs rest\n      have step : (heads ++ (qs ++ rest)).Perm (qs ++ ps.flatMap f) :=\n        move.trans (split.append_left qs)\n      exact ⟨qs ++ rest, by simpa [e, heads] using step.cons q⟩\n"
+    },
+    {
+      "name": "WitegDonorFilter.terminal_even_exponent",
+      "candidate_position_at_removal": 334272,
+      "original_character_start": 364657,
+      "original_character_end": 365231,
+      "bytes": 587,
+      "sha256": "52f32be93b1fecaf535eff9f89a2803c2eac7f285cf0ad9003973671cbdc2f8e",
+      "removed_text": "theorem terminal_even_exponent {p z k : Nat} (hp : 3 < p)\n    (prime : ∀ d, d ∣ p → d=1 ∨ d=p) (hz : z % 3 = 2)\n    (terminal : p+1 = 2^k*z) : k % 2 = 0 := by\n  by_cases even : k % 2 = 0\n  · exact even\n  · have odd : k = 2 * (k/2) + 1 := by omega\n    have residue : 2^k % 3 = 2 :=\n      (congrArg (fun n : Nat => 2^n % 3) odd).trans (odd_power_mod_three _)\n    have h := congrArg (· % 3) terminal\n    change (p+1)%3 = (2^k*z)%3 at h\n    rw [Nat.mul_mod, residue, hz] at h\n    have hdiv : 3 ∣ p := Nat.dvd_of_mod_eq_zero (by omega)\n    obtain h | h := prime 3 hdiv <;> omega\n"
+    },
+    {
+      "name": "WitegStripSupport.outside_dvd",
+      "candidate_position_at_removal": 328503,
+      "original_character_start": 357312,
+      "original_character_end": 357794,
+      "bytes": 501,
+      "sha256": "ee0e91a831989eb4659aad5f12ba2758a7662526d143c7fb7b2221b1deb8089a",
+      "removed_text": "private theorem outside_dvd {q n w z : ℕ} (prime : q.Prime) (hw : w.Prime) (hz : z.Prime)\n    (q2 : q ≠ 2) (qw : q ≠ w) (qz : q ≠ z) (dv : q ∣ n) :\n    q ∣ residual w z n := by\n  have avoids {r : ℕ} (pr : r.Prime) (ne : q ≠ r) : ¬r ∣ q :=\n    fun h => ne ((Nat.prime_dvd_prime_iff_eq pr prime).mp h).symm\n  exact Nat.dvd_ordCompl_of_dvd_not_dvd\n    (Nat.dvd_ordCompl_of_dvd_not_dvd (Nat.dvd_ordCompl_of_dvd_not_dvd dv\n      (avoids Nat.prime_two q2)) (avoids hw qw)) (avoids hz qz)\n"
+    },
+    {
+      "name": "WitegRecordedMass.endpoint_nonneg",
+      "candidate_position_at_removal": 59867,
+      "original_character_start": 63460,
+      "original_character_end": 63917,
+      "bytes": 467,
+      "sha256": "25a2ca900d998122a95d2b3f769d17b7e0609a3d60c124f8aa87b24bcc6cbd16",
+      "removed_text": "private theorem endpoint_nonneg (stripped : Nat → Nat) (ps : List Nat) :\n    0 ≤ product (fun p => if stripped p = 1 then cap (max 2 p) else 1) ps := by\n  induction ps with\n  | nil => exact (by decide : (0 : Rat) ≤ 1)\n  | cons p ps ih =>\n    apply Rat.mul_nonneg _ ih\n    change (0 : Rat) ≤ (if stripped p = 1 then cap (max 2 p) else 1)\n    by_cases h : stripped p = 1\n    · rw [if_pos h]; exact cap_nonneg (Nat.le_max_left _ _)\n    · rw [if_neg h]; decide\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.expansion_cross_product",
+      "candidate_position_at_removal": 66559,
+      "original_character_start": 74444,
+      "original_character_end": 74892,
+      "bytes": 452,
+      "sha256": "91749abff1245759bcd83ce93192a598af895d3860a6ed09b9daac205a7abe48",
+      "removed_text": "theorem expansion_cross_product {h : Header} {L : Nat} {cap : Ratio} {o : Observation}\n    (accepted : checkObservation h L cap o = true) (step : o.upperLeaf = false) :\n    target.num * (o.ratio.den * cap.den) ≤ (o.ratio.num * cap.num) * target.den := by\n  by_cases lt : (o.ratio.num * cap.num) * target.den < target.num * (o.ratio.den * cap.den)\n  · simp [checkObservation, Ratio.mul, Ratio.lt, lt, step] at accepted\n  · exact Nat.le_of_not_gt lt\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.upper_cross_product",
+      "candidate_position_at_removal": 66133,
+      "original_character_start": 74018,
+      "original_character_end": 74444,
+      "bytes": 428,
+      "sha256": "6409f1c0bec1b84c7617ef67a02d9e950ca4c6aa7853c539676acb5e2f882f06",
+      "removed_text": "theorem upper_cross_product {h : Header} {L : Nat} {cap : Ratio} {o : Observation}\n    (accepted : checkObservation h L cap o = true) (leaf : o.upperLeaf = true) :\n    (o.ratio.num * cap.num) * target.den < target.num * (o.ratio.den * cap.den) := by\n  by_cases lt : (o.ratio.num * cap.num) * target.den < target.num * (o.ratio.den * cap.den)\n  · exact lt\n  · simp [checkObservation, Ratio.mul, Ratio.lt, lt, leaf] at accepted\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkObservation",
+      "candidate_position_at_removal": 64495,
+      "original_character_start": 71687,
+      "original_character_end": 72088,
+      "bytes": 403,
+      "sha256": "cbbfff59ec79117fbf9ed35701a7051a32ee7b0b5f2676e466675c8ff7d954c7",
+      "removed_text": "def checkObservation (h : Header) (L : Nat) (cap : Ratio) (o : Observation) : Bool :=\n  let r := o.ratio\n  let lo := r.num*target.den\n  let hi := r.den*target.num\n  let jump := max (2^o.rawExponent) (2^(1 + lo / (hi-lo)).log2)\n  let upper := (r.mul cap).lt target\n  let Z := 2^h.zExp\n  r.pos && lo < hi && jump == L && upper == o.upperLeaf &&\n    (upper || (if h.residue then 2*L ≤ 4*Z-1 else L < Z))\n"
+    },
+    {
+      "name": "WitegMaskTables.surviving_bit",
+      "candidate_position_at_removal": 151498,
+      "original_character_start": 162107,
+      "original_character_end": 162502,
+      "bytes": 397,
+      "sha256": "94ad14e80337b2516c2be3183fc4b23edd4c93874b223a81977ccbf909efd129",
+      "removed_text": "theorem surviving_bit {w : Nat} (bound : w ≤ 24989) (hw : eligible w = true)\n    (base : baseTable.testBit (tableIndex w) = false)\n    (residue : residueTable.testBit (tableIndex w) = false)\n    (stronger : strongerTable.testBit (tableIndex w) = false) :\n    registeredMask.testBit (WitegRankScan.rank eligible w) = true := by\n  rw [mask_eq_kept bound hw]\n  simp [kept, base, residue, stronger]\n"
+    },
+    {
+      "name": "WitegOrdinaryCapacity.stripped_iff_terminal",
+      "candidate_position_at_removal": 329664,
+      "original_character_start": 361082,
+      "original_character_end": 361392,
+      "bytes": 318,
+      "sha256": "adc6bc1c0ae6d1329a0bd278a673be005fae82f21a9b3f2da9b2c5a77f48997a",
+      "removed_text": "theorem stripped_iff_terminal {w z p : ℕ} (hw : w.Prime) (hz : z.Prime) :\n    OrdinaryProduct.strip w z (p+1) = 1 ↔ WitegTerminalCoverage.terminal w z p := by\n  change WitegStripSupport.residual w z (p+1) = 1 ↔ (p+1).primeFactors ⊆ {2,w,z}\n  exact WitegStripSupport.residual_one_iff (Nat.succ_ne_zero p) hw hz\n"
+    },
+    {
+      "name": "WitegBalance.kernel_strict",
+      "candidate_position_at_removal": 424904,
+      "original_character_start": 458782,
+      "original_character_end": 459085,
+      "bytes": 303,
+      "sha256": "abda0e01b46347371d26888ebb5c8c0c2a11100f316113e0d6d18e2f09ebe217",
+      "removed_text": "theorem kernel_strict {u v w : Nat} (hv : 0 < v) (hw : 0 < w) :\n    u*v*w < (u+1)*(v+1)*(w+1) := by\n  have h := Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_right (Nat.lt_succ_self u) hv) hw\n  exact Nat.lt_of_lt_of_le h (Nat.mul_le_mul (Nat.mul_le_mul_left (u+1) (Nat.le_succ v)) (Nat.le_succ w))\n"
+    },
+    {
+      "name": "WitegRecordedMass.cap_nonneg",
+      "candidate_position_at_removal": 59571,
+      "original_character_start": 63164,
+      "original_character_end": 63460,
+      "bytes": 300,
+      "sha256": "c8132e1bdac080ab0ca5fa940eb5ec6cd6ca5738c5982c5fc3c8a21d9449a412",
+      "removed_text": "theorem cap_nonneg {p : Nat} (hp : 2 ≤ p) : 0 ≤ cap p := by\n  have pos : (0 : Rat) < ((p-1 : Nat) : Rat) := Rat.natCast_pos.mpr (by omega)\n  apply Rat.le_of_mul_le_mul_right (c := ((p-1 : Nat) : Rat)) _ pos\n  rw [Rat.zero_mul,cap,Rat.div_mul_cancel (Rat.ne_of_gt pos)]\n  exact Rat.natCast_nonneg\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkedCounts",
+      "candidate_position_at_removal": 64716,
+      "original_character_start": 72605,
+      "original_character_end": 72899,
+      "bytes": 297,
+      "sha256": "66385835157bb5e5e845182c38a774b6d20fc0fc4832fd3ceb33bcbd31e7c4bd",
+      "removed_text": "def checkedCounts (low : List Ratio) (levels : List Level) : Nat × Nat × Nat :=\n  let kept := levels.foldl (fun (acc : Nat × Nat) l =>\n    l.blocks.foldl (fun t b => b.rows.foldl (fun u row =>\n      if row.upperLeaf then (u.1+1,u.2) else (u.1,u.2+1)) t) acc) (0,0)\n  (low.length,kept.1,kept.2)\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkBlock",
+      "candidate_position_at_removal": 64199,
+      "original_character_start": 72088,
+      "original_character_end": 72359,
+      "bytes": 275,
+      "sha256": "605d89b963ee1a787f7d81daa9b1bdbac24b12e44eea3d1b068655a0c0dbc022",
+      "removed_text": "def checkBlock (h : Header) (L : Nat) (price : Ratio) (b : Block) : Bool :=\n  let cap := b.floors.foldl (fun v pair => v.mul (ceiling pair.2)) price\n  b.floors.all (fun pair => pair.1 > 1 && L ≤ pair.2 && 2*pair.1-1 ≤ pair.2) &&\n    b.rows.all (checkObservation h L cap)\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.index_injOn",
+      "candidate_position_at_removal": 324610,
+      "original_character_start": 354513,
+      "original_character_end": 354783,
+      "bytes": 272,
+      "sha256": "52d8f69569131d0decfe54648bb32a6f29aee5bab559d858581bd0c746e255b5",
+      "removed_text": "theorem index_injOn {w z : ℕ} (hw : 2 < w) (hz : w < z) :\n    Set.InjOn (exponents w z) {p | terminal w z p} := by\n  intro p hp q hq h\n  have hsum := (reconstruct hw hz hp).trans ((congrArg (value w z) h).trans\n    (reconstruct hw hz hq).symm)\n  exact Nat.succ.inj hsum\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.lower_cross_product",
+      "candidate_position_at_removal": 64626,
+      "original_character_start": 73773,
+      "original_character_end": 74018,
+      "bytes": 249,
+      "sha256": "8388348897600b69faa7b55ce063094c1d60e72eb1140181899f83706832a3d1",
+      "removed_text": "theorem lower_cross_product {r : Ratio} (h : checkLower r = true) :\n    target.num * r.den ≤ r.num * target.den := by\n  by_cases lt : r.num * target.den < target.num * r.den\n  · simp [checkLower, Ratio.lt, lt] at h\n  · exact Nat.le_of_not_gt lt\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkLevel",
+      "candidate_position_at_removal": 64199,
+      "original_character_start": 72359,
+      "original_character_end": 72605,
+      "bytes": 248,
+      "sha256": "14525bfc38bb2b6fae9396592d0de5d7ebbb3c21ce4982397c7258fa6e8c2f7c",
+      "removed_text": "def checkLevel (h : Header) (l : Level) : Bool :=\n  let L := 2^l.exponent\n  let price := h.terminals.foldl (fun v p => if L ≤ p then v.mul (ceiling p) else v) h.baseTail\n  l.price.pos && l.price.eqv price && l.blocks.all (checkBlock h L l.price)\n"
+    },
+    {
+      "name": "WitegRejectedCover.splice",
+      "candidate_position_at_removal": 159863,
+      "original_character_start": 172219,
+      "original_character_end": 172454,
+      "bytes": 239,
+      "sha256": "83832bacb03b4ea940e594867ce7bd32035b0f6798e65aea1488e0e24579d3ea",
+      "removed_text": "theorem splice {mode : Mode} {left right : List Nat}\n    (l : RowProofs mode left) (r : RowProofs mode right) : RowProofs mode (left ++ right) := by\n  induction left with\n  | nil => exact r\n  | cons head tail ih => exact ⟨l.1, ih l.2⟩\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.enumerated",
+      "candidate_position_at_removal": 324037,
+      "original_character_start": 354936,
+      "original_character_end": 355138,
+      "bytes": 215,
+      "sha256": "67a3d10e8a34e942bc656f2c5bd2e6c25829d79a7f31cd09446a18c42cf8994c",
+      "removed_text": "def enumerated (w K I : ℕ) (possible : ℕ → Bool) : Finset ℕ :=\n  (((Finset.range K).product (Finset.range (I+1))).image\n    (fun x : ℕ × ℕ => 2^(x.1+1) * w^x.2 - 1)).filter (fun p => possible p = true)\n"
+    },
+    {
+      "name": "WitegRecordedBlock.block_value",
+      "candidate_position_at_removal": 66304,
+      "original_character_start": 77582,
+      "original_character_end": 77795,
+      "bytes": 213,
+      "sha256": "93f046b930dda6bc60c81561e8507a33a6320122358d3d0d5863a7fa99b4a46a",
+      "removed_text": "theorem block_value (l : WitegPruneArithmetic.Level) (b : WitegPruneArithmetic.Block) :\n    rawValue (WitegPruneArithmetic.blockCap l b) = rawValue l.price * floorProduct b.floors :=\n  fold_value b.floors l.price\n"
+    },
+    {
+      "name": "WitegDonorFilter.odd_power_mod_three",
+      "candidate_position_at_removal": 328877,
+      "original_character_start": 364453,
+      "original_character_end": 364657,
+      "bytes": 204,
+      "sha256": "80e21bebb86c08f94562cb76adb09adbfd2f6d5177f6efeb4f03e5ae8e2bb2c1",
+      "removed_text": "private theorem odd_power_mod_three (j : Nat) : 2 ^ (2*j+1) % 3 = 2 := by\n  induction j with\n  | zero => decide\n  | succ j ih =>\n    rw [show 2*(j+1)+1 = (2*j+1)+2 by omega, Nat.pow_add, Nat.mul_mod, ih]\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.positive_binary_index",
+      "candidate_position_at_removal": 323671,
+      "original_character_start": 354783,
+      "original_character_end": 354936,
+      "bytes": 157,
+      "sha256": "641fbc20cb9c58e7b47b9c6a096669f2ae003061259997d9ec1336579985148c",
+      "removed_text": "theorem positive_binary_index {w z p : ℕ} (h : 2 ∣ p+1) :\n    0 < (exponents w z p).1 :=\n  Nat.prime_two.factorization_pos_of_dvd (Nat.succ_ne_zero _) h\n"
+    },
+    {
+      "name": "OrdinaryProduct.removePrime",
+      "candidate_position_at_removal": 322600,
+      "original_character_start": 347576,
+      "original_character_end": 347719,
+      "bytes": 151,
+      "sha256": "747e740ef6b9b6a7b88186a7a7a3d918e7162323c84459b304d9fd7c79797518",
+      "removed_text": "noncomputable def removePrime (p : ℕ) : ℕ →* ℕ where\n  toFun n := ordCompl[p] n\n  map_one' := by simp\n  map_mul' a b := Nat.ordCompl_mul a b p\n"
+    },
+    {
+      "name": "WitegRecordedBlock.endpoints",
+      "candidate_position_at_removal": 64598,
+      "original_character_start": 75110,
+      "original_character_end": 75248,
+      "bytes": 140,
+      "sha256": "9675168b3c9af03a04c28c5a381f42136b6c397cc681fb68f8d13ccc9b982bfa",
+      "removed_text": "def endpoints (stripped : Nat → Nat) (pending : List Nat) : Rat :=\n  product (fun p => if stripped p=1 then cap (max 2 p) else 1) pending\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.omitted",
+      "candidate_position_at_removal": 323390,
+      "original_character_start": 355138,
+      "original_character_end": 355264,
+      "bytes": 140,
+      "sha256": "317b8efdb6198bc4664549c4bc2f25ec1b521a83e6e47c0d2ddf7e988529dcc5",
+      "removed_text": "def omitted (K I : ℕ) (x : Exponents) : Prop :=\n  0 < x.2.2 ∨ (x.2.2 = 0 ∧ I < x.2.1) ∨\n    (x.2.2 = 0 ∧ x.2.1 ≤ I ∧ K < x.1)\n"
+    },
+    {
+      "name": "WitegForest.factor_value",
+      "candidate_position_at_removal": 421920,
+      "original_character_start": 459137,
+      "original_character_end": 459260,
+      "bytes": 123,
+      "sha256": "a180ad7f425fec8c674bb4c8d5e8bac36c569b8e81e91fb2c3752b7558cd8f0c",
+      "removed_text": "theorem factor_value (n : Nat) : Fraction.value (factor n) = ((n+1 : Nat) : Rat) / n := by\n  exact Fraction.value_eq_div _\n"
+    },
+    {
+      "name": "OrdinaryProduct.strip",
+      "candidate_position_at_removal": 322462,
+      "original_character_start": 347719,
+      "original_character_end": 347827,
+      "bytes": 116,
+      "sha256": "ca1891c57eb3428067dc8928e3ce83a2c36df4bc7b2df2d40ade841c5218398c",
+      "removed_text": "noncomputable def strip (w z : ℕ) : ℕ →* ℕ :=\n  (removePrime z).comp ((removePrime w).comp (removePrime 2))\n"
+    },
+    {
+      "name": "WitegForest.search",
+      "candidate_position_at_removal": 11298,
+      "original_character_start": 11298,
+      "original_character_end": 11413,
+      "bytes": 115,
+      "sha256": "5807f780b210671b1e884aecea0266fbd2ee5b9bbad091ff51132dd3c981af5a",
+      "removed_text": "def search (w zExp : Nat) (residue : Bool) : Count :=\n  searchMode w zExp (if residue then .parity else .ordinary)\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.exponents",
+      "candidate_position_at_removal": 322921,
+      "original_character_start": 353540,
+      "original_character_end": 353653,
+      "bytes": 115,
+      "sha256": "a8bb9d812bccac1bb6d61c19d949b5f416043c2710b91c149c7f675d3190e00c",
+      "removed_text": "def exponents (w z p : ℕ) : Exponents :=\n  ((p+1).factorization 2, (p+1).factorization w, (p+1).factorization z)\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.blockCap",
+      "candidate_position_at_removal": 64153,
+      "original_character_start": 72968,
+      "original_character_end": 73080,
+      "bytes": 112,
+      "sha256": "67f3edde05ca637144fc88425724a12c04c359a88601d94642ed67859aa6b9ac",
+      "removed_text": "def blockCap (l : Level) (b : Block) : Ratio :=\n  b.floors.foldl (fun v pair => v.mul (ceiling pair.2)) l.price\n"
+    },
+    {
+      "name": "WitegForest.target_value",
+      "candidate_position_at_removal": 421472,
+      "original_character_start": 459260,
+      "original_character_end": 459371,
+      "bytes": 111,
+      "sha256": "580dff2f91757be46023a369352d8e8580dd128d3d6d4be3a57bccc9f64bdc7f",
+      "removed_text": "theorem target_value : Fraction.value target = (4196191 : Rat) / 4194304 := by\n  exact Fraction.value_eq_div _\n"
+    },
+    {
+      "name": "WitegRejectedCover.row_counts",
+      "candidate_position_at_removal": 158555,
+      "original_character_start": 171489,
+      "original_character_end": 171583,
+      "bytes": 96,
+      "sha256": "b37c0b89fc79e780db6f1dbbea3e96a9231b5cf2315bf2a6281497719a5edd94",
+      "removed_text": "theorem row_counts : ordinaryRows.length = 849 ∧ sixHoleRows.length = 73 := by decide +kernel\n"
+    },
+    {
+      "name": "WitegRecordedMass.floorProduct",
+      "candidate_position_at_removal": 59368,
+      "original_character_start": 63076,
+      "original_character_end": 63164,
+      "bytes": 89,
+      "sha256": "d8f03e76983d5b74175a763d74136d2a90b1d95c751316dcaff1a933a555dc65",
+      "removed_text": "def floorProduct (floors : List (Nat × Nat)) : Rat := product cap (floors.map Prod.snd)\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.add",
+      "candidate_position_at_removal": 63146,
+      "original_character_start": 70083,
+      "original_character_end": 70156,
+      "bytes": 77,
+      "sha256": "376f837c76e42e9bbb65ac7fb58e65336f1a50b29c02c696c06e3e006d5a076f",
+      "removed_text": "def add (a b : Ratio) : Ratio := ⟨a.num*b.den + b.num*a.den,a.den*b.den⟩\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.sub",
+      "candidate_position_at_removal": 63146,
+      "original_character_start": 70156,
+      "original_character_end": 70229,
+      "bytes": 77,
+      "sha256": "1bf758a8d2972cee7dc36254618bf0500bff25733de75d1e954c4272e2aa872b",
+      "removed_text": "def sub (a b : Ratio) : Ratio := ⟨a.num*b.den - b.num*a.den,a.den*b.den⟩\n"
+    },
+    {
+      "name": "WitegRecordedBlock.rawValue",
+      "candidate_position_at_removal": 64061,
+      "original_character_start": 75034,
+      "original_character_end": 75110,
+      "bytes": 76,
+      "sha256": "31f2778e382edc0d9e106b382a1e021839c4dc5f7a1cf21831b46a9cb8ea3204",
+      "removed_text": "abbrev rawValue (r : WitegPruneArithmetic.Ratio) : Rat := mkRat r.num r.den\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.value",
+      "candidate_position_at_removal": 322405,
+      "original_character_start": 353653,
+      "original_character_end": 353722,
+      "bytes": 73,
+      "sha256": "b8bca81030af1375e231f63546f966c241ca70e7af4ceba64d1b2a45a40441d3",
+      "removed_text": "def value (w z : ℕ) (x : Exponents) : ℕ := 2^x.1 * w^x.2.1 * z^x.2.2\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.terminal",
+      "candidate_position_at_removal": 322405,
+      "original_character_start": 353722,
+      "original_character_end": 353786,
+      "bytes": 68,
+      "sha256": "af753457cd8c55049aaaf2a15ef7e13a6e3dffb435c7f6f9152a10d841aceb8f",
+      "removed_text": "def terminal (w z p : ℕ) : Prop := (p+1).primeFactors ⊆ {2,w,z}\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.mul",
+      "candidate_position_at_removal": 63087,
+      "original_character_start": 70024,
+      "original_character_end": 70083,
+      "bytes": 63,
+      "sha256": "d2e350fc6a1c8f944209faddc39eaac2c6b9cb0ab7671c55727c7a136a9d150b",
+      "removed_text": "def mul (a b : Ratio) : Ratio := ⟨a.num*b.num,a.den*b.den⟩\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.checkLower",
+      "candidate_position_at_removal": 63730,
+      "original_character_start": 71626,
+      "original_character_end": 71687,
+      "bytes": 61,
+      "sha256": "5b7de55a74e1178cbc015603d1c649c8e222d87ba6f92e1c9de82fe74f780584",
+      "removed_text": "def checkLower (r : Ratio) : Bool := r.pos && !(r.lt target)\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.eqv",
+      "candidate_position_at_removal": 63144,
+      "original_character_start": 70286,
+      "original_character_end": 70345,
+      "bytes": 59,
+      "sha256": "f95f8e969fcb7c742ecfeaaf8465d4673cd1c106d5a40a85936a37e425ad1b82",
+      "removed_text": "def eqv (a b : Ratio) : Bool := a.num*b.den == b.num*a.den\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.lt",
+      "candidate_position_at_removal": 63087,
+      "original_character_start": 70229,
+      "original_character_end": 70286,
+      "bytes": 57,
+      "sha256": "cb54eeae87edffed61aa42c9cfa07e22cf88ba159caac0f243dde8beae3ab43b",
+      "removed_text": "def lt (a b : Ratio) : Bool := a.num*b.den < b.num*a.den\n"
+    },
+    {
+      "name": "OrdinaryProduct.known",
+      "candidate_position_at_removal": 321358,
+      "original_character_start": 347339,
+      "original_character_end": 347391,
+      "bytes": 54,
+      "sha256": "6f54936f3350979e40a2712a2020f8e55455a50dc3b6c0fa47d81ea8ff625f2e",
+      "removed_text": "def known : Finset ℕ := {3, 5, 7, 19, 31, 223, 607}\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.pos",
+      "candidate_position_at_removal": 63087,
+      "original_character_start": 70345,
+      "original_character_end": 70398,
+      "bytes": 53,
+      "sha256": "069cfc16e7a4b1fdcf12bea8f85c54a487037f0b3c55dae6390783d209d9a53e",
+      "removed_text": "def pos (a : Ratio) : Bool := a.num > 0 && a.den > 0\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.ceiling",
+      "candidate_position_at_removal": 63177,
+      "original_character_start": 70488,
+      "original_character_end": 70531,
+      "bytes": 47,
+      "sha256": "690030e38949dae707b240eeb567f08bf07955851f73829fdea3072786d7a031",
+      "removed_text": "def ceiling (p : Nat) : Ratio := ⟨p+1,p-1⟩\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.target",
+      "candidate_position_at_removal": 63097,
+      "original_character_start": 70408,
+      "original_character_end": 70448,
+      "bytes": 44,
+      "sha256": "f3cdba9df238c966013b8d91e14510a0aca37d8d71fbd8d10c0398aa3cbddd14",
+      "removed_text": "def target : Ratio := ⟨4196191,4194304⟩\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.factor",
+      "candidate_position_at_removal": 63097,
+      "original_character_start": 70448,
+      "original_character_end": 70488,
+      "bytes": 44,
+      "sha256": "51ce72480dd58760ffefc38f0010128ec2f31c5356749ac0d65dcdb5b7e079ff",
+      "removed_text": "def factor (p : Nat) : Ratio := ⟨p+1,p⟩\n"
+    },
+    {
+      "name": "WitegTerminalCoverage.Exponents",
+      "candidate_position_at_removal": 321911,
+      "original_character_start": 353510,
+      "original_character_end": 353540,
+      "bytes": 38,
+      "sha256": "00fb30654c6b3edb76fb34d2938dfeedc3cbfe92c3e53f1f017925e901f1995a",
+      "removed_text": "abbrev Exponents := ℕ × ℕ × ℕ\n"
+    },
+    {
+      "name": "OrdinaryProduct.labels",
+      "candidate_position_at_removal": 321208,
+      "original_character_start": 347417,
+      "original_character_end": 347446,
+      "bytes": 31,
+      "sha256": "41286dc57453f9f0dac05f6ee4a36643a9be32088c38c2c5a63ce84a5003a7c1",
+      "removed_text": "def labels : ℕ := 31*223*607\n"
+    },
+    {
+      "name": "WitegPruneArithmetic.Ratio.one",
+      "candidate_position_at_removal": 63062,
+      "original_character_start": 69999,
+      "original_character_end": 70024,
+      "bytes": 29,
+      "sha256": "1a3c5c793d0627b1c30fc5436bc43774dffac570b7cb96838b8fbc2238fa4a01",
+      "removed_text": "def one : Ratio := ⟨1,1⟩\n"
+    },
+    {
+      "name": "OrdinaryProduct.spent",
+      "candidate_position_at_removal": 321157,
+      "original_character_start": 347391,
+      "original_character_end": 347417,
+      "bytes": 28,
+      "sha256": "985a71d4f7be504c60b8877322e748025eacf6719e5b2ffa6e9b7f6240b47c4b",
+      "removed_text": "def spent : ℕ := 3*5*7*19\n"
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+name: Verify corrected pruned E1052 prefix b3e8
+
+on:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - '.github/workflows/e1052-conditional-pruned-b3e8.yml'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/check.py'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/gate-manifest.json'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/select_pruned.cjs'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/candidate-manifest.json'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/source-review.json'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/H3PrunedConditionalB3e8.lean'
+      - 'verification/erdos1052/session-b3e8/conditional-pruned/PrunedConditionalContractB3e8.lean'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e1052-conditional-pruned-b3e8
+  cancel-in-progress: false
+
+jobs:
+  conditional-prefix:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Read this event's exact owned pruned-prefix package
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b3e8/conditional-pruned/
+            /.github/workflows/e1052-conditional-pruned-b3e8.yml
+
+      - name: Read the immutable original conditional prefix
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9065dd28374e9b0cb7c9455c510a7a0b0852a76c
+          path: original
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/H3Prefix0366.lean
+
+      - name: Read the independently verified numeric inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d4fce856ac3b981e2bccf41f52c8d9082863ca50
+          path: numeric
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b3e8/numeric-suffix/sources/PureNumericDefault.lean
+            /verification/erdos1052/session-b3e8/numeric-suffix/sources/NumericSuffixB3e8.lean
+            /verification/erdos1052/session-b3e8/numeric-suffix/sources/NumericSuffixTablesB3e8.lean
+
+      - name: Read the exact base generator, source parser, and authenticated full dependency graph
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d879b5e3fc4b4968a7e7a5468568ad4f408fdcca
+          path: baseline
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-b3e8/conditional-suffix/generate.py
+            /verification/erdos1052/session-b3e8/conditional-suffix/manifest.json
+            /verification/erdos1052/session-b3e8/conditional-suffix/H3ConditionalSuffixB3e8.lean
+            /verification/erdos1052/session-b3e8/pruning/analyze.cjs
+            /verification/erdos1052/session-b3e8/hosted-glue/results/run-49236918837-attempt-1/dependencies/constant-dependencies.json
+
+      - name: Read pinned canonical reductions and checker references
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c73ac2880df97f53198524ada47b44565d33a98e
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/check.sh
+            /tools/lint.py
+            /tools/proof_checkout.py
+            /tools/oma_stage.lean
+            /tools/oma_guard.lean
+            /tools/oma_audit.lean
+            /data/catalog.json
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean
+
+      - name: Read pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Regenerate the base, select the corrected pruning, reverse both, and bind original targets
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py source
+
+      - name: Install the archive-verified Lean compiler and kernel checker
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py install
+
+      - name: Restore pinned Mathlib cache and record dependencies
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py cache
+
+      - name: Stage all nine unchanged canonical reductions
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py prepare
+
+      - name: Preserve authenticated inputs before the canonical build
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conditional-pruned-b3e8-input-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Build canonical imports and verify no-build
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py build
+
+      - name: Strictly compile and replay this pruned prefix and its exact literal contract
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py check
+
+      - name: Transport exact bounded text evidence through authenticated logs
+        if: always()
+        continue-on-error: true
+        run: python3 -I -u harness/verification/erdos1052/session-b3e8/conditional-pruned/check.py collect
+
+      - name: Preserve every actual stream, object hash, source, and checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: conditional-pruned-b3e8-result-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30

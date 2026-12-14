@@ -1,0 +1,30 @@
+{
+  "schema": "e1052-rejected-pruning-source-proposal-v1",
+  "session_id": "sess-20261214-0606-b3e8",
+  "status": "REJECTED_BY_SOURCE_REVIEW_NO_LEAN_RUN",
+  "candidate_sha256": "69ad1042540cdb40ab38693fed38b54fff2c9f18a1a68af299022d2268490866",
+  "original_candidate_bytes": 457694,
+  "original_removed_declarations": 65,
+  "original_removed_bytes": 27929,
+  "wrong_filter": "The selector used relevant_constants, whose relevant() filter excludes public OrdinaryProduct names. Full reachable_constants contains the missing dependencies.",
+  "wrongly_excluded_reachable_declarations": [
+    "OrdinaryProduct.initial",
+    "OrdinaryProduct.from_registered",
+    "OrdinaryProduct.conditions",
+    "OrdinaryProduct.removePrime",
+    "OrdinaryProduct.strip",
+    "OrdinaryProduct.known",
+    "OrdinaryProduct.labels",
+    "OrdinaryProduct.spent"
+  ],
+  "source_elaboration_issue": "Retaining a parent source declaration due to a reachable generated _simp descendant still requires helpers used by the full original parent proof. WitegStripSupport.residual_one_iff needs outside_dvd.",
+  "external_contract_issue": "The required original-literal contract references row_counts, which this proposal removed.",
+  "correction": "Use complete reachable_constants, normalize exact source-module private names, explicitly retain row_counts, then close conservatively under surviving source identifier references.",
+  "replacement_source_git_blob": "e09a5604247a01fb247f96556a6fc6f68c1eef11",
+  "replacement_source_sha256": "da29b344783783c9d9b5724b254ddf9e5347bf2a8c2add9ca3c79ba895e27829",
+  "replacement_removed_declarations": 40,
+  "replacement_removed_bytes": 20408,
+  "never_launched_as_Lean_gate": true,
+  "never_claimed_verified": true,
+  "full_H3_proof": false
+}
