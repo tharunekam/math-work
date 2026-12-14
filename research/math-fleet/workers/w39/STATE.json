@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261214t1907z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T19:17:45Z",
+  "updated_at": "2026-12-14T19:22:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "G97: exact-three certificate for n=1902161632239133. Complete 113..116 primary census, global enumeration dual verified, audit 5277/14698 classes done; finish 9421 remaining audit classes. Full target unresolved.",
+  "next_action": "Count-three occurs in score-116 class rather than global rough minimizer; consider score-117+ actual-lift prioritization or another disjoint low-height band; formal exact-count kernel certificate as resources permit. Full conjecture open.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/EXTENSION-PARTIAL.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/EXTENSION-COMPLETE.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -66,6 +66,14 @@
       "status": "kernel_checked_exact",
       "kernel_receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-three-47440558148/RECEIPT.json",
       "job": "https://github.com/tharunekam/math-work/actions/runs/47440558148/job/145416880182"
+    },
+    {
+      "n": "1902161632239133",
+      "representations": 3,
+      "status": "independent_integer_certificate_verified_not_Lean_checked",
+      "certificate": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/three-compact.json",
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/EXTENSION-COMPLETE.json",
+      "certificate_sha256": "9d86260ceee8a9754db9ee82731bc79d7fa92c1a487bf56099a965354664a660"
     }
   ],
   "finite_upper_bound": {
@@ -17221,8 +17229,8 @@
     "run_id": "w39-recovery-20261214t1907z",
     "claim_commit": "2a942d09f788da7b5355b341847d4680945ccb62",
     "heartbeat_commit": "d3292d41168809f7383199f31cbab96d1162a794",
-    "parent": "07b09bcc45adaf4acb27b66e90bd80fd89953176",
-    "scope": "All classes scoring 113..116 in the same G97 odd 37-wheel plateau, disjoint from the first <=112 basin. Complete primary lift census; independent audit currently complete only for first 5277 classes (137202 targets); exact count-three independently verified.",
+    "parent": "e540fc060c5f0c450a8feede1cb05c3929138b48",
+    "scope": "All odd classes scoring 113..116 in the G97 fixed-inventory 37-wheel plateau, disjoint from the <=112 census. Both complete primality census streams independently reproduced and byte-identical.",
     "interval": [
       "1808757749704855",
       "1999999999999999"
@@ -17325,7 +17333,10 @@
       ],
       "blob": "709fb8edead6335d26861a613806890e977e1ce3",
       "file": "three-compact.json",
-      "verifier": "verify-compact.mjs"
+      "verifier": "verify-compact.mjs",
+      "early_score": 116,
+      "late_score": 43,
+      "residue": "2452669727773"
     },
     "sha256": {
       "primary116.tsv": "e633bb307bffa9110feb018f4eeb95c2e1854f2d6287b88b49a7a38c4a257b0e",
@@ -17335,7 +17346,12 @@
       "tail116.tsv": "fda232d2b138c931a3fe7817f21508d5f649cc01013f80292c7f0fc81ba38af7",
       "census-primary-tail116-full.tsv": "7e666100929f20f00ec75fbcaaa9a16e3aa9d0233ace4019d249682b7c2c4e80",
       "three-compact.json": "9d86260ceee8a9754db9ee82731bc79d7fa92c1a487bf56099a965354664a660",
-      "three-compact-verify.log": "bd9cbd4348b783c1bd9d7e8f85e79cd7623b85e55a6e5141ad82e32b2dd901bc"
+      "three-compact-verify.log": "bd9cbd4348b783c1bd9d7e8f85e79cd7623b85e55a6e5141ad82e32b2dd901bc",
+      "census-audit-tail116-full.tsv": "7e666100929f20f00ec75fbcaaa9a16e3aa9d0233ace4019d249682b7c2c4e80",
+      "coverage.py": "0f30a04448cce7e337fe294c083e85cbdf844074926a89997e7f9e1e26668d27",
+      "coverage.json": "0408a9e1cd6d637bac53647d98a5a2fe93ce8ec6f1477c733ecefe5fac473188",
+      "recover.py": "a240de08227b2da34fe0e046ca60a79d563b9675037e5c5e92391193a990ee2c",
+      "certify.py": "0bfb33bcaa9d33887fa1e5c5991aa2338dab1e1270be9f4184c78b45350cfbae"
     },
     "recovery": {
       "initial_concurrent_run_interrupted": true,
@@ -17346,12 +17362,53 @@
       "audit_complete_prefix_classes": 5277,
       "audit_complete_prefix_targets": 137202,
       "audit_prefix_matches_primary": true,
-      "audit_remaining_classes": 9421
+      "audit_remaining_classes": 0,
+      "audit_resume_classes": [
+        1600,
+        1600,
+        1600,
+        1600,
+        1600,
+        1421
+      ],
+      "audit_resume_targets": [
+        41600,
+        40700,
+        40000,
+        40688,
+        41600,
+        36946
+      ],
+      "full_streams_identical": true
     },
-    "verification": "Exact global class lists through 116 byte-identical. Primary complete after checking target sequence and discarding partial class then resuming final 801 classes. Independent JS BigInt verifies exact count three including all residuals, proper-divisor/Fermat and Lucas certificates. Audit not yet complete; do not claim full stream agreement.",
+    "verification": "Both global class streams and complete tail census streams byte-identical. Independent C++ translation units use different inventory construction, CRT, pruning, late sieve, modular arithmetic and deterministic bounded MR bases. Python coverage.py independently recomputed every class score, all 459794 lift identities and order, shift membership and multiplicities, histograms and minima (not independent primality). Standalone JS BigInt compact verifier proved all residual statuses of the count-three and count-five targets with proper divisors, Fermat witnesses and recursive Lucas certificates. Recovery preserved only verified complete class boundaries.",
     "root_proved": false,
     "official_checked": false,
     "lean_checked": false,
-    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/EXTENSION-PARTIAL.json"
+    "combined": {
+      "classes": 17844,
+      "targets": 459794,
+      "indexed": 10145404,
+      "distinct": 10045727,
+      "tests_per_mode": 23784483,
+      "min": 3,
+      "min_target": "1902161632239133",
+      "zero": 0,
+      "global_rough_minimum": 98,
+      "global_rough_minimum_residue": "7142988166041",
+      "total_odd_classes": "3710369067405"
+    },
+    "source_blobs": {
+      "coverage.py": "b29cce896a633d2b8661d15dd7740190fe25da9b",
+      "recover.py": "def3f6e9511896625c49cab39c979d057ae05e94",
+      "certify.py": "78b0a6f2344c212b83b2a6654b5878673251bcda"
+    },
+    "limitations": [
+      "Not all odd targets in enclosing interval; only all lifts of classes scoring <=116. Global rough bound is not a prime bound.",
+      "Disjoint from recorded major search bands; older scattered scouts may overlap.",
+      "Raw streams not uploaded due size; reproducible sources and hashes retained. No new Lean or human independent review, no canonical checker acceptance."
+    ],
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation97-odd-wheel/EXTENSION-COMPLETE.json",
+    "next_action": "Count-three occurs in score-116 class rather than global rough minimizer; consider score-117+ actual-lift prioritization or another disjoint low-height band; formal exact-count kernel certificate as resources permit. Full conjecture open."
   }
 }
