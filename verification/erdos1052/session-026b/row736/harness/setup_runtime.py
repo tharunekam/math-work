@@ -26,19 +26,14 @@ ARCHIVE_BYTES = 570405234
 ARCHIVE_SHA256 = "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
 COMPILER_COMMIT = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
 TOOLCHAIN = "leanprover/lean4:v4.33.1"
-RUNTIME_MANIFEST_SHA256 = "5910e1969f7c8ee8b3755437d6d9f015ed9461c06b76ee95cb8477b6f35f62f0"
-RUNTIME_FILES = 2531
-RUNTIME_BYTES = 632148520
+RUNTIME_MANIFEST_SHA256 = "58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a"
+ACCEPTED_MANIFEST_BYTES = 760819
+ACCEPTED_MANIFEST_BLOB = "30dcb0925e7afc63117c3aa76bdb9c705309df91"
+RUNTIME_FILES = 3811
+RUNTIME_BYTES = 654979736
 EXE_SHA256 = {
     "bin/lean": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550",
     "bin/leanchecker": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0",
-}
-SHARED = {
-    "lib/lean/libInit_shared.so",
-    "lib/lean/libleanshared_1.so",
-    "lib/lean/libleanshared_2.so",
-    "lib/lean/libleanshared.so",
-    "lib/lean/libLake_shared.so",
 }
 PREFIX = "lean-4.33.1-linux/"
 ENV = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "LC_ALL": "C.UTF-8"}
@@ -61,16 +56,6 @@ def sha_file(path):
 
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-
-
-def selected(path):
-    if path in EXE_SHA256 or path in SHARED:
-        return True
-    if path in {"lib/lean/Init.olean", "lib/lean/Init.olean.private",
-                "lib/lean/Init.olean.server", "lib/lean/Init.ir"}:
-        return True
-    return path.startswith("lib/lean/Init/") and path.endswith(
-        (".olean", ".olean.private", ".olean.server", ".ir"))
 
 
 def safe_path(name):
@@ -98,6 +83,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path,
                         help="New setup/evidence directory; runtime is created below it")
+    parser.add_argument("--accepted-runtime-manifest", type=Path,
+                        default=Path(__file__).with_name("accepted-runtime-manifest.json"),
+                        help="Exact accepted row607 runtime manifest, pinned by byte hash")
     args = parser.parse_args()
     output = args.output.resolve()
     need(not output.exists(), "refusing to overwrite an existing setup directory")
@@ -151,6 +139,32 @@ def main():
     try:
         need(platform.system() == "Linux" and platform.machine() == "x86_64",
              "the pinned release requires Linux x86_64")
+        accepted_raw = args.accepted_runtime_manifest.read_bytes()
+        need(len(accepted_raw) == ACCEPTED_MANIFEST_BYTES and
+             hashlib.sha256(accepted_raw).hexdigest() == RUNTIME_MANIFEST_SHA256 and
+             hashlib.sha1(b"blob " + str(len(accepted_raw)).encode() + b"\0" + accepted_raw).hexdigest()
+             == ACCEPTED_MANIFEST_BLOB, "exact accepted runtime manifest bytes differ")
+        accepted = json.loads(accepted_raw)
+        need(accepted["schema_version"] == 1 and accepted["toolchain"] == TOOLCHAIN and
+             accepted["compiler_commit"] == COMPILER_COMMIT and
+             accepted["release_sha256"] == ARCHIVE_SHA256 and accepted["release_url"] == URL,
+             "accepted runtime manifest release pins differ")
+        entries = accepted["files"]
+        wanted = {}
+        for entry in entries:
+            name = entry["path"]
+            need(str(safe_path(name)) == name and name not in wanted,
+                 "noncanonical or duplicate accepted runtime path")
+            need(entry["kind"] in {"file", "symlink"}, "unsupported accepted runtime entry")
+            wanted[name] = entry
+        need(len(entries) == RUNTIME_FILES and
+             sum(r["bytes"] for r in entries if r["kind"] == "file") == RUNTIME_BYTES,
+             "accepted runtime manifest dimensions differ")
+        receipt["accepted_runtime_manifest"] = {
+            "bytes": len(accepted_raw), "sha256": RUNTIME_MANIFEST_SHA256,
+            "git_blob": ACCEPTED_MANIFEST_BLOB,
+            "origin": "accepted original row607 complete run archive evidence/run-001/runtime-manifest.json",
+        }
         need(shutil.which("curl", path=ENV["PATH"]) is not None, "curl is required")
         need(shutil.which("zstd", path=ENV["PATH"]) is not None, "zstd is required")
         run("download", ["curl", "--fail", "--location", "--retry", "3",
@@ -164,9 +178,9 @@ def main():
         }
         write_json(output / "runtime-setup.json", receipt)
 
-        # The release is authenticated before opening its tar stream. Select
-        # the exact same official bytes whose deterministic manifest was
-        # authenticated independently before the local executor went offline.
+        # Restore every payload named by the accepted row607 manifest,
+        # including Init .ir.sig files, .ilean files and runtime auxiliaries.
+        # The complete official release is authenticated before tar parsing.
         argv = ["zstd", "--decompress", "--stdout", str(archive)]
         before = time.monotonic()
         stderr = logs / "extract.stderr"
@@ -174,7 +188,7 @@ def main():
                "stdout_role": "tar stream consumed by Python tarfile without shell extraction",
                "started_utc": datetime.now(timezone.utc).isoformat()}
         commands.append(row)
-        rows = []
+        rows, links, seen = [], [], set()
         process = None
         try:
             with stderr.open("wb") as err:
@@ -188,11 +202,24 @@ def main():
                         need(member.name.startswith(PREFIX),
                              "unexpected official archive prefix: " + member.name)
                         name = member.name[len(PREFIX):]
-                        if not name or member.isdir() or not selected(name):
+                        if not name or member.isdir() or name not in wanted:
                             continue
-                        need(member.isfile(), "selected runtime entry is not regular: " + name)
+                        need(name not in seen, "duplicate selected archive member: " + name)
+                        seen.add(name)
+                        expected_entry = wanted[name]
                         target = runtime / safe_path(name)
                         target.parent.mkdir(parents=True, exist_ok=True)
+                        if expected_entry["kind"] == "symlink":
+                            need(member.issym() and member.linkname == expected_entry["target"],
+                                 "accepted symlink target differs: " + name)
+                            need(not Path(member.linkname).is_absolute() and
+                                 (target.parent / member.linkname).resolve().is_relative_to(runtime),
+                                 "accepted symlink escapes runtime: " + name)
+                            links.append((target, member.linkname))
+                            rows.append(expected_entry)
+                            continue
+                        need(member.isfile() and member.size == expected_entry["bytes"],
+                             "accepted regular file type or size differs: " + name)
                         h = hashlib.sha256()
                         count = 0
                         with tar.extractfile(member) as src, target.open("xb") as dst:
@@ -202,8 +229,9 @@ def main():
                                 count += len(chunk)
                         need(count == member.size, "truncated selected runtime entry: " + name)
                         target.chmod(member.mode & 0o777)
-                        rows.append({"kind": "file", "path": name, "bytes": count,
-                                     "sha256": h.hexdigest()})
+                        need(h.hexdigest() == expected_entry["sha256"],
+                             "accepted runtime file digest differs: " + name)
+                        rows.append(expected_entry)
                 while process.stdout.read(1024 * 1024):
                     pass
                 row["exit_code"] = process.wait(timeout=30)
@@ -220,23 +248,33 @@ def main():
                                  "bytes": count, "sha256": digest}
             write_json(output / "setup-commands.json", commands)
 
-        need(len(rows) == RUNTIME_FILES and sum(r["bytes"] for r in rows) == RUNTIME_BYTES,
-             "Init runtime file count or total bytes differs")
-        manifest = {
-            "schema_version": 1, "toolchain": TOOLCHAIN,
-            "compiler_commit": COMPILER_COMMIT, "release_sha256": ARCHIVE_SHA256,
-            "release_url": URL, "files": sorted(rows, key=lambda r: r["path"]),
-        }
+        need(seen == set(wanted) and len(rows) == RUNTIME_FILES and
+             sum(r["bytes"] for r in rows if r["kind"] == "file") == RUNTIME_BYTES,
+             "accepted runtime extraction inventory differs")
+        for target, link in links:
+            target.symlink_to(link)
+        # Preserve the accepted manifest's exact original serialization.
         manifest_path = runtime / "runtime-manifest.json"
-        write_json(manifest_path, manifest)
+        manifest_path.write_bytes(accepted_raw)
         manifest_bytes, manifest_sha = sha_file(manifest_path)
-        need(manifest_sha == RUNTIME_MANIFEST_SHA256,
-             "deterministic official runtime manifest differs from independent pin")
+        need(manifest_sha == RUNTIME_MANIFEST_SHA256, "copied accepted manifest differs")
+        for entry in entries:
+            path = runtime / entry["path"]
+            need(path.resolve().is_relative_to(runtime), "runtime payload escapes root")
+            if entry["kind"] == "symlink":
+                need(path.is_symlink() and os.readlink(path) == entry["target"],
+                     "restored runtime symlink differs")
+            else:
+                need(path.is_file() and not path.is_symlink() and
+                     sha_file(path) == (entry["bytes"], entry["sha256"]),
+                     "restored runtime payload differs")
+        need(args.accepted_runtime_manifest.read_bytes() == accepted_raw,
+             "accepted runtime source manifest changed during setup")
         for name, expected in EXE_SHA256.items():
             need(sha_file(runtime / name)[1] == expected, "wrong official executable: " + name)
         actual = {str(p.relative_to(runtime)) for p in runtime.rglob("*")
                   if p.is_file() or p.is_symlink()}
-        need(actual == {r["path"] for r in rows} | {"runtime-manifest.json"},
+        need(actual == set(wanted) | {"runtime-manifest.json"},
              "unexpected runtime payload")
         stdout, stderr_raw = run("lean-version", [str(runtime / "bin/lean"), "--version"], 30)
         expected = ("Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit "

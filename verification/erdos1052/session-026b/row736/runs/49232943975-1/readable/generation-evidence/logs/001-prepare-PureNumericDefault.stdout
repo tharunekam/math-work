@@ -1,0 +1,599 @@
+PureNumericDefault.lean:421:4: error: fail to show termination for
+  ratProduct
+with errors
+failed to compile definition, compiler IR check failed at `WitegForest.Fraction.ratProduct._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+
+failed to compile definition, compiler IR check failed at `WitegForest.Fraction.ratProduct._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:428:11: error: Tactic `decide` failed for proposition
+  mkRat (↑(List.map num []).prod) (List.map den []).prod = ratProduct []
+because its `Decidable` instance
+  instDecidableEqRat (mkRat (↑(List.map num []).prod) (List.map den []).prod) (ratProduct [])
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match ↑(List.map num []).prod,
+    (Acc.rec
+        (fun x₁ h ih =>
+          (fun a a_1 =>
+              (match (motive :=
+                  (x : List Fraction) → ((y : List Fraction) → (invImage (fun x => x) sizeOfWFRel).1 y x → Rat) → Rat)
+                  a with
+                | [] => fun x => 1
+                | x :: xs => fun x_1 => x.value * x_1 xs ⋯)
+                a_1)
+            x₁ ih)
+        ⋯).num with
+  | Int.ofNat a, Int.ofNat b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+  | Int.ofNat a, Int.negSucc a_1 => isFalse ⋯
+  | Int.negSucc a, Int.ofNat a_1 => isFalse ⋯
+  | Int.negSucc a, Int.negSucc b =>
+    match decEq a b with
+    | isTrue h => isTrue ⋯
+    | isFalse h => isFalse ⋯
+PureNumericDefault.lean:431:46: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegForest.Fraction.ratProduct' first
+PureNumericDefault.lean:429:17: error: unsolved goals
+case cons
+x : Fraction
+xs : List Fraction
+ih : (∀ (x : Fraction), x ∈ xs → 0 < x.den) → mkRat (↑(List.map num xs).prod) (List.map den xs).prod = ratProduct xs
+pos : ∀ (x_1 : Fraction), x_1 ∈ x :: xs → 0 < x_1.den
+h : mkRat (↑(List.map num xs).prod) (List.map den xs).prod = ratProduct xs
+⊢ mkRat (↑x.num * ↑(List.map num xs).prod) (x.den * (List.map den xs).prod) = ratProduct (x :: xs)
+PureNumericDefault.lean:431:58: error: This simp argument is unused:
+  ← h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, List.prod_cons, ratProduct, value, Rat.mkRat_mul_mkRat, Int.natCast_mul]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:431:63: error: This simp argument is unused:
+  value
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, List.prod_cons, ratProduct, ← h, Rat.mkRat_mul_mkRat, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:431:70: error: This simp argument is unused:
+  Rat.mkRat_mul_mkRat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, List.prod_cons, ratProduct, ← h, value, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:483:4: error: fail to show termination for
+  tailProduct
+with errors
+failed to compile definition, compiler IR check failed at `WitegTerminalDyadicBound.tailProduct._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+
+failed to compile definition, compiler IR check failed at `WitegTerminalDyadicBound.tailProduct._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:494:8: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTerminalDyadicBound.tailProduct' first
+PureNumericDefault.lean:517:24: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegForest.Fraction.ratProduct' first
+PureNumericDefault.lean:517:8: error: unsolved goals
+case nil
+L : Nat
+hL : 2 ≤ L
+start : Fraction
+pos : 0 < start.den
+⊢ start.value = start.value * Fraction.ratProduct []
+PureNumericDefault.lean:525:30: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegForest.Fraction.ratProduct' first
+PureNumericDefault.lean:524:6: error: Type mismatch: After simplification, term
+  next
+ has type
+  0 < (List.foldl (fun acc p => if L ≤ p then acc.mul (ceiling p) else acc) (start.mul (ceiling p)) ps).den ∧
+    (List.foldl (fun acc p => if L ≤ p then acc.mul (ceiling p) else acc) (start.mul (ceiling p)) ps).value =
+      start.value *
+        ((ceiling p).value * Fraction.ratProduct (List.map ceiling (List.filter (fun p => decide (L ≤ p)) ps)))
+but is expected to have type
+  0 < (List.foldl (fun acc p => if L ≤ p then acc.mul (ceiling p) else acc) (start.mul (ceiling p)) ps).den ∧
+    (List.foldl (fun acc p => if L ≤ p then acc.mul (ceiling p) else acc) (start.mul (ceiling p)) ps).value =
+      start.value * Fraction.ratProduct (ceiling p :: List.map ceiling (List.filter (fun p => decide (L ≤ p)) ps))
+PureNumericDefault.lean:517:48: error: This simp argument is unused:
+  Rat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [priced, Fraction.ratProduct, pos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:825:4: error: failed to compile definition, compiler IR check failed at `pays`. Error: depends on declaration 'List.elem._at_.Lean.Meta.Occurrences.contains.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:830:8: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegSixSlabFloor.pays' first
+PureNumericDefault.lean:829:83: error: unsolved goals
+tags : List Nat
+q d : Nat
+⊢ pays tags q d = true ↔ 1 < d ∧ q ∈ tags ∧ q ∣ d ∧ ∀ (t : Nat), ¬t ∈ tags ∨ ¬t ∣ d ∨ q ≤ t
+PureNumericDefault.lean:830:14: error: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pays, Decidable.imp_iff_not_or]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:832:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'pays', which is 'noncomputable'
+PureNumericDefault.lean:1137:4: error: fail to show termination for
+  product
+with errors
+failed to compile definition, compiler IR check failed at `WitegTagCancellation.product._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+
+failed to compile definition, compiler IR check failed at `WitegTagCancellation.product._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:1143:11: error: Type mismatch
+  of_decide_eq_true (id (Eq.refl true))
+has type
+  0 ≤ 1
+but is expected to have type
+  0 ≤ product f []
+PureNumericDefault.lean:1144:20: error: Type mismatch
+  Rat.mul_nonneg (hf p) ih
+has type
+  0 ≤ f p * product f ps
+but is expected to have type
+  0 ≤ product f (p :: ps)
+PureNumericDefault.lean:1148:11: error: Type mismatch
+  of_decide_eq_true (id (Eq.refl true))
+has type
+  1 ≤ 1
+but is expected to have type
+  1 ≤ product f []
+PureNumericDefault.lean:1149:17: error: unsolved goals
+case cons.calc.step
+f : Nat → Rat
+hf : ∀ (p : Nat), 1 ≤ f p
+p : Nat
+ps : List Nat
+ih : 1 ≤ product f ps
+hf0 : 0 ≤ f p
+⊢ f p * product f ps ≤ product f (p :: ps)
+PureNumericDefault.lean:1158:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1158:8: error: unsolved goals
+case nil
+f : Nat → Rat
+ys : List Nat
+⊢ product f ys = product f [] * product f ys
+PureNumericDefault.lean:1159:26: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1159:17: error: unsolved goals
+case cons
+f : Nat → Rat
+ys : List Nat
+x : Nat
+xs : List Nat
+ih : product f (xs ++ ys) = product f xs * product f ys
+⊢ product f (x :: (xs ++ ys)) = product f (x :: xs) * product f ys
+PureNumericDefault.lean:1159:35: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [product, Rat.mul_assoc]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1159:39: error: This simp argument is unused:
+  Rat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [product, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1164:25: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1164:19: error: `simp` made no progress
+PureNumericDefault.lean:1165:30: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1165:19: error: `simp` made no progress
+PureNumericDefault.lean:1170:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1170:11: error: `simp` made no progress
+PureNumericDefault.lean:1172:15: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1172:4: error: `simp` made no progress
+PureNumericDefault.lean:1178:11: error: Type mismatch
+  of_decide_eq_true (id (Eq.refl true))
+has type
+  1 ≤ 1
+but is expected to have type
+  product f [] ≤ product g []
+PureNumericDefault.lean:1181:4: error: 'change' tactic failed, pattern
+  f x * product f xs ≤ g x * product g xs
+is not definitionally equal to target
+  product f (x :: xs) ≤ product g (x :: xs)
+PureNumericDefault.lean:1187:11: error: Tactic `rfl` failed: The left-hand side
+  product (fun x => (assign x).elim 1 f) []
+is not definitionally equal to the right-hand side
+  product f (List.filterMap assign [])
+
+case nil
+f : Nat → Rat
+assign : Nat → Option Nat
+⊢ product (fun x => (assign x).elim 1 f) [] = product f (List.filterMap assign [])
+PureNumericDefault.lean:1189:8: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1233:4: error: failed to compile definition, compiler IR check failed at `cap`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:1234:4: error: failed to compile definition, compiler IR check failed at `value`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:1235:4: error: failed to compile definition, compiler IR check failed at `ratio`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:1284:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'value', which is 'noncomputable'
+PureNumericDefault.lean:1286:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'cap', which is 'noncomputable'
+PureNumericDefault.lean:1312:55: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cost' first
+PureNumericDefault.lean:1312:49: error: `simp` made no progress
+PureNumericDefault.lean:1317:10: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.endpointPrice' first
+PureNumericDefault.lean:1315:9: error: unsolved goals
+case none
+pending tags unused : List Nat
+assign : Nat → Option Nat
+floor : Nat → Nat
+separate : ∀ (p : Nat), p ∈ pending → ¬p ∈ tags
+minPrime : ∀ (p : Nat), p ∈ pending → 2 ≤ p
+allocation : (List.filterMap assign pending ++ unused).Perm (tags ++ pending)
+bound :
+  ∀ (p : Nat),
+    p ∈ pending → ∀ (q : Nat), assign p = some q → if q ∈ tags then 2 ≤ floor q ∧ floor q ≤ p else 2 ≤ q ∧ 2 * q ≤ p + 1
+wone : ∀ (q : Nat), 1 ≤ cost tags floor q
+tpos : ∀ (p : Nat), 0 ≤ endpointPrice assign p
+p : Nat
+hp : p ∈ pending
+hp2 : 2 ≤ p
+pCost : cost tags floor p = value p
+h : assign p = none
+⊢ cap p ≤ endpointPrice assign p
+PureNumericDefault.lean:1320:28: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.endpointPrice' first
+PureNumericDefault.lean:1323:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cost' first
+PureNumericDefault.lean:1323:6: error: `simp` made no progress
+PureNumericDefault.lean:1326:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cost' first
+PureNumericDefault.lean:1326:6: error: `simp` made no progress
+PureNumericDefault.lean:1317:25: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [endpointPrice, Nat.max_eq_right hp2, Option.elim]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1317:28: error: This simp argument is unused:
+  Nat.max_eq_right hp2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [endpointPrice, h, Option.elim]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1320:43: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.elim, endpointPrice, Rat.mul_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1320:46: error: This simp argument is unused:
+  Rat.mul_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Option.elim, endpointPrice, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1361:25: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.endpointPrice' first
+PureNumericDefault.lean:1361:11: error: unsolved goals
+case none
+stripped : Nat → Nat
+tags pending : List Nat
+L Z w z : Nat
+permit : Nat → Bool
+hL : 2 ≤ L
+evenL : L % 2 = 0
+hw : 2 ≤ w
+poolDistinct : (tags ++ pending).Nodup
+sizes : ∀ (q : Nat), q ∈ tags ++ pending → 2 ≤ q
+prime : ∀ (q : Nat), q ∈ tags ++ pending → ∀ (d : Nat), d ∣ q → d = 1 ∨ d = q
+ledger : (List.map stripped pending).prod ∣ tags.prod * pending.prod
+ground :
+  ∀ (p : Nat),
+    p ∈ pending →
+      L ≤ p ∧
+        permit p = true ∧
+          ∃ k i j,
+            0 < k ∧
+              w ^ i * (z ^ j * stripped p) % 2 = 1 ∧
+                p + 1 = 2 ^ k * (w ^ i * (z ^ j * stripped p)) ∧ (0 < j → min L Z ≤ z)
+positive : ∀ (p : Nat), p ∈ pending → 0 < stripped p
+assign : Nat → Option Nat
+unused : List Nat
+allocated : (List.filterMap assign pending ++ unused).Perm (tags ++ pending)
+ends : ∀ (p : Nat), p ∈ pending → (assign p = none ↔ stripped p = 1)
+edge :
+  ∀ (p : Nat),
+    p ∈ pending →
+      ∀ (q : Nat),
+        assign p = some q →
+          if q ∈ tags then
+            2 ≤ max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ∧
+              max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ≤ p
+          else 2 ≤ q ∧ 2 * q ≤ p + 1
+disjoint : ∀ (p : Nat), p ∈ pending → p ∈ tags → False
+estimate :
+  product (fun p => ratio (max 2 p)) pending ≤
+    product (cost tags fun q => max (max L (2 * q - 1)) (tagFloor L Z w tags permit q)) tags *
+      product (endpointPrice assign) pending
+p : Nat
+hp : p ∈ pending
+h : assign p = none
+⊢ endpointPrice assign p = cap (max 2 p)
+PureNumericDefault.lean:1368:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.endpointPrice' first
+PureNumericDefault.lean:1362:13: error: unsolved goals
+case some
+stripped : Nat → Nat
+tags pending : List Nat
+L Z w z : Nat
+permit : Nat → Bool
+hL : 2 ≤ L
+evenL : L % 2 = 0
+hw : 2 ≤ w
+poolDistinct : (tags ++ pending).Nodup
+sizes : ∀ (q : Nat), q ∈ tags ++ pending → 2 ≤ q
+prime : ∀ (q : Nat), q ∈ tags ++ pending → ∀ (d : Nat), d ∣ q → d = 1 ∨ d = q
+ledger : (List.map stripped pending).prod ∣ tags.prod * pending.prod
+ground :
+  ∀ (p : Nat),
+    p ∈ pending →
+      L ≤ p ∧
+        permit p = true ∧
+          ∃ k i j,
+            0 < k ∧
+              w ^ i * (z ^ j * stripped p) % 2 = 1 ∧
+                p + 1 = 2 ^ k * (w ^ i * (z ^ j * stripped p)) ∧ (0 < j → min L Z ≤ z)
+positive : ∀ (p : Nat), p ∈ pending → 0 < stripped p
+assign : Nat → Option Nat
+unused : List Nat
+allocated : (List.filterMap assign pending ++ unused).Perm (tags ++ pending)
+ends : ∀ (p : Nat), p ∈ pending → (assign p = none ↔ stripped p = 1)
+edge :
+  ∀ (p : Nat),
+    p ∈ pending →
+      ∀ (q : Nat),
+        assign p = some q →
+          if q ∈ tags then
+            2 ≤ max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ∧
+              max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ≤ p
+          else 2 ≤ q ∧ 2 * q ≤ p + 1
+disjoint : ∀ (p : Nat), p ∈ pending → p ∈ tags → False
+estimate :
+  product (fun p => ratio (max 2 p)) pending ≤
+    product (cost tags fun q => max (max L (2 * q - 1)) (tagFloor L Z w tags permit q)) tags *
+      product (endpointPrice assign) pending
+p : Nat
+hp : p ∈ pending
+q : Nat
+h : assign p = some q
+ne : stripped p ≠ 1
+⊢ endpointPrice assign p = 1
+PureNumericDefault.lean:1373:13: error: Tactic `rfl` failed: The left-hand side
+  product (endpointPrice assign) []
+is not definitionally equal to the right-hand side
+  product (fun p => if stripped p = 1 then cap (max 2 p) else 1) []
+
+case nil
+stripped : Nat → Nat
+tags pending : List Nat
+L Z w z : Nat
+permit : Nat → Bool
+hL : 2 ≤ L
+evenL : L % 2 = 0
+hw : 2 ≤ w
+poolDistinct : (tags ++ pending).Nodup
+sizes : ∀ (q : Nat), q ∈ tags ++ pending → 2 ≤ q
+prime : ∀ (q : Nat), q ∈ tags ++ pending → ∀ (d : Nat), d ∣ q → d = 1 ∨ d = q
+ledger : (List.map stripped pending).prod ∣ tags.prod * pending.prod
+ground :
+  ∀ (p : Nat),
+    p ∈ pending →
+      L ≤ p ∧
+        permit p = true ∧
+          ∃ k i j,
+            0 < k ∧
+              w ^ i * (z ^ j * stripped p) % 2 = 1 ∧
+                p + 1 = 2 ^ k * (w ^ i * (z ^ j * stripped p)) ∧ (0 < j → min L Z ≤ z)
+positive : ∀ (p : Nat), p ∈ pending → 0 < stripped p
+assign : Nat → Option Nat
+unused : List Nat
+allocated : (List.filterMap assign pending ++ unused).Perm (tags ++ pending)
+ends : ∀ (p : Nat), p ∈ pending → (assign p = none ↔ stripped p = 1)
+edge :
+  ∀ (p : Nat),
+    p ∈ pending →
+      ∀ (q : Nat),
+        assign p = some q →
+          if q ∈ tags then
+            2 ≤ max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ∧
+              max (max L (2 * q - 1)) (tagFloor L Z w tags permit q) ≤ p
+          else 2 ≤ q ∧ 2 * q ≤ p + 1
+disjoint : ∀ (p : Nat), p ∈ pending → p ∈ tags → False
+estimate :
+  product (fun p => ratio (max 2 p)) pending ≤
+    product (cost tags fun q => max (max L (2 * q - 1)) (tagFloor L Z w tags permit q)) tags *
+      product (endpointPrice assign) pending
+prices : ∀ (p : Nat), p ∈ pending → endpointPrice assign p = if stripped p = 1 then cap (max 2 p) else 1
+sub : ∀ (p : Nat), p ∈ [] → p ∈ pending
+⊢ product (endpointPrice assign) [] = product (fun p => if stripped p = 1 then cap (max 2 p) else 1) []
+PureNumericDefault.lean:1375:17: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1375:6: error: `simp` made no progress
+PureNumericDefault.lean:1361:40: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [endpointPrice, if_pos ((ends p hp).mp h)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1368:31: error: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [endpointPrice, if_neg ne]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1384:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'product', which is 'noncomputable'
+PureNumericDefault.lean:1388:19: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cap' first
+PureNumericDefault.lean:1393:11: error: Type mismatch
+  of_decide_eq_true (id (Eq.refl true))
+has type
+  0 ≤ 1
+but is expected to have type
+  0 ≤ product (fun p => if stripped p = 1 then cap (max 2 p) else 1) []
+PureNumericDefault.lean:1395:4: error: Tactic `apply` failed: could not unify the type of `Rat.mul_nonneg ?m.40 ih`
+  0 ≤ ?m.38 * product (fun p => if stripped p = 1 then cap (max 2 p) else 1) ps
+with the goal
+  0 ≤ product (fun p => if stripped p = 1 then cap (max 2 p) else 1) (p :: ps)
+
+case cons
+stripped : Nat → Nat
+p : Nat
+ps : List Nat
+ih : 0 ≤ product (fun p => if stripped p = 1 then cap (max 2 p) else 1) ps
+⊢ 0 ≤ product (fun p => if stripped p = 1 then cap (max 2 p) else 1) (p :: ps)
+PureNumericDefault.lean:1406:18: error: Application type mismatch: The argument
+  ?m.60
+has type
+  0 ≤ 1
+but is expected to have type
+  0 ≤ product (cost tags height) (List.map Prod.fst [])
+in the application
+  And.intro ?m.60
+PureNumericDefault.lean:1416:29: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1416:37: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRecordedMass.floorProduct' first
+PureNumericDefault.lean:1416:50: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cost' first
+PureNumericDefault.lean:1418:11: error: Application type mismatch: The argument
+  Rat.mul_nonneg (cap_nonneg (Nat.le_max_left 2 ?m.138)) tailPos
+has type
+  0 ≤ cap (max 2 ?m.138) * product (cost tags height) (List.map Prod.fst rest)
+but is expected to have type
+  0 ≤ product (cost tags height) (q :: List.map Prod.fst rest)
+in the application
+  And.intro (Rat.mul_nonneg (cap_nonneg (Nat.le_max_left 2 ?m.138)) tailPos)
+PureNumericDefault.lean:1420:8: error: Application type mismatch: The argument
+  Rat.mul_le_mul_of_nonneg_left tailBound (cap_nonneg floorPos)
+has type
+  cap f * product (cost tags height) (List.map Prod.fst rest) ≤ cap f * floorProduct rest
+but is expected to have type
+  ?m.140 ≤ floorProduct ((q, f) :: rest)
+in the application
+  Rat.le_trans ?m.145 (Rat.mul_le_mul_of_nonneg_left tailBound (cap_nonneg floorPos))
+PureNumericDefault.lean:1416:74: error: This simp argument is unused:
+  tag
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, product, floorProduct, WitegRefinedPrices.cost, if_true] at tailPos tailBound ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1416:78: error: This simp argument is unused:
+  if_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, product, floorProduct, WitegRefinedPrices.cost, tag] at tailPos tailBound ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1625:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'product', which is 'noncomputable'
+PureNumericDefault.lean:1638:11: error: Tactic `rfl` failed: The left-hand side
+  product (fun p => ratio (max 2 p)) []
+is not definitionally equal to the right-hand side
+  mkRat ↑(List.map Nat.succ []).prod [].prod
+
+case nil
+sizes : ∀ (p : Nat), p ∈ [] → 2 ≤ p
+⊢ product (fun p => ratio (max 2 p)) [] = mkRat ↑(List.map Nat.succ []).prod [].prod
+PureNumericDefault.lean:1641:47: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.ratio' first
+PureNumericDefault.lean:1642:15: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTagCancellation.product' first
+PureNumericDefault.lean:1639:17: error: unsolved goals
+case cons
+p : Nat
+ps : List Nat
+ih :
+  (∀ (p : Nat), p ∈ ps → 2 ≤ p) → product (fun p => ratio (max 2 p)) ps = mkRat (↑(List.map Nat.succ ps).prod) ps.prod
+sizes : ∀ (p_1 : Nat), p_1 ∈ p :: ps → 2 ≤ p_1
+eq : ratio (max 2 p) = mkRat (↑(p + 1)) p
+⊢ product (fun p => ratio (max 2 p)) (p :: ps) = mkRat (↑p.succ * ↑(List.map Nat.succ ps).prod) (p * ps.prod)
+PureNumericDefault.lean:1642:52: error: This simp argument is unused:
+  eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [product, List.map_cons, List.prod_cons, ih (fun q h => sizes q (List.mem_cons_of_mem _ h)),
+    Rat.mkRat_mul_mkRat, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1642:55: error: This simp argument is unused:
+  ih (fun q h => sizes q (List.mem_cons_of_mem _ h))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [product, List.map_cons, List.prod_cons, eq, Rat.mkRat_mul_mkRat, Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1643:6: error: This simp argument is unused:
+  Rat.mkRat_mul_mkRat
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [product, List.map_cons, List.prod_cons, eq, ih (fun q h => sizes q (List.mem_cons_of_mem _ h)),
+    Int.natCast_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1658:11: error: Type mismatch
+  Eq.symm (Rat.mul_one ?m.31)
+has type
+  ?m.31 = ?m.31 * 1
+but is expected to have type
+  rawValue (List.foldl (fun v pair => v.mul (WitegPruneArithmetic.ceiling pair.snd)) acc []) =
+    rawValue acc * floorProduct []
+PureNumericDefault.lean:1664:63: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegRefinedPrices.cap' first
+PureNumericDefault.lean:1667:4: error: Tactic `rfl` failed: The left-hand side
+  rawValue acc * (cap f * floorProduct rest)
+is not definitionally equal to the right-hand side
+  rawValue acc * floorProduct ((q, f) :: rest)
+
+case cons
+rest : List (Nat × Nat)
+ih :
+  ∀ (acc : WitegPruneArithmetic.Ratio),
+    rawValue (List.foldl (fun v pair => v.mul (WitegPruneArithmetic.ceiling pair.snd)) acc rest) =
+      rawValue acc * floorProduct rest
+acc : WitegPruneArithmetic.Ratio
+q f : Nat
+step : rawValue (acc.mul (WitegPruneArithmetic.ceiling f)) = rawValue acc * cap f
+⊢ rawValue acc * (cap f * floorProduct rest) = rawValue acc * floorProduct ((q, f) :: rest)
+PureNumericDefault.lean:1692:4: error: fail to show termination for
+  prodBy
+with errors
+failed to compile definition, compiler IR check failed at `WitegTerminalColumns.prodBy._redArg._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+
+failed to compile definition, compiler IR check failed at `WitegTerminalColumns.prodBy._redArg._closed_0`. Error: depends on declaration 'Nat.cast._at_.Dyadic.toRat.spec_0', which has no executable code; consider marking definition as 'noncomputable'
+PureNumericDefault.lean:1697:29: error: Tactic `rfl` failed: The left-hand side
+  prodBy f (List.map g [])
+is not definitionally equal to the right-hand side
+  prodBy (fun x => f (g x)) []
+
+case nil
+α β : Type
+f : β → Rat
+g : α → β
+⊢ prodBy f (List.map g []) = prodBy (fun x => f (g x)) []
+PureNumericDefault.lean:1697:76: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTerminalColumns.prodBy' first
+PureNumericDefault.lean:1697:48: error: unsolved goals
+case cons
+α β : Type
+f : β → Rat
+g : α → β
+x : α
+xs : List α
+ih : prodBy f (List.map g xs) = prodBy (fun x => f (g x)) xs
+⊢ prodBy f (g x :: List.map g xs) = prodBy (fun x => f (g x)) (x :: xs)
+PureNumericDefault.lean:1697:83: error: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.map_cons, prodBy]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+PureNumericDefault.lean:1701:11: error: Type mismatch
+  Eq.symm (Rat.one_mul ?m.26)
+has type
+  ?m.26 = 1 * ?m.26
+but is expected to have type
+  prodBy f ([] ++ ys) = prodBy f [] * prodBy f ys
+PureNumericDefault.lean:1702:48: error: trying to realize `_private.Lean.Environment.0.Lean.Environment.RealizeConstKey` value but `enableRealizationsForConst` must be called for 'WitegTerminalColumns.prodBy' first
+PureNumericDefault.lean:1702:17: error: unsolved goals
+case cons
+α : Type
+f : α → Rat
+ys : List α
+x : α
+xs : List α
+ih : prodBy f (xs ++ ys) = prodBy f xs * prodBy f ys
+⊢ prodBy f (x :: (xs ++ ys)) = prodBy f (x :: xs) * prodBy f ys
+PureNumericDefault.lean:1702:55: error: maximum number of errors (100; from option `maxErrors`) reached, exiting
