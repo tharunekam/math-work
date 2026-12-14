@@ -1,0 +1,213 @@
+--- Group163/check.py
++++ Group883/check.py
+@@ -1,4 +1,4 @@
+-"""Check the genuine E107 Group163 sibling originals and separate exact namespace-wrapper composition.
++"""Check the genuine E107 Group883 sibling originals and separate exact namespace-wrapper composition.
+ 
+ Six original stock stages use exact import-derived ancestors. A separate native
+ layer checks the three isolated originals, three namespace wrappers and exact
+@@ -114,12 +114,12 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-group163-stock-native-receipt-v1",
++        "schema": "e107-group883-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+         "root_problem_proved": False, "all_990_canonical_leaves_proved": False,
+-        "publication_performed": False, "group163_closed": False,
++        "publication_performed": False, "group883_closed": False,
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+@@ -242,7 +242,7 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-group163-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-group883-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+         need(request["session"] == "sess-20261214-0409-8f15", "Wrong owning session")
+         need(request["execution"] == {
+@@ -254,19 +254,19 @@
+         stages = request["stages"]
+         validation_sources = request["validation_sources"]
+         audits = request["audits"]
+-        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf03", "leaf04", "leaf05"],
++        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf33", "leaf34", "leaf35"],
+              "Wrong original stock inventory")
+         need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step"],
+              "Wrong original stock source kinds")
+         need([r["hypothesis_count"] for r in stages] == [4, 2, 3, 0, 0, 0], "Wrong original hypothesis inventory")
+-        need([r["id"] for r in validation_sources] == ["wrapper03", "wrapper04", "wrapper05", "close_group"],
++        need([r["id"] for r in validation_sources] == ["wrapper33", "wrapper34", "wrapper35", "close_group"],
+              "Wrong native-only validation inventory")
+         need([r["module"] for r in validation_sources] == [
+-            "E107Group163ValidationLeaf03_82f0", "E107Group163ValidationLeaf04_82f0",
+-            "E107Group163ValidationLeaf05_82f0", "E107Group163CloseGroup82f0"], "Wrong validation module names")
++            "E107Group883ValidationLeaf33_8f15", "E107Group883ValidationLeaf34_8f15",
++            "E107Group883ValidationLeaf35_8f15", "E107Group883CloseGroup8f15"], "Wrong validation module names")
+         need([r["theorem"] for r in validation_sources] == [
+-            "E107Group163Leaf03_82f0.OMA.solution", "E107Group163Leaf04_82f0.OMA.solution",
+-            "E107Group163Leaf05_82f0.OMA.solution", "E107Group163_82f0.closed"], "Wrong validation theorem names")
++            "E107Group883Leaf33_8f15.OMA.solution", "E107Group883Leaf34_8f15.OMA.solution",
++            "E107Group883Leaf35_8f15.OMA.solution", "E107Group883_8f15.closed"], "Wrong validation theorem names")
+         need(stages[1]["imports"] == [stages[0]["module"]]
+              and stages[2]["imports"] == [stages[1]["module"]]
+              and all(r["imports"] == [stages[2]["module"]] for r in stages[3:]),
+@@ -277,7 +277,7 @@
+         need([r["target"] for r in validation_sources[:3]] == [r["expected"]["target"] for r in stages[3:]]
+              and validation_sources[3]["target"] == stages[2]["expected"]["target"],
+              "Validation targets are not the original sibling and unconditional group types")
+-        need([r["id"] for r in audits] == ["leaf03", "leaf04", "leaf05", "combined"], "Wrong audit inventory")
++        need([r["id"] for r in audits] == ["leaf33", "leaf34", "leaf35", "combined"], "Wrong audit inventory")
+         need([r["imports"] for r in audits] == [[r["module"]] for r in stages[3:]]
+              + [[validation_sources[3]["module"]]], "Original and combined audits are not isolated")
+         for index, audit in enumerate(audits):
+@@ -296,7 +296,7 @@
+         need(len(expected_native_modules) == 14 and len(canonical_modules) == 6
+              and canonical_modules.isdisjoint(expected_native_modules), "Native module identity overlap")
+         need(request["proof_source_cap_bytes"] == 524288, "Changed source cap")
+-        need(request["native_seed_stock_stage"] == "leaf05", "Wrong canonical seed stock anchor")
++        need(request["native_seed_stock_stage"] == "leaf35", "Wrong canonical seed stock anchor")
+         checkout = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+         head = git(checkout, "rev-parse", "HEAD")
+         need(head == os.environ.get("GITHUB_SHA"), "Driver is not the actual hosted commit")
+@@ -531,7 +531,7 @@
+         summary["generated_audits"] = {}
+         for audit in audits:
+             lines = ["import " + name for name in audit["imports"]]
+-            lines.extend(["", "/-! Exact Group163 " + audit["id"] + " public type and axiom contracts. -/", ""])
++            lines.extend(["", "/-! Exact Group883 " + audit["id"] + " public type and axiom contracts. -/", ""])
+             lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+             lines.append("")
+             for name in audit["axiom_names"]:
+@@ -584,11 +584,11 @@
+                  "Runtime package changed")
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+-        summary.update(complete=True, strict_native_sequence_accepted=True, group163_closed=True,
+-                       result="Exact Group163 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H2 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases163 through255 close; other quadrant premises remain open.")
++        summary.update(complete=True, strict_native_sequence_accepted=True, group883_closed=True,
++                       result="Exact Group883 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H2 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases883 through989 close; other quadrant premises remain open.")
+         print(json.dumps({"complete": True, "stock_stages": [r["id"] for r in stages],
+                           "native_modules": 14, "public_type_examples": 16, "public_axiom_reports": 28,
+-                          "raw_commands": 34, "group163_closed": True,
++                          "raw_commands": 34, "group883_closed": True,
+                           "root_problem_proved": False}), flush=True)
+     except Exception as error:
+         summary["failure"] = str(error)
+
+--- Group163/workflow.yml
++++ Group883/workflow.yml
+@@ -1,30 +1,30 @@
+-name: E107 Group163 exact sibling and closure verification 8f15
++name: E107 Group883 exact sibling and closure verification 8f15
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-8f15/group163/check.py'
+-      - 'verification/e107-reduced-9538/session-8f15/group163/request.json'
+-      - '.github/workflows/e107-packet-group163-8f15.yml'
++      - 'verification/e107-reduced-9538/session-8f15/group883/check.py'
++      - 'verification/e107-reduced-9538/session-8f15/group883/request.json'
++      - '.github/workflows/e107-packet-group883-8f15.yml'
+       - 'lemmas/E107Session8f15/Root.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Quadrant.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Intermediate.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Leaf03.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Leaf04.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf03.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf04.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf05.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/CloseGroup.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Quadrant.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Intermediate.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Leaf35.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Leaf33.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Leaf34.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf33.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf34.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Validation/Leaf35.lean'
++      - 'lemmas/E107Session8f15/PacketGroups/Group883/Validation/CloseGroup.lean'
+ permissions:
+   contents: read
+ jobs:
+   canonical:
+-    name: group163-stock-and-native
++    name: group883-stock-and-native
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-8f15/group163
++      DRIVER: verification/e107-reduced-9538/session-8f15/group883
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -34,11 +34,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-packet-group163-8f15.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group163-8f15.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group163-8f15.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-packet-group163-8f15.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-packet-group163-8f15.swap"
++          test ! -e "$RUNNER_TEMP/e107-packet-group883-8f15.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group883-8f15.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group883-8f15.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-packet-group883-8f15.swap"
++          sudo swapon "$RUNNER_TEMP/e107-packet-group883-8f15.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -47,20 +47,19 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-8f15/group163/
++            /verification/e107-reduced-9538/session-8f15/group883/
+             /lemmas/E107Session8f15/Root.lean
+-            /lemmas/E107Session82f0/PacketSmoke/Case255/
+-            /lemmas/E107Session82f0/PacketGroups/Group163/
+-            /.github/workflows/e107-packet-group163-8f15.yml
++            /lemmas/E107Session8f15/PacketGroups/Group883/
++            /.github/workflows/e107-packet-group883-8f15.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-packet-group163-8f15.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-packet-group883-8f15.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+-          ref: 6a8403e5848170a4350f7f586fed9d3298455316
++          ref: 9a83da5e5e6c903251ac0f9271eae53727e02cb9
+           path: upstream
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+@@ -101,7 +100,7 @@
+           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+-      - name: Check Group163 originals and exact namespace closure
++      - name: Check Group883 originals and exact namespace closure
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -111,9 +110,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-packet-group163-8f15-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-packet-group883-8f15-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-8f15/group163/
++            driver/verification/e107-reduced-9538/session-8f15/group883/
+           retention-days: 30
+           if-no-files-found: error
