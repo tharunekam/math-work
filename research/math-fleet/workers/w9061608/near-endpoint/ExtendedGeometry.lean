@@ -178,7 +178,7 @@ private theorem covered_bound {a b : V} (rules : LocalHypotheses G a b) {f : Dat
   have bound : (G.neighborFinset (real.name u)).card ≤ ((f.allowed n u).map e).card :=
     Finset.card_le_card sub
   have mapped : ((f.allowed n u).map e).card = (f.allowed n u).card :=
-    Finset.card_map
+    Finset.card_map e
   calc
     G.degree (real.name u) = (G.neighborFinset (real.name u)).card :=
       (card_neighborFinset_eq_degree G (real.name u)).symm
