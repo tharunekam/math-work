@@ -1,0 +1,119 @@
+{
+  "schema": "e1052-exact-row-claim-v1",
+  "session": "sess-20261214-0558-5a57",
+  "status": "CLAIMED_UNPROVED",
+  "timestamp_utc": "2026-12-14 07:50:30 UTC",
+  "branch": "swarm/problem-Erdos1052.erdos_1052",
+  "claim_parent": "ef8e4315fe76468aece83cde2aa785a90e7cfe3a",
+  "ledger_preimage": "d466d1bb18151da4a9cbd7fe64d2193c16f6ae11",
+  "packet": 699,
+  "row_id": "sixHoles-60-19913",
+  "mode": "sixHoles",
+  "base": 19913,
+  "table_index": 60,
+  "search_exponent": 53,
+  "original": {
+    "ref": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+    "path": "lemmas/E1052H3Ced9/remaining/CellSixHoles19913.lean",
+    "bytes": 1137,
+    "git_blob": "3946cd9447a505b52e4822657e6f237bfef75944",
+    "sha256": "5fa9433ca92827079cc1146f461c7ebbe12af1e278a508dfcb861a8323129d76",
+    "certificate": "0x1e003efabedad83e83f57b5bf5f5683feae8eba00000f6d1f5affab63eb5d7dabfed58efabb75f57683ada0ffbfeffbfeffb51fbeaedb41d60fb757756bead1daedf6ea00000e838ebaf6f51b80eff57fab6fa8ea3ed5d75ddb7dbfeddb7dba8eb5aeddf7ddf7befbee0eb5d6edefbeefbb7befb7fd7fdff6aeddb5d5ddbdebbbddef7d5a37db6b5b38",
+    "namespace": "E1052H3Ced9.Remaining.SixHoles19913"
+  },
+  "original_failure_manifest": {
+    "path": "verification/erdos1052/session-9464/h3-grid-reconciliation/results/failure-records.json",
+    "git_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f",
+    "failure": {
+      "classification": "OTHER_OR_UNAVAILABLE",
+      "collector_failure": {
+        "index": 699,
+        "reason": "row was not accepted",
+        "row_id": "sixHoles-60-19913"
+      },
+      "compile_stderr": "",
+      "compile_stdout": "{\"caption\":\"\",\"data\":\"Tactic `decide` failed. The elaborator is able to reduce the `Decidable` instance, but the kernel fails with:\\n\\n  (kernel) excessive memory consumption detected\",\"endPos\":{\"column\":345,\"line\":13},\"fileName\":\"CellSixHoles19913.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":331,\"line\":13},\"severity\":\"error\"}\n",
+      "index": 699,
+      "original_compile_command": {
+        "LEAN_NUM_THREADS": "1",
+        "argv": [
+          "lean",
+          "-j1",
+          "-M5000",
+          "-s65536",
+          "--json",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-o",
+          "CellSixHoles19913.olean",
+          "CellSixHoles19913.lean"
+        ],
+        "cwd": "/home/runner/work/math-work/math-work/native",
+        "exit_code": 1,
+        "lean_heap_mib": 5000,
+        "memory_limit_hit": false,
+        "peak_sampled_rss_kib": 5122552,
+        "rss_limit_kib": 5632000,
+        "rss_limit_mib": 5500,
+        "rss_poll_seconds": 0.05,
+        "seconds": 62.162513,
+        "started_utc": "2026-12-12T01:15:24.457901+00:00",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "c3a2d95f705befe8140ac13dad4e099f9b2a659d0e5ff188492b87153f82b90e",
+        "timed_out": false,
+        "timeout_seconds": 300
+      },
+      "original_record": {
+        "index": 699,
+        "reason": "command failed: CellSixHoles19913.compile",
+        "row": {
+          "base": 19913,
+          "certificate": "0x1e003efabedad83e83f57b5bf5f5683feae8eba00000f6d1f5affab63eb5d7dabfed58efabb75f57683ada0ffbfeffbfeffb51fbeaedb41d60fb757756bead1daedf6ea00000e838ebaf6f51b80eff57fab6fa8ea3ed5d75ddb7dbfeddb7dba8eb5aeddf7ddf7befbee0eb5d6edefbeefbb7befb7fd7fdff6aeddb5d5ddbdebbbddef7d5a37db6b5b38",
+          "id": "sixHoles-60-19913",
+          "mode": "sixHoles",
+          "module": "CellSixHoles19913",
+          "original_index": 60,
+          "position_theorem": "E1052H3Ced9.Remaining.SixHoles19913.position",
+          "semantic_theorem": "E1052H3Ced9.Remaining.SixHoles19913.closed",
+          "theorem": "E1052H3Ced9.Remaining.SixHoles19913.accepted"
+        },
+        "stock_verdict": null,
+        "verified": false
+      },
+      "shard": 3
+    }
+  },
+  "diagnostics": {
+    "cutoff": "72057594037927936",
+    "cutoff_exponent": 56,
+    "digit_counts": {
+      "0": 58,
+      "1": 263,
+      "8": 448
+    },
+    "encoded_digits": 769,
+    "nominal_fuel32_segments": 25,
+    "qualification": "Encoded digit counts only; no actual semantic action count or Lean acceptance. Preserve any zero-code tail until terminal([],0)."
+  },
+  "ownership_paths": [
+    "lemmas/E1052Session5a57/Row699/",
+    "verification/erdos1052/session-5a57/row699/",
+    ".github/workflows/e1052-row699-5a57.yml"
+  ],
+  "guards": [
+    "(makeConfig 19913 53 .sixHoles).valid = true",
+    "0 < 19913",
+    "4 < 2 ^ (certificate % 128)",
+    "0 < (makeConfig 19913 53 .sixHoles).tailCap.den"
+  ],
+  "initial_frontier": "[(55, some ⟨2048, [31, 223, 607], Fraction.one⟩)]",
+  "method": "Adapt authenticated row669 full-cursor segmentation only after this claim is confirmed. Keep original exact position/accepted/closed contracts, four guards, complete residual state and zero-code tail. Strict Lean4.33.1 compile and independent per-module kernel checks with standard-only axiom reports; one thread,3500MiB heap/RSS and300 seconds per command.",
+  "predecessor": "Row669 proved and released at a8647548739abd3af2d7db5228de04c4494d4e3c. Proposed685 and698 cleanly yielded before any root claim or proof edit when941d and026b won.",
+  "proof_status": {
+    "native_proved": false,
+    "stock_accepted": false,
+    "root_proved": false,
+    "publication_performed": false
+  },
+  "concurrency": "Exactly one new row. Preserve b3e8 registered assembly and all peer claims. Fresh complete ledger has no exact candidate owner or completion. Nonforced expected-head lease and immediate ref/file readback required."
+}
