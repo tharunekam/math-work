@@ -1,0 +1,38 @@
+{
+  "status": "UNVERIFIED_REPAIR_CANDIDATE",
+  "original_sha256": "09cd02e04b0197c97b8b994314d2eb776efc4964cf50ad11eb22c6b4485e9cc0",
+  "candidate_sha256": "5012c89105e5a68726981349496645ba3187a335b6cc4fe43dac8c4b1fe049b8",
+  "original_bytes": 385136,
+  "candidate_bytes": 385632,
+  "source_of_five_repairs": "Stock-accepted order-16 source SHA256 7880571ea11b84df3119a644d25916e2caec45b0bd6edaa64962f0e45e41ad30, run 49288057594, artifact 16755995445",
+  "repairs": [
+    "byteWeight_eq: explicit Finset.ext and testBit modulus equality",
+    "setNeighbors_eq: explicitly transport size inequality",
+    "weight_eq: explicit filtered finset membership and bit-edge equivalence",
+    "quickMark_eq: finish definitional equality with rfl",
+    "quickReject_eq: finish definitional equality with rfl"
+  ],
+  "replacements": [
+    [
+      "      ext i\n      simp [k, show 256 = 2^8 by decide, Nat.testBit_mod_two_pow, i.isLt]",
+      "      apply Finset.ext\n      intro i\n      have hbit : k.val.testBit i.val = x.testBit i.val := by\n        change (x % 2^8).testBit i.val = x.testBit i.val\n        rw [Nat.testBit_mod_two_pow]\n        simp [i.isLt]\n      simp only [Finset.mem_filter, hbit]"
+    ],
+    [
+      "      · rw [Diagram.neighbors, if_pos inside]\n        exact (List.Pairwise.filter _ List.pairwise_lt_range).sortedLT",
+      "      · have hin : i < b.diagram.size := inside\n        rw [Diagram.neighbors, if_pos hin]\n        exact (List.Pairwise.filter _ List.pairwise_lt_range).sortedLT"
+    ],
+    [
+      "  ext j\n  simp only [Diagram.knownRow, Finset.mem_filter, Finset.mem_univ, true_and]\n  exact ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans\n    ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩",
+      "  apply Finset.ext\n  intro j\n  change j ∈ (Finset.univ.filter (fun t : Fin b.size => (b.rowBits v).testBit t.val = true)) ↔\n    j ∈ (Finset.univ.filter (fun t : Fin b.size => b.diagram.edge v.val t.val = true))\n  have bitEdge : (b.rowBits v).testBit j.val = true ↔ b.diagram.edge v.val j.val = true :=\n    ((b.rowBits_mem v j).trans Diagram.mem_neighbors).trans\n      ⟨fun h => h.2.2, fun h => ⟨v.isLt, j.isLt, h⟩⟩\n  simp only [Finset.mem_filter, bitEdge]\n  rfl"
+    ],
+    [
+      "  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest]\n",
+      "  simp only [PackedBoard.quickMark, degreeTable_eq, PackedBoard.weight_eq, Diagram.markTest]; rfl\n"
+    ],
+    [
+      "    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq]\n",
+      "    PackedBoard.weight_eq, Diagram.quotaRejects, decide_eq_true_eq]; rfl\n"
+    ]
+  ],
+  "limitations": "Proof-term changes only, no certificate or final signature edits. Original H4 timed out after reporting five helper errors. These replacements have stock acceptance within order 16, but full H4 is not yet checked and may still time out. Do not publish as accepted."
+}
