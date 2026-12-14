@@ -1,0 +1,9 @@
+# Authenticated original E1052 row684
+
+The exact ordinary4273 position, packed Boolean acceptance and searchMode4273/53/ordinary zero-unresolved conclusion passed the reviewed hosted Lean4.33.1 gate. All original public names, full certificate and literal types are preserved. Twenty-three exact full-cursor segments close the original computation. The owned Lean sources are under lemmas/E1052SessionDf99/Row684/; the unchanged three dependencies remain pinned in the original packet inputs and source manifest.
+
+The original full artifact ZIP is retained unchanged, including all325 original members, complete source/command streams/resource records,17,505-entry runtime inventory and30 independently checked native objects. The sole absent hidden workflow file is preserved separately as the exact activation supplement. Its omission is explicit; neither the ZIP inventory nor actual job-log availability is rewritten. The full independent audit authenticates the original source graph,29 strict module compilations/29 kernel replays, the additional axiom-audit pair,61 total commands,46 standard-only named axiom reports and all three exact literal target types.
+
+Both real v2 and final v3 authentication executions are preserved with raw stdout/stderr and full compressed check logs. V3 adds only the original-ZIP-filename guard and completed119572 checks with zero failures. Neither reader reruns Lean or executes artifact code. Generated source_commit:null is retained as historical execution provenance; the source-publication commit is recorded only after actual Git push/readback.
+
+COMPLETION.json and publication-manifest.json index this packet. This result proves only the three original row684 conclusions. The registered H3/root, stock upstream checker and publication remain separate scopes. Original Witeg/d425/ced9 contributors, f2f3 residual interfaces, and7a76 full-cursor/verifier authors retain their credit.
