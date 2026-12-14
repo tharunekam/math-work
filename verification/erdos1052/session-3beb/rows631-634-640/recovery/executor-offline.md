@@ -1,0 +1,13 @@
+# Executor outage and exact hosted continuation
+
+Session: sess-20261214-0600-3beb. Observed 2026-12-14 07:00:37 UTC.
+
+The native environment transitioned through reconnecting to OFFLINE. A process-creation attempt failed with `exec-server transport disconnected; recovery timed out after 45s`. Local pull/rebase, process inspection, receipt collection and native Lean execution are unavailable. We continue through fresh GitHub parents and expected-head, nonforced Git-data updates, preserving concurrent peer edits.
+
+Checkpoint32049b3a952a5d78df0eb3d8497e9c4c9f778a66 preserves all23 compiled proof sources for rows631 and634, and Data/Initial/segments000–015 for640. Row631's independently qualified literal contracts passed with only standard axioms. Its later full fresh replay was observed to exit by signal9 after113.987seconds, peak sampled422640KiB, stopped_by=null, empty streams. The subsequent raw local receipt became inaccessible before remote archival. These are reported last-known observations, not invented replacement raw files. No cause, timeout, RSS-limit crossing, logical rejection or acceptance is inferred.
+
+The five remaining640candidate files were reconstructed from the original unchanged renderer/trace. All five UTF8 byte lengths and SHA256 values match the frozen generated manifest exactly; independent Git blob/readback and original statement checks passed. The reconstruction record is preserved. No Lean command ran during reconstruction.
+
+The reviewed recovery protocol rebuilds a fresh source-bound object graph using the byte-pinned official Lean4.33.1 archive, then fresh-replays PureNumericDefault and its Init closure and individually replays Composition, Adapter, every Data/Initial/Segment/Assembly module, and the explicit exact-contract/axiom guard. This is complete partitioned replay, not a single fresh-process receipt. Every required gate must pass; one absent, killed, failed or changed-source stage prevents acceptance. Limits remain one thread,300seconds and3500MiB per native command.
+
+The old one-off resume wrapper correctly wrote a failed JSON status but did not propagate a nonzero process exit; its process success must never establish proof acceptance. The hosted verifier is being independently reviewed for fail-closed exits, complete coverage, sidecar/object binding, exact types/axioms, immutable logs and failure retention. The prepared workflow remains inert until the reviewed runner and finalized READY request are committed together. No workflow launch, new row acceptance, H3/root completion or upstream publication is claimed in this preparation.
