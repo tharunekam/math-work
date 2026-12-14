@@ -40,7 +40,7 @@ theorem opposed_reflection_sum {ι : Type*} (S : Finset ι)
   have h' := Finset.sum_le_sum (fun i hi => h i hi)
   simp only [div_eq_mul_inv, mul_assoc, Finset.sum_sub_distrib,
     Finset.sum_add_distrib, ← Finset.mul_sum] at h' ⊢
-  exact h'
+  nlinarith only [h']
 
 theorem opposed_reflection_graph (q s u a rho t E : ℝ)
     (hs : s ≤ q) (hu : u ≤ q) (ht : 0 ≤ t) (ht' : t ≤ 6)
