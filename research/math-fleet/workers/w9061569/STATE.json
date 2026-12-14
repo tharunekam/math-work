@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6862 confirms original designated G26 worker, expiry 2026-12-14T06:30:35.849808Z. Verification branch based on 16a4c18ca83f705667220baf6b031fcb82bfb326; no competing lease.",
+  "coordination": "Stock planner run 49221937861 success; registry revision 6863 confirmed renewed G26 to 2026-12-14T07:16:40.152124Z and checkpoint e385b07d05158358ccc986d70c74b58a4a2299c4. Latest registry revision 6863 still same designated G26. Second verified branch base f3dbfae13280eb86bca231917cf7ccfe266cddf4.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4766,6 +4766,24 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-triangles-receipt.json",
       "receipt_commit": "46d0fb867afcd52675c2fc4bb239247fd596d77f",
       "scope": "For full actual nonprincipal spectra at every fixed offset, signed path defect |s0-(1-rho)/2| <= sigma-2alpha-4+4s0+6s1, with rho=tr(A³)/(Nd). Nearest bands q=max(s0,s1)>=max((3+2alpha-rho/2)/11,(2+2alpha+rho/2)/9). At q=1/4 force alpha=0, rho=1/2, path sizes 4 except o(N), balanced two even types and spectral raw f distribution masses 1/4,1/2,1/4 at 0,1,4; E1→3/4. Quantitative bad-path mass <=9/2 times signed defect upper budget. Six scalar Lean declarations accepted first attempt. Graph transfer mathematical, not root."
+    },
+    "g26_reflection_quartic": {
+      "proof": "b69261111a4878669e71695e29767ac09e5b43bd",
+      "proof_path": "research/math-fleet/workers/w9061569/reflection_quartic.md",
+      "verification_branch": "verification/w9061569-g26-reflection-quartic-20261214",
+      "module": {
+        "source": "ReflectionQuartic.lean",
+        "source_commit": "e12a9c18e077d9b606393c801d684571b1797f1e",
+        "run": 49222147901,
+        "job": 151426016291,
+        "blob": "8b645f729cccaacae9127508109e001202d4037b",
+        "sha256": "e6aafe9ea4d4ebcc5bd42acc47dae303382ba036b197e77cc20febb68d6a5eaf",
+        "declarations": 6,
+        "exit_code": 0
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-quartic-receipt.json",
+      "receipt_commit": "6f5bad18896bb69be5bf8f4f8eb029b953f14767",
+      "scope": "Nearest-band full nonprincipal spectrum: for every fixed 0<c<2/3, sum raw f >= 4n-4S0-6S1+c|B|-O(n/d), B=signed eigenvalue count, n=N-1. Exact centered quartic expansion pays odd component debit without large-outlier truncation, small discarded magnitudes pay their own matching costs. Thus q>=1/4+alpha_d/5+c|B|/(10N)-O(1/d). Triangle-sensitive rigidity forces hB/N→1/4 when q→1/4. Consequently liminf sqrt(d)(q-1/4)>=1/60 unconditionally, including irregular graphs. Six new scalar Lean declarations accepted first attempt; full graph transfer mathematical. 12 total new declarations and ten historical revalidated this run. Root remains open."
     }
   },
   "results": [
@@ -5409,7 +5427,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
     }
   },
-  "next_action": "Exploit the equality regime rho=1/2 and E1=3/4 using original incidence, signed trace balance and additional centered moments; consider a finite signed-path correction before truncation. Seek universal forbidden orders. Do not replay previous path or private-pair discoveries, and do not file partial prize result.",
+  "next_action": "Pursue actual graph incidence beyond the exact reflection-symmetry regime, using triangle density and full centered moments/leave constraints to attack the unrestricted minimum-degree problem. The near-sharp reflection regime now has a strict square-root correction; no root proof, no partial prize filing.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5719,13 +5737,14 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "For full actual nonprincipal spectra at every fixed offset, signed path defect |s0-(1-rho)/2| <= sigma-2alpha-4+4s0+6s1, with rho=tr(A³)/(Nd). Nearest bands q=max(s0,s1)>=max((3+2alpha-rho/2)/11,(2+2alpha+rho/2)/9). At q=1/4 force alpha=0, rho=1/2, path sizes 4 except o(N), balanced two even types and spectral raw f distribution masses 1/4,1/2,1/4 at 0,1,4; E1→3/4. Quantitative bad-path mass <=9/2 times signed defect upper budget. Six scalar Lean declarations accepted first attempt. Graph transfer mathematical, not root.",
+  "current_scope": "Nearest-band full nonprincipal spectrum: for every fixed 0<c<2/3, sum raw f >= 4n-4S0-6S1+c|B|-O(n/d), B=signed eigenvalue count, n=N-1. Exact centered quartic expansion pays odd component debit without large-outlier truncation, small discarded magnitudes pay their own matching costs. Thus q>=1/4+alpha_d/5+c|B|/(10N)-O(1/d). Triangle-sensitive rigidity forces hB/N→1/4 when q→1/4. Consequently liminf sqrt(d)(q-1/4)>=1/60 unconditionally, including irregular graphs. Six new scalar Lean declarations accepted first attempt; full graph transfer mathematical. 12 total new declarations and ten historical revalidated this run. Root remains open.",
   "most_recent_pinned_check": {
-    "run": 49221184814,
-    "job": 151422951604,
+    "run": 49222147901,
+    "job": 151426016291,
     "accepted": 6,
     "exit_code": 0,
-    "source_sha256": "d1b1cd11f48905a0b2afa3b07a7283b6cb8f8da307c6702311717588844ee898",
+    "source_sha256": "e6aafe9ea4d4ebcc5bd42acc47dae303382ba036b197e77cc20febb68d6a5eaf",
+    "new_accepted_this_run": 12,
     "historical_revalidated": 10
   },
   "publication_reconciliation_latest": {
@@ -7357,6 +7376,23 @@
       "source_commit": "39b33cc18d91e9e83fad4c20028bbf6157b6f3e4",
       "result_commit": "ed69a2a2b52ae0309870d269640671f85627e01f",
       "scope": "Exact integer-scaled rational path controls; actual integral spectra of disjoint unions of stars and triangles, labelled C4-free graphs of order 2..5 for trace ledgers. Counts overlap repeated reference scales; not near-band realizations. Two identical JS executions in tool runtime; source and output archived."
+    },
+    "g26_reflection_quartic": {
+      "path_controls": 35280,
+      "even_controls": 17727,
+      "odd_controls": 17727,
+      "long_controls": 27048,
+      "quartic_expansions": 35454,
+      "finite_raw_bounds": 35454,
+      "strict_bounds": 35454,
+      "integral_graph_path_controls": 174,
+      "discard_checks": 10000,
+      "repeat_identical": true,
+      "source_blob": "1079d1c6254fef8cb28270cf9115e869e3f0c95c",
+      "result_blob": "38d9a52e0bab6fcc805a35e4dc4b691cc4ab2892",
+      "source_commit": "e39db92dd0d1020ab8485c005872970de8c0ff41",
+      "result_commit": "d177298dd019f638de73dccb8da5225214b422a0",
+      "scope": "Exact BigInt arithmetic on synthetic path magnitudes at three h references and actual star/triangle integral spectra after deleting small roots. Not large near-band realizations. Two identical executions in JS tool runtime; archived source and output."
     }
   },
   "computational_audits": {
