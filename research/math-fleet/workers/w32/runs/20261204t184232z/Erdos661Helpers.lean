@@ -14724,9 +14724,15 @@ namespace W32GeometricEisenstein
 
 theorem entropy_gap_certificate : (7 : ℕ)^42 > 2^109 := by norm_num
 
-set_option maxRecDepth 12000 in
-set_option maxHeartbeats 4000000 in
-theorem entropy_tenth_certificate : (7 : ℕ)^420 > 2^1139 := by decide
+theorem entropy_tenth_certificate : (7 : ℕ)^420 > 2^1139 := by
+  calc
+    (7 : ℕ)^420 = (7^7)^60 := by rw [← pow_mul]
+    _ > (2^19)^60 := by gcongr <;> norm_num
+    _ = 2^1140 := by rw [← pow_mul]
+    _ = 2^1139 * 2 := by rw [← pow_succ]
+    _ > 2^1139 := by
+      have h : 0 < (2 : ℕ)^1139 := pow_pos (by decide) _
+      omega
 
 theorem local_representation_mass : 7 + 6*4 + 6*2 + 6 = (49 : ℕ) := by decide
 
@@ -14834,3 +14840,121 @@ theorem low_radix_norms :
     (3 : ℤ)^2-3*1+1^2 = 7 ∧ (4 : ℤ)^2-4*1+1^2 = 13 := by norm_num
 
 end W32CarryHeat
+
+namespace W32VariableCarry
+
+/-- Every choice of the final three signed digits determines exactly one first digit. -/
+def signedFiberEquiv {G : Type*} [AddCommGroup G] (r : G) :
+    {t : G × G × G × G // t.1 - t.2.1 - t.2.2.1 + t.2.2.2 = r} ≃ G × G × G where
+  toFun t := t.1.2
+  invFun t := ⟨(r + t.1 + t.2.1 - t.2.2, t), by
+    change r + t.1 + t.2.1 - t.2.2 - t.1 - t.2.1 + t.2.2 = r
+    abel⟩
+  left_inv := by
+    rintro ⟨⟨a,b,c,d⟩,h⟩
+    apply Subtype.ext
+    change (r + b + c - d,b,c,d) = (a,b,c,d)
+    have ha : r + b + c - d = a := by
+      rw [← h]
+      abel
+    rw [ha]
+  right_inv := by intro t; rfl
+
+theorem signedFiberCard {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G]
+    (r : G) :
+    Fintype.card {t : G × G × G × G // t.1 - t.2.1 - t.2.2.1 + t.2.2.2 = r} =
+      Fintype.card G ^ 3 := by
+  simpa [Fintype.card_prod, pow_succ, mul_assoc] using
+    Fintype.card_congr (signedFiberEquiv r)
+
+theorem signedSquare (a b c d : ℝ) :
+    (a-b-c+d)^2 = a^2+b^2+c^2+d^2 - 2*a*b - 2*a*c + 2*a*d +
+      2*b*c - 2*b*d - 2*c*d := by ring
+
+theorem signedCubicSwap (a b c d : ℝ) :
+    (a-b-c+d)^3 + (b-a-d+c)^3 = 0 := by ring
+
+theorem carryTelescopingStep (x y g h w v : ℂ) (hw : w*g = v*h) :
+    w * (h*x-g*y) + v*h*y = w*h*x := by
+  calc
+    w * (h*x-g*y) + v*h*y = w*h*x - (w*g)*y + (v*h)*y := by ring
+    _ = w*h*x := by rw [hw]; ring
+
+end W32VariableCarry
+
+namespace W32OrbitMatching
+
+def en (a b : ℤ) : ℤ := a*a-a*b+b*b
+
+theorem rotationNorm (a b : ℤ) : en (a-b) a = en a b := by
+  unfold en
+  ring
+
+theorem orthogonalDecomposition (a c : ℤ) :
+    en (a+c) (2*c) = en a 0 + en c (2*c) := by
+  unfold en
+  ring
+
+theorem orthogonalSignSwap (a c : ℤ) :
+    en (a+c) (2*c) = en (a-c) (-2*c) := by
+  unfold en
+  ring
+
+theorem adjacentEdgeNorm (a b : ℤ) :
+    en (a-(a-b)) (b-a) = en a b := by
+  unfold en
+  ring
+
+theorem antipodalAdjacentCross (a b c : Bool) :
+    a ≠ b ∨ b ≠ c ∨ c ≠ !a := by
+  cases a <;> cases b <;> cases c <;> decide
+
+theorem orbitHallRounding (a b : ℕ) (h : 6*a ≤ 6*b+1) :
+    a ≤ b := by omega
+
+theorem innerDiskUnique (r s d p : ℝ)
+    (h : r+s < p) (hd : d ≤ r+s) (hp : p ≤ d) : False := by linarith
+
+end W32OrbitMatching
+
+namespace W32ColorEquations
+
+theorem eisensteinNormSwap (a b : ℤ) :
+    a*a-a*b+b*b = (a-b)*(a-b)-(a-b)*(-b)+(-b)*(-b) := by ring
+
+theorem pathColorChange {α : Type*} (c : α → Bool) (x y z : α)
+    (h : c x ≠ c z) : c x ≠ c y ∨ c y ≠ c z := by
+  by_cases hxy : c x = c y
+  · right
+    intro hyz
+    exact h (hxy.trans hyz)
+  · exact Or.inl hxy
+
+theorem coreContainsBoth (a b n : ℕ) (ha : a ≤ n) (hb : b ≤ n)
+    (h : n < a+b) : 0 < a ∧ 0 < b := by omega
+
+theorem coreRadiusBudget (r t s x e : ℝ) (h : t+2*s < r)
+    (hx : x ≤ t) (he : e ≤ 2*s) : x+e < r := by linarith
+
+theorem componentTooLarge (a b n : ℕ) (h : a+b = 2*n)
+    (hc : n < a) : b < n := by omega
+
+def seedA : Finset (ℤ × ℤ) := {(4, 2), (2, 4), (-2, 2), (-4, -1), (-3, -4), (1, -3), (4, 1), (3, 4), (-1, 3), (-3, -3), (0, -3), (3, 0), (3, 3), (0, 3), (-3, 0), (-3, -2), (-1, -3), (2, -1), (3, 2), (1, 3), (-2, 1), (-3, -1), (-2, -3), (1, -2), (3, 1), (2, 3), (-1, 2), (-2, -2), (0, -2), (2, 0), (2, 2), (0, 2), (-2, 0), (-2, -1), (-1, -2), (1, -1), (2, 1), (1, 2), (-1, 1), (-1, -1), (0, -1), (1, 0), (1, 1), (0, 1), (-1, 0)}
+
+def seedB : Finset (ℤ × ℤ) := {(-5, -5), (0, -5), (5, 0), (5, 5), (0, 5), (-5, 0), (-5, -4), (-1, -5), (4, -1), (5, 4), (1, 5), (-4, 1), (-5, -3), (-2, -5), (3, -2), (5, 3), (2, 5), (-3, 2), (-5, -2), (-3, -5), (2, -3), (5, 2), (3, 5), (-2, 3), (-5, -1), (-4, -5), (1, -4), (5, 1), (4, 5), (-1, 4), (-4, -4), (0, -4), (4, 0), (4, 4), (0, 4), (-4, 0), (-4, -3), (-1, -4), (3, -1), (4, 3), (1, 4), (-3, 1), (-4, -2), (-2, -4), (2, -2)}
+
+def seedPalette : Finset ℤ :=
+    (seedA ×ˢ seedB).image fun p =>
+      (p.1.1-p.2.1)^2-(p.1.1-p.2.1)*(p.1.2-p.2.2)+(p.1.2-p.2.2)^2
+
+theorem seedA_card : seedA.card = 45 := by decide
+
+theorem seedB_card : seedB.card = 45 := by decide
+
+theorem seed_disjoint : Disjoint seedA seedB := by decide
+
+set_option maxRecDepth 20000 in
+set_option maxHeartbeats 4000000 in
+theorem seed_palette_card : seedPalette.card = 27 := by decide
+
+end W32ColorEquations
