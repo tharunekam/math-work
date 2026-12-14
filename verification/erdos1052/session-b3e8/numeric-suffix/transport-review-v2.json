@@ -22,7 +22,8 @@
   ],
   "independent_review": {
     "agent": "/root/swarm_audit",
-    "verdict": "The previous driver's source/event pins, complete identity/type/axiom gates, and twelve actual compile/kernel exit requirements were reviewed as sound. Requested transport hardening implemented; final confirmation pending."
+    "verdict": "PASS. Independently compared pre-collect and post-collect bytes with a2b6637f32d20a7f4abf89d922bf6f68609914ff and confirmed the proof gate is unchanged. New collect validates every recorded stream's raw length/hash, strict UTF-8 roundtrip, a per-file index, and an overflow exception. No blocking syntax or control-flow issue found by manual inspection.",
+    "precision_note": "The 1,000,000-byte limit applies to the JSON payload; the marker and newline add a few bytes. The complete line is still below 1 MiB."
   },
   "validation": {
     "equivalent_JavaScript_source_audit": "passed all 25 decoders, 922 scalar identities, 24 table identities and every scalar dependency",

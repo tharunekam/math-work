@@ -3,6 +3,13 @@ import NumericSuffixContractsB3e8
 import NumericSuffixTablesB3e8
 
 namespace E1052H3B3e8.NumericSuffix.TableContracts
+private theorem congrArg2 {α β γ : Type} (f : α → β → γ)
+    {a b : α} {c d : β} (hab : a = b) (hcd : c = d) :
+    f a c = f b d := by
+  cases hab
+  cases hcd
+  rfl
+
 theorem ordinary0_exact:Tables.ordinary0=WitegNumericInstructions.ordinary0:=
   congrArg2 List.cons Contracts.r0 (congrArg2 List.cons Contracts.r1 (congrArg2 List.cons Contracts.r2 (congrArg2 List.cons Contracts.r3 (congrArg2 List.cons Contracts.r4 (congrArg2 List.cons Contracts.r5 (congrArg2 List.cons Contracts.r6 (congrArg2 List.cons Contracts.r7 (congrArg2 List.cons Contracts.r8 (congrArg2 List.cons Contracts.r9 (congrArg2 List.cons Contracts.r10 (congrArg2 List.cons Contracts.r11 (congrArg2 List.cons Contracts.r12 (congrArg2 List.cons Contracts.r13 (congrArg2 List.cons Contracts.r14 (congrArg2 List.cons Contracts.r15 (congrArg2 List.cons Contracts.r16 (congrArg2 List.cons Contracts.r17 (congrArg2 List.cons Contracts.r18 (congrArg2 List.cons Contracts.r19 (congrArg2 List.cons Contracts.r20 (congrArg2 List.cons Contracts.r21 (congrArg2 List.cons Contracts.r22 (congrArg2 List.cons Contracts.r23 (congrArg2 List.cons Contracts.r24 (congrArg2 List.cons Contracts.r25 (congrArg2 List.cons Contracts.r26 (congrArg2 List.cons Contracts.r27 (congrArg2 List.cons Contracts.r28 (congrArg2 List.cons Contracts.r29 (congrArg2 List.cons Contracts.r30 (congrArg2 List.cons Contracts.r31 (congrArg2 List.cons Contracts.r32 (congrArg2 List.cons Contracts.r33 (congrArg2 List.cons Contracts.r34 (congrArg2 List.cons Contracts.r35 (congrArg2 List.cons Contracts.r36 (congrArg2 List.cons Contracts.r37 (congrArg2 List.cons Contracts.r38 (congrArg2 List.cons Contracts.r39 (rfl))))))))))))))))))))))))))))))))))))))))
 theorem ordinary1_exact:Tables.ordinary1=WitegNumericInstructions.ordinary1:=

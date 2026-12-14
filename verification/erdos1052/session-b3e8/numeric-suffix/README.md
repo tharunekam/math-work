@@ -18,7 +18,7 @@ The manifest binds five source files by byte count, SHA256, and Git blob. PureNu
 
 The four generated source files were recovered byte-for-byte at commit 4c95eaa18025c366cf7877125c3015dd4c8171d7 under draft-v1. NumericSuffixB3e8.lean, NumericSuffixContractsB3e8.lean, and NumericSuffixTablesB3e8.lean remain unchanged.
 
-NumericSuffixTableContractsB3e8.lean intentionally differs only in its diagnostic tail: it prints the axioms of all 24 table equality theorems rather than only two endpoint theorems. Its new SHA256 is ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3, Git blob ee6f68a00c92a63a2c5c12321dddb0dcb9fd16ba, and size 37,960 bytes. The previous 36,386-byte version remains in draft-v1 with SHA256 ed5d4c94d1e8eaceba42bd42fc112cdbf47e0b4e5a9cde5dcc55922e9ce4f8a4. All declaration and proof bytes are unchanged.
+The audit-only v2 of NumericSuffixTableContractsB3e8.lean differed only in its diagnostic tail: it prints the axioms of all 24 table equality theorems rather than only two endpoint theorems. That v2 SHA256 is ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3, Git blob ee6f68a00c92a63a2c5c12321dddb0dcb9fd16ba, and size 37,960 bytes. The previous 36,386-byte version remains in draft-v1 with SHA256 ed5d4c94d1e8eaceba42bd42fc112cdbf47e0b4e5a9cde5dcc55922e9ce4f8a4. All declaration and proof bytes in v2 were unchanged.
 
 ## Acceptance gates
 
@@ -41,3 +41,13 @@ The finalizer emits one bounded H3_SUFFIX_EVIDENCE_JSON marker containing exact 
 The workflow runs only for this branch and the exact owned workflow, driver, manifest, or five source paths. It does not trigger on SWARM_STATE.md or other sessions' files. It uses read-only repository permissions, immutable checkout/upload action pins, and no Mathlib installation.
 
 At package preparation time, the original core and the decoder definitions had previously compiled locally, but the 922-contract local attempt stopped at a 60-second harness deadline during startup contention. The scalar and table contracts had not been accepted by Lean, and no kernel replay of this numerical package had completed. The hosted workflow must establish its own fresh result; those prior observations are not acceptance evidence.
+
+## First hosted result and precise repair
+
+Run 49232651405 at source commit 402318ea2a3236360ca239ac537ea21e3f56de42 freshly compiled and independently replayed PureNumericDefault, the decoder definitions, all 922 scalar contracts, and the factored table definitions. The scalar module took 1.718 seconds to compile and 0.315 seconds to replay.
+
+The run then failed with 24 instances of “Unknown identifier congrArg2” in the table-contract module. That Mathlib convenience name is absent from the pinned Init environment. The exit was 1, with no timeout. The run did not accept the table identities or the final type guard; its complete source, raw errors, and text receipts remain available under results/run-49232651405.
+
+Version 3 adds exactly 178 bytes: a private binary congruence theorem proved by two equality eliminations followed by reflexivity. It changes no public equality statement, scalar proof, table value, or final hypothesis. Its table-contract source has SHA256 cc37e07f028aa02cc1dc1735a26501c2ae35c7fa1eba8d6c47f3ac0c89266ae5, Git blob bf965ab7ccd50c778b2c2313d38abf379a219a7f, and size 38,138 bytes. The source gate now explicitly requires that exact helper and exactly one private theorem. All other acceptance requirements remain in force.
+
+The portable regenerate.py embeds the original 25 decoder constants, reads the pinned original core, and reproduces the four numerical modules including this helper and all 24 axiom audits. It requires every expected output hash and refuses to overwrite differing sources. Regeneration itself does not assert Lean acceptance.

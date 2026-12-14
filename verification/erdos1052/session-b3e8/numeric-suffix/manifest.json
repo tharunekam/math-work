@@ -1,5 +1,5 @@
 {
-  "schema": "e1052-numeric-suffix-exact-values-v2",
+  "schema": "e1052-numeric-suffix-exact-values-v3",
   "session_id": "sess-20261214-0606-b3e8",
   "repository": "tharunekam/math-work",
   "branch": "swarm/problem-Erdos1052.erdos_1052",
@@ -47,9 +47,9 @@
       "sha256": "db9de75a2bfd9b31b96675c68a82bb625c85e534985aded5fc508f9e46231570"
     },
     "NumericSuffixTableContractsB3e8.lean": {
-      "git_blob": "ee6f68a00c92a63a2c5c12321dddb0dcb9fd16ba",
-      "bytes": 37960,
-      "sha256": "ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3"
+      "git_blob": "bf965ab7ccd50c778b2c2313d38abf379a219a7f",
+      "bytes": 38138,
+      "sha256": "cc37e07f028aa02cc1dc1735a26501c2ae35c7fa1eba8d6c47f3ac0c89266ae5"
     }
   },
   "type_guard_sha256": "87d19d87cbc55e4aec4882d89df062f7d71c50dd8e86e72fea60db20ee336f96",
@@ -71,5 +71,16 @@
   },
   "concrete_row_closures_supplied": 0,
   "full_H3_proof": false,
-  "stock_verdict": null
+  "stock_verdict": null,
+  "repair": {
+    "reason": "Init does not export Mathlib's congrArg2 convenience theorem. Actual hosted run 49232651405 failed on that missing identifier after all 922 scalar identities compiled and replayed successfully.",
+    "failed_source": {
+      "git_blob": "ee6f68a00c92a63a2c5c12321dddb0dcb9fd16ba",
+      "bytes": 37960,
+      "sha256": "ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3"
+    },
+    "change": "Add one explicitly audited private equality-induction congrArg2 helper; every public equality statement and every scalar proof is unchanged.",
+    "private_helper_sha256": "cdbcdac16f867ae4d8ed369d303ef913f711fe2d3214d983635ae1537946ae81",
+    "gates_relaxed": false
+  }
 }

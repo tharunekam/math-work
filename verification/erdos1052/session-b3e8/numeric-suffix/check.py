@@ -30,6 +30,14 @@ CORE_SHA = "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
 CORE_BLOB = "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965"
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 TIMEOUT = 600
+CONS_CONGR = """private theorem congrArg2 {α β γ : Type} (f : α → β → γ)
+    {a b : α} {c d : β} (hab : a = b) (hcd : c = d) :
+    f a c = f b d := by
+  cases hab
+  cases hcd
+  rfl
+
+"""
 
 
 def need(condition, message):
@@ -224,6 +232,9 @@ def inspect_sources(directory):
              "scalar proof/original value mismatch: " + str(index))
 
     table_code = contents["NumericSuffixTableContractsB3e8.lean"]
+    need(table_code.count(CONS_CONGR) == 1, "exact equality-induction helper required")
+    need(len(re.findall(r"(?m)^private theorem\b", table_code)) == 1,
+         "exactly one reviewed private congruence helper")
     table_pattern = (r"(?ms)^theorem\s+([A-Za-z0-9_]+)_exact\s*:\s*"
                      r"Tables\.([A-Za-z0-9_]+)\s*=\s*WitegNumericInstructions\.([A-Za-z0-9_]+)"
                      r"\s*:=\s*(.*?)(?=^theorem\b|^end\b|^#print\b|\Z)")
@@ -241,6 +252,7 @@ def inspect_sources(directory):
     need(sum(t["count"] for t in tables) == 922, "transitive axiom coverage of all 922 scalar proofs")
     summary = {"sources": bindings, "decoder_count": 25, "scalar_identity_count": 922,
                "table_identity_count": 24, "tables": tables, "all_original_Nat_values_equal": True,
+               "private_helper": {"name": "congrArg2", "sha256": digest(CONS_CONGR.encode("utf-8"))},
                "all_scalar_indices_covered_by_table_audits": True,
                "numerical_source_contains_strings": False,
                "concrete_row_closures_supplied": 0, "full_H3_proof": False, "stock_verdict": None}

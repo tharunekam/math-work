@@ -118,7 +118,7 @@ EXPECTED = {
     "NumericSuffixB3e8.lean": "5be83e8470e391b0561a35a36c2af2ab2850980707e1e68a9e494f853051a9ac",
     "NumericSuffixContractsB3e8.lean": "1d9de835c5e6020f35686b247c86819e225148533f4757f704abbbda29fa35ca",
     "NumericSuffixTablesB3e8.lean": "db9de75a2bfd9b31b96675c68a82bb625c85e534985aded5fc508f9e46231570",
-    "NumericSuffixTableContractsB3e8.lean": "ee2aba1e0788fabd89ace3be3a6d40265af316d035a0622889cb4ca98f7cebb3",
+    "NumericSuffixTableContractsB3e8.lean": "cc37e07f028aa02cc1dc1735a26501c2ae35c7fa1eba8d6c47f3ac0c89266ae5",
 }
 
 
@@ -171,6 +171,14 @@ def main():
     table_proofs = ("import PureNumericDefault\nimport NumericSuffixContractsB3e8\n"
                     "import NumericSuffixTablesB3e8\n\n"
                     "namespace E1052H3B3e8.NumericSuffix.TableContracts\n")
+    table_proofs += """private theorem congrArg2 {α β γ : Type} (f : α → β → γ)
+    {a b : α} {c d : β} (hab : a = b) (hcd : c = d) :
+    f a c = f b d := by
+  cases hab
+  cases hcd
+  rfl
+
+"""
     first = 0
     for name, literals, expressions in tables:
         encoded += "def " + name + ":List Nat:=[" + ",".join(expressions) + "]\n"
