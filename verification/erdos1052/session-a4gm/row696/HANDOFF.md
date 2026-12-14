@@ -50,13 +50,39 @@ the full-field segment check. Its strict compile, four named standard-axiom
 audits and independent native replay all exited 0; complete streams are in
 `composition/`.
 
-An untrusted native generator will emit full packed cursors every 32 actions.
+The untrusted native generator completed in 49.628 seconds with exit 0 and
+349917184 bytes sampled peak RSS. It emitted 34 full cursors and 33 segments;
+the complete literal source is 57555 bytes, SHA-256
+`e0d47fc22fb79e4528d4f545c9d4a445326535f752379a1a82d338e01d87445e`.
+The original 805 encoded instructions leave seven pending states at word zero.
+Those seven original digit-zero steps are retained, for 812 total fuel and the
+exact final cursor `([], 0)`. The segment fuels are 25 times 32, then 5, then
+seven times 1. `generation/attempt3/` retains the source, outputs, executable
+and source hashes, process observations and successful receipt; both earlier
+interrupted generator attempts remain separately recorded. The root's
+metadata consistency review confirms the exact original literal and final
+cursor but does not count these witnesses as proofs.
+
 Each adjacent segment must be checked independently in Lean. Every ordered
 pending child, remaining depth, optional state, state lower bound, tag list,
 fraction numerator/denominator and packed instruction suffix is retained.
 The generator contributes witnesses only. The composition theorem joins
 proved segment equalities without asking the kernel to rerun their union.
 Initial and final endpoints must be the unchanged root and `([], 0)`.
+
+`Binding.lean` independently states and proves the original table position.
+Its two strict compiler checks exited 0 (4.875 seconds /421932 KiB and
+17.322 seconds /370740 KiB sampled RSS). Each subsequent full fresh kernel
+traversal reached the unchanged 300-second deadline and was terminated with
+exit -15, with empty output; their causes remain unclassified. Both final
+receipts and the precise old/new runner versions are preserved under
+`attempt-packed-1/binding-1/` and `binding-native-2/`. The later runner uses
+absolute release executable paths for reproducibility; the evidence does not
+establish that executable resolution caused the prior waits. A target-only
+Binding replay and the bounded segment checks are the next gates. Common
+imported definitions were already compiled and independently replayed in the
+completed exact-bridge packet. No failed fresh traversal is described as a
+successful one.
 
 One finite row remains unproved. No whole H3, stock-check acceptance, upstream
 filing, performance improvement or root solution is asserted. Preserve the

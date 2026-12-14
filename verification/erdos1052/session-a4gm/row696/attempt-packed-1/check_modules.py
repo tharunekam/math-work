@@ -13,6 +13,7 @@ import time
 REPO = Path('/workspace/scratch/423311be99f4/math-work')
 RUNTIME = Path('/workspace/scratch/423311be99f4/tools-runtime/h3')
 HERE = Path(__file__).resolve().parent
+BIN = Path('/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin')
 VERSION = 'Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)'
 
 def sha(path):
@@ -86,7 +87,7 @@ def run(label, cmd, cwd=REPO):
     return out.read_text(), err.read_text()
 
 try:
-    version, stderr = run('lean-version', ['lean','--version'])
+    version, stderr = run('lean-version', [BIN/'lean','--version'])
     assert version.strip() == VERSION and not stderr
     receipt['lean_version'] = version.strip()
     for arg in args.sources:
@@ -101,13 +102,13 @@ try:
         source = {'path': str(rel), 'sha256': sha(src), 'bytes': src.stat().st_size,
                   'module': module, 'snapshot': snapshot.name}
         receipt['sources'].append(source)
-        out, err = run('compile-'+src.stem, ['lean','-j1','-DElab.async=false',
+        out, err = run('compile-'+src.stem, [BIN/'lean','-j1','-DElab.async=false',
             '-DwarningAsError=true','-M1800','-o',obj,rel])
         assert not out and not err, 'Strict compile produced nonempty output'
         assert sha(src) == source['sha256']
         source['object_sha256'] = sha(obj)
         if args.kernel != 'none':
-            cmd = ['leanchecker'] + (['--fresh'] if args.kernel=='fresh' else []) + ['--verbose',module]
+            cmd = [BIN/'leanchecker'] + (['--fresh'] if args.kernel=='fresh' else []) + ['--verbose',module]
             out, err = run('kernel-'+src.stem, cmd, RUNTIME)
             assert out == 'replaying '+module+(' with --fresh' if args.kernel=='fresh' else '')+'\n' and not err
             assert sha(obj) == source['object_sha256']
