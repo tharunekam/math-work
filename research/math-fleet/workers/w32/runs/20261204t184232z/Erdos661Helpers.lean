@@ -15215,6 +15215,7 @@ theorem nonzero_pin_snd_injective {F : Type*} [Field F]
     rw [mul_comm]
     exact a.property
   have h₂ : (v-a.val.2)*(u-b.val.1) = L := by
+    change a.val.2 = b.val.2 at hab
     rw [hab, mul_comm]
     exact b.property
   exact Prod.ext (nonzero_pin_snd_unique hL h₁ h₂) hab
@@ -15347,7 +15348,7 @@ theorem transfer_product (a b : ℤ) (h : b + 2 ≤ a) :
   nlinarith
 
 theorem uniform_sieve_cap (k W L q : ℝ)
-    (hk : 0 ≤ k) (hW : 0 < W) (hq : 0 < q)
+    (hk : 0 ≤ k) (hW : 0 < W) (_hq : 0 < q)
     (hm : 4*q*L ≤ W)
     (hs : k * (W - 2*q*L) ≤ 2*q*W) :
     k ≤ 4*q := by
@@ -15359,7 +15360,7 @@ theorem uniform_sieve_cap (k W L q : ℝ)
   nlinarith
 
 theorem energy_lower (m n q K : ℝ)
-    (hm : 0 < m) (hn : 1 ≤ n) (hq : 0 ≤ q)
+    (_hm : 0 < m) (hn : 1 ≤ n) (hq : 0 ≤ q)
     (hmn : m ≤ n) (hK : 0 ≤ K)
     (h : m*n ≤ K*(m+4*q*(n-1))) :
     m ≤ K*(1+4*q) := by
@@ -15383,3 +15384,21 @@ theorem witness_palette :
 theorem witness_integer_cap : (7*13*19*31*37 : ℕ) > 70*35*35 := by decide
 
 end W32WideStrips
+
+namespace W32TightSieveWitness
+
+def A : Finset (ℤ × ℤ) := {(-24,-30),(0,0),(1,0)}
+def B : Finset (ℤ × ℤ) := {(-1,-1),(0,1),(39,27)}
+def sq (a b : ℤ × ℤ) : ℤ :=
+  (a.1-b.1)^2-(a.1-b.1)*(a.2-b.2)+(a.2-b.2)^2
+
+theorem exact_palette :
+    A.card = 3 ∧ B.card = 3 ∧ Disjoint A B ∧
+    (A.product B).image (fun z => sq z.1 z.2) =
+      {1,3,703,793,1147,1197,3627} := by decide
+
+theorem strict_vandermonde : (7*13*19*31*37 : ℕ) > 69*34*35 := by decide
+
+theorem tight_radius : (69 : ℕ)^2 ≤ 4*1197 ∧ 4*1197 < 70^2 := by decide
+
+end W32TightSieveWitness
