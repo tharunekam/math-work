@@ -13,6 +13,7 @@ import os
 import re
 import signal
 import subprocess
+import sys
 import tarfile
 import time
 import traceback
@@ -358,6 +359,27 @@ def main():
         print(json.dumps({"status": receipt["status"], "module": args.module,
                           "commands": len(receipt["commands"]), "objects": len(receipt["objects"]),
                           "complete_two_module_gate": False}), flush=True)
+    receipt_raw = (results / "receipt.json").read_bytes()
+    audit_path = results / "fresh-type-and-axiom-audit.stdout"
+    audit_raw = audit_path.read_bytes() if audit_path.is_file() else None
+    print("QX4D_TEXT_BINDINGS " + json.dumps({
+        "receipt_bytes": len(receipt_raw), "receipt_sha256": sha(receipt_raw),
+        "audit_stdout_bytes": len(audit_raw) if audit_raw is not None else None,
+        "audit_stdout_sha256": sha(audit_raw) if audit_raw is not None else None,
+    }), flush=True)
+    print("QX4D_RECEIPT_JSON_BEGIN", flush=True)
+    sys.stdout.buffer.write(receipt_raw)
+    sys.stdout.buffer.flush()
+    print("QX4D_RECEIPT_JSON_END", flush=True)
+    if audit_raw is not None:
+        print("QX4D_TYPE_AXIOM_STDOUT_BEGIN", flush=True)
+        sys.stdout.buffer.write(audit_raw)
+        if audit_raw and not audit_raw.endswith(b"\n"):
+            sys.stdout.buffer.write(b"\n")
+        sys.stdout.buffer.flush()
+        print("QX4D_TYPE_AXIOM_STDOUT_END", flush=True)
+    else:
+        print("QX4D_TYPE_AXIOM_STDOUT_MISSING", flush=True)
     return 0 if receipt["success"] else 1
 
 
