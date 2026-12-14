@@ -1,0 +1,7 @@
+# G92: selected 78-bit plateau
+
+Every feasible lift of 2048 CRT classes was classified on [301233253861253559031466, 308725045410614965052574]. The selected interval has constant inventory of 4855 registered pairs (4846 distinct shifts), all eligible residuals exceeding 4093. Beam selects 1024 per parity by surviving shift count then increasing residue, successively mod primes through 59. JS uses the twelve-base bound; independent C++ uses a sieve through 4093 and GMP thirteen-base MR. Both give 8041 targets, zero counterexamples, indexed total 309988, distinct total 308965, min 10 and max 74. All wheel summaries and unique minimizer match; no byte-for-byte comparison with discarded primary stream claimed.
+
+The exact minimum at n=305913230745873407330323 is separately established by 108 recursive Lucas non-base nodes and proper-divisor/Fermat certificates for every other residual. The verifier uses only the Python standard library and exact integer arithmetic. Reproduce with commands in RECEIPT.json. This is finite selected-class evidence only. No new contiguous coverage, Lean proof, or resolution of the full Hou–Zeng statement.
+
+Prior art: G90 selected class search; Sorenson–Webster, Strong pseudoprimes to twelve prime bases, Math. Comp. 86 (2017), 985–1003, https://doi.org/10.1090/mcom/3134. Preserve existing authorship and exact registered statement blob 0272067ceb5dbe22f40398c65439db9d639994f3.
