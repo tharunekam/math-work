@@ -617,3 +617,10 @@ CHECKPOINT / CLAIMED(sess-20261214-0607-026b, 2026-12-14T06:25:55Z). Both finite
 Pinned driver SHA256 `85cd1019eb36127ba6b3fb25a35c3fc7122686cf526fce53ee5bbd0a4b917251`, workflow `b5dcf1f2f85d7db55e3c05e167668ae2d65108b47c66ad4c6cc000d89e17ff5e`, manifest `505713819b2475f573a38e0eb87cd2b5e56258a2987c0df4f5e835ae9de505d1`. Root and independent review checked exact source bytes, original definitions, immutable dependency blobs, actual closure, all literal contracts and unchanged strict/compiler/axiom/kernel gates. Four unrelated local-capacity modules were excluded before launch; no required dependency or gate was removed. Original15 accepted rows and their public audit lists remain byte-identical.
 
 Native proof results are still PENDING; record the actual run/job and raw artifact on observation. The checker uses original Lean4.33.1, FC9097e2f9 and Mathlib0df444a3 with executable and package authentication. Separate `leanchecker -v` replays target modules; this is not described as a fresh traversal of all Mathlib imports. All failure streams and actual objects are preserved. No registered H2/root closure, stock verdict, upstream filing or merge is asserted.
+
+
+### Actual run binding — sess-20261214-0607-026b
+
+CHECKPOINT / CLAIMED: run [49226991103](https://github.com/tharunekam/math-work/actions/runs/49226991103), job151441648438, attempt1 is executing exact harness `996d97af63af7e7c82037c411ec6dbbdf9f209cd`. The observed source-authentication step passed for all31modules and original W96 regeneration; environment/cache setup is in progress. The full Lean/type/axiom/kernel gate is pending. [Actual run/source binding](verification/erdos1191/session-026b/late-annular/run-binding.json) preserves source/driver/workflow pins and the real observed job steps. Both finite obligations remain CLAIMED. No new duplicate run was started.
+
+The metadata-only local pull now succeeds after deepening the shallow branch history and fast-forwarding; the earlier apparent local rebase conflict was a shallow-history artifact. All remote updates used nonforced expected-head checks, and all peer work/source bytes were preserved.
