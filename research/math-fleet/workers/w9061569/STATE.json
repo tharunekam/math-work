@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 original designated run ID confirmed by successful stock planner heartbeat, revision 6941, expiry 2026-12-14T15:18:28.948997Z. Registered verified checkpoint bac3b473e765aa6cf7104ec5e0b5d1c745cf77f8; supplemental strict regular graph control added after heartbeat. No extra heartbeat required.",
+  "coordination": "G26 original designated run ID confirmed registry revision 6958 with expiry 2026-12-14T16:40:08.319440Z and registered checkpoint 7459744f81af4d51024734042ab72d232172cfbb; verified partner milestone ready for stock planner renewal.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5362,6 +5362,40 @@
         "expires_at": "2026-12-14T15:18:28.948997Z",
         "status": "success; independently read back"
       }
+    },
+    "g26_triangle_partner_transport": {
+      "proof": "eebc9e9ba32ab5e6e43a8f95169aef2d0482df65",
+      "proof_path": "research/math-fleet/workers/w9061569/regular/triangle-partner-transport.md",
+      "verification_branch": "verification/w9061569-g26-triangle-partner-20261214",
+      "scope": "Exact triangle-partner hinge sum(2Cq-c)_+ <= q^TCq, arbitrary fractional second label x, (q-2x)^T h >= a_q-2x^T(g-p), old projection debit gap^2/||w-Ew||^2, all fixed offsets. Strict normalized 3-class matrix separation passing all earlier class-constant fractional triangle rounding/Jensen and original edge capacity. Actual mixed regular and irregular nearest-band strict finite caps; no universal forbidden orders.",
+      "module": {
+        "source": "regular/TrianglePartnerTransport.lean",
+        "source_commit": "e8d67518fc14889398142e35dc0d1b7307e399dc",
+        "run": 49320908642,
+        "job": 151763609288,
+        "blob": "4919613b4d617853df3312b4322341883f693155",
+        "sha256": "f70dbe5884606b0d7fcfbf7fd0d83b7299d40dc60cbcb7f3fe0686e3c6fa672b",
+        "declarations": 9,
+        "exit_code": 0
+      },
+      "receipt_commit": "182efaf96c0fd94935cd9557b448eb85d3d0dfcf",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/triangle-partner-transport-receipts.json",
+      "historical_declarations": 10,
+      "audit": {
+        "source_sha256": "0adf2a16859a9203322573c9b56032e532d9dfbc484819bfb91c3b57fea10a11",
+        "result_sha256": "a62ed631efaacdf60e40280e35acc1c33439687857f4465dc80fe1167b668f23",
+        "graphs": 166,
+        "irregular": 113,
+        "fractional_partner_checks": 1992,
+        "binary_ledgers": 9049,
+        "positive_gaps": 811,
+        "cap_checks": 27147,
+        "strict_caps": 2433,
+        "quotient_checks": 4913,
+        "executions": 2,
+        "byte_identical": true,
+        "scope": "Local audit attachments only; source and output SHA256 recorded. Prior graph and projection helpers required. Strict regular N=12 d=3 old 833/4 new 9161/44; irregular N=6 d=2 nearest-band old 41/4 new 1669/164. No large witness."
+      }
     }
   },
   "results": [
@@ -6034,7 +6068,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Investigate simultaneous triangle-moment constraints across partitions and fractional labels, especially complementary lower bounds on leave clustering and restrictions away from central incidence. Do not claim universal forbidden orders from same-label scalar separations. Inspect live registry first; existing historical publication records preserved.",
+  "next_action": "Continue from triangle-partner hinge by optimizing the full convex interval-plus-partner relaxation and complementary original triangle degree/leave incidence. Seek exclusions independent of high clustering. Check live lease before writes, no duplicate publisher filing, no universal conclusion from fixed-label tests.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6344,26 +6378,26 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Triangle-incidence lower moment and two-center interval transport; six auxiliary declarations kernel-accepted first attempt, ten historical G16 declarations independently revalidated from actual compiler logs. Graph extraction, Jensen, binary optimality and limits mathematical. Root remains open.",
+  "current_scope": "Triangle-partner hinge, simultaneous weighted moment and strict projection debit for arbitrary fractional labels at all fixed offsets; nine auxiliary declarations kernel accepted, ten historical G16 declarations revalidated. Complete graph extraction and asymptotic theorem mathematical. Root remains open.",
   "most_recent_pinned_check": {
-    "run": 49300360635,
-    "job": 151690749385,
-    "source_commit": "a316c4b9aba210f65fb75fa34cb8eefbc8fb1f57",
-    "module": "TriangleMomentTransport",
-    "declarations": 6,
-    "exit_code": 0,
-    "sha256": "706452a93045424981c90fc7a9573a9920f05c82a6c49094065db9eacc687ec6",
-    "receipt": "e57effeccb01c612fb71e6836b848b9eecc09c87"
+    "source": "regular/TrianglePartnerTransport.lean",
+    "source_commit": "e8d67518fc14889398142e35dc0d1b7307e399dc",
+    "run": 49320908642,
+    "job": 151763609288,
+    "blob": "4919613b4d617853df3312b4322341883f693155",
+    "sha256": "f70dbe5884606b0d7fcfbf7fd0d83b7299d40dc60cbcb7f3fe0686e3c6fa672b",
+    "declarations": 9,
+    "exit_code": 0
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact Lean statement open; signed API endpoints inaccessible; no new submission.",
+    "root": "Fresh public exact Lean statement open; canonical root main proof file 404; signed API endpoints inaccessible; no new submission.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current blob match"
+      "canonical_read": "fresh immutable/current exact bytes match"
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -6371,20 +6405,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "immutable landing metadata reconfirmed, fresh content read rate-limited; earlier attribution preserved"
+      "canonical_read": "fresh immutable/current exact bytes match, replacement attribution preserved"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "immutable landing metadata reconfirmed; current content read rate-limited"
+      "canonical_read": "fresh immutable/current exact bytes match"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success; read-only.",
-    "limitations": "No duplicate filing. Signed endpoints inaccessible and H3/descendant canonical content rate-limited. Independent helper agents unavailable."
+    "limitations": "No duplicate filing. Signed API endpoints inaccessible; independent helper agents unavailable."
   },
   "formalization": {
     "g23_binary_rank_profile": {
