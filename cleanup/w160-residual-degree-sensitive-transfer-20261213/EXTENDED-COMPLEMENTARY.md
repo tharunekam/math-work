@@ -1,0 +1,5 @@
+# W160: extended complementary greedy orderings and rational ratios
+
+Continuation of COMPLEMENTARY-GREEDY.md at 69cf3028055419c32cce3ae92be267fd372282f2. On each prefix strip use the same affine feasible half and complement and the same exact copositivity implication. Extend the search to every single transposition, every single-position relocation, and positive coprime integer weights a,b with a+b <= 10. The original proof and attribution are unchanged. No global selector is asserted.
+
+Exact BigInt search reproduced twice: {"tested":101,"trials":19926,"fanChecks":34712,"mixtures":616693,"covered":53,"failed":48}. Separate determinant, prefix, area and vertex audit: {"triangles":53,"areaChecks":53,"vertexChecks":468,"matrixChecks":202,"faceChecks":1414,"stationary":667,"forward":72,"complement":110,"weighted":20}. All witnesses are disjoint from the previously certified catalogue triangles by the exact unresolved input set. New lower bound 17142585; remaining sampled triangles 48. Registered whole-cell baseline 991/1006 unchanged. No new native Lean or root acceptance claimed. Prior hosted run 49179662283 passed.
