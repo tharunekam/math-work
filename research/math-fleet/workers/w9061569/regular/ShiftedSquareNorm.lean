@@ -61,8 +61,9 @@ theorem shifted_norm_sum {ι : Type*} (S : Finset ι) (x : ι → ℝ)
     (7/5)*(S.card:ℝ) ≤ ∑ i ∈ S, x i := by
   classical
   have h := Finset.sum_le_sum (fun i hi => shifted_norm_pointwise (x i) (hp i hi) (hn i hi))
-  simp only [Finset.sum_add_distrib, Finset.mul_sum, Finset.sum_sub_distrib,
+  simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib,
     Finset.sum_const, nsmul_eq_mul] at h
+  rw [← Finset.mul_sum, ← Finset.mul_sum] at h
   linarith
 
 theorem shifted_norm_interpolation (a m r : ℝ) :
