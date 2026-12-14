@@ -19,7 +19,7 @@ The output directory must not already exist. Each matrix worker checks one row.
 
 Rows 634 and 640 use the same invocation with the corresponding row number. The checker requires that Git HEAD equal the supplied immutable source commit. It also verifies the independently reviewed input hashes, including every proof source, the original ordinary-cell contract, the unchanged numeric foundation and adapters, and the canonical explicit-contract guard.
 
-The Lean toolchain is exactly 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The official Linux archive must be 570405234 bytes with SHA256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235. Both executable hashes are pinned separately. The workflow must extract that verified archive into the SDK directory before invoking this script.
+The Lean toolchain is exactly 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6. The official Linux archive must be 570405234 bytes with SHA256 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235. Both executable hashes are pinned separately. The workflow must extract that verified archive into the SDK directory before invoking this script. The runner clears inherited LEAN_SYSROOT, LEAN_PATH, and LEAN_SRC_PATH before each Lean process, and uses only the new generated module tree plus the pinned SDK search path.
 
 ## Required gates
 
@@ -44,7 +44,7 @@ There is no automatic retry, no resource-budget increase, and no reuse of an old
 
 ## Evidence
 
-The output contains final-result.json, input-manifest.json, imports.json, sdk-objects.json, generated-objects.json, axioms.json, and exact stage reservation/receipt JSON plus raw stdout and stderr. The output build directory also contains freshly produced source copies and .olean objects. Upload the complete directory as a GitHub artifact even on failure.
+The output contains final-result.json, input-manifest.json, imports.json, sdk-objects.json, generated-objects.json, axioms.json, and exact stage reservation/receipt JSON plus raw stdout and stderr. Every bound input is copied byte-for-byte under source-snapshot/ with its original relative path, and the exact executing checker is saved as verifier-source.py. Both original and copied source hashes are checked before and after execution. The output build directory also contains freshly produced source copies and .olean objects. Upload the complete directory as a GitHub artifact even on failure.
 
 Every completed stage prints an E1052_STAGE JSON record, and completion prints E1052_RESULT. With --emit-text-evidence, JSON and text evidence is also emitted as E1052_TEXT records using ordered base64 chunks of 6144 raw bytes. Concatenating the chunk values in order reconstructs a file's base64; each file includes its byte count and SHA256. No native executable or .olean bytes are printed. The SDK object inventory remains complete in the artifact but is omitted from these text chunks to keep job logs reasonable; its byte count and SHA256 remain in final-result.json.
 

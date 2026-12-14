@@ -217,7 +217,15 @@ class Verifier:
         path = self.source / relative
         require(path.is_file(), 'Missing input ' + str(relative))
         require(sha256(path) == expected_sha, 'Input SHA mismatch: ' + str(relative))
-        self.inputs[str(relative)] = dict(file_binding(path), git_blob_sha1=blob_sha1(path))
+        snapshot = self.output / 'source-snapshot' / relative
+        snapshot.parent.mkdir(parents=True, exist_ok=True)
+        with snapshot.open('xb') as stream:
+            stream.write(path.read_bytes())
+        require(file_binding(snapshot) == file_binding(path), 'Input snapshot changed: ' + str(relative))
+        self.inputs[str(relative)] = dict(
+            file_binding(path), git_blob_sha1=blob_sha1(path),
+            snapshot_path=str(snapshot.relative_to(self.output)),
+            snapshot_sha256=sha256(snapshot))
         return path
 
     def check_sealed(self):
@@ -248,7 +256,7 @@ class Verifier:
         stdout_path = Path(str(prefix) + '.stdout.log')
         stderr_path = Path(str(prefix) + '.stderr.log')
         env = os.environ.copy()
-        for key in ['LEAN_PATH', 'LEAN_SRC_PATH', 'LEAN_OPTS', 'LEAN_THREADS']:
+        for key in ['LEAN_PATH', 'LEAN_SRC_PATH', 'LEAN_SYSROOT', 'LEAN_OPTS', 'LEAN_THREADS']:
             env.pop(key, None)
         env['PATH'] = str(self.sdk / 'bin') + os.pathsep + env.get('PATH', '')
         env['LEAN_PATH'] = str(self.build)
@@ -339,7 +347,13 @@ class Verifier:
         head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.source,
                                        text=True, timeout=30).strip()
         require(head == args.source_commit, 'Source checkout HEAD does not match requested commit')
-        self.report['verifier_source'] = dict(file_binding(__file__), path=str(Path(__file__).resolve()))
+        verifier_snapshot = self.output / 'verifier-source.py'
+        with verifier_snapshot.open('xb') as stream:
+            stream.write(Path(__file__).read_bytes())
+        require(file_binding(verifier_snapshot) == file_binding(__file__), 'Verifier snapshot changed')
+        self.report['verifier_source'] = dict(
+            file_binding(__file__), path=str(Path(__file__).resolve()),
+            snapshot_path='verifier-source.py', git_blob_sha1=blob_sha1(__file__))
         archive = Path(args.sdk_archive).resolve()
         require(archive.stat().st_size == ARCHIVE_BYTES, 'Unexpected Lean archive size')
         require(sha256(archive) == ARCHIVE_SHA, 'Official Lean archive SHA mismatch')
@@ -452,6 +466,12 @@ class Verifier:
             require(file_binding(self.source / relative) == {
                 'bytes': expected['bytes'], 'sha256': expected['sha256']},
                 'Source changed after checking: ' + relative)
+            require(file_binding(self.output / expected['snapshot_path']) == {
+                'bytes': expected['bytes'], 'sha256': expected['sha256']},
+                'Source snapshot changed after checking: ' + relative)
+        require(file_binding(verifier_snapshot) == file_binding(__file__)
+                and sha256(__file__) == self.report['verifier_source']['sha256'],
+                'Verifier source changed during checking')
         require(subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=self.source,
                                         text=True, timeout=30).strip() == args.source_commit,
                 'Source checkout HEAD changed during verification')
