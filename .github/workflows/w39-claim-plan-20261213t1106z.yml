@@ -2,7 +2,7 @@ name: W39 original claim plan
 # Replan heartbeat after concurrent operations registry revision 6968; no force update.
 on:
   push:
-    branches: [research/w39-claim-plan-20261214t1607z]
+    branches: [research/w39-claim-plan-20261214t1707z]
 permissions:
   contents: read
 jobs:
@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"release","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t1607z","generation":94,"checkpoint":{"commit":"ed92e7af8f83809d454ba7d7ce011fbf4f0a0ba9","path":"research/math-fleet/workers/w39/STATE.json"},"now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261214t1707z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
