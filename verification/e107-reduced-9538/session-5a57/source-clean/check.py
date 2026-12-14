@@ -16,7 +16,7 @@ import subprocess
 import time
 
 SESSION = "sess-20261214-0558-5a57"
-SOURCE_COMMIT = "541929eeab6ce488446aca730aa0093d5c7c83c8"
+SOURCE_COMMIT = "b698deaa4f2165a7b72285a482a0dd4889e46253"
 UPSTREAM_COMMIT = "c73ac2880df97f53198524ada47b44565d33a98e"
 STRICT = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
           "-DwarningAsError=true", "-DautoImplicit=false",

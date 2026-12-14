@@ -1,0 +1,127 @@
+{
+  "schema": "e107-v6-activation/v1",
+  "session": "sess-20261214-0558-5a57",
+  "timestamp": "2026-12-14 09:00:45 UTC",
+  "source_commit": "b698deaa4f2165a7b72285a482a0dd4889e46253",
+  "source_review": "324d9117160b7b001fc68f5f66a5f343e165335d",
+  "control_review": "b399ac2c83a0e97382add62941568ad20ef36962",
+  "packet": "d18e68c4b4e807970e769d7cd6518e8e855a199d",
+  "native_pre_push": {
+    "stage": "e107-v6-activation-retry-pull",
+    "exit_code": 0,
+    "head": "932f1b43cdc21599f06ebfba3016ebc399f58206",
+    "ledger": "fb89034fae44302be13306d67af7869d9e0a53e3",
+    "clean": true
+  },
+  "native_pull_command": "python3 - <<'V6_RETRY_PULL'\nimport json,os,subprocess\nroot='/workspace/scratch/4a9587a81800/persistent-e107-5a57-KLYbLt'\nbranch='swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nr=subprocess.run(['git','-C',root,'pull','--rebase','--no-stat','--quiet','origin',branch],env=dict(os.environ,GIT_TERMINAL_PROMPT='0'),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,timeout=60)\nif r.returncode:\n print(json.dumps({'stage':'e107-v6-activation-retry-pull','exit_code':r.returncode,'stderr':r.stderr[-1500:]}))\n raise SystemExit(r.returncode)\ng=lambda *a:subprocess.check_output(['git','-C',root,*a],text=True).strip()\nprint(json.dumps({'stage':'e107-v6-activation-retry-pull','exit_code':0,'head':g('rev-parse','HEAD'),'ledger':g('rev-parse','HEAD:SWARM_STATE.md'),'clean':g('status','--porcelain')==''}))\nV6_RETRY_PULL",
+  "api_parent": "932f1b43cdc21599f06ebfba3016ebc399f58206",
+  "rejected_unattached_activation_candidate": "806a2fbf1abcce62ea38c9ccbd1268a677cd43b8",
+  "root_control_checks": {
+    "driverOnlySourcePin": true,
+    "readerOnlyPins": true,
+    "q3OnlyModule3Changed": true,
+    "q3ExactNewSource": true,
+    "q3GatesUnchanged": true,
+    "q3OnlyWorkflowPinAndProvenance": true,
+    "q4OnlyModule3Changed": true,
+    "q4ExactNewSource": true,
+    "q4GatesUnchanged": true,
+    "q4OnlyWorkflowPinAndProvenance": true
+  },
+  "source_checkpoint_readbacks": [
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant3/terminal-failure/full-authentication-export.json",
+      "expected": "95ee4242accb417e1741fb360457200b6239efcc",
+      "actual": "95ee4242accb417e1741fb360457200b6239efcc",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant3/terminal-failure/unchanged-reader-rejection.json",
+      "expected": "7d8640953ebe375721ae1b3e9954a301f8cab880",
+      "actual": "7d8640953ebe375721ae1b3e9954a301f8cab880",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant3/terminal-failure/original-native-receipt.json",
+      "expected": "58f0a329dd5b79be56f30d96492a9553f4012205",
+      "actual": "58f0a329dd5b79be56f30d96492a9553f4012205",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant3/terminal-failure/terminal-job.log",
+      "expected": "055ebfb6fa5ed94237f89dd9eb4320c8ffcefff0",
+      "actual": "055ebfb6fa5ed94237f89dd9eb4320c8ffcefff0",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant4/terminal-failure/full-authentication-export.json",
+      "expected": "ff190f56af6fecd5b81d774d7ed3922024d94a26",
+      "actual": "ff190f56af6fecd5b81d774d7ed3922024d94a26",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant4/terminal-failure/unchanged-reader-rejection.json",
+      "expected": "d0b781fa712a4d482f619b6eedca24d39b23692d",
+      "actual": "d0b781fa712a4d482f619b6eedca24d39b23692d",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant4/terminal-failure/original-native-receipt.json",
+      "expected": "42cc4182b6002fbe79331f784fc40e356961158b",
+      "actual": "42cc4182b6002fbe79331f784fc40e356961158b",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/quadrant4/terminal-failure/terminal-job.log",
+      "expected": "7effda506180ffe845e7828260b6d20a7e8924a0",
+      "actual": "7effda506180ffe845e7828260b6d20a7e8924a0",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v5/failure-index.json",
+      "expected": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607",
+      "actual": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607",
+      "pass": true
+    },
+    {
+      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+      "expected": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070",
+      "actual": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2-term.json",
+      "expected": "0979c6ca7b223853860a5897b86bf5786cc6c8fa",
+      "actual": "0979c6ca7b223853860a5897b86bf5786cc6c8fa",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/independent-source-review.json",
+      "expected": "324d9117160b7b001fc68f5f66a5f343e165335d",
+      "actual": "324d9117160b7b001fc68f5f66a5f343e165335d",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/root-source-checkpoint.json",
+      "expected": "758afb8415d459c464ab0efa10783ab63eb62275",
+      "actual": "758afb8415d459c464ab0efa10783ab63eb62275",
+      "pass": true
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/owned-cache-cleanup.json",
+      "expected": "8e5985c8b26729dfafbf9b57bc3a4eb7bea1509e",
+      "actual": "8e5985c8b26729dfafbf9b57bc3a4eb7bea1509e",
+      "pass": true
+    }
+  ],
+  "source_native_post_fetch": {
+    "stage": "e107-v6-source-native-post-fetch",
+    "exit_code": 0,
+    "head": "b698deaa4f2165a7b72285a482a0dd4889e46253",
+    "contains_source": true
+  },
+  "accepted_native_quadrant": false,
+  "official_stock_accepted": false,
+  "root_problem_proved": false,
+  "publication_performed": false
+}

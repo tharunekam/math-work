@@ -3,7 +3,7 @@
   "enabled": true,
   "mode": "SOURCE_CLEAN",
   "session": "sess-20261214-0558-5a57",
-  "source_commit": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+  "source_commit": "b698deaa4f2165a7b72285a482a0dd4889e46253",
   "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
   "runtime": {
     "repository": "google-deepmind/formal-conjectures",
@@ -34,15 +34,15 @@
     ],
     "source_cap_bytes": 524288
   },
-  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged. A second explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 by removing only the compiler-reported unused Bool.xor_assoc argument; the full strict policy remains unchanged. A third explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1 using only explicit clearing of two redundant proof assumptions before the unchanged projection proofs, and the supported push Not syntax; every declaration signature and strict gate remains unchanged.",
+  "method": "All mapped canonical and bespoke sources are rebuilt once in a fresh output root. This SOURCE_CLEAN method supersedes the maps' artifact-reuse execution preconditions for this run only; original subgroup stock checks and artifact-authentication scopes remain separate. No peer native objects or stock-result claims are reused. One explicit owned proof-body-only compatibility copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1; its original canonical bytes and exact reversible one-line proof repair are recorded. Compiler flags, source caps, fresh kernel checks, literal target types and axiom policy are unchanged. A second explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1 by removing only the compiler-reported unused Bool.xor_assoc argument; the full strict policy remains unchanged. A third explicit owned copy replaces canonical module OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1 with direct proofs by the original three-case packet axiom, genuine term uses of every original assumption, and the supported push Not syntax. The failed clear-only approach is preserved as an authenticated dead end. Every declaration signature and strict gate remains unchanged.",
   "quadrant": 3,
   "scope": "e107_third_quadrant_integration_5a57",
   "theorem": "E107Quadrant3_5a57.closed",
   "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
   "workflow_path": ".github/workflows/e107-quadrant3-5a57.yml",
   "source_map": {
-    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v5/quadrant3-source-map.json",
-    "git_blob": "c2aec2a112db83d872f9eac60bb504176ad5df83",
+    "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/quadrant3-source-map.json",
+    "git_blob": "29deb36c3b975567693f9baeeb65b30622022a68",
     "location": "Integration controls commit; source_checkpoint independently pins every mapped Lean source"
   },
   "modules": [
@@ -156,9 +156,9 @@
       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
       "repository": "tharunekam/math-work",
       "source_path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
-      "bytes": 31836,
-      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
-      "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba",
+      "bytes": 32143,
+      "sha256": "d66b8944912953a19fe2b9fa1b2aa2a28b4f78a295a125681de495aa2bdadb9d",
+      "git_blob": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070",
       "imports": [
         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1"
       ]
@@ -537,7 +537,7 @@
     },
     {
       "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
-      "scope": "owned proof-body-only third canonical compatibility copy",
+      "scope": "owned proof-body-only third canonical compatibility copy with genuine packet-case proof terms",
       "original": {
         "repository": "lefttosolve2/open-math-agents",
         "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
@@ -549,22 +549,22 @@
       "derived": {
         "repository": "tharunekam/math-work",
         "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
-        "bytes": 31836,
-        "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
-        "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba"
+        "bytes": 32143,
+        "sha256": "d66b8944912953a19fe2b9fa1b2aa2a28b4f78a295a125681de495aa2bdadb9d",
+        "git_blob": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070"
       },
       "changes": [
         {
           "original_start_line": 51,
           "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
-          "after": "    h a b c = u := by\n  clear h3\n  exact (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
-          "reason": "Explicitly discard the redundant h3 assumption while preserving the exact private theorem signature and original projection proof term."
+          "after": "    h a b c = u := by\n  rcases hp a b c d hab hbc hcd with ⟨_, e2⟩ | ⟨e1, _⟩ | ⟨e1, e2⟩\n  · exact (hne (h1.symm.trans (e2.trans h2))).elim\n  · exact e1.trans h1\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n",
+          "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h2 and h3 to contradict hne, while the middle equality proves the target."
         },
         {
           "original_start_line": 61,
           "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
-          "after": "    h b c d = v := by\n  clear h1\n  exact (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
-          "reason": "Explicitly discard the redundant h1 assumption while preserving the exact private theorem signature and original projection proof term."
+          "after": "    h b c d = v := by\n  rcases hp a b c d hab hbc hcd with ⟨e1, e2⟩ | ⟨_, e2⟩ | ⟨e1, _⟩\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n  · exact e2.symm.trans h3\n  · exact (hne (h2.symm.trans (e1.trans h3))).elim\n",
+          "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h1 and h2 to contradict hne, while the middle equality proves the target."
         },
         {
           "original_start_line": 207,
@@ -575,15 +575,44 @@
       ],
       "exact_inverse_restores_original_bytes": true,
       "unchanged_complete_declaration_prefixes": 15,
+      "preserved_packet_of_mid_ne": {
+        "name": "packet_of_mid_ne",
+        "entire_declaration": {
+          "bytes": 691,
+          "sha256": "b1dca8d0ca0fbd79614eb389efebdd54e4766ace4a6b143da1f268c6d72c4779",
+          "git_blob": "0b066618f7720b0366fc5895872f5189c0374747"
+        },
+        "unchanged_actual_call_lines_in_new_source": [
+          245,
+          249
+        ],
+        "name_occurrences": 3,
+        "scope": "Definition plus two remaining genuine calls. No private declaration was deleted, renamed, or artificially referenced."
+      },
+      "previous_failed_derived_source": {
+        "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+        "bytes": 31836,
+        "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+        "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba",
+        "metadata_git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c",
+        "status": "DEAD_END_FOR_STRICT_UNUSED_VARIABLE_CHECK",
+        "preserved_in_immutable_history": true
+      },
+      "dead_end_evidence_index": {
+        "bytes": 9312,
+        "sha256": "9c8614b4850be2dabd7137f369d00ce6920d07f47360db7e74a9fd2ee9ea575d",
+        "git_blob": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607"
+      },
       "metadata": {
         "repository": "tharunekam/math-work",
-        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2.json",
-        "bytes": 8018,
-        "sha256": "93d727bbc7a05f2d72bd3bae41ced4a79a0096065336cfe1742768bb18f225a2",
-        "git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c"
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2-term.json",
+        "bytes": 9776,
+        "sha256": "1900b707f2f8078a4366389be2c5464109ad82178fc78a432829494940df9b0c",
+        "git_blob": "0979c6ca7b223853860a5897b86bf5786cc6c8fa"
       },
       "strict_policy_unchanged": true,
-      "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8"
+      "source_checkpoint": "b698deaa4f2165a7b72285a482a0dd4889e46253"
     }
   ]
 }

@@ -1,0 +1,346 @@
+{
+  "schema": "e107-source-clean-proof-step-compatibility-packet/v4",
+  "session": "sess-20261214-0558-5a57",
+  "revision": "compatibility-v6",
+  "status": "INDEPENDENT_STATIC_REVIEW_PASSED_REQUIRES_ACTUAL_STRICT_EXECUTION",
+  "source_commit": "b698deaa4f2165a7b72285a482a0dd4889e46253",
+  "upstream_commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+  "current_repair": {
+    "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+    "scope": "owned proof-body-only third canonical compatibility copy with genuine packet-case proof terms",
+    "original": {
+      "repository": "lefttosolve2/open-math-agents",
+      "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean",
+      "bytes": 31796,
+      "sha256": "c188fa0d17e7d8bf0a1f8575a7c0a7fbd0e57a5605b08ea06e4bd231308c2ba5",
+      "git_blob": "4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7"
+    },
+    "derived": {
+      "repository": "tharunekam/math-work",
+      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+      "bytes": 32143,
+      "sha256": "d66b8944912953a19fe2b9fa1b2aa2a28b4f78a295a125681de495aa2bdadb9d",
+      "git_blob": "3af07fcfb5034cf141448d1ce8fbf8847c7aa070"
+    },
+    "changes": [
+      {
+        "original_start_line": 51,
+        "before": "    h a b c = u :=\n  (packet_of_mid_ne hp hab hbc hcd hne h1 h2).1\n",
+        "after": "    h a b c = u := by\n  rcases hp a b c d hab hbc hcd with ⟨_, e2⟩ | ⟨e1, _⟩ | ⟨e1, e2⟩\n  · exact (hne (h1.symm.trans (e2.trans h2))).elim\n  · exact e1.trans h1\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n",
+        "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h2 and h3 to contradict hne, while the middle equality proves the target."
+      },
+      {
+        "original_start_line": 61,
+        "before": "    h b c d = v :=\n  (packet_of_mid_ne hp hab hbc hcd hne h2 h3).2\n",
+        "after": "    h b c d = v := by\n  rcases hp a b c d hab hbc hcd with ⟨e1, e2⟩ | ⟨_, e2⟩ | ⟨e1, _⟩\n  · exact (hne (h1.symm.trans (e1.trans (e2.trans h3)))).elim\n  · exact e2.symm.trans h3\n  · exact (hne (h2.symm.trans (e1.trans h3))).elim\n",
+        "reason": "Use the original three-case packet axiom; the first and third cases genuinely use h1 and h2 to contradict hne, while the middle equality proves the target."
+      },
+      {
+        "original_start_line": 207,
+        "before": "      push_neg at hne\n",
+        "after": "      push Not at hne\n",
+        "reason": "Use the direct supported syntax suggested by the pinned compiler for the same negation push."
+      }
+    ],
+    "exact_inverse_restores_original_bytes": true,
+    "unchanged_complete_declaration_prefixes": 15,
+    "preserved_packet_of_mid_ne": {
+      "name": "packet_of_mid_ne",
+      "entire_declaration": {
+        "bytes": 691,
+        "sha256": "b1dca8d0ca0fbd79614eb389efebdd54e4766ace4a6b143da1f268c6d72c4779",
+        "git_blob": "0b066618f7720b0366fc5895872f5189c0374747"
+      },
+      "unchanged_actual_call_lines_in_new_source": [
+        245,
+        249
+      ],
+      "name_occurrences": 3,
+      "scope": "Definition plus two remaining genuine calls. No private declaration was deleted, renamed, or artificially referenced."
+    },
+    "previous_failed_derived_source": {
+      "source_checkpoint": "541929eeab6ce488446aca730aa0093d5c7c83c8",
+      "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1H2R1.lean",
+      "bytes": 31836,
+      "sha256": "e1cd3d84ff5322d0ec0b6391d536c26f388942e265600eb5448f55191bc9135e",
+      "git_blob": "b3a66c3cf90f67ceefe6f93f1595780ce82c68ba",
+      "metadata_git_blob": "9f466131d5d17e8b034678c3134b853e3477a65c",
+      "status": "DEAD_END_FOR_STRICT_UNUSED_VARIABLE_CHECK",
+      "preserved_in_immutable_history": true
+    },
+    "dead_end_evidence_index": {
+      "bytes": 9312,
+      "sha256": "9c8614b4850be2dabd7137f369d00ce6920d07f47360db7e74a9fd2ee9ea575d",
+      "git_blob": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607"
+    },
+    "metadata": {
+      "repository": "tharunekam/math-work",
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2h2-term.json",
+      "bytes": 9776,
+      "sha256": "1900b707f2f8078a4366389be2c5464109ad82178fc78a432829494940df9b0c",
+      "git_blob": "0979c6ca7b223853860a5897b86bf5786cc6c8fa"
+    },
+    "strict_policy_unchanged": true,
+    "source_checkpoint": "b698deaa4f2165a7b72285a482a0dd4889e46253"
+  },
+  "previous_two_repairs_preserved": [
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+      "scope": "owned proof-body-only compatibility copy for source-clean integration",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.lean",
+        "bytes": 31046,
+        "sha256": "e3f0fb62214386ba1339b9d2c7e11250580438383b1db44544fb6856f4bc526b",
+        "git_blob": "b629ceeeb32fd83794cc09c9fc7c662c962f6c58"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1.lean",
+        "bytes": 31042,
+        "sha256": "c266fc71a1fb0ad41df22d3cbbf0d93d0f1a0c11227386678eba784cd15d500e",
+        "git_blob": "a111e207cb9128fe355e83d803b4b190c0b5250e"
+      },
+      "change": {
+        "line": 302,
+        "before": "    simpa only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] using inHull",
+        "after": "    simp only [coe_empty,convexHull_empty,Set.mem_empty_iff_false] at inHull",
+        "changed_lines": [
+          302
+        ],
+        "line_count_before": 682,
+        "line_count_after": 682,
+        "inverse_restores_exact_original_utf8_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility.json",
+        "git_blob": "b575464b9bda1c04b4084a6d45ca28133147a937"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "7cae310ff6a6073f93ae9a8d9f078aaa240ee1b7"
+    },
+    {
+      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+      "scope": "owned proof-body-only second canonical compatibility copy",
+      "original": {
+        "repository": "lefttosolve2/open-math-agents",
+        "commit": "c73ac2880df97f53198524ada47b44565d33a98e",
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean",
+        "bytes": 4329,
+        "sha256": "0f94eeef819abc52c4085866637f0e34c836a8eb46424d6ccb59f0cb30043b97",
+        "git_blob": "16c2bcc3ecd538d426874ee92389e00bd2869336"
+      },
+      "derived": {
+        "repository": "tharunekam/math-work",
+        "path": "lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean",
+        "bytes": 4314,
+        "sha256": "f0bdc950c05b3c1c24ea71c6cb017c45b3ff3b29c2a38611b2c63683a3158590",
+        "git_blob": "50181a17ca2b801ffd3bef773c6ce1eafa32bf29"
+      },
+      "change": {
+        "line": 31,
+        "before": "  simp only [Bool.xor_assoc,Bool.xor_left_comm,Bool.xor_comm]",
+        "after": "  simp only [Bool.xor_left_comm,Bool.xor_comm]",
+        "removed_text": "Bool.xor_assoc,",
+        "changed_lines": [
+          31
+        ],
+        "exact_inverse_restores_original_bytes": true
+      },
+      "metadata": {
+        "repository": "tharunekam/math-work",
+        "path": "verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2.json",
+        "git_blob": "70851a740cf5c39d8095f1a2da875374f48e2079"
+      },
+      "strict_policy_unchanged": true,
+      "source_checkpoint": "36a545961473a2ea6411429deccce58acc5893db"
+    }
+  ],
+  "files": [
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/check.py",
+      "role": "active_control_after_parent_activation",
+      "bytes": 22594,
+      "sha256": "1f58e435605ac83277aa3761b04e97686389ab9c255fe9816dfc749c94769682",
+      "git_blob": "9d2db08cefd39c6b994dee3e86dbb1a4cace260a"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/check.py",
+      "role": "immutable_reviewed_template",
+      "bytes": 22594,
+      "sha256": "1f58e435605ac83277aa3761b04e97686389ab9c255fe9816dfc749c94769682",
+      "git_blob": "9d2db08cefd39c6b994dee3e86dbb1a4cace260a"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/audit_artifact.py",
+      "role": "active_control_after_parent_activation",
+      "bytes": 27297,
+      "sha256": "f1d0d21f69699dd19748b31f24f56fcb1cc45edf6e26979da7842667cdb7b596",
+      "git_blob": "332fb346430778a972f6595a082a5dcf6c03544a"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/audit_artifact.py",
+      "role": "immutable_reviewed_template",
+      "bytes": 27297,
+      "sha256": "f1d0d21f69699dd19748b31f24f56fcb1cc45edf6e26979da7842667cdb7b596",
+      "git_blob": "332fb346430778a972f6595a082a5dcf6c03544a"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/quadrant3-source-map.json",
+      "role": "versioned_source_map",
+      "bytes": 47006,
+      "sha256": "42249e8f14289a86039a0349492288ca5eab5347b59f83e38dbd724de4d20f90",
+      "git_blob": "29deb36c3b975567693f9baeeb65b30622022a68"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/quadrant3.request.json",
+      "role": "disabled_reviewed_request",
+      "bytes": 29079,
+      "sha256": "f95688b13ac7570ad4c068550d056554b8436951eafd122b696c9f5852f70372",
+      "git_blob": "6795479d3247d318f42d930cdbc51da64993d11e"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/quadrant3.request.json",
+      "role": "enabled_activation_request",
+      "bytes": 29078,
+      "sha256": "9bfd68d784db08cfb3c63d72bf99a750919b9e3772c85ce53035a7e400d5d7a8",
+      "git_blob": "4baebe9f0dd6d9e9705d6add62eed45808ba668f"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/workflow-quadrant3.yml",
+      "role": "immutable_reviewed_template",
+      "bytes": 7994,
+      "sha256": "c16879d2b1a04ff0a66ef1323c750b9d8623f31f083d597db7d581ce730e8e1b",
+      "git_blob": "bfc0d712c2840eb278035bc356ec7745246daee1"
+    },
+    {
+      "path": ".github/workflows/e107-quadrant3-5a57.yml",
+      "role": "active_workflow_after_parent_activation",
+      "bytes": 7994,
+      "sha256": "c16879d2b1a04ff0a66ef1323c750b9d8623f31f083d597db7d581ce730e8e1b",
+      "git_blob": "bfc0d712c2840eb278035bc356ec7745246daee1"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/quadrant4-source-map.json",
+      "role": "versioned_source_map",
+      "bytes": 31056,
+      "sha256": "5370e1f7620abd69a49db2c273250ccb4420ed81cbe316b9cc610da731043633",
+      "git_blob": "cf2a6beea97cccf99daf9d28fc19a02d97a7c6fb"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/quadrant4.request.json",
+      "role": "disabled_reviewed_request",
+      "bytes": 25169,
+      "sha256": "55f41c660972cba38f823b5fa0b68648a605c1bbb6207971469c84cbfb5bc4fe",
+      "git_blob": "a8bddd25c9f52f52e30c88ca546a955926fc6134"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/quadrant4.request.json",
+      "role": "enabled_activation_request",
+      "bytes": 25168,
+      "sha256": "15b791efc2c6bfed1808cc907e74a98c487afbb9ced1c6b8f93b2e37ddc4d55b",
+      "git_blob": "a418ffaf66f16327c8f6ad3e78eb3c3e4f7daada"
+    },
+    {
+      "path": "verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v6/workflow-quadrant4.yml",
+      "role": "immutable_reviewed_template",
+      "bytes": 7428,
+      "sha256": "ced248f7d429e12af76f3c8d2eceb5e2387b1b562f1bb5ce3933127cacb6aafc",
+      "git_blob": "28cf009a049b3e192012841409784ed14f15fffa"
+    },
+    {
+      "path": ".github/workflows/e107-quadrant4-5a57.yml",
+      "role": "active_workflow_after_parent_activation",
+      "bytes": 7428,
+      "sha256": "ced248f7d429e12af76f3c8d2eceb5e2387b1b562f1bb5ce3933127cacb6aafc",
+      "git_blob": "28cf009a049b3e192012841409784ed14f15fffa"
+    }
+  ],
+  "semantic_request_sha256": {
+    "q3": "231b1261d51333d0f508a5a50fef0f98ddd3de304a42308bd97c5b1c02c5ebf2",
+    "q4": "0e6b68e0c01a6ed48d1995fb251e05a6b8953fe73394c86329a24ea75743a44e"
+  },
+  "actual_static_checks": {
+    "driver_only_source_commit_constant_delta": true,
+    "reader_only_pin_table_delta": true,
+    "changed_request_module_indices": [
+      3
+    ],
+    "changed_row_fields_only": [
+      "bytes",
+      "sha256",
+      "git_blob"
+    ],
+    "prior_compatibility_module_indices1_and2_unchanged": true,
+    "request_runtime_execution_audit_target_theorem_identical": true,
+    "workflow_changes_only_source_ref_and_one_new_provenance_sparse_path": true,
+    "source_changes_only_two_genuine_packet_case_proof_bodies_and_push_Not_syntax": true,
+    "source_exact_inverse_restores_original_bytes": true,
+    "source_complete15_declaration_prefixes_imports_signatures_hypotheses_credit_options_unchanged": true,
+    "preserved_packet_of_mid_ne_declaration_and_two_remaining_calls": true,
+    "enabled_variants_only_boolean_delta": true,
+    "graph_counts": {
+      "q3": 27,
+      "q4": 20,
+      "union": 40,
+      "math_work": 37,
+      "retained_upstream": 3
+    },
+    "unchanged_execution_counts": {
+      "q3": 55,
+      "q4": 41
+    },
+    "unchanged_literal_examples_and_axiom_reports": {
+      "q3": 5,
+      "q4": 4
+    },
+    "hash_computation": "Actual functions.exec UTF-8/SHA256/Git-SHA1 checked against native Python source fingerprints and every GitHub create_blob response. Prior v5 normalized request digests revalidated before computing the new pins.",
+    "native_term_source_inverse_hash_check_exit_code": 0,
+    "new_Lean_execution": false
+  },
+  "source_readback": {
+    "parent_verified36_other_math_work_sources": true,
+    "independent_reviewer_verified37_sources_and4_provenance_records_at_actual_source_commit": true
+  },
+  "independent_source_review": {
+    "git_blob": "324d9117160b7b001fc68f5f66a5f343e165335d",
+    "bytes": 11626,
+    "sha256": "10ef1238896e4160094c03f458ca010609fa5a48ad639a280b6dc96e717c100d"
+  },
+  "original_failure_evidence": {
+    "revision": "v5",
+    "activation": "29feaeebf62d58cdba5cce9025d24cc217e13b21",
+    "binding_freeze": "7ecf8fd5fae13f6265a65c7e6e7e53b0b21f49ee",
+    "index": {
+      "bytes": 9312,
+      "sha256": "9c8614b4850be2dabd7137f369d00ce6920d07f47360db7e74a9fd2ee9ea575d",
+      "git_blob": "47e5bdbd8504b40864064f3efeb4ab91ba2a2607"
+    },
+    "exporter": {
+      "bytes": 5363,
+      "sha256": "bd42c2aa8f42275c8954209112807f76224faccfb10932efb287e0a1252cc8d8",
+      "git_blob": "87d396f0369180888193ba1d3adafd7c99478e3e"
+    },
+    "exporter_review_git_blob": "1abf7eac1dded0c72e335aac67a51fc8382f3008",
+    "all90_original_text_members_independently_rehashed": true,
+    "unchanged_original_success_reader_rejected_both_failed_runs": true,
+    "clear_only_approach_marked_dead_end": true
+  },
+  "source_map_availability": "Versioned maps are frozen with the integration controls and need not exist in SOURCE_COMMIT. The driver stages and verifies every exact source from the complete modules array embedded in the request.",
+  "owned_native_scope_only": true,
+  "strict_policy_changed": false,
+  "warning_or_linter_options_changed": false,
+  "accepted_native_quadrant": false,
+  "official_stock_acceptance": false,
+  "registered_root_acceptance": false,
+  "publication": false,
+  "ref_mutation_by_subagent": false,
+  "independent_final_control_review": {
+    "git_blob": "b399ac2c83a0e97382add62941568ad20ef36962",
+    "bytes": 27397,
+    "sha256": "f7b1a675267da44afe53ae410b7451eb0b7cdb7e6fbd2e45ec0363592bb74200"
+  }
+}
