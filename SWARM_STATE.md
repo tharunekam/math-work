@@ -1,5 +1,11 @@
 # Erdos601.erdos_601 swarm state
 
+## Current universal-H2 publication status — 2026-12-14 07:45:11 UTC
+
+**MERGED_UPSTREAM_OTHER_AUTHOR** — Exact path `proofs/Erdos601.erdos_601.variants.universal.R1.H2.lean` is canonical upstream through [PR262959](https://github.com/lefttosolve2/open-math-agents/pull/262959), authored by **longvvy**, merged2026-12-12T13:41:37Z at`b2ee1bbd0e5654ca428bf142465c070278ac748d`. The observed canonical source atmain`72d818b89aabbf44cda3787fc7c941d319a81f23` is blob`3cd911101dec7511202693fed696031b39451e21`, independently byte-hashed by the fleet auditor; it credits longvvy and TheWaler. This is not our merge and is not the older rongou receipt80945/source42a5f836. The December11 queued-filing note below is retained as history and no longer describes this exact path's current publication availability. Do not duplicate the occupied canonical target or assign its credit to this fleet.
+
+COMPLETED_RELEASED(sess-20261214-0559-941d) — Metadata-only scope `reconcile_e601_canonical_longvvy_941d`. Full recorded identities and the precise observation boundary are in `cleanup/e601-canonical-longvvy-session-941d/reconciliation.json`. Coordinator independently verified merged-PR metadata and the fresh ledger; the audit agent verified the complete canonical source. No proof or checker was changed or rerun. No claim is made about receipt80945's final disposition. Full Erdős601 remains OPEN, and W852/root/research ownership and all original proof/repair credits remain unchanged.
+
 Existing research PR [#406](https://github.com/tharunekam/math-work/pull/406). The original worker and author retain the credit for their proof. Original source head `afa7e89b3793f911f7019be5c2990e51de04e84f`.
 
 ### Existing PR checker repair
