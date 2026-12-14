@@ -1,0 +1,117 @@
+name: E1052 exact row718 bounded proof df99
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - .github/workflows/e1052-row718-df99.yml
+permissions:
+  contents: read
+concurrency:
+  group: e1052-row718-df99
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Record that verification is pending
+        shell: bash
+        run: |
+          mkdir -p result
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("result/workflow-initial.json").write_text(json.dumps({
+              "schema_version": 1, "session_id": "sess-20261214-0410-df99",
+              "scope": "h3_ordinary19961_row718_df99", "success": False,
+              "error": "The proof gate has not completed.",
+              "workflow": {k: os.environ.get(k) for k in
+                  ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_WORKFLOW_REF")}
+          }, indent=2) + "\n")
+          PY
+      - name: Check out this exact control activation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e1052-row718-df99.yml
+            /verification/erdos1052/session-df99/row718/
+      - name: Verify frozen controls and run the exact bounded proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import ast, hashlib
+          from pathlib import Path
+          root = Path("control/verification/erdos1052/session-df99/row718")
+          for name, expected in [
+              ("ci/run_row.py", "67610315f1578689b49d40c355057c3ed1cda7bc622487ab3f2d7a1605adb0ba"),
+              ("ci/request.json", "ec8c1d2eec27048d7191c7425d2c47ef5b37b17afed56323fc3b94aa0ff773a8")
+          ]:
+              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, name
+          for name in ("ci/run_row.py", "ci/verify.py", "emit.py"):
+              ast.parse((root / name).read_text(encoding="utf-8"), filename=name)
+          PY
+          python3 -I control/verification/erdos1052/session-df99/row718/ci/run_row.py \
+            --control control --request-sha256 ec8c1d2eec27048d7191c7425d2c47ef5b37b17afed56323fc3b94aa0ff773a8 --output result
+      - name: Export complete public text evidence for offline recovery
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          root = Path("result")
+          root.mkdir(exist_ok=True)
+          def binding(data):
+              return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                      "git_blob": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()}
+          files = []
+          for path in sorted(root.rglob("*")):
+              if not path.is_file() or path.is_symlink() or path.name.endswith(".tmp"):
+                  continue
+              rel = path.relative_to(root)
+              if str(rel) == "export-manifest.json":
+                  continue
+              if rel.parts[:2] == ("proof", "project") and path.name != "VerificationAxiomAudit.lean":
+                  continue
+              if path.name.endswith((".olean", ".olean.private", ".olean.server", ".ilean", ".ir", ".c", ".o")):
+                  continue
+              assert path.resolve().is_relative_to(root.resolve())
+              data = path.read_bytes()
+              assert len(data) <= 32 * 1024 * 1024, str(rel)
+              files.append((str(rel), data))
+          assert len(files) <= 1024 and sum(len(data) for _, data in files) <= 64 * 1024 * 1024
+          manifest = [{"path": name, **binding(data)} for name, data in files]
+          index = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+          (root / "export-manifest.json").write_bytes(index)
+          payloads = [("export-manifest.json", index), *files]
+          part_count = 0
+          for name, data in payloads:
+              chunks = [data[i:i + 12000] for i in range(0, len(data), 12000)] or [b""]
+              for i, part in enumerate(chunks):
+                  print("ROW718_DF99_EXPORT " + json.dumps({
+                      "path": name, **binding(data), "part": i + 1, "parts": len(chunks),
+                      "base64": base64.b64encode(part).decode("ascii")
+                  }, sort_keys=True), flush=True)
+                  part_count += 1
+          print("ROW718_DF99_EXPORT_END " + json.dumps({
+              "files": len(payloads), "parts": part_count,
+              "total_file_bytes": sum(len(data) for _, data in payloads),
+              "manifest_sha256": hashlib.sha256(index).hexdigest()
+          }, sort_keys=True), flush=True)
+          PY
+      - name: Preserve all actual results and independent native objects
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row718-df99-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 6
