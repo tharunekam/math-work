@@ -1,0 +1,90 @@
+{
+  "schema": "e107-q3-independent-static-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "audit_prs; independent of Q3 author",
+  "claim_commit": "b3ea257d3b7408eba18641fc0353531d176e3289",
+  "status": "PASS_STATIC_ONLY",
+  "review_scope": "Direct immutable reads of assembly/audit, Group512/657/716 closures and Q3 reducer, plus source-map consistency and Python source hashing.",
+  "source_hashes": {
+    "close": {
+      "bytes": 1230,
+      "sha256": "964941e345b1bfe0783f0a752180043a58210b707e75cad07eb1999a0f62dbc0",
+      "git_blob": "d6e393cf71347290dea7b9fc925adb771f84d49d"
+    },
+    "audit": {
+      "bytes": 1535,
+      "sha256": "01ea1fcffa3797dbb0839e0df8518f33c9045e4d321bbaebbd2ddf3ccb7369d0",
+      "git_blob": "9865f33042d7b9963cfae313abc98cb0c405663b"
+    },
+    "map": {
+      "bytes": 36675,
+      "sha256": "0c254ccce32869afcff33c9c81250343585be2c6129ccacda6bd02587c5fbada",
+      "git_blob": "ca91ccc1c9ae3aabdd2cc951c4a578e0146e7b86"
+    }
+  },
+  "input_blobs": {
+    "group512": "a9bb5059022756efaf4b42470aef882b951c8d31",
+    "group657": "c4a63f6a637ddfcde8f75c9548873446bf70a42f",
+    "group716": "9a69f1865632d54b28b0fd3265641ae5bf0953c9",
+    "quadrant3": "d1be03402c9988c960ae36f0e419ff1fe9e686ed"
+  },
+  "assembly_checks": {
+    "quadrant": 3,
+    "exact_target": true,
+    "exact_reducer_and_argument_order": true,
+    "exact_named_axiom_reports": true,
+    "example_count": 5,
+    "forbidden_tokens": false
+  },
+  "map_checks": {
+    "nodes": 25,
+    "closed_acyclic": true,
+    "shared": 8,
+    "total": 27
+  },
+  "exact_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3",
+  "partition": [
+    {
+      "interval": [
+        512,
+        657
+      ],
+      "theorem": "E107Group512_8738.closed",
+      "module": "E107Group512CloseGroup8738",
+      "owner": "sess-20261214-0409-8738"
+    },
+    {
+      "interval": [
+        657,
+        716
+      ],
+      "theorem": "E107Group657Df99.closed",
+      "module": "E107Group657CloseDf99",
+      "owner": "sess-20261214-0410-df99"
+    },
+    {
+      "interval": [
+        716,
+        768
+      ],
+      "theorem": "E107Group716_8f15.closed",
+      "module": "E107Group716CloseGroup8f15",
+      "owner": "sess-20261214-0409-8f15"
+    }
+  ],
+  "new_hypotheses": 0,
+  "additional_findings": [
+    "Three direct closure modules match imports and original H1, H2, H3 statements in order.",
+    "Original quadrant reducer concludes precisely Root.H3 from these three premises.",
+    "Five literal examples and five named axiom reports are exact.",
+    "Both new modules disable autoImplicit and relaxedAutoImplicit.",
+    "Python independently recomputed exact source bytes, SHA256 and Git blobs with exit 0.",
+    "Map's two new source bindings match independently computed values; all 25 existing-module imports are closed and acyclic."
+  ],
+  "lean_compilation": false,
+  "fresh_kernel_check": false,
+  "native_binary_coherence_checked": false,
+  "subgroup_artifact_acceptance_asserted": false,
+  "ref_mutation": false,
+  "remaining_gate": "Authenticate subgroup terminal artifacts and native object families, then strict-compile/fresh-kernel-check the assembly and audit. Static review does not establish Lean acceptance."
+}
