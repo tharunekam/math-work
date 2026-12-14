@@ -1,0 +1,221 @@
+--- reviewed-source411-helper.py
++++ isolation-helper.py
+@@ -44,6 +44,27 @@
+     "sha256": "c62856b23a18646f56db2b82ee36e21b28cba7ed7f553965b5f8a82e26c3fd19",
+     "git_blob": "1667d9b2a791d48d875b02793687e200c6d1676b",
+ }
++ISOLATION_TIMEOUT_SECONDS = 300
++ISOLATION_DERIVATIONS = [
++    {
++        "appended_utf8": "#check W160ConcreteFan.cover884\n",
++        "bytes": 152,
++        "git_blob": "b512ae3d41477b8e14834347aa688bc712d3a8c9",
++        "module": "E128HeavyImportsProbe3kmy",
++        "sha256": "0035dabf515c80e77740e48860c5db97671837d2186013a44dcb2524ebfb928e",
++        "slice_end": 120,
++        "slice_start": 0
++    },
++    {
++        "appended_utf8": "\nend W160ConcreteFan\n",
++        "bytes": 1852,
++        "git_blob": "bfd5b6f7d6210510bf6dc7b2087670e91ebaebee",
++        "module": "E128HeavyTopSpanProbe3kmy",
++        "sha256": "f533b79e6976d6d5ba96092974a0191c2438cc8b9adcdaf116b8c5e944e61d5c",
++        "slice_end": 1831,
++        "slice_start": 0
++    }
++]
+ GEOMETRY_THEOREMS = [
+     "W160ConcreteFan.heavy_mesh",
+     "W160ConcreteFan.sparse_of_cells",
+@@ -590,6 +611,30 @@
+           "Expected Mathlib private object is absent, nonregular or unreadable; see exact observation")
+     return {"file": record, "receipt": {"path": report_path.name, **binding(report_path)}}
+ 
++def derive_isolation_sources(heavy):
++    """Two exact, separately named source prefixes; neither replaces HeavyMesh."""
++    prior.require_binding(heavy, HEAVY, "Original HeavyMesh bytes changed before isolation")
++    imports_marker = b"namespace W160RouterFinal\n"
++    top_span_marker = b"#print axioms topSpan\n"
++    check(heavy.count(imports_marker) == heavy.count(top_span_marker) == 1,
++          "Ambiguous immutable HeavyMesh prefix boundaries")
++    ends = [heavy.index(imports_marker), heavy.index(top_span_marker) + len(top_span_marker)]
++    suffixes = [b"#check W160ConcreteFan.cover884\n", b"\nend W160ConcreteFan\n"]
++    result = []
++    for spec, end, suffix in zip(ISOLATION_DERIVATIONS, ends, suffixes):
++        check(spec["slice_start"] == 0 and spec["slice_end"] == end
++              and spec["appended_utf8"].encode() == suffix,
++              "Changed isolation source derivation")
++        source = heavy[:end] + suffix
++        prior.require_binding(source, spec, "Generated isolation source binding changed")
++        check(re.findall(rb"(?m)^import ([A-Za-z_][A-Za-z0-9_]*)$", source)
++              == [b"FaceLayer9", b"ConeCovers", b"RouterFinal"],
++              "Isolation source must have only the original three imports")
++        source_tokens(source.decode(), spec["module"] + ".lean")
++        result.append((spec, source))
++    return result
++
++
+ def main():
+     ap = argparse.ArgumentParser()
+     ap.add_argument("--repository")
+@@ -627,6 +672,13 @@
+                  "Uncompiled OriginalSparseMesh and GeometryContracts3kmy sources are authenticated only. "
+                  "No full geometry, sparse-half donor or registered acceptance. Full verifier remains required.",
+         "targets": COMPILE_TARGETS, "geometry_source_tail": GEOMETRY_TARGETS, "stages": [], "sources": [], "objects": [],
++        "isolation": {
++            "status": "not_started", "sources": [], "stages": [], "objects": [],
++            "private_object_receipts": [], "per_command_timeout_seconds": ISOLATION_TIMEOUT_SECONDS,
++            "scope": "Two standalone diagnostic prefixes derived from exact HeavyMesh bytes. Their modules "
++                     "are never imported by original sources or the original named-axiom audit and never "
++                     "substitute for the original RouterFinal/HeavyMesh compile/kernel/axiom gate.",
++        },
+         "probe_source": binding(Path(__file__)),
+     }
+     try:
+@@ -854,7 +906,88 @@
+             for entry in copied:
+                 require_binding(build / entry["path"], entry)
+ 
++
++        def run_isolation():
++            isolation = result["isolation"]
++            check(isolation["status"] == "not_started", "Isolation was already attempted")
++            check([(s["kind"], s["module"]) for s in result["stages"]]
++                  == [("strict_compile", "RouterFinal"), ("fresh_kernel", "RouterFinal")],
++                  "Isolation requires the current RouterFinal strict/kernel pair")
++            check([o["module"] for o in result["objects"]] == ["RouterFinal"],
++                  "Unexpected original object acceptance before isolation")
++            isolation["status"] = "running"
++            isolation["started_at_utc"] = utc()
++            heavy = (build / "HeavyMesh.lean").read_bytes()
++            generated = derive_isolation_sources(heavy)
++            isolated_names = [spec["module"] for spec, _ in generated]
++            check(len(isolated_names) == len(set(isolated_names)) == 2
++                  and set(isolated_names).isdisjoint(names), "Isolation module collision")
++            for original in result["sources"]:
++                original_raw = (build / (original["module"] + ".lean")).read_bytes()
++                imports = re.findall(rb"(?m)^import ([A-Za-z_][A-Za-z0-9_]*)$", original_raw)
++                check(set(isolated_names).isdisjoint(x.decode() for x in imports),
++                      "An original source imports a diagnostic-only module")
++            for spec, data in generated:
++                name = spec["module"]
++                src = build / (name + ".lean")
++                check(not src.exists() and not any((build / (name + suffix)).exists() for suffix in SUFFIXES),
++                      "Diagnostic source or object already exists")
++                src.write_bytes(data)
++                require_binding(src, spec)
++                isolation["sources"].append({
++                    "module": name, "filename": src.name, **binding(src),
++                    "derivation": {"source_commit": SOURCE_COMMIT,
++                                   "source_path": "lemmas/E128Session3kmy/Geometry/HeavyMesh.lean",
++                                   "source_binding": HEAVY, "slice_start": spec["slice_start"],
++                                   "slice_end": spec["slice_end"], "appended_utf8": spec["appended_utf8"]},
++                })
++            write_json(rec.root / "progress.json", result)
++            for spec, _ in generated:
++                name = spec["module"]
++                src, obj = build / (name + ".lean"), build / (name + ".olean")
++                isolation["current_module"] = name
++                isolation["current_operation"] = "strict_compile"
++                observed = observe_mathlib_private_object(runtime, rec, "precompile-" + name)
++                check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
++                      "Mathlib private object changed before isolation compilation")
++                isolation["private_object_receipts"].append(observed["receipt"])
++                require_binding(src, spec)
++                _, stdout, stderr = rec.run("compile-diagnostic-" + name,
++                    [compiler, "-j1", "-DElab.async=false", "-DwarningAsError=true", "-o", obj.name, src.name],
++                    cwd=build, env=env, timeout=ISOLATION_TIMEOUT_SECONDS)
++                check(not DIAGNOSTIC.search(stdout + stderr) and obj.is_file() and obj.stat().st_size > 0,
++                      "Forbidden diagnostic compile output or absent object: " + name)
++                isolation["stages"].append({"kind": "strict_compile", "module": name,
++                                             "command_index": len(rec.commands) - 1, "exit": 0})
++                compiled_object = {"module": name, "diagnostic_only": True, **binding(obj)}
++                isolation["current_operation"] = "fresh_kernel"
++                _, stdout, stderr = rec.run("kernel-diagnostic-" + name, [checker, "--verbose", name],
++                                            cwd=build, env=env, timeout=ISOLATION_TIMEOUT_SECONDS)
++                check(not KERNEL_BAD.search(stdout + stderr), "Forbidden diagnostic kernel output: " + name)
++                require_binding(obj, compiled_object)
++                require_binding(src, spec)
++                isolation["objects"].append(compiled_object)
++                isolation["stages"].append({"kind": "fresh_kernel", "module": name,
++                                             "command_index": len(rec.commands) - 1, "exit": 0})
++                check_basis()
++                require_binding(build / "RouterFinal.olean", result["objects"][0])
++                write_json(rec.root / "progress.json", result)
++            check([(s["kind"], s["module"]) for s in isolation["stages"]]
++                  == [(kind, name) for name in isolated_names for kind in ("strict_compile", "fresh_kernel")],
++                  "Wrong exact diagnostic compile/kernel coverage")
++            for source in isolation["sources"]:
++                require_binding(build / source["filename"], source)
++            for compiled in isolation["objects"]:
++                require_binding(build / (compiled["module"] + ".olean"), compiled)
++            for original in result["sources"]:
++                require_binding(build / (original["module"] + ".lean"), original)
++            isolation.update(status="passed", ended_at_utc=utc(), fresh_compile_count=2,
++                             fresh_kernel_count=2, current_operation="completed")
++            write_json(rec.root / "progress.json", result)
++
+         for module in COMPILE_TARGETS:
++            if module == "HeavyMesh":
++                run_isolation()
+             observed = observe_mathlib_private_object(runtime, rec, "precompile-" + module)
+             check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
+                   "Mathlib private object changed before compilation")
+@@ -881,7 +1014,10 @@
+                            for kind in ("strict_compile", "fresh_kernel")]
+         check([(s["kind"], s["module"]) for s in result["stages"]] == expected_stages,
+               "Wrong exact two-module compile/kernel coverage")
++        check(result["isolation"]["status"] == "passed", "Isolation diagnostics did not pass")
+         checked_modules = deps + COMPILE_TARGETS
++        check({spec["module"] for spec in ISOLATION_DERIVATIONS}.isdisjoint(checked_modules),
++              "Original axiom audit would import a diagnostic-only module")
+         check(len(checked_modules) == len(set(checked_modules)) == 56,
+               "Wrong exact audit import coverage")
+         check(set(GEOMETRY_TARGETS[2:]).isdisjoint(checked_modules),
+@@ -912,6 +1048,10 @@
+             require_binding(build / (entry["module"] + ".olean"), entry)
+         for entry in result["sources"]:
+             require_binding(build / (entry["module"] + ".lean"), entry)
++        for entry in result["isolation"]["sources"]:
++            require_binding(build / entry["filename"], entry)
++        for entry in result["isolation"]["objects"]:
++            require_binding(build / (entry["module"] + ".olean"), entry)
+         import resource
+         previous_as = result["resident_memory_budget"]["unchanged_RLIMIT_AS"]
+         check(resource.getrlimit(resource.RLIMIT_AS) == (previous_as["soft"], previous_as["hard"]),
+@@ -923,6 +1063,8 @@
+                                      "authenticated earlier successes. This diagnostic establishes no complete "
+                                      "geometry, sparse-half donor or registered acceptance.")
+     except Exception as error:
++        if result["isolation"]["status"] == "running":
++            result["isolation"].update(status="failed", ended_at_utc=utc())
+         result.update(status="failed_targeted_probe", error=type(error).__name__ + ": " + str(error),
+                       failure_kind="resource_environment_failure" if result["phase"] == "resource_environment"
+                       else "private_object_environment_failure" if result["phase"] == "private_object_environment"
+--- reviewed-workflow.yml
++++ isolation-workflow.yml
+@@ -1,4 +1,4 @@
+-name: E128 bounded HeavyMesh RSS diagnostic (3kmy)
++name: E128 bounded HeavyMesh RSS isolation (3kmy)
+ 
+ on:
+   push:
+@@ -21,7 +21,7 @@
+ jobs:
+   probe:
+     runs-on: ubuntu-24.04
+-    timeout-minutes: 180
++    timeout-minutes: 240
+     steps:
+       - name: Checkout reviewed probe controls
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -60,7 +60,7 @@
+           python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
+             --report-resources --resource-report e128-3kmy-heavy-resource.json
+ 
+-      - name: Monitor process-group RSS and check RouterFinal and HeavyMesh
++      - name: Isolate imports and topSpan before the original bounded HeavyMesh gate
+         env:
+           GH_TOKEN: ${{ github.token }}
+         shell: bash
