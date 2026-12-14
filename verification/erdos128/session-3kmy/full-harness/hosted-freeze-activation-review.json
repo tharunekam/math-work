@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "HOSTED_FREEZE_AND_DIAGNOSTIC_WORKFLOW_REVIEWED_PENDING_EXECUTION",
+  "source_commit": "8cbc80c8f6b7676fbbe01acf25c084308f2f43d1",
+  "reviewed_workflow_commit": "c65f890c8174c11ea0fc6f5049db3459ef3fbdfb",
+  "workflow_git_blob": "42dd74f9e80152507b38b17e9405bdea07945438",
+  "workflow_bytes": 13291,
+  "freezer_git_blob": "5a7af4d1ce49460b27e47974934b64bb05b63b6d",
+  "full_control_review_sha256": "52be61b782ad930c719e143830ccfec9f5d56611350673d08873087e4c8f86ab",
+  "proof_controls_changed": false,
+  "proof_gates_relaxed": false,
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "reviewers": [
+    "root",
+    "pr_audit",
+    "lean_environment (hosted-freeze design)"
+  ],
+  "exact_template_review": {
+    "reviewer": "pr_audit",
+    "all_17_structural_checks_passed": true,
+    "initial_template_git_blob": "10db0d8ddcd0cc4ffd8c1a7585e513561095d34f",
+    "diagnostic_delta_git_blob": "42dd74f9e80152507b38b17e9405bdea07945438",
+    "exactly_two_failure_only_read_steps_added": true,
+    "concrete_blockers": []
+  },
+  "acceptance": {
+    "unique_modules": 2248,
+    "workers": 16,
+    "reused_numerical_kernels": 1890,
+    "deferred_strict_compiles": 247,
+    "final_strict_compiles": 103,
+    "named_axiom_targets": 24,
+    "registered_stock_verdict": null
+  },
+  "operational_boundary": "Each worker/final job generates its deterministic request with the unchanged reviewed freezer from the literal source SHA, then binds and verifies it. New source selection requires changing the workflow literal SHA. Local executor offline; fresh GitHub ref/tree/ledger plus expected-head non-force CAS preserves concurrency. No native pull claimed during outage.",
+  "lean_verdict": null
+}
