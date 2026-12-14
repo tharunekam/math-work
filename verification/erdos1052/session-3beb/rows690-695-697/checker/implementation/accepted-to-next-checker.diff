@@ -1,0 +1,197 @@
+--- accepted-d4fa0437-run_checks.py
++++ rows690-695-697-run_checks.py
+@@ -23,8 +23,7 @@
+ import traceback
+ 
+ SESSION = 'sess-20261214-0600-3beb'
+-PREFIX = Path('verification/erdos1052/session-3beb/rows631-634-640')
+-AUDIT_SHA = '0733f55cb3fa103b75baeb5706e1b1c0d4dab887aa3888f692d9e8dc8622d30f'
++PREFIX = Path('verification/erdos1052/session-3beb/rows690-695-697')
+ ARCHIVE_SHA = '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235'
+ ARCHIVE_BYTES = 570405234
+ LEAN_COMMIT = '819816b2e0a3bf405af45ae5c7af2491d8f5bee6'
+@@ -44,15 +43,15 @@
+         '3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f'),
+ }
+ ROWS = {
+-    631: (9749, '078fcfed74e438d8a890976c3b20c09add879e476d8fca0693c5812bc6ae30c0',
+-          '4edb8f72fa2a99110a389f5aaa1f4271caf6452b',
+-          'ba87ec4161600053603567431c713ca373398d0cecbdbae197b6dc80656cd369'),
+-    634: (2833, '94cea6687c46b6e8081f657ebfbd3653497f631618d31962afc089fb5a9b13ba',
+-          '7da61816dedeaadf3d597d7e2f3e22cab8b74160',
+-          '524c9c6ee7574f411745a5ffd6702cb75bcf6af26bedb68b6fb975c36e00b713'),
+-    640: (21841, 'f8d26109432bf21214cdac00d37f54ee98360dc1dcc08ab48843a3365e60237e',
+-          'c75bc40e9f8c933bf4bcd675cde7b2ec2ae94598',
+-          '56cbbba9de888215533713911b377bc76ccd24b1bc4ef3a0be11c9190ec73662'),
++    690: (7417, 161,
++          '67e7b5a76a08766b0eba0f7145e0756b907b6b2ea843f1b5d74d989b532034bf',
++          '51d33f3e3cb52253517150d7bc9935f37eeabf56'),
++    695: (10453, 269,
++          '9ec53f62a67a3e8464bbe0287666cf0b0017bda5525df019bf2be19f753304b8',
++          'd46712fa6aa6345e84f4e9d4f41115d63469bfe7'),
++    697: (12689, 359,
++          '503c809faaceefac90993fd6ff8ad710cbb56268f410b095f2388bba777018af',
++          'c54f739662b7eb131a622e5a7ef395c879bff5cc'),
+ }
+ ALLOWED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+ TIMEOUT_SECONDS = 300
+@@ -64,6 +63,57 @@
+ def require(condition, message):
+     if not condition:
+         raise GateFailure(message)
++
++def audited_row(audit, row):
++    """Validate the pinned batch shape before using its variable segment count."""
++    require(isinstance(audit, dict) and isinstance(audit.get('rows'), list),
++            'Audit must contain a rows list')
++    entries = audit['rows']
++    require(len(entries) == len(ROWS) and all(isinstance(item, dict) for item in entries)
++            and {item.get('packet') for item in entries} == set(ROWS),
++            'Audit rows must be exactly the three claimed packet IDs')
++    reviewed = next(item for item in entries if item.get('packet') == row)
++    base, index, original_sha, original_blob = ROWS[row]
++    require(reviewed.get('base') == base and reviewed.get('mode') == 'ordinary'
++            and reviewed.get('original_index') == index, 'Original row identity mismatch')
++    original = reviewed.get('original_source')
++    require(isinstance(original, dict)
++            and original.get('path') == f'lemmas/E1052H3Ced9/remaining/CellOrdinary{base}.lean'
++            and original.get('sha256') == original_sha
++            and original.get('blob_sha1') == original_blob
++            and isinstance(original.get('commit'), str)
++            and re.fullmatch(r'[0-9a-f]{40}', original['commit']) is not None,
++            'Original source metadata does not match static immutable pins')
++    signatures = reviewed.get('exact_textual_signature_match')
++    require(isinstance(signatures, dict)
++            and set(signatures) == {'position', 'accepted', 'closed'}
++            and all(value is True for value in signatures.values()),
++            'All three exact original signatures must be explicitly reviewed')
++    count = reviewed.get('segments')
++    require(type(count) is int and count >= 0, 'Segment count must be a nonnegative integer')
++    require(type(reviewed.get('cursor_count')) is int
++            and reviewed['cursor_count'] == count + 1, 'Cursor count must be segment count plus one')
++    sources = reviewed.get('generated_files')
++    require(isinstance(sources, list) and all(isinstance(item, dict) for item in sources),
++            'Generated files must be a complete source manifest')
++    prefix = f'lemmas/E1052Session3beb/Row{row}/'
++    expected = {prefix + name + '.lean' for name in ['Data', 'Initial', 'Assembly']}
++    expected |= {prefix + f'Segment{i:03}.lean' for i in range(count)}
++    all_paths = [item.get('path') for item in sources]
++    require(all(isinstance(path, str) for path in all_paths)
++            and len(all_paths) == len(set(all_paths)), 'Generated file paths must be unique strings')
++    optional_contract = str(PREFIX / f'row{row}/Contracts.lean')
++    paths = [path for path in all_paths if path != optional_contract]
++    require(set(paths) == expected and len(paths) == count + 3,
++            'Generated sources must contain every contiguous segment and the three assembly modules')
++    guard = reviewed.get('explicit_guard')
++    require(isinstance(guard, dict)
++            and guard.get('path') == str(PREFIX / f'foundation/Row{row}ExplicitContracts3beb.lean')
++            and type(guard.get('bytes')) is int and guard['bytes'] > 0
++            and isinstance(guard.get('sha256'), str)
++            and re.fullmatch(r'[0-9a-f]{64}', guard['sha256']) is not None,
++            'Explicit contract guard is not fully bound inside the owned batch')
++    return reviewed, count
+ 
+ def now():
+     return datetime.datetime.now(datetime.timezone.utc).isoformat()
+@@ -370,10 +420,24 @@
+         write_json(self.output / 'sdk-objects.json', sdk_before, exclusive=True)
+         self.report['sdk_inventory'] = dict(file_binding(self.output / 'sdk-objects.json'),
+                                             object_count=len(sdk_before), path='sdk-objects.json')
+-        audit_path = self.bind(PREFIX / 'foundation/construction-audit.json', AUDIT_SHA)
++        require(re.fullmatch(r'[0-9a-f]{64}', args.audit_sha256) is not None,
++                '--audit-sha256 must be the immutable lowercase SHA256 from the pinned request')
++        audit_path = self.bind(PREFIX / 'foundation/construction-audit.json', args.audit_sha256)
+         audit = json.loads(audit_path.read_text())
+-        reviewed = next(item for item in audit['rows'] if item['packet'] == args.row)
+-        base, original_sha, original_blob, guard_sha = ROWS[args.row]
++        reviewed, segment_count = audited_row(audit, args.row)
++        base, original_index, original_sha, original_blob = ROWS[args.row]
++        guard_sha = reviewed['explicit_guard']['sha256']
++        self.report['audit_sha256'] = args.audit_sha256
++        self.report['expected_counts'] = {
++            'segments': segment_count, 'cursors': segment_count + 1,
++            'row_proof_modules': segment_count + 3,
++            'project_modules': segment_count + 6,
++            'sealed_modules': segment_count + 7,
++            'strict_compilations': segment_count + 7,
++            'kernel_replays': segment_count + 7,
++            'actual_commands': 2 * segment_count + 15,
++            'bound_inputs': segment_count + 9,
++        }
+         original_path = Path('lemmas/E1052H3Ced9/remaining') / f'CellOrdinary{base}.lean'
+         original = self.bind(original_path, original_sha)
+         require(blob_sha1(original) == original_blob, 'Original contract Git blob mismatch')
+@@ -385,17 +449,19 @@
+         for module, (path, expected) in FOUNDATION.items():
+             modules[module] = self.bind(Path(path), expected)
+         row_prefix = f'lemmas/E1052Session3beb/Row{args.row}/'
+-        expected_names = {'Data', 'Initial', 'Assembly'} | {f'Segment{i:03}' for i in range(20)}
++        expected_names = {'Data', 'Initial', 'Assembly'} | {f'Segment{i:03}' for i in range(segment_count)}
+         row_files = [item for item in reviewed['generated_files']
+                      if not item['path'].endswith('/Contracts.lean')]
+         require({Path(item['path']).stem for item in row_files} == expected_names
+-                and len(row_files) == 23, 'Unexpected row-module set')
++                and len(row_files) == segment_count + 3, 'Unexpected row-module set')
+         for item in row_files:
+             require(item['path'].startswith(row_prefix), 'Unexpected row source location')
+             module = item['path'][:-5].replace('/', '.')
+             modules[module] = self.bind(Path(item['path']), item['sha256'])
+         guard_path = PREFIX / f'foundation/Row{args.row}ExplicitContracts3beb.lean'
+         guard = self.bind(guard_path, guard_sha)
++        require(guard.stat().st_size == reviewed['explicit_guard']['bytes'],
++                'Explicit guard byte count does not match the pinned audit')
+         graph = {name: imports_of(path) for name, path in modules.items()}
+         for name, deps in graph.items():
+             for dep in deps:
+@@ -416,7 +482,7 @@
+             visited.add(module)
+             order.append(module)
+         visit(root)
+-        require(visited == set(modules) and len(order) == 26,
++        require(visited == set(modules) and len(order) == segment_count + 6,
+                 'Assembly import closure does not cover every required project module')
+         require(order[0] == 'PureNumericDefault', 'Unexpected fresh-root order')
+         require('Init' in graph['PureNumericDefault'], 'Fresh foundation does not import the whole Init root')
+@@ -428,7 +494,8 @@
+         write_json(self.output / 'input-manifest.json', self.inputs, exclusive=True)
+         self.report['original_contract'] = {
+             'path': str(original_path), 'sha256': original_sha, 'git_blob_sha1': original_blob,
+-            'historical_claim_commit': 'e868b5691e0a473618f1ca14c04d3ec138c349d9'}
++            'historical_claim_commit': reviewed['original_source']['commit'],
++            'original_index': original_index, 'mode': reviewed['mode']}
+         self.report['required_project_modules'] = order
+         self.save()
+         pure = self.build / 'PureNumericDefault.lean'
+@@ -480,13 +547,16 @@
+         require(sdk_objects(self.sdk) == sdk_before, 'SDK objects or runtime binaries changed')
+         require(sha256(pure) == FOUNDATION['PureNumericDefault'][1]
+                 and sha256(guard_copy) == guard_sha, 'Copied source changed')
+-        require(len(self.sealed) == 27, 'Incomplete replay object set')
++        require(len(self.sealed) == segment_count + 7, 'Incomplete replay object set')
++        require(len(self.inputs) == segment_count + 9, 'Incomplete bound input set')
++        require(len(self.report['stages']) == 2 * segment_count + 15,
++                'Actual command count does not match the complete variable-size gate')
+         require(all(stage['exit_code'] == 0 and stage['stopped_by'] is None
+                     for stage in self.report['stages']), 'Non-success stage in final gate')
+         self.report['post_check_identity_matches'] = True
+         self.report['replay_coverage'] = {
+-            'fresh_core_and_foundation': True, 'import_closed_project_modules': 26,
+-            'explicit_contract_module': True, 'total_replayed_project_modules': 27,
++            'fresh_core_and_foundation': True, 'import_closed_project_modules': segment_count + 6,
++            'explicit_contract_module': True, 'total_replayed_project_modules': segment_count + 7,
+             'note': 'Each dependency was checked before every importing project module. Core imports were replayed from an empty environment once.'}
+         self.report['axioms'] = axioms
+         self.report['evidence_files'] = {
+@@ -517,6 +587,7 @@
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument('--source-checkout', required=True)
+     parser.add_argument('--source-commit', required=True)
++    parser.add_argument('--audit-sha256', required=True)
+     parser.add_argument('--row', required=True, type=int, choices=sorted(ROWS))
+     parser.add_argument('--sdk', required=True)
+     parser.add_argument('--sdk-archive', required=True)
+@@ -543,3 +614,4 @@
+ 
+ if __name__ == '__main__':
+     raise SystemExit(main())
++

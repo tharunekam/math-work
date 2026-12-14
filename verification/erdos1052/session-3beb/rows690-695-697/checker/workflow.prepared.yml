@@ -1,0 +1,118 @@
+name: Erdős 1052 exact rows690/695/697 3beb
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/e1052-rows690-695-697-3beb.yml'
+      - 'verification/erdos1052/session-3beb/rows690-695-697/checker/request.json'
+permissions:
+  contents: read
+concurrency:
+  group: e1052-rows690-695-697-3beb
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        row: [690, 695, 697]
+    steps:
+      - name: Check out exact verification controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: controls
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-3beb/rows690-695-697/checker/
+      - name: Authenticate finalized request and checker
+        id: pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p setup
+          test "$(git -C controls rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          root = Path("controls")
+          prefix = root / "verification/erdos1052/session-3beb/rows690-695-697/checker"
+          request = json.loads((prefix / "request.json").read_text())
+          assert request["state"] == "READY_FOR_NATIVE_CHECK"
+          assert request["session_id"] == "sess-20261214-0600-3beb"
+          assert request["rows"] == [690, 695, 697]
+          assert re.fullmatch(r"[0-9a-f]{40}", request["source_commit"])
+          assert request["limits"] == {"seconds": 300, "rss_mib": 3500, "threads": 1}
+          assert re.fullmatch(r"[0-9a-f]{64}", request["construction_audit_sha256"])
+          runner = prefix / "run_checks.py"
+          assert hashlib.sha256(runner.read_bytes()).hexdigest() == request["verifier_sha256"]
+          assert request["lean_archive_sha256"] == "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"
+          Path("setup/request.json").write_bytes((prefix / "request.json").read_bytes())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("source_commit=" + request["source_commit"] + "\n")
+              out.write("audit_sha256=" + request["construction_audit_sha256"] + "\n")
+          PY
+          python3 -I -m py_compile controls/verification/erdos1052/session-3beb/rows690-695-697/checker/run_checks.py
+      - name: Check out immutable complete proof inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.pins.outputs.source_commit }}
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052Session3beb/Row690/
+            /lemmas/E1052Session3beb/Row695/
+            /lemmas/E1052Session3beb/Row697/
+            /lemmas/H3ResidualF2f3/Composition.lean
+            /lemmas/H3SegmentedF2f3/Adapter.lean
+            /lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary7417.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary10453.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary12689.lean
+            /verification/erdos1052/session-3beb/rows690-695-697/
+      - name: Install the byte-pinned official Lean runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee setup/runtime.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/setup/runtime.exit"' EXIT
+          test "$(git -C source rev-parse HEAD)" = '${{ steps.pins.outputs.source_commit }}'
+          proof_archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 3 --retry-all-errors --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst \
+            --output "$proof_archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$proof_archive" | sha256sum --check
+          tar --use-compress-program=unzstd -xf "$proof_archive" -C "$RUNNER_TEMP"
+          proof_sdk="$RUNNER_TEMP/lean-4.33.1-linux"
+          "$proof_sdk/bin/lean" --version | tee setup/lean-version.txt
+          printf '%s  %s\n' e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550 "$proof_sdk/bin/lean" | sha256sum --check
+          printf '%s  %s\n' 84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0 "$proof_sdk/bin/leanchecker" | sha256sum --check
+          printf 'E1052_SDK=%s\n' "$proof_sdk" >> "$GITHUB_ENV"
+          printf 'E1052_ARCHIVE=%s\n' "$proof_archive" >> "$GITHUB_ENV"
+      - name: Rebuild and independently check the complete exact row
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I controls/verification/erdos1052/session-3beb/rows690-695-697/checker/run_checks.py \
+            --source-checkout source \
+            --source-commit '${{ steps.pins.outputs.source_commit }}' \
+            --row '${{ matrix.row }}' \
+            --audit-sha256 '${{ steps.pins.outputs.audit_sha256 }}' \
+            --sdk "$E1052_SDK" --sdk-archive "$E1052_ARCHIVE" \
+            --output results --emit-text-evidence
+      - name: Preserve all real sources, objects, receipts and streams
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row-${{ matrix.row }}-3beb-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            setup/
+            results/
+          if-no-files-found: warn
+          retention-days: 90
+
