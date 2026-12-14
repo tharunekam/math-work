@@ -1,0 +1,93 @@
+{
+  "generation": 86,
+  "run_id": "w39-recovery-20261214t0006z",
+  "parent": "1f01671347452a53ac2b15d95b0919788f0ad8a9",
+  "claim_commit": "5200e5175bb359891202c0184d6220ae5f84fa02",
+  "planner_run": 49183032012,
+  "planner_job": 151300185166,
+  "planner_proposal_sha256": "c3cf39881778de0b17f752fa6cbf86c26bf617e4623733abc284b3e399c1903c",
+  "planner_blob": "542477b7681c3b2c082689038e4fd6d59bc5a66b",
+  "statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+  "scope": "Every target in the interval has at least two distinct odd-prime residuals with registered indexed shifts. Complete exact census only for targets with at most one residual from the fixed prefix h<=2^24. Finite, not universal.",
+  "lower": "50024978128897",
+  "upper": "50025364004864",
+  "count": 385875968,
+  "cumulative_extension": 25364004864,
+  "minimum_distinct_prime_summands_entire_interval_at_least": 2,
+  "zero": 0,
+  "one": 0,
+  "prefix_shifts": 513,
+  "prefix_limit": 16777216,
+  "distinct_shifts": 1706,
+  "prefix_at_most_one_targets": 2106,
+  "prefix_zero_targets": 154,
+  "prefix_one_targets": 1952,
+  "fallback_tests_per_algorithm": 1390204,
+  "selected_distinct_occurrences": 57264,
+  "selected_indexed_occurrences": 57300,
+  "minimum_selected": 11,
+  "minimizers": [
+    "50025014293931",
+    "50025293181685"
+  ],
+  "shards": 23,
+  "row_fields": [
+    "shard",
+    "lower",
+    "upper",
+    "count",
+    "prefix_limit",
+    "distinct_shifts",
+    "prefix_shifts",
+    "base_primes",
+    "prefix_at_most_one_targets",
+    "prefix_zero_targets",
+    "fallback_tests",
+    "zero",
+    "one",
+    "minimum_selected",
+    "distinct_occurrences",
+    "indexed_occurrences",
+    "matching_sha256"
+  ],
+  "shard_file": "shards.json",
+  "source_blobs": {
+    "census.cpp": "feb85be36912da84b68db8abb473c03ead28257e",
+    "independent.cpp": "da9f7df9fd9ad3a65b7f3ed48069e13ce5f0c41b",
+    "audit.cpp": "dbe28082ca882a11b9729ef12aba1af836f8c9fa",
+    "shards.json": "7fa62cfa28c53435097e08ed5e7d8ae4a745d2a3",
+    "audit.txt": "dfb5ac389356489dabe402cc968392cd2574f8fa"
+  },
+  "source_sha256": {
+    "census.cpp": "85f29dc0cfff33255e1053a416d9fdc75d3e0162cca20e405bf31e645a761557",
+    "independent.cpp": "afeb424b22347bc2d1b06082a79babef1211d3ef95b36726f4bd61b6b2c34043",
+    "audit.cpp": "0904753cba3fd123b535b99b64a04634bfb79b66583ea80c7f71f23c4a34094e",
+    "shards.json": "d5259f7a627bd1783238e21e8da40a78baa96c752f61f81fce224c4fd0a24170",
+    "audit.txt": "4614f4f3bd94c285e9a05da9c528a0c26f333c78b6fe934502cb85d692fb775a"
+  },
+  "audit": {
+    "eligible_indexed_pairs": 3430,
+    "trial_divisions": 14057956,
+    "exact_counts": [
+      11,
+      11
+    ],
+    "file": "audit.txt"
+  },
+  "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+  "flags": "-O3 -march=native -std=c++17 -Wall -Wextra",
+  "audit_flags": "-O3 -std=c++17 -Wall -Wextra",
+  "primality": "Exact segmented sieves in both programs. Primary uses parity split, two bitplanes and linear base sieve; fallback uses first seven prime MR bases under 341550071728321 (Jaeschke bound, see G85 references). Independent uses Eratosthenes byte sieve, shrinking offset list, binomial Catalans and seven fixed deterministic MR bases for uint64 (Sinclair basis, as used in established deterministic 64-bit primality implementations). Third audit uses exhaustive trial division and indexed pairs.",
+  "prior_art": "G85 census.cpp and census.py at parent; G81–G83 multi-witness threshold algorithms. New variant screens for at most one fixed-prefix distinct residual, records complete exact classification of this entire larger difficult set, with two different counting mechanisms and fallback bases.",
+  "reproduce": "Compile both programs with flags; for each row run ./census lower count prefix_limit and ./independent lower count prefix_limit; compare output byte-for-byte and SHA256. Compile audit.cpp and run ./audit 50025014293931 50025293181685; compare audit.txt. The first 23 complete matching outputs were checked including their final summary, while the grouped parallel command timed out after completed shards 1–22. No unfinished shard is credited. Pilot and auditor exited 0.",
+  "limitations": [
+    "Finite only; no root proof or Lean check.",
+    "Minimum 11 applies only to selected prefix-at-most-one targets, not all targets in the interval. The entire interval has a lower bound of two distinct prime summands.",
+    "Raw candidate streams reconstructable from exact committed sources and shard checksums, not uploaded.",
+    "Fresh upstream statement retrieval was HTTP 429; exact previously pinned statement blob and indices retained.",
+    "Direct Git DNS unavailable; authenticated connector staging and CAS. Hosted planner ran original source. Initial overly strict local previous_control comparison rejected a correct proposal without writing; comparison corrected after independently verifying unchanged unrelated tasks."
+  ],
+  "root_proved": false,
+  "lean_checked": false,
+  "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation86-two-prefix-census/RECEIPT.json"
+}
