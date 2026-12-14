@@ -1,0 +1,82 @@
+{
+  "session": "sess-20261214-0600-3beb",
+  "reviewer": "audit_prs child",
+  "recorded_utc": "2026-12-14T06:08:59.974992+00:00",
+  "kind": "source_review_only_not_lean_verification",
+  "base": "24fedec82bc020201fea87c8e85c475297c4132f",
+  "pr": "https://github.com/lefttosolve2/open-math-agents/pull/221058",
+  "submission_head": "7e2d8adf667712841d0aae3242efb17d5a33aeb2",
+  "candidate": {
+    "blob": "2d35d2e45a6c1823e8cd2c5335c9e56e06d94fc2",
+    "sha256": "4d37ca92af769846b03fb42bb937bbafb93576c032f817e1f976ce0329cb7c6c",
+    "bytes": 1366,
+    "counted_chars": 967
+  },
+  "canonical": {
+    "blob": "4f546ddd81d7fde0defb2d37234e38937df1816f",
+    "sha256": "87e0f12a2a8cdc653b38e1ec22bb4088a4381c3efac0f9111d0a399d5f5cc0d4",
+    "bytes": 1575,
+    "counted_chars": 1201
+  },
+  "prooflen": {
+    "command": "python oma/tools/prooflen.py audit/pr221058-canonical.lean audit/pr221058-candidate.lean",
+    "stdout": "shorter 967 1201\n",
+    "exit_code": 0,
+    "qualifies": true,
+    "saved_chars": 234,
+    "fraction_reduction": 0.1948376353039134,
+    "script_blob": "451106b8092cbb732def3f27fff540e24bce4942"
+  },
+  "dependency_closure": {
+    "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1_H3_R1_H2_R1": {
+      "path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H2.R1.lean",
+      "blob": "d973c30f7d4007e4150d03ee913bea04f5fb2d12",
+      "sha256": "e7e7675b66a73743488e95939fdbcc1911df9f900fb79619a6df7fa1f88d9d0c",
+      "bytes": 2781,
+      "imports": [
+        "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1_H3_R1"
+      ]
+    },
+    "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1_H3_R1": {
+      "path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.lean",
+      "blob": "35cf2a64a60cb7f45cf387355811cf8742eeeaa4",
+      "sha256": "866b8ac033625add6993e1cf454f32c2dd16a7dc1ce9e0b6610eb48368a9335a",
+      "bytes": 2717,
+      "imports": [
+        "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1"
+      ]
+    },
+    "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1_H2_R1": {
+      "path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.lean",
+      "blob": "c93da20f4815a73158c312f6c91f99c24a091aa1",
+      "sha256": "6094e15571178f3cdf0a0dc779ce40ed854e953d4539ce45a39c1a92aeaab06c",
+      "bytes": 3305,
+      "imports": [
+        "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1"
+      ]
+    },
+    "OMAReductions.R_wpc_yang_mills_existence_and_mass_gap_R1": {
+      "path": "reductions/wpc-yang-mills-existence-and-mass-gap.R1.lean",
+      "blob": "d8ca4b34adac89d486befb6969a86f41cbcf40f4",
+      "sha256": "c844795231302e6eb6b89e5bdf52b9e1e538f99f3309255d8a5b44780febb706",
+      "bytes": 2224,
+      "imports": [
+        "OMAStatements.S_wpc_yang_mills_existence_and_mass_gap"
+      ]
+    },
+    "OMAStatements.S_wpc_yang_mills_existence_and_mass_gap": {
+      "path": "statements/wpc-yang-mills-existence-and-mass-gap.lean",
+      "blob": "e09f8f87ac691242657e428415b95ca93cdd358d",
+      "sha256": "8cd5e1de3121f7fb793b61d0f36e7eb0b56e3db5de19371768ef5031d099390e",
+      "bytes": 47222,
+      "imports": [
+        "Mathlib"
+      ]
+    }
+  },
+  "mathematical_review": "pass by source inspection: strict time ordering, Euclidean reconstruction, and the registered TraceTest.excludes [] field imply contradiction; no changed hypotheses or target",
+  "lean_check_status": "not_run_in_this_audit",
+  "remote_mutations": false,
+  "recommended_workflow_template": ".github/workflows/a354457-independent-check.yml",
+  "stronger_clean_tree_template": ".github/workflows/w252-erdos373-clean.yml"
+}
