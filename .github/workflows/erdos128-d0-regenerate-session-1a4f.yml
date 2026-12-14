@@ -1,0 +1,89 @@
+{
+  "name": "E128 D0 exact source regeneration session 1a4f",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-d0-regenerate-session-1a4f.yml",
+        "verification/erdos128/session-1a4f/verification/regenerate/active.json"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read"
+  },
+  "concurrency": {
+    "group": "erdos128-d0-regenerate-session-1a4f",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "regenerate": {
+      "if": "github.repository == 'tharunekam/math-work'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 35,
+      "permissions": {
+        "contents": "write"
+      },
+      "steps": [
+        {
+          "name": "Checkout immutable activation control",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "tharunekam/math-work",
+            "ref": "${{ github.sha }}",
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-1a4f/verification/regenerate"
+          }
+        },
+        {
+          "name": "Bind reviewed runner and opt-in selector",
+          "id": "bind",
+          "shell": "bash",
+          "run": "python3 -I - <<'PY'\nimport hashlib,json,os\nfrom pathlib import Path\nprefix=\"verification/erdos128/session-1a4f/verification/regenerate\"\ncontrol=Path(\"control\").resolve()\nevidence=Path(\"regeneration-evidence\")\nevidence.mkdir(exist_ok=True)\nselector=control/prefix/\"active.json\"\nstatus={\"enabled\":False,\"status\":\"inactive\",\"control_commit\":os.environ[\"GITHUB_SHA\"]}\nif os.environ.get(\"GITHUB_REPOSITORY\")!=\"tharunekam/math-work\":\n    raise SystemExit(\"Unexpected repository\")\nif selector.exists():\n    if selector.is_symlink() or not selector.resolve().is_relative_to(control):\n        raise SystemExit(\"Invalid selector path\")\n    raw=selector.read_bytes()\n    active=json.loads(raw)\n    status[\"selector_sha256\"]=hashlib.sha256(raw).hexdigest()\n    if active.get(\"enabled\") is True:\n        expected={\"schema_version\":1,\"session_id\":\"sess-20261214-0603-1a4f\",\n                  \"source_commit\":\"b4c6858912d6acb5a76b10eb8bf22b7b0e65aa8c\",\"checkpoint_git_blob\":\"b9898da803c1126a69d4442c69e17ffe607dc242\",\n                  \"runner_git_blob\":\"8f9b4ee961374b99b5f02b79c7bd10e4ad05fb7d\",\"upload_blobs\":True}\n        if any(active.get(k)!=v for k,v in expected.items()):\n            raise SystemExit(\"Selector differs from reviewed recovery binding\")\n        runner=control/prefix/\"run.py\"\n        if runner.is_symlink() or not runner.is_file() or not runner.resolve().is_relative_to(control):\n            raise SystemExit(\"Invalid runner path\")\n        data=runner.read_bytes()\n        blob=hashlib.sha1(b\"blob \"+str(len(data)).encode()+b\"\\0\"+data).hexdigest()\n        sha256=hashlib.sha256(data).hexdigest()\n        if blob!=\"8f9b4ee961374b99b5f02b79c7bd10e4ad05fb7d\" or sha256!=\"07d687db3def5d28277d9959676722842a80c29268b22c1656582e70a2c43bc1\":\n            raise SystemExit(\"Runner is not the reviewed immutable blob\")\n        status.update(enabled=True,status=\"bound\",runner_git_blob=blob,\n                      runner_sha256=sha256,source_commit=\"b4c6858912d6acb5a76b10eb8bf22b7b0e65aa8c\")\n(evidence/\"control-bind.json\").write_text(json.dumps(status,indent=2,sort_keys=True)+\"\\n\")\nwith open(os.environ[\"GITHUB_OUTPUT\"],\"a\") as out:\n    out.write(\"enabled=\"+str(status[\"enabled\"]).lower()+\"\\n\")\nprint(json.dumps(status,sort_keys=True))\nPY\n"
+        },
+        {
+          "name": "Checkout the fixed original source",
+          "if": "steps.bind.outputs.enabled == 'true'",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "repository": "tharunekam/math-work",
+            "ref": "b4c6858912d6acb5a76b10eb8bf22b7b0e65aa8c",
+            "path": "source",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout-cone-mode": false,
+            "sparse-checkout": "/verification/erdos128/session-1a4f/inputs/\n/verification/erdos128/session-1a4f/emit/\n/verification/erdos128/session-1a4f/recovery/source-checkpoint.json\n/verification/erdos128/session-1a4f/search/refined.json.gz\n/lemmas/E128Session1a4f/Numeric/"
+          }
+        },
+        {
+          "name": "Regenerate, independently audit, and create blobs only",
+          "if": "steps.bind.outputs.enabled == 'true'",
+          "timeout-minutes": 29,
+          "env": {
+            "GITHUB_TOKEN": "${{ github.token }}"
+          },
+          "shell": "bash",
+          "run": "python3 -I control/verification/erdos128/session-1a4f/verification/regenerate/run.py --control-root control --source-root source --output regeneration-evidence/run\n"
+        },
+        {
+          "name": "Preserve full sources and raw evidence",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "erdos128-d0-regeneration-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "regeneration-evidence",
+            "if-no-files-found": "warn",
+            "retention-days": 90,
+            "compression-level": 6
+          }
+        }
+      ]
+    }
+  }
+}
