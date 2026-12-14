@@ -1,0 +1,136 @@
+--- accepted/check.py
++++ bound/check.py
+@@ -49,7 +49,7 @@
+     output = args.output.resolve()
+     output.mkdir(parents=True, exist_ok=False)
+     summary = {"schema": "e107-root-official-stock-result-v1",
+-               "session_id": "sess-20261214-0557-1754", "complete": False,
++               "session_id": "sess-20261214-0607-026b", "complete": False,
+                "stock_accepted": False, "independently_authenticated": False,
+                "scope": "One conditional Root R2 reduction only; no child proof, full H2 or publication claim.",
+                "commands": [], "failure": None,
+--- accepted/workflow.yml
++++ bound/workflow.yml
+@@ -1,12 +1,12 @@
+-name: Exact E107 Root official stock check 1754
++name: Exact E107 Root clean-fork official stock check 026b
+ 
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-1754/publication/root-stock-prep/request.json'
+-      - 'verification/e107-reduced-9538/session-1754/publication/root-stock-prep/check.py'
+-      - '.github/workflows/e107-root-stock-1754.yml'
++      - 'verification/e107-reduced-9538/session-026b/publication/root-r2/request.json'
++      - 'verification/e107-reduced-9538/session-026b/publication/root-r2/check.py'
++      - '.github/workflows/e107-root-stock-fork-026b.yml'
+ 
+ permissions:
+   contents: read
+@@ -16,10 +16,10 @@
+     runs-on: ubuntu-24.04
+     timeout-minutes: 120
+     concurrency:
+-      group: e107-root-stock-1754-${{ github.ref }}
++      group: e107-root-stock-fork-026b-${{ github.ref }}
+       cancel-in-progress: false
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-1754/publication/root-stock-prep
++      DRIVER: verification/e107-reduced-9538/session-026b/publication/root-r2
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -44,25 +44,27 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-1754/publication/root-stock-prep/
+-            /.github/workflows/e107-root-stock-1754.yml
++            /verification/e107-reduced-9538/session-026b/publication/root-r2/
++            /.github/workflows/e107-root-stock-fork-026b.yml
+       - name: Refuse the disabled request and preserve controls
+         shell: bash
+         run: |
+           set -euo pipefail
+           test "$(git -C controls rev-parse HEAD)" = "$GITHUB_SHA"
+           cp -a "controls/$DRIVER" "$RUNNER_TEMP/root-stock-bundle/reviewed-controls"
+-          cp controls/.github/workflows/e107-root-stock-1754.yml \
++          cp controls/.github/workflows/e107-root-stock-fork-026b.yml \
+             "$RUNNER_TEMP/root-stock-bundle/context/executed-workflow.yml"
+-          cmp "controls/$DRIVER/workflow.yml" controls/.github/workflows/e107-root-stock-1754.yml
++          cmp "controls/$DRIVER/workflow.yml" controls/.github/workflows/e107-root-stock-fork-026b.yml
+           printf '%s  %s\n' \
+-            4490f7217d0fe892c97da7a70a39cd690eac2d418e7c442c3ae0263382e482f1 "controls/$DRIVER/check.py" \
++            fadeb6b2f0753ce8ca37763f3cc670247bc2bf4c30378a8087a28580814e7965 "controls/$DRIVER/check.py" \
+             79a99a96210a417ca1bc1d29d4265a260be8a82a5c34a02a9f34e777464374c6 "controls/$DRIVER/bootstrap-runtime.py" \
+             d0f67503cabeeeadb1b59c0462b35c07826715e60f9674198e13a8047ec99bef "controls/$DRIVER/emit-text-evidence.py" \
+             | sha256sum -c - > "$RUNNER_TEMP/root-stock-bundle/context/control-digests.stdout"
+           jq -e '.schema == "e107-root-stock-first-wave-v1" and .enabled == true
+-            and .upstream.commit == "46b1bd83fcfcf3fc6d38b3858ffcad5913362623"
+-            and .source.commit == "02debd1b82682de8c110cbc7f93986bebf99f1ac"
++            and .upstream.commit == "f5696590b986f2ff6dedc72c8b3c08a62df20462"
++            and .source.repository == "tharunekam/open-math-agents"
++            and .source.path == "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean"
++            and .source.commit == "aa3bd4f4085cc9a9f50e91672a4357655a1dd5d2"
+             and .source.git_blob == "6fb29295a576e9150d58b399930e0c6f0d6d208c"
+             and .runtime_setup.mode == "same_run" and .runtime_setup.report == null' \
+             "controls/$DRIVER/request.json" > "$RUNNER_TEMP/root-stock-bundle/context/bound-inputs.json"
+@@ -70,18 +72,18 @@
+       - name: Read the unchanged original Root source
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+-          repository: tharunekam/math-work
+-          ref: 02debd1b82682de8c110cbc7f93986bebf99f1ac
++          repository: tharunekam/open-math-agents
++          ref: aa3bd4f4085cc9a9f50e91672a4357655a1dd5d2
+           path: sources
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /lemmas/E107Session8f15/Root.lean
++            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean
+       - name: Read the immutable official checker and six canonical ancestors
+         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+-          ref: 46b1bd83fcfcf3fc6d38b3858ffcad5913362623
++          ref: f5696590b986f2ff6dedc72c8b3c08a62df20462
+           path: upstream
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+@@ -109,12 +111,12 @@
+         shell: bash
+         run: |
+           set -euo pipefail
+-          test "$(git -C sources rev-parse HEAD)" = 02debd1b82682de8c110cbc7f93986bebf99f1ac
+-          test "$(git -C upstream rev-parse HEAD)" = 46b1bd83fcfcf3fc6d38b3858ffcad5913362623
++          test "$(git -C sources rev-parse HEAD)" = aa3bd4f4085cc9a9f50e91672a4357655a1dd5d2
++          test "$(git -C upstream rev-parse HEAD)" = f5696590b986f2ff6dedc72c8b3c08a62df20462
+           printf '%s  %s\n' e1ad997a5e1c281e0af7dec198350da35de60b5804e46e5f74320f94f5e0a1f2 \
+-            sources/lemmas/E107Session8f15/Root.lean \
++            sources/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean \
+             | sha256sum -c - > "$RUNNER_TEMP/root-stock-bundle/context/source-digest.stdout"
+-          test "$(stat -c %s sources/lemmas/E107Session8f15/Root.lean)" = 322143
++          test "$(stat -c %s sources/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.lean)" = 322143
+       - name: Execute the unchanged standard runtime bootstrap
+         shell: bash
+         run: |
+@@ -181,7 +183,7 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-root-stock-text-1754-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-root-stock-text-fork-026b-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/root-stock-text/
+           include-hidden-files: true
+           retention-days: 30
+@@ -190,7 +192,7 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-root-stock-full-1754-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-root-stock-full-fork-026b-${{ github.run_id }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/root-stock-bundle/
+           include-hidden-files: true
+           retention-days: 30
