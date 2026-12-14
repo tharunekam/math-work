@@ -1,0 +1,17 @@
+# All-rank monotone rate-box certificates and a certified rank-five tier interval
+
+Root IN_PROGRESS. This is lower-construction optimization only; no upper bound on the unrestricted Turán density.
+
+For a survival integral I(w;E)=∫ exp(-x) product_j(1-exp(-E_j x/w)) dx, each normalized competitor rate increases I. Thus, on a positive box of clock coefficients, a rigorous upper value for I is obtained by taking the numerator of each E_j at its upper endpoint and w at its lower endpoint; the opposite corners give a lower value. Common target contributions in E_j/w can be cancelled before taking corners. This holds on every fixed ordered tier as well: omit faster competitors and put the whole survival term to zero if a slower competitor remains. For signed linear scores reverse the bound on negative terms. This produces directed rational box bounds using grouped inclusion-exclusion. No assumption of concavity or stationary uniqueness is needed.
+
+A stronger uniform within-tier rounding estimate is independent of the number of competitors. Let Z=max_j X_j for independent exponential variables X_j of rates E_j/w. Then I=E exp(-Z). If every normalized rate changes by a factor in [1/k,k], couple using the same unit exponentials: Z/k <= Z' <= k Z. The error is at most sup_{z>=0}(exp(-z)-exp(-k z))=(k-1)k^(-k/(k-1)) for k>1 (zero for k=1), by differentiation. This is <= (k-1)/k and <= (k-1)/e using log k >= 1-1/k. In particular downward geometric coefficient rounding with ratio 1+delta incurs at most delta/e per term, rather than a factor-count-dependent bound. Tier-separation errors are separate. The coupling remains valid with zero and infinite limiting normalized rates by continuity.
+
+## Certified numerical interval for the existing 25-block witness
+
+Use the score identity in occupancy-recursive-algebraic-optimum-20261214.py, normalize a=1 and write b=x/(1-x), c=y/(1-y), x,y in [0,1]. For the hierarchy (epsilon,a,b,c,epsilon^-1), the six g_j terms have normalized factors 3c, three copies of 1+2b, and 5-j copies of 3. The h term has 2 and six copies of 1+2/b; i has six copies of 2+1/c. Hence the weighted g contribution is increasing in x,y, h decreasing in x, i decreasing in y. At boundaries zero factors annihilate a survival term and infinite factors are dropped; these formulas extend continuously to the entire square. The score numerator is 120*(101+2 sum_j hist_j*g_j)+7560*h+5040*i, denominator 59040, hist=(12,107,4,2,1,0).
+
+For a dyadic rectangle take g at its upper-right corner, h at its left endpoint, i at its bottom endpoint. Compute each grouped inclusion-exclusion term with integer directed ceiling at scale 10^15, INCLUDING negative terms; summing gives a rigorous upper. Bisect the longest side (x on ties) unless its upper is at most the prior exact lower plus 1/100000. The exact replay visits 50851 nodes, terminates, and the largest accepted leaf numerator is 31881693886432216680 at scale 10^15. Thus the supremum for this particular witness and three-tier pattern is in
+
+[53999159066814948334064151875756070572826760848160/10^50, 265680782386935139/492000000000000000].
+
+The upper endpoint is about 0.540001590217348. This is a certified global interval over both free intermediate rate ratios, not merely nearby optimization. It does NOT bound other witnesses at other rate tuples, other ordered tiers, the full catalogue, or the unrestricted density. The previous lower is unchanged and below Sidorenko. No new root proof or checker receipt.
