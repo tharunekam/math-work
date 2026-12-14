@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261214t1406z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T14:19:22.623Z",
+  "updated_at": "2026-12-14T14:21:48.060Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue full conjecture. G92 complete 8041-target selected-class census near 2^78; unique minimum a(305913230745873407330323)=10 independently certified by integer Lucas/divisor/Fermat certificate. Contiguous next untested 50025600983041; no zero.",
+  "next_action": "Continue unrestricted target from exact G92 certified unique minimum 10 near 2^78. No need to repeat completed census or slow primary Node replay. Next contiguous untested 50025600983041.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -13428,7 +13428,8 @@
       "verify.log": "8d6b8469bef4585ca6217414fcab28acdecd3b22b116fa6553669544ca73a3f7",
       "audit.log": "90cbc398d9dbdd99cb7edb571f5ae2408239a5a5d9b0aed594b2a542f6de5394",
       "audit.tsv": "65153809940ae8c224ec1d63096b918bbe2ec90a9775a00f4eefb30a8d25c540",
-      "classes.tsv": "7cbf8d91533462dc31d5de7f1bf04e2183b02b7758182d6319c6e094c0337b9a"
+      "classes.tsv": "7cbf8d91533462dc31d5de7f1bf04e2183b02b7758182d6319c6e094c0337b9a",
+      "primary.js": "c29edfee7426b0ff4db495ec0476b55ebcc18d075008d0caed62177a65a89ac0"
     },
     "reproduce": [
       "node primary.js >primary.json",
@@ -13437,6 +13438,19 @@
       "python -I certify.py verify >verify.log",
       "sha256sum audit.cpp audit.tsv classes.tsv certify.py lucas.json audit.log verify.log"
     ],
-    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation92-78bit-selected-classes/RECEIPT.json"
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation92-78bit-selected-classes/RECEIPT.json",
+    "git_blobs": {
+      "primary.js": "21bc079ff5fe0b81e83b12be6286ddde9d5d4518",
+      "audit.cpp": "131a795071bb17f2b10b461615eb2fa3103def90",
+      "certify.py": "28f21a071fead61a708321ae748b7ea9e6a4525f",
+      "lucas.json": "071fd420afe6f9eb0dbcf0902f10db5e3afc6bb6",
+      "audit.log": "0a9838c6e49e41eaf462b0202fbc16100a022072",
+      "verify.log": "2356bbfefc4d049b661f5b4f6c144ca220ea4046"
+    },
+    "source_binding": "All six local source/evidence Git blob IDs matched remote readback at 667bc564f8bbe2d31ecb6919097a7cdd61ec0422. The exact unique-minimizer witness list from the C++ output matches the original primary printout and standalone integer verification.",
+    "replay_attempt": {
+      "status": "unfinished",
+      "reason": "Initial streaming execution rejected before starting. Ordinary bounded local Node v22.16.0 replay of exact primary.js timed out, yielding zero bytes. This does not reverse the completed initial JS census or the independent C++ audit, but byte-for-byte raw stream agreement remains unverified. Do not repeat this slow resource envelope; use faster independent implementation if row-level replay is needed."
+    }
   }
 }
