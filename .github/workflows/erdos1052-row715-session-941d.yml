@@ -1,0 +1,111 @@
+{
+  "name": "E1052 941d exact original row715",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos1052.erdos_1052"
+      ],
+      "paths": [
+        ".github/workflows/erdos1052-row715-session-941d.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e1052-941d-row715",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "row": {
+      "if": "github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/swarm/problem-Erdos1052.erdos_1052'",
+      "runs-on": "ubuntu-26.04",
+      "timeout-minutes": 120,
+      "permissions": {
+        "contents": "write",
+        "actions": "read"
+      },
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 1,
+        "matrix": {
+          "row": [
+            715
+          ]
+        }
+      },
+      "steps": [
+        {
+          "name": "Check out immutable reviewed control",
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "ref": "f826e2150f4469490dc75a4694920b8ee1c42588",
+            "path": "control",
+            "fetch-depth": 1,
+            "persist-credentials": false,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos1052/session-941d/rows715\nlemmas/E1052Session941d/Row715"
+          }
+        },
+        {
+          "name": "Fetch exact static row inputs",
+          "run": "git -C control fetch --depth=1 --no-tags --filter=blob:none origin a55336d04e7c7078b5a2326e5f3629aa75d5493c"
+        },
+        {
+          "name": "Parse all Python controls",
+          "run": "python3 - <<'PY'\nimport ast\nfrom pathlib import Path\nfor p in Path('control/verification/erdos1052/session-941d/rows715').rglob('*.py'):\n    ast.parse(p.read_text(), filename=str(p))\nprint('Python source parsing passed')\nPY"
+        },
+        {
+          "name": "Prepare exact genuine Lean runtime",
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/prepare_runtime.py --toolchain \"$RUNNER_TEMP/row-runtime\" --output \"$RUNNER_TEMP/runtime-evidence\""
+        },
+        {
+          "id": "generate",
+          "name": "Generate full cursors and auditable candidate sources",
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/pipeline.py generate --row ${{ matrix.row }} --repository control --toolchain \"$RUNNER_TEMP/row-runtime\" --work \"$RUNNER_TEMP/row-work\""
+        },
+        {
+          "id": "publish_candidate",
+          "name": "Commit candidate bytes with isolated native pull and CAS",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/publish.py --row ${{ matrix.row }} --manifest \"$RUNNER_TEMP/row-work/publish-candidate.json\" --root \"$RUNNER_TEMP/row-work\" --publish --output \"$RUNNER_TEMP/candidate-publication.json\""
+        },
+        {
+          "id": "verify",
+          "name": "Strictly verify the immutable committed source closure",
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/pipeline.py verify --row ${{ matrix.row }} --repository control --toolchain \"$RUNNER_TEMP/row-runtime\" --work \"$RUNNER_TEMP/row-work\" --publication \"$RUNNER_TEMP/candidate-publication.json\" --output \"$RUNNER_TEMP/verification-evidence\""
+        },
+        {
+          "id": "pack",
+          "name": "Package complete real verification evidence",
+          "if": "always() && steps.publish_candidate.outcome == 'success'",
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/pipeline.py evidence --row ${{ matrix.row }} --repository control --toolchain \"$RUNNER_TEMP/row-runtime\" --work \"$RUNNER_TEMP/row-work\" --output \"$RUNNER_TEMP/verification-evidence\""
+        },
+        {
+          "name": "Persist unchanged raw receipts with guarded CAS",
+          "if": "always() && steps.pack.outcome == 'success'",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          },
+          "run": "python3 control/verification/erdos1052/session-941d/rows715/harness/publish.py --row ${{ matrix.row }} --manifest \"$RUNNER_TEMP/row-work/publish-evidence.json\" --root \"$RUNNER_TEMP/row-work\" --publish --output \"$RUNNER_TEMP/evidence-publication.json\""
+        },
+        {
+          "name": "Preserve runner artifacts including failed attempts",
+          "if": "always()",
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "with": {
+            "name": "e1052-941d-row${{ matrix.row }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "${{ runner.temp }}/runtime-evidence\n${{ runner.temp }}/row-work\n${{ runner.temp }}/verification-evidence\n${{ runner.temp }}/candidate-publication.json\n${{ runner.temp }}/evidence-publication.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90,
+            "include-hidden-files": true
+          }
+        }
+      ]
+    }
+  }
+}
