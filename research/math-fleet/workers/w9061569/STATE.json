@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 original designated run ID confirmed registry revision 6958 with expiry 2026-12-14T16:40:08.319440Z and registered checkpoint 7459744f81af4d51024734042ab72d232172cfbb; verified partner milestone ready for stock planner renewal.",
+  "coordination": "G26 original designated run ID confirmed registry revision 6963, current expiry 2026-12-14T16:57:21.246571Z, registered checkpoint fd53510130b93edc6945c4ff8cff29304d1d423b. New verified milestone on separate branch ready for guarded fast-forward and stock planner renewal; no unconfirmed extension claimed.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5396,6 +5396,130 @@
         "byte_identical": true,
         "scope": "Local audit attachments only; source and output SHA256 recorded. Prior graph and projection helpers required. Strict regular N=12 d=3 old 833/4 new 9161/44; irregular N=6 d=2 nearest-band old 41/4 new 1669/164. No large witness."
       }
+    },
+    "g26_cycle_template_consistency": {
+      "proof": "37c0873e830b89071e32889184705b0ce33413db",
+      "proof_path": "research/math-fleet/workers/w9061569/regular/cycle-template-transport.md",
+      "consistency_proof": "a96063d5c507083cb2881f9ca96812a0b36b3c77",
+      "consistency_proof_path": "research/math-fleet/workers/w9061569/regular/partition-consistency.md",
+      "verification_branch": "verification/w9061569-g26-cycle-template-20261214",
+      "scope": "New exact triangle-free class-template bound U_H<=2T/3 and joint transport halfspace across arbitrary partition labels, robust subset Hall leakage bound and necessary/sufficient fractional class allocation on triangle-free support. Infinite family of odd-cycle symmetric quotients passing ALL earlier fractional triangle rounding/Jensen and partner tests, original capacity and linear row/column consistency, failing template. C5 normalized strict violation 1/150, arbitrary odd k>=5 delta=1/k². Simultaneous row-sum identity sum_j h^j=g+(k-2)b, orthogonal row plus doubly-centered template debit, additive for regular H. Strict summed prior independently optimal interval+moment+full-partner caps on actual regular and irregular controls. All fixed offsets; no large Ramsey witness or universal forbidden orders. Complete graph extraction, cone, flow, general odd-cycle and asymptotic arguments mathematical.",
+      "modules": [
+        {
+          "source": "regular/CycleTemplateTransport.lean",
+          "source_commit": "f1c489fa7694ffa9f9604f31cb245c2c45c6d5b0",
+          "run": 49325040293,
+          "job": 151778448911,
+          "blob": "3002a87059d2c98a51cd8521d45b626f44a5f242",
+          "sha256": "f436f74152edacd46cd1fe0f08765cca36193ca92c0c5bf9ea7f3ef16c97410c",
+          "declarations": 10,
+          "exit_code": 0,
+          "failed_run": 49324469045,
+          "repair": "noncomputable annotation of real division definition; theorem signatures unchanged"
+        },
+        {
+          "source": "regular/TemplateHall.lean",
+          "source_commit": "ed8738ca09667b9ecc00563c4b8b9c8e5ffe8249",
+          "run": 49325861877,
+          "job": 151781363308,
+          "blob": "8196d49ec6909f4c967df4e3974a78010b3987d7",
+          "sha256": "737bc81b7a75254164f17518b19fec40a165c5ba782bef26c511fcf2eded22e5",
+          "declarations": 4,
+          "exit_code": 0
+        },
+        {
+          "source": "regular/PartitionConsistency.lean",
+          "source_commit": "1e0e5905ac9b18ba3e2c95ee915a7e5ed602500c",
+          "run": 49326503386,
+          "job": 151783689902,
+          "blob": "be55b59cfb2410d5e70ff79141940e7f9982a90b",
+          "sha256": "52160133fa0d9aac4bbf063ac4159f16d22b65bd2c8ab11dc342ede77864d9ef",
+          "declarations": 4,
+          "exit_code": 0
+        }
+      ],
+      "receipt_commit": "35859787fcecb9596d8c6b743b6f0f60cdae2289",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/cycle-template-consistency-receipts.json",
+      "historical_receipt_commit": "845443f47d9e91b75991bec301f19adeaa2ac24d",
+      "historical_receipt_path": "research/math-fleet/workers/w9061569/verification/g26/cycle-template-historical-receipts.json",
+      "historical_declarations": 10,
+      "audit": {
+        "source_sha256": "1e05e5d765d9f2fcf16e34c6011aa4fd62a3fd291ae4c9a81bea0eb5f240b8ac",
+        "result_sha256": "be6edb0c615046f8c6613784cfa3810926e1b41cbc3048952cc26417b6c17832",
+        "graphs": 166,
+        "irregular": 113,
+        "template_ledgers": 4746,
+        "saturated": 2912,
+        "old_partner_feasible": 3279,
+        "positive_joint_gaps": 15,
+        "strict_summed_caps": 15,
+        "quotient_fractional_labels": 3125,
+        "quotient_binary_second_labels": 100000,
+        "odd_cycle_slack_checks": 93750,
+        "executions": 2,
+        "byte_identical": true,
+        "regular_control": {
+          "N": 14,
+          "d": 3,
+          "gap": "1/6",
+          "norm": "115/7",
+          "template_debit": "7/4140",
+          "old_sum_cap": "49841/24",
+          "new_sum_cap": "8597569/4140",
+          "five_times_target": 1740,
+          "partition": [
+            1,
+            3,
+            2,
+            0,
+            0,
+            4,
+            1,
+            4,
+            3,
+            3,
+            2,
+            0,
+            0,
+            1
+          ]
+        },
+        "scope": "Local attachments only; exact integers/Fractions, initial factor-two audit error fixed before passing replays. No strict nearest-band control found in sample. Earlier helpers required."
+      },
+      "hall_supplement": {
+        "source_sha256": "b8c4076b6683165a95aaa48a326b460e62b167336e0178223bfef4e5e0da7dd8",
+        "result_sha256": "124cb24260e6157e5fb0cd002d94641fc270f0603963ff027dc2214891360d8d",
+        "graphs": 130,
+        "robust_Hall_checks": 29880,
+        "Hall_equalities": 7017,
+        "odd_sizes": 24,
+        "odd_quotient_controls": 2400,
+        "alternating_identity_checks": 67200,
+        "executions": 2,
+        "byte_identical": true
+      },
+      "consistency_audit": {
+        "source_sha256": "6489bb2da4b8824acd32f496988a464a01b5170c3decddf5cbd630c10ba8a130",
+        "result_sha256": "61829241eb814016be5016f575874cdb36bc7694260fbf92ec1842df443d71df",
+        "graphs": 131,
+        "irregular": 113,
+        "row_ledgers": 2442,
+        "positive_row_defects": 1070,
+        "cycle_ledgers": 2442,
+        "path_ledgers": 2442,
+        "cycle_strict_improvements": 1070,
+        "path_strict_improvements": 1070,
+        "cycle_joint_positive": 12,
+        "path_joint_positive": 5,
+        "regular_control": {
+          "row_debit": "31/60",
+          "combined_debit": "1073/2070",
+          "actual_norm": 306
+        },
+        "executions": 2,
+        "byte_identical": true,
+        "scope": "Local attachments only; overlapping graph controls, exact integers/Fractions."
+      }
     }
   },
   "results": [
@@ -6068,7 +6192,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Continue from triangle-partner hinge by optimizing the full convex interval-plus-partner relaxation and complementary original triangle degree/leave incidence. Seek exclusions independent of high clustering. Check live lease before writes, no duplicate publisher filing, no universal conclusion from fixed-label tests.",
+  "next_action": "Use exact class-triangle allocation and simultaneous consistency to derive actual graph exclusions outside high-clustering regimes. Seek arithmetic/structural contradictions for regular and irregular low-clustering leaves, not only new scalar caps. Check current live lease, no duplicate publisher filing. Full Ramsey root open.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6378,26 +6502,56 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Triangle-partner hinge, simultaneous weighted moment and strict projection debit for arbitrary fractional labels at all fixed offsets; nine auxiliary declarations kernel accepted, ten historical G16 declarations revalidated. Complete graph extraction and asymptotic theorem mathematical. Root remains open.",
+  "current_scope": "Triangle-free class templates, robust subset Hall, all-fractional odd-cycle separation and simultaneous partition consistency; 18 auxiliary declarations kernel accepted and ten historical G16 revalidated. Graph/cone/flow/asymptotic proofs mathematical. Root open.",
   "most_recent_pinned_check": {
-    "source": "regular/TrianglePartnerTransport.lean",
-    "source_commit": "e8d67518fc14889398142e35dc0d1b7307e399dc",
-    "run": 49320908642,
-    "job": 151763609288,
-    "blob": "4919613b4d617853df3312b4322341883f693155",
-    "sha256": "f70dbe5884606b0d7fcfbf7fd0d83b7299d40dc60cbcb7f3fe0686e3c6fa672b",
-    "declarations": 9,
-    "exit_code": 0
+    "modules": [
+      {
+        "source": "regular/CycleTemplateTransport.lean",
+        "source_commit": "f1c489fa7694ffa9f9604f31cb245c2c45c6d5b0",
+        "run": 49325040293,
+        "job": 151778448911,
+        "blob": "3002a87059d2c98a51cd8521d45b626f44a5f242",
+        "sha256": "f436f74152edacd46cd1fe0f08765cca36193ca92c0c5bf9ea7f3ef16c97410c",
+        "declarations": 10,
+        "exit_code": 0,
+        "failed_run": 49324469045,
+        "repair": "noncomputable annotation of real division definition; theorem signatures unchanged"
+      },
+      {
+        "source": "regular/TemplateHall.lean",
+        "source_commit": "ed8738ca09667b9ecc00563c4b8b9c8e5ffe8249",
+        "run": 49325861877,
+        "job": 151781363308,
+        "blob": "8196d49ec6909f4c967df4e3974a78010b3987d7",
+        "sha256": "737bc81b7a75254164f17518b19fec40a165c5ba782bef26c511fcf2eded22e5",
+        "declarations": 4,
+        "exit_code": 0
+      },
+      {
+        "source": "regular/PartitionConsistency.lean",
+        "source_commit": "1e0e5905ac9b18ba3e2c95ee915a7e5ed602500c",
+        "run": 49326503386,
+        "job": 151783689902,
+        "blob": "be55b59cfb2410d5e70ff79141940e7f9982a90b",
+        "sha256": "52160133fa0d9aac4bbf063ac4159f16d22b65bd2c8ab11dc342ede77864d9ef",
+        "declarations": 4,
+        "exit_code": 0
+      }
+    ],
+    "new_declarations": 18,
+    "receipt": "35859787fcecb9596d8c6b743b6f0f60cdae2289",
+    "historical": "845443f47d9e91b75991bec301f19adeaa2ac24d",
+    "all_exit_zero": true
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Fresh public exact Lean statement open; canonical root main proof file 404; signed API endpoints inaccessible; no new submission.",
+    "root": "Fresh public page open; exact Lean signature read; root canonical proof path HTTP 404; exact-ID upstream open-PR search empty. No new submission.",
     "h2_1052": {
       "receipt": 36646,
       "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current exact bytes match"
+      "canonical_read": "fresh immutable/current exact bytes match; attribution retained from existing receipt record"
     },
     "h3_1052": {
       "original_receipt": 36280,
@@ -6405,20 +6559,20 @@
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "fresh immutable/current exact bytes match, replacement attribution preserved"
+      "canonical_read": "fresh immutable/current exact bytes match; replacement attribution retained from existing receipt record"
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "fresh immutable/current exact bytes match"
+      "canonical_read": "fresh immutable/current exact bytes match; public result page confirms @tharunekam attribution"
     },
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success; read-only.",
-    "limitations": "No duplicate filing. Signed API endpoints inaccessible; independent helper agents unavailable."
+    "limitations": "Signed API endpoints inaccessible; H2/H3 public step pages inaccessible, existing attribution records preserved; independent helper agents unavailable. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
