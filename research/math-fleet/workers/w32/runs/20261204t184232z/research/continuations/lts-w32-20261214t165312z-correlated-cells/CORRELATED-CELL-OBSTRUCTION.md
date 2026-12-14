@@ -1,0 +1,49 @@
+# Correlated shared-direction cells: a uniform subperiod obstruction
+
+Classification: RESEARCH_ONLY. This closes the arbitrary nonrectangular-mask and index-wrap extension of the previous shared-direction two-block family, not the unrestricted Erdős 661 root.
+
+## Setup
+
+Work in the Eisenstein lattice Z[omega] with N(x+y omega)=x^2-xy+y^2. Let p,q>1 be coprime squarefree products of rational split primes (not 3), and choose primitive generators alpha,beta with norms p,q, one oriented factor at each selected prime. Put alpha_0=alpha, alpha_1=conj(alpha), beta_0=beta, beta_1=conj(beta). In tag (a,b) use arbitrary finite index masks T_ab subset Z^2:
+    X_ab={alpha_a beta_b c_ab + alpha_a q i + beta_b p j : (i,j) in T_ab},
+where c_ab is any fixed Eisenstein integer (it need not be common to the cells). Require strict orientations at every selected prime: one split projection zero in the designated direction and the other nonzero. Form colors A=X_00 union X_11, B=X_01 union X_10. Either cell in each color may be empty. Require nonempty colors, with sizes m,n. Distinct points have unique index pairs within each cell: two step vectors are nonparallel because a real quotient of alpha_a/beta_b in Q(omega) would be rational, whose norm is a square, whereas p/q is not a rational square. Different cells are disjoint by strict tags. Every actual mixed edge has gcd(N(a-b),pq) equal to exactly p or q.
+
+The masks can be correlated arbitrarily, with unbounded index diameters and different occupancies, and can wrap around p or q. They are not required to be rectangular, to share index sets, or to have conjugate quotas.
+
+## Fixed-pin residue and wrap bound
+
+Set P=pq. Fix any target cell X and any opposite pin in a cell sharing alpha. For two targets with equal attained squared distance L, reduce the labels at each rational prime r dividing q. The endpoints have opposite strict orientations at r. The norm of their difference is the negative product of their respective nonzero projections. The pin projection is fixed and nonzero; the target nonzero projection is affine in j with slope p times the nonzero projection of beta. Since p is a unit mod r, equality forces equality of target j modulo r. CRT gives equality modulo q. This uses actual equal-distance labels, not merely congruence-envelope counts.
+
+For a fixed target j, the points lie on a line in direction alpha, so at most two lie on a nondegenerate circle centered at the pin (equivalently the squared distance is a quadratic polynomial in i with positive leading coefficient). Let M_j be the maximum number of distinct j values of any one residue class modulo q in this target mask. Each actual pinned fiber has cardinality at most 2 M_j, so K >= |X|/(2 M_j). The q-shared case similarly uses i modulo p and maximum M_i. A slightly finer lower bound sums, over residues, the ceiling of half the largest occupied line cardinality within that residue; these contributions have disjoint actual label sets.
+
+There is also a geometric bound on the wraps, irrespective of the size of the index box. Let D=|det_Z(alpha_a,beta_b)|, where det_Z is the integer-coordinate determinant. The physical area determinant has magnitude sqrt(3)D/2. For two indices in the same j residue, their displacement projects onto the direction perpendicular to alpha with magnitude
+    (sqrt(3)/2) sqrt(p) q D |(j-j')/q|.
+If the target cell lies in a disk of physical radius R, the displacement length is at most 2R. If M_j distinct j's occur in one residue, the largest difference of their integer quotients is at least M_j-1. Therefore
+    3 p q^2 D^2 (M_j-1)^2 <= 16 R^2.
+Similarly 3 q p^2 D^2 (M_i-1)^2 <= 16 R^2. Equivalently one can use the actual cell diameter in place of 2R. This argument controls real physical masks with wrapped indices, not just small index boxes.
+
+## A high-determinant color is unavoidable
+
+Write alpha=(a,b), beta=(c,d) in orthonormal physical coordinates. Each of |a|,|b|,|c|,|d| is at least 1/2: the real coordinate is an integer multiple of 1/2 and the imaginary coordinate is an integer multiple of sqrt(3)/2. Neither is zero, because a real Eisenstein integer has square norm, and a purely imaginary Eisenstein integer has norm three times a square; neither can have a nontrivial squarefree norm composed entirely of split primes other than 3.
+
+Reflection is conjugation. The two determinant magnitudes are |ad-bc| and |ad+bc|. Their maximum equals |ad|+|bc|. It is at least (|c|+|d|)/2 >= sqrt(q)/2 and also (|a|+|b|)/2 >= sqrt(p)/2. Thus at least one of the two colors has, in BOTH of its tag cells,
+    3 D^2 >= max(p,q).
+Indeed the absolute determinants of the two conjugate cells in each color coincide. This property is independent of the actual index masks and occupancy.
+
+For either type of opposite pin in that high-determinant color, the perpendicular displacement between consecutive wrapped indices is therefore at least P/2. Put M=1+floor(4R/P). Then every actual pinned fiber into either high-determinant cell is at most 2M. Choose its larger occupied cell, of cardinality at least min(m,n)/2. A pin in ANY nonempty opposite cell gives
+    K >= min(m,n)/(4M).
+In particular for R<P, M<=4, hence K>=min(m,n)/16. For R<P/4, M=1 and K>=min(m,n)/4. If both opposite tag cells are occupied, use one fixed pin in each: their two palettes into the chosen cell are disjoint because their gcd supports are p and q respectively. This improves the bounds by a factor two. No equality of the color sizes or of the tag quotas is needed.
+
+This is a uniform linear obstruction, including the accuracy-dependent imbalance criterion: at m=floor(n/H) with fixed H>=1 and n>=2H, K>=n/(32H) for any R<P. In particular K/(n/sqrt(log n)) >= sqrt(log n)/(32H), so for any fixed accuracy and H the necessary epsilon/H upper bound fails eventually. The constant before min(m,n) does not deteriorate with H, the number of selected primes, the index diameters, or the angle between the two directions. The claim is only about this four-cell geometry and strict tags; it does not exclude different physical models, many independent direction types, wider strip residues, or full-period/superperiod radii.
+
+## Actual complete mixed palettes
+
+The first search generates 36 configurations at four separated prime pools and sizes n=18,50,128, with 3 masks each: nearest rectangular control, lowest-radius arbitrary correlated mask, then single-index exchanges with exactly the rectangular radius ceiling and strict decrease of the actual complete palette. All preserve exact p-or-q edge coverage, primitive spectra and subperiod radius. Independent conjugate-symmetry reduction is only used to score proposals; the final census checks all four cell pairs and both pin directions. At n=18, the p=91,q=13843 case goes from 120 to 91 labels and shrinks squared radius 174373252599 to 2760031183. 2 of twelve arbitrary-mask cases improve on their rectangle; 10 worsen, and all n=128 cases worsen despite markedly smaller radius. 5 exchange searches strictly improve the radial seed (count from saved rows). None is an asymptotic construction.
+
+The second construction deliberately invalidates the old no-wrap hypothesis: alpha=(x,1), beta=k alpha+(1,0), so the near-parallel determinant is 1. Select j=r+q h for all h=-t,...,t in each of t chosen residue bands, and choose i nearest to cancel the along-alpha component while enforcing strictness and R<P. Use a compact mask in the other determinant color, with the same cardinality; take conjugates to obtain the other two cells. The integer-norm search finds four separated prime pools (x=24,30,36,42) and t=3,5, giving eight actual balanced masks. All 8 have index wraps of 7 or 11 in one residue, while the other color has the high-determinant wrap cap of 1. Example p=553=7*79, q=45217=103*439, alpha=(24,1), beta=(217,9). At n=110 the actual palette is 3799; radius squared is 21478770753979 versus full period squared 625250075010001. Thus wrap flexibility is real but does not evade the high-determinant color obstruction.
+
+The saved independent BigInt replay reconstructs the actual cells from the saved index words, uses the alternate norm ((2x-y)^2+3y^2)/4 rather than the primary norm, checks distinctness, exact gcd support, primitive spectrum, radius, all pinned multiplicity caps and the determinant dichotomy. It checks 285952 complete mixed edges over all 44 configurations; all 44 are primitive and subperiod, and precisely the 8 wrapped cases have a wrap >1. The primary runs also checked every edge in both pin directions (571904 directed evaluations), not extra distinct edges. Search seeds, budgets and controls are worker-selected. These checks are independent arithmetic implementations by the same worker, not an outside reviewer. There is no optimality claim, no divergent weighted prime mass certificate, and no root proof.
+
+## Review and restart
+
+The proof uses the nonzero split projections essentially; it does not apply to ternary cores or to masks with partial split support. The determinant argument specifically uses conjugation and squarefree nontrivial split norms. It does not require c_ab real or common. The finite search uses c_ab=1 and conjugate quotas; this is not a theorem restriction. The first search's radius ceiling is matched, not the attained radii (the correlated masks are generally substantially smaller). The second is a distinct exact existence test, not a matched optimization comparison. The asymptotic conclusion is a negative result for this family, not evidence for an unrestricted lower bound. Do not continue the same two-block geometry merely by allowing periodic index wraps. A genuinely different direction is a multi-direction cell geometry with more than two independent block directions, or wider strip labels where the single-residue decoder fails. Require all mixed edges and actual scalar palette compression.
