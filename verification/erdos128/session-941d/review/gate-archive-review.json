@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-941d",
+  "scope": "Persist the already successful GPath donor and fourteen-container support-adapter gate only; the registered Erdos128 root remains open.",
+  "status": "IMPLEMENTED_AND_LOCALLY_VALIDATED_ON_ALL_THIRTEEN_AUTHENTIC_ARTIFACTS; HOSTED_PUBLICATION_PENDING",
+  "inputs": {
+    "proof_run": 49229106807,
+    "run_attempt": 1,
+    "event_sha": "9716b1e984ea69e45609a6af0696880125b257f9",
+    "control_sha": "0b263a98cb5946a238f98ed5d62504503c59d308",
+    "request_source_commit": "ffb06b9def8dfcff70f44932e993b714bc80d278",
+    "original_plan_sha256": "bee1b4bfe3f53a1c6efe602e999adccbc6034e01791b0fa15a16a019d4efe10a",
+    "original_donor_run": 47996453890,
+    "original_donor_head": "f3cf526450479c738223ebe74b4e9262641d5741",
+    "proof_zip_count": 13,
+    "proof_zip_bytes": 10879593
+  },
+  "source_bindings": {
+    "validator": {
+      "bytes": 42477,
+      "git_blob": "0e25d9e1b7b2a0d9f05c12b05af4126384e0951d",
+      "sha256": "38e51bf7d449df121950270d34936109889afeb9d8bfecaabdb68059529eab4e"
+    },
+    "archiver": {
+      "bytes": 20354,
+      "git_blob": "496cea19af4bb6560e59b76bf11291521a419d40",
+      "sha256": "9f6f9fb3219aaf88bc0401c4a7af762a3f515d3b468aebf24fc77ed6e61fc411"
+    },
+    "tests": {
+      "bytes": 8323,
+      "git_blob": "fde877ec9b5a3093879a56ae3462b7814e4abf99",
+      "sha256": "c161434c87e97ac08b5595e6274e7182a559c13eb92d611db58aafcc55577ffb"
+    }
+  },
+  "validation_executed": {
+    "command": "python3 gate_validation_tests.py --harness . --artifacts . --context gate-context.json --output gate-validation-tests.json",
+    "artifact_directory_layout": "Local authenticated ZIPs were named <artifact_id>.zip. gate-context.json captured the exact proof/repair run-attempt and job API responses.",
+    "python_compile_command": "python3 -m py_compile gate_validation.py archive_gate.py",
+    "result": "PASS",
+    "checks": 18,
+    "counts": {
+      "commands_with_bound_raw_streams": 1833,
+      "fresh_import_axiom_audits": 1,
+      "kernel_invocations": 1474,
+      "proof_artifacts": 13,
+      "shared_base_invocations": 12,
+      "strict_compilations": 98,
+      "unique_custom_modules": 1463
+    },
+    "pure_receipt": {
+      "bytes": 984578,
+      "git_blob": "2cb1419109a768c0d4201b95181d6697028f3df4",
+      "sha256": "4237859853ba4bd75ebc53d80976d3240047d3aa4def6e199450c4d24e979258"
+    },
+    "publication_receipt": {
+      "bytes": 986729,
+      "git_blob": "2a44cd79dfac2a4e7cedf5abf8b8abdedf1a1d22",
+      "sha256": "0ee6c260b9729ac04ab9b1d57c8e9370ebf5da34e0a8a9e455aa68f934276d1d"
+    }
+  },
+  "validator_checks": [
+    "Exact fixed artifact IDs, names, byte lengths and SHA256 digests; safe regular ZIP members and duplicate/path-traversal rejection; exact member inventories and SHA256SUMS.",
+    "All thirteen prepared runtimes, exact Lean 4.33.1/compiler/binary/Mathlib/package bindings and original plan digest; every recorded command exit and raw stdout/stderr byte/hash binding.",
+    "Recomputed tree postorder for all twelve shards and final joins, exact per-shard coverage, 98 strict compilations and 1474 normal kernel invocations covering 1463 unique custom modules.",
+    "Exact compile flags, clean compile streams, normal leanchecker markers, object-family and first-lookup bindings, new source hashes and original reuse provenance.",
+    "Exactly five named final axiom reports, each restricted to propext, Classical.choice and Quot.sound, consistent with the final result.",
+    "Original overall workflow failure retained as the separate ancillary historical archival failure; all thirteen proof jobs successful; exact later repair run 49230482363 successful."
+  ],
+  "writer_review": [
+    "Default hosted read-only preflight; --publish is explicit and restricted to the fixed fifteen paths under verification/erdos128/session-941d/gate-run-49229106807/.",
+    "The thirteen ZIP bytes are preserved verbatim. validation.json and SHA256SUMS are deterministic; existing exact files are reused, and conflicting bytes/modes abort.",
+    "GH_TOKEN is sent only to api.github.com with API version 2022-11-28. Redirects are followed manually without the token to approved HTTPS artifact storage; signed URLs and tokens are not logged.",
+    "Public isolated native Git clone and pull --rebase use a sanitized environment and disabled credential helpers; all writes use base64 Git blob/tree/commit API and fresh beforeOid GraphQL CAS, force false.",
+    "A second native pull immediately precedes each CAS. Every CAS result or transport error is followed by branch readback before any retry; peers' fresh base tree is preserved.",
+    "Downloaded ZIP members are parsed as data only. No Lean source, script or other artifact member is executed by this archiver.",
+    "No workflow, ledger, historical README, historical SHA256SUMS, source/object pin or mathematical verdict was modified by this implementation."
+  ],
+  "hosted_command": "python3 -I control/verification/erdos128/session-941d/harness/archive_gate.py --publish --output \"$RUNNER_TEMP/gpath-gate-archive.json\"",
+  "hosted_requirements": {
+    "permissions": {
+      "actions": "read",
+      "contents": "write"
+    },
+    "GH_TOKEN": "The hosted token; never passed to native Git.",
+    "GITHUB_REPOSITORY": "tharunekam/math-work",
+    "GITHUB_REF": "refs/heads/swarm/problem-Erdos128.erdos_128",
+    "event": [
+      "push",
+      "workflow_dispatch"
+    ],
+    "checkout": "Source-pin this committed code plus its sibling pins.json and request.json in an isolated control checkout."
+  },
+  "limits": [
+    "Local tests validate recorded authenticated evidence. They do not rerun Lean or leanchecker.",
+    "The proof gate used normal leanchecker import trust with pinned Mathlib, not --fresh.",
+    "The gate ZIPs bind compiled object hashes but do not contain all compiled object bytes; the original authenticated object provenance remains in the historical packet.",
+    "Hosted API publication and its readback remain to be executed. No committed durable ZIP archive is claimed by this source-review record.",
+    "This scope does not prove the full registered Erdos128 theorem."
+  ]
+}
