@@ -1,0 +1,435 @@
+{
+  "activation": {
+    "author": {
+      "date": "2026-12-14T08:43:51Z",
+      "email": "87104995+tharunekam@users.noreply.github.com",
+      "name": "Tharun"
+    },
+    "committer": {
+      "date": "2026-12-14T08:43:51Z",
+      "email": "87104995+tharunekam@users.noreply.github.com",
+      "name": "Tharun"
+    },
+    "html_url": "https://github.com/tharunekam/math-work/commit/16fc18f645e4f699cf035bd1fe4715b70182b305",
+    "message": "[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: activate exact bounded row718 verification | remaining sorrys: 0",
+    "node_id": "C_kwDOWEfTstoAKDE2ZmMxOGY2NDVlNGY2OTljZjAzNWJkMWZlNDcxNWI3MDE4MmIzMDU",
+    "parents": [
+      {
+        "html_url": "https://github.com/tharunekam/math-work/commit/5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7",
+        "sha": "5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7",
+        "url": "https://api.github.com/repos/tharunekam/math-work/git/commits/5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7"
+      }
+    ],
+    "sha": "16fc18f645e4f699cf035bd1fe4715b70182b305",
+    "tree": {
+      "sha": "54f94addbcb6c4810bb12012624f85d8e57defa1",
+      "url": "https://api.github.com/repos/tharunekam/math-work/git/trees/54f94addbcb6c4810bb12012624f85d8e57defa1"
+    },
+    "url": "https://api.github.com/repos/tharunekam/math-work/git/commits/16fc18f645e4f699cf035bd1fe4715b70182b305",
+    "verification": {
+      "payload": null,
+      "reason": "unsigned",
+      "signature": null,
+      "verified": false,
+      "verified_at": null
+    }
+  },
+  "activation_workflow": {
+    "content": "name: E1052 exact row718 bounded proof df99\non:\n  push:\n    branches: [swarm/problem-Erdos1052.erdos_1052]\n    paths:\n      - .github/workflows/e1052-row718-df99.yml\npermissions:\n  contents: read\nconcurrency:\n  group: e1052-row718-df99\n  cancel-in-progress: false\njobs:\n  verify:\n    runs-on: ubuntu-24.04\n    timeout-minutes: 180\n    steps:\n      - name: Record that verification is pending\n        shell: bash\n        run: |\n          mkdir -p result\n          python3 -I - <<'PY'\n          import json, os\n          from pathlib import Path\n          Path(\"result/workflow-initial.json\").write_text(json.dumps({\n              \"schema_version\": 1, \"session_id\": \"sess-20261214-0410-df99\",\n              \"scope\": \"h3_ordinary19961_row718_df99\", \"success\": False,\n              \"error\": \"The proof gate has not completed.\",\n              \"workflow\": {k: os.environ.get(k) for k in\n                  (\"GITHUB_SHA\", \"GITHUB_RUN_ID\", \"GITHUB_RUN_ATTEMPT\", \"GITHUB_WORKFLOW_REF\")}\n          }, indent=2) + \"\\n\")\n          PY\n      - name: Check out this exact control activation\n        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          ref: ${{ github.sha }}\n          path: control\n          fetch-depth: 1\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /.github/workflows/e1052-row718-df99.yml\n            /verification/erdos1052/session-df99/row718/\n      - name: Verify frozen controls and run the exact bounded proof\n        shell: bash\n        run: |\n          set -euo pipefail\n          python3 -I - <<'PY'\n          import ast, hashlib\n          from pathlib import Path\n          root = Path(\"control/verification/erdos1052/session-df99/row718\")\n          for name, expected in [\n              (\"ci/run_row.py\", \"67610315f1578689b49d40c355057c3ed1cda7bc622487ab3f2d7a1605adb0ba\"),\n              (\"ci/request.json\", \"ec8c1d2eec27048d7191c7425d2c47ef5b37b17afed56323fc3b94aa0ff773a8\")\n          ]:\n              assert hashlib.sha256((root / name).read_bytes()).hexdigest() == expected, name\n          for name in (\"ci/run_row.py\", \"ci/verify.py\", \"emit.py\"):\n              ast.parse((root / name).read_text(encoding=\"utf-8\"), filename=name)\n          PY\n          python3 -I control/verification/erdos1052/session-df99/row718/ci/run_row.py \\\n            --control control --request-sha256 ec8c1d2eec27048d7191c7425d2c47ef5b37b17afed56323fc3b94aa0ff773a8 --output result\n      - name: Export complete public text evidence for offline recovery\n        if: always()\n        shell: bash\n        run: |\n          python3 -I - <<'PY'\n          import base64, hashlib, json\n          from pathlib import Path\n          root = Path(\"result\")\n          root.mkdir(exist_ok=True)\n          def binding(data):\n              return {\"bytes\": len(data), \"sha256\": hashlib.sha256(data).hexdigest(),\n                      \"git_blob\": hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()}\n          files = []\n          for path in sorted(root.rglob(\"*\")):\n              if not path.is_file() or path.is_symlink() or path.name.endswith(\".tmp\"):\n                  continue\n              rel = path.relative_to(root)\n              if str(rel) == \"export-manifest.json\":\n                  continue\n              if rel.parts[:2] == (\"proof\", \"project\") and path.name != \"VerificationAxiomAudit.lean\":\n                  continue\n              if path.name.endswith((\".olean\", \".olean.private\", \".olean.server\", \".ilean\", \".ir\", \".c\", \".o\")):\n                  continue\n              assert path.resolve().is_relative_to(root.resolve())\n              data = path.read_bytes()\n              assert len(data) <= 32 * 1024 * 1024, str(rel)\n              files.append((str(rel), data))\n          assert len(files) <= 1024 and sum(len(data) for _, data in files) <= 64 * 1024 * 1024\n          manifest = [{\"path\": name, **binding(data)} for name, data in files]\n          index = (json.dumps(manifest, indent=2, sort_keys=True) + \"\\n\").encode()\n          (root / \"export-manifest.json\").write_bytes(index)\n          payloads = [(\"export-manifest.json\", index), *files]\n          part_count = 0\n          for name, data in payloads:\n              chunks = [data[i:i + 12000] for i in range(0, len(data), 12000)] or [b\"\"]\n              for i, part in enumerate(chunks):\n                  print(\"ROW718_DF99_EXPORT \" + json.dumps({\n                      \"path\": name, **binding(data), \"part\": i + 1, \"parts\": len(chunks),\n                      \"base64\": base64.b64encode(part).decode(\"ascii\")\n                  }, sort_keys=True), flush=True)\n                  part_count += 1\n          print(\"ROW718_DF99_EXPORT_END \" + json.dumps({\n              \"files\": len(payloads), \"parts\": part_count,\n              \"total_file_bytes\": sum(len(data) for _, data in payloads),\n              \"manifest_sha256\": hashlib.sha256(index).hexdigest()\n          }, sort_keys=True), flush=True)\n          PY\n      - name: Preserve all actual results and independent native objects\n        if: always()\n        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        with:\n          name: e1052-row718-df99-${{ github.run_id }}-${{ github.run_attempt }}\n          path: result\n          include-hidden-files: true\n          if-no-files-found: error\n          retention-days: 90\n          compression-level: 6\n",
+    "display_title": "e1052-row718-df99.yml",
+    "display_url": "https://github.com/tharunekam/math-work/blob/16fc18f645e4f699cf035bd1fe4715b70182b305/.github/workflows/e1052-row718-df99.yml",
+    "encoding": "utf-8",
+    "sha": "6b5ac1ed0caccda4743bfeafaf19230023247959"
+  },
+  "artifacts": {
+    "artifacts": [
+      {
+        "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16731119015/zip",
+        "created_at": "2026-12-14T08:52:08Z",
+        "digest": "sha256:ef3fb4616e95aa90d6bc1185f3bfa3661911168109107cf52cbe2d0d8cd4664c",
+        "expired": false,
+        "expires_at": "2027-03-14T08:43:56Z",
+        "id": 16731119015,
+        "name": "e1052-row718-df99-49246934919-1",
+        "node_id": "MDg6QXJ0aWZhY3QxNjczMTExOTAxNQ==",
+        "size_in_bytes": 5876698,
+        "updated_at": "2026-12-14T08:52:08Z",
+        "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16731119015",
+        "workflow_run": {
+          "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+          "head_repository_id": 1481102258,
+          "head_sha": "16fc18f645e4f699cf035bd1fe4715b70182b305",
+          "id": 49246934919,
+          "repository_id": 1481102258
+        }
+      }
+    ],
+    "total_count": 1
+  },
+  "initial_in_progress_snapshot": {
+    "bytes": 43248,
+    "git_blob": "f3b457e7514bff10febe37221993d289234a991b",
+    "sha256": "e17a4395238e409ef6fecf3943873b92dbd34f942390531c790b31a2386a73ec"
+  },
+  "jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/tharunekam/math-work/check-runs/151507105795",
+        "completed_at": "2026-12-14T08:52:12Z",
+        "conclusion": "success",
+        "created_at": "2026-12-14T08:43:56Z",
+        "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+        "head_sha": "16fc18f645e4f699cf035bd1fe4715b70182b305",
+        "html_url": "https://github.com/tharunekam/math-work/actions/runs/49246934919/job/151507105795",
+        "id": 151507105795,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "verify",
+        "node_id": "CR_kwDOWEfTss8AAAAjRob4Aw",
+        "run_attempt": 1,
+        "run_id": 49246934919,
+        "run_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000042331,
+        "runner_name": "GitHub Actions 1000042331",
+        "started_at": "2026-12-14T08:43:59Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-14T08:44:00Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-14T08:44:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:44:01Z",
+            "conclusion": "success",
+            "name": "Record that verification is pending",
+            "number": 2,
+            "started_at": "2026-12-14T08:44:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:44:03Z",
+            "conclusion": "success",
+            "name": "Check out this exact control activation",
+            "number": 3,
+            "started_at": "2026-12-14T08:44:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:46:47Z",
+            "conclusion": "success",
+            "name": "Verify frozen controls and run the exact bounded proof",
+            "number": 4,
+            "started_at": "2026-12-14T08:44:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:52:05Z",
+            "conclusion": "success",
+            "name": "Export complete public text evidence for offline recovery",
+            "number": 5,
+            "started_at": "2026-12-14T08:46:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:52:08Z",
+            "conclusion": "success",
+            "name": "Preserve all actual results and independent native objects",
+            "number": 6,
+            "started_at": "2026-12-14T08:52:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:52:08Z",
+            "conclusion": "success",
+            "name": "Post Check out this exact control activation",
+            "number": 12,
+            "started_at": "2026-12-14T08:52:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-14T08:52:08Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "started_at": "2026-12-14T08:52:08Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/tharunekam/math-work/actions/jobs/151507105795",
+        "workflow_name": "E1052 exact row718 bounded proof df99"
+      }
+    ],
+    "total_count": 1
+  },
+  "raw_responses": {
+    "activation": {
+      "bytes": 1263,
+      "content": "{\"sha\":\"16fc18f645e4f699cf035bd1fe4715b70182b305\",\"node_id\":\"C_kwDOWEfTstoAKDE2ZmMxOGY2NDVlNGY2OTljZjAzNWJkMWZlNDcxNWI3MDE4MmIzMDU\",\"url\":\"https://api.github.com/repos/tharunekam/math-work/git/commits/16fc18f645e4f699cf035bd1fe4715b70182b305\",\"html_url\":\"https://github.com/tharunekam/math-work/commit/16fc18f645e4f699cf035bd1fe4715b70182b305\",\"author\":{\"name\":\"Tharun\",\"email\":\"87104995+tharunekam@users.noreply.github.com\",\"date\":\"2026-12-14T08:43:51Z\"},\"committer\":{\"name\":\"Tharun\",\"email\":\"87104995+tharunekam@users.noreply.github.com\",\"date\":\"2026-12-14T08:43:51Z\"},\"tree\":{\"sha\":\"54f94addbcb6c4810bb12012624f85d8e57defa1\",\"url\":\"https://api.github.com/repos/tharunekam/math-work/git/trees/54f94addbcb6c4810bb12012624f85d8e57defa1\"},\"message\":\"[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: activate exact bounded row718 verification | remaining sorrys: 0\",\"parents\":[{\"sha\":\"5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7\",\"url\":\"https://api.github.com/repos/tharunekam/math-work/git/commits/5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7\",\"html_url\":\"https://github.com/tharunekam/math-work/commit/5ffbacd08525ab85e169adf7b4a39acb4ee2d7b7\"}],\"verification\":{\"verified\":false,\"reason\":\"unsigned\",\"signature\":null,\"payload\":null,\"verified_at\":null}}",
+      "git_blob": "12180901b4709f3b4bce07649e0d57798cef1f9a",
+      "sha256": "66e38535f13c6a67f665664136ea3595c2aa8b45ed0f2977d47c5304a03dede4",
+      "url": "https://api.github.com/repos/tharunekam/math-work/git/commits/16fc18f645e4f699cf035bd1fe4715b70182b305"
+    },
+    "artifacts": {
+      "bytes": 762,
+      "content": "{\"total_count\":1,\"artifacts\":[{\"id\":16731119015,\"node_id\":\"MDg6QXJ0aWZhY3QxNjczMTExOTAxNQ==\",\"name\":\"e1052-row718-df99-49246934919-1\",\"size_in_bytes\":5876698,\"url\":\"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16731119015\",\"archive_download_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16731119015/zip\",\"expired\":false,\"digest\":\"sha256:ef3fb4616e95aa90d6bc1185f3bfa3661911168109107cf52cbe2d0d8cd4664c\",\"created_at\":\"2026-12-14T08:52:08Z\",\"updated_at\":\"2026-12-14T08:52:08Z\",\"expires_at\":\"2027-03-14T08:43:56Z\",\"workflow_run\":{\"id\":49246934919,\"repository_id\":1481102258,\"head_repository_id\":1481102258,\"head_branch\":\"swarm/problem-Erdos1052.erdos_1052\",\"head_sha\":\"16fc18f645e4f699cf035bd1fe4715b70182b305\"}}]}",
+      "display_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/artifacts?per_page=100",
+      "git_blob": "8261b8626da1e0792fac68caacf1d5295fe12a34",
+      "sha256": "3109bd95fbeb0d751c6a3a6506994f1576a6c05193884f5cbd57d13c026aedf9"
+    },
+    "jobs": {
+      "bytes": 2407,
+      "content": "{\"total_count\":1,\"jobs\":[{\"id\":151507105795,\"run_id\":49246934919,\"workflow_name\":\"E1052 exact row718 bounded proof df99\",\"head_branch\":\"swarm/problem-Erdos1052.erdos_1052\",\"run_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919\",\"run_attempt\":1,\"node_id\":\"CR_kwDOWEfTss8AAAAjRob4Aw\",\"head_sha\":\"16fc18f645e4f699cf035bd1fe4715b70182b305\",\"url\":\"https://api.github.com/repos/tharunekam/math-work/actions/jobs/151507105795\",\"html_url\":\"https://github.com/tharunekam/math-work/actions/runs/49246934919/job/151507105795\",\"status\":\"completed\",\"conclusion\":\"success\",\"created_at\":\"2026-12-14T08:43:56Z\",\"started_at\":\"2026-12-14T08:43:59Z\",\"completed_at\":\"2026-12-14T08:52:12Z\",\"name\":\"verify\",\"steps\":[{\"name\":\"Set up job\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":1,\"started_at\":\"2026-12-14T08:44:00Z\",\"completed_at\":\"2026-12-14T08:44:00Z\"},{\"name\":\"Record that verification is pending\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":2,\"started_at\":\"2026-12-14T08:44:00Z\",\"completed_at\":\"2026-12-14T08:44:01Z\"},{\"name\":\"Check out this exact control activation\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":3,\"started_at\":\"2026-12-14T08:44:01Z\",\"completed_at\":\"2026-12-14T08:44:03Z\"},{\"name\":\"Verify frozen controls and run the exact bounded proof\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":4,\"started_at\":\"2026-12-14T08:44:03Z\",\"completed_at\":\"2026-12-14T08:46:47Z\"},{\"name\":\"Export complete public text evidence for offline recovery\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":5,\"started_at\":\"2026-12-14T08:46:47Z\",\"completed_at\":\"2026-12-14T08:52:05Z\"},{\"name\":\"Preserve all actual results and independent native objects\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":6,\"started_at\":\"2026-12-14T08:52:05Z\",\"completed_at\":\"2026-12-14T08:52:08Z\"},{\"name\":\"Post Check out this exact control activation\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":12,\"started_at\":\"2026-12-14T08:52:08Z\",\"completed_at\":\"2026-12-14T08:52:08Z\"},{\"name\":\"Complete job\",\"status\":\"completed\",\"conclusion\":\"success\",\"number\":13,\"started_at\":\"2026-12-14T08:52:08Z\",\"completed_at\":\"2026-12-14T08:52:08Z\"}],\"check_run_url\":\"https://api.github.com/repos/tharunekam/math-work/check-runs/151507105795\",\"labels\":[\"ubuntu-24.04\"],\"runner_id\":1000042331,\"runner_name\":\"GitHub Actions 1000042331\",\"runner_group_id\":0,\"runner_group_name\":\"GitHub Actions\"}]}",
+      "display_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/jobs?per_page=100",
+      "git_blob": "5c49d38d76a5f0192bd4db4ac2e55d255f5a51b4",
+      "sha256": "6bfd605c61cf4d730a98e9acdf9b67fd871aa5f4e71ebbe0e2ada0c6ecee8d02"
+    },
+    "run": {
+      "bytes": 12515,
+      "content": "{\"id\":49246934919,\"name\":\"E1052 exact row718 bounded proof df99\",\"node_id\":\"WFR_kwLOWEfTss8AAAALd1iXhw\",\"head_branch\":\"swarm/problem-Erdos1052.erdos_1052\",\"head_sha\":\"16fc18f645e4f699cf035bd1fe4715b70182b305\",\"path\":\".github/workflows/e1052-row718-df99.yml\",\"display_title\":\"[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: a\u2026\",\"run_number\":1,\"event\":\"push\",\"status\":\"completed\",\"conclusion\":\"success\",\"workflow_id\":453218459,\"check_suite_id\":133127204704,\"check_suite_node_id\":\"CS_kwDOWEfTss8AAAAe_v_vYA\",\"url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919\",\"html_url\":\"https://github.com/tharunekam/math-work/actions/runs/49246934919\",\"pull_requests\":[],\"created_at\":\"2026-12-14T08:43:55Z\",\"updated_at\":\"2026-12-14T08:52:12Z\",\"actor\":{\"login\":\"tharunekam\",\"id\":87104995,\"node_id\":\"MDQ6VXNlcjg3MTA0OTk1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/87104995?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/tharunekam\",\"html_url\":\"https://github.com/tharunekam\",\"followers_url\":\"https://api.github.com/users/tharunekam/followers\",\"following_url\":\"https://api.github.com/users/tharunekam/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/tharunekam/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/tharunekam/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/tharunekam/subscriptions\",\"organizations_url\":\"https://api.github.com/users/tharunekam/orgs\",\"repos_url\":\"https://api.github.com/users/tharunekam/repos\",\"events_url\":\"https://api.github.com/users/tharunekam/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/tharunekam/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"run_attempt\":1,\"referenced_workflows\":[],\"run_started_at\":\"2026-12-14T08:43:55Z\",\"triggering_actor\":{\"login\":\"tharunekam\",\"id\":87104995,\"node_id\":\"MDQ6VXNlcjg3MTA0OTk1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/87104995?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/tharunekam\",\"html_url\":\"https://github.com/tharunekam\",\"followers_url\":\"https://api.github.com/users/tharunekam/followers\",\"following_url\":\"https://api.github.com/users/tharunekam/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/tharunekam/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/tharunekam/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/tharunekam/subscriptions\",\"organizations_url\":\"https://api.github.com/users/tharunekam/orgs\",\"repos_url\":\"https://api.github.com/users/tharunekam/repos\",\"events_url\":\"https://api.github.com/users/tharunekam/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/tharunekam/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"jobs_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/jobs\",\"logs_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/logs\",\"check_suite_url\":\"https://api.github.com/repos/tharunekam/math-work/check-suites/133127204704\",\"artifacts_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/artifacts\",\"cancel_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/cancel\",\"rerun_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/rerun\",\"previous_attempt_url\":null,\"workflow_url\":\"https://api.github.com/repos/tharunekam/math-work/actions/workflows/453218459\",\"head_commit\":{\"id\":\"16fc18f645e4f699cf035bd1fe4715b70182b305\",\"tree_id\":\"54f94addbcb6c4810bb12012624f85d8e57defa1\",\"message\":\"[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: activate exact bounded row718 verification | remaining sorrys: 0\",\"timestamp\":\"2026-12-14T08:43:51Z\",\"author\":{\"name\":\"Tharun\",\"email\":\"87104995+tharunekam@users.noreply.github.com\"},\"committer\":{\"name\":\"Tharun\",\"email\":\"87104995+tharunekam@users.noreply.github.com\"}},\"repository\":{\"id\":1481102258,\"node_id\":\"R_kgDOWEfTsg\",\"name\":\"math-work\",\"full_name\":\"tharunekam/math-work\",\"private\":false,\"owner\":{\"login\":\"tharunekam\",\"id\":87104995,\"node_id\":\"MDQ6VXNlcjg3MTA0OTk1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/87104995?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/tharunekam\",\"html_url\":\"https://github.com/tharunekam\",\"followers_url\":\"https://api.github.com/users/tharunekam/followers\",\"following_url\":\"https://api.github.com/users/tharunekam/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/tharunekam/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/tharunekam/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/tharunekam/subscriptions\",\"organizations_url\":\"https://api.github.com/users/tharunekam/orgs\",\"repos_url\":\"https://api.github.com/users/tharunekam/repos\",\"events_url\":\"https://api.github.com/users/tharunekam/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/tharunekam/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/tharunekam/math-work\",\"description\":\"Lean proofs, mathematical research, and reproducible verification.\",\"fork\":false,\"url\":\"https://api.github.com/repos/tharunekam/math-work\",\"forks_url\":\"https://api.github.com/repos/tharunekam/math-work/forks\",\"keys_url\":\"https://api.github.com/repos/tharunekam/math-work/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/tharunekam/math-work/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/tharunekam/math-work/teams\",\"hooks_url\":\"https://api.github.com/repos/tharunekam/math-work/hooks\",\"issue_events_url\":\"https://api.github.com/repos/tharunekam/math-work/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/tharunekam/math-work/events\",\"assignees_url\":\"https://api.github.com/repos/tharunekam/math-work/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/tharunekam/math-work/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/tharunekam/math-work/tags\",\"blobs_url\":\"https://api.github.com/repos/tharunekam/math-work/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/tharunekam/math-work/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/tharunekam/math-work/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/tharunekam/math-work/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/tharunekam/math-work/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/tharunekam/math-work/languages\",\"stargazers_url\":\"https://api.github.com/repos/tharunekam/math-work/stargazers\",\"contributors_url\":\"https://api.github.com/repos/tharunekam/math-work/contributors\",\"subscribers_url\":\"https://api.github.com/repos/tharunekam/math-work/subscribers\",\"subscription_url\":\"https://api.github.com/repos/tharunekam/math-work/subscription\",\"commits_url\":\"https://api.github.com/repos/tharunekam/math-work/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/tharunekam/math-work/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/tharunekam/math-work/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/tharunekam/math-work/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/tharunekam/math-work/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/tharunekam/math-work/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/tharunekam/math-work/merges\",\"archive_url\":\"https://api.github.com/repos/tharunekam/math-work/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/tharunekam/math-work/downloads\",\"issues_url\":\"https://api.github.com/repos/tharunekam/math-work/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/tharunekam/math-work/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/tharunekam/math-work/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/tharunekam/math-work/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/tharunekam/math-work/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/tharunekam/math-work/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/tharunekam/math-work/deployments\"},\"head_repository\":{\"id\":1481102258,\"node_id\":\"R_kgDOWEfTsg\",\"name\":\"math-work\",\"full_name\":\"tharunekam/math-work\",\"private\":false,\"owner\":{\"login\":\"tharunekam\",\"id\":87104995,\"node_id\":\"MDQ6VXNlcjg3MTA0OTk1\",\"avatar_url\":\"https://avatars.githubusercontent.com/u/87104995?v=4\",\"gravatar_id\":\"\",\"url\":\"https://api.github.com/users/tharunekam\",\"html_url\":\"https://github.com/tharunekam\",\"followers_url\":\"https://api.github.com/users/tharunekam/followers\",\"following_url\":\"https://api.github.com/users/tharunekam/following{/other_user}\",\"gists_url\":\"https://api.github.com/users/tharunekam/gists{/gist_id}\",\"starred_url\":\"https://api.github.com/users/tharunekam/starred{/owner}{/repo}\",\"subscriptions_url\":\"https://api.github.com/users/tharunekam/subscriptions\",\"organizations_url\":\"https://api.github.com/users/tharunekam/orgs\",\"repos_url\":\"https://api.github.com/users/tharunekam/repos\",\"events_url\":\"https://api.github.com/users/tharunekam/events{/privacy}\",\"received_events_url\":\"https://api.github.com/users/tharunekam/received_events\",\"type\":\"User\",\"user_view_type\":\"public\",\"site_admin\":false},\"html_url\":\"https://github.com/tharunekam/math-work\",\"description\":\"Lean proofs, mathematical research, and reproducible verification.\",\"fork\":false,\"url\":\"https://api.github.com/repos/tharunekam/math-work\",\"forks_url\":\"https://api.github.com/repos/tharunekam/math-work/forks\",\"keys_url\":\"https://api.github.com/repos/tharunekam/math-work/keys{/key_id}\",\"collaborators_url\":\"https://api.github.com/repos/tharunekam/math-work/collaborators{/collaborator}\",\"teams_url\":\"https://api.github.com/repos/tharunekam/math-work/teams\",\"hooks_url\":\"https://api.github.com/repos/tharunekam/math-work/hooks\",\"issue_events_url\":\"https://api.github.com/repos/tharunekam/math-work/issues/events{/number}\",\"events_url\":\"https://api.github.com/repos/tharunekam/math-work/events\",\"assignees_url\":\"https://api.github.com/repos/tharunekam/math-work/assignees{/user}\",\"branches_url\":\"https://api.github.com/repos/tharunekam/math-work/branches{/branch}\",\"tags_url\":\"https://api.github.com/repos/tharunekam/math-work/tags\",\"blobs_url\":\"https://api.github.com/repos/tharunekam/math-work/git/blobs{/sha}\",\"git_tags_url\":\"https://api.github.com/repos/tharunekam/math-work/git/tags{/sha}\",\"git_refs_url\":\"https://api.github.com/repos/tharunekam/math-work/git/refs{/sha}\",\"trees_url\":\"https://api.github.com/repos/tharunekam/math-work/git/trees{/sha}\",\"statuses_url\":\"https://api.github.com/repos/tharunekam/math-work/statuses/{sha}\",\"languages_url\":\"https://api.github.com/repos/tharunekam/math-work/languages\",\"stargazers_url\":\"https://api.github.com/repos/tharunekam/math-work/stargazers\",\"contributors_url\":\"https://api.github.com/repos/tharunekam/math-work/contributors\",\"subscribers_url\":\"https://api.github.com/repos/tharunekam/math-work/subscribers\",\"subscription_url\":\"https://api.github.com/repos/tharunekam/math-work/subscription\",\"commits_url\":\"https://api.github.com/repos/tharunekam/math-work/commits{/sha}\",\"git_commits_url\":\"https://api.github.com/repos/tharunekam/math-work/git/commits{/sha}\",\"comments_url\":\"https://api.github.com/repos/tharunekam/math-work/comments{/number}\",\"issue_comment_url\":\"https://api.github.com/repos/tharunekam/math-work/issues/comments{/number}\",\"contents_url\":\"https://api.github.com/repos/tharunekam/math-work/contents/{+path}\",\"compare_url\":\"https://api.github.com/repos/tharunekam/math-work/compare/{base}...{head}\",\"merges_url\":\"https://api.github.com/repos/tharunekam/math-work/merges\",\"archive_url\":\"https://api.github.com/repos/tharunekam/math-work/{archive_format}{/ref}\",\"downloads_url\":\"https://api.github.com/repos/tharunekam/math-work/downloads\",\"issues_url\":\"https://api.github.com/repos/tharunekam/math-work/issues{/number}\",\"pulls_url\":\"https://api.github.com/repos/tharunekam/math-work/pulls{/number}\",\"milestones_url\":\"https://api.github.com/repos/tharunekam/math-work/milestones{/number}\",\"notifications_url\":\"https://api.github.com/repos/tharunekam/math-work/notifications{?since,all,participating}\",\"labels_url\":\"https://api.github.com/repos/tharunekam/math-work/labels{/name}\",\"releases_url\":\"https://api.github.com/repos/tharunekam/math-work/releases{/id}\",\"deployments_url\":\"https://api.github.com/repos/tharunekam/math-work/deployments\"}}",
+      "display_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919",
+      "git_blob": "1ff7535a3a1cddb9c4b271b9cd17cab4a39390b1",
+      "sha256": "02473410c2d8cf30c5487ac868e9633571b02f76cde71ecc1753ae6e75bdda32"
+    }
+  },
+  "retrieval": "Direct authenticated GitHub connector reads at 2026-12-14T08:53:18Z; complete raw JSON preserved. Activation and workflow are reused only from the independently fetched immutable activation commit.",
+  "reviewer": "/root/root_review",
+  "run": {
+    "actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/87104995?v=4",
+      "events_url": "https://api.github.com/users/tharunekam/events{/privacy}",
+      "followers_url": "https://api.github.com/users/tharunekam/followers",
+      "following_url": "https://api.github.com/users/tharunekam/following{/other_user}",
+      "gists_url": "https://api.github.com/users/tharunekam/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/tharunekam",
+      "id": 87104995,
+      "login": "tharunekam",
+      "node_id": "MDQ6VXNlcjg3MTA0OTk1",
+      "organizations_url": "https://api.github.com/users/tharunekam/orgs",
+      "received_events_url": "https://api.github.com/users/tharunekam/received_events",
+      "repos_url": "https://api.github.com/users/tharunekam/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/tharunekam/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/tharunekam/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/tharunekam",
+      "user_view_type": "public"
+    },
+    "artifacts_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/artifacts",
+    "cancel_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/cancel",
+    "check_suite_id": 133127204704,
+    "check_suite_node_id": "CS_kwDOWEfTss8AAAAe_v_vYA",
+    "check_suite_url": "https://api.github.com/repos/tharunekam/math-work/check-suites/133127204704",
+    "conclusion": "success",
+    "created_at": "2026-12-14T08:43:55Z",
+    "display_title": "[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: a\u2026",
+    "event": "push",
+    "head_branch": "swarm/problem-Erdos1052.erdos_1052",
+    "head_commit": {
+      "author": {
+        "email": "87104995+tharunekam@users.noreply.github.com",
+        "name": "Tharun"
+      },
+      "committer": {
+        "email": "87104995+tharunekam@users.noreply.github.com",
+        "name": "Tharun"
+      },
+      "id": "16fc18f645e4f699cf035bd1fe4715b70182b305",
+      "message": "[problem-Erdos1052.erdos_1052][sess-20261214-0410-df99] checkpoint: activate exact bounded row718 verification | remaining sorrys: 0",
+      "timestamp": "2026-12-14T08:43:51Z",
+      "tree_id": "54f94addbcb6c4810bb12012624f85d8e57defa1"
+    },
+    "head_repository": {
+      "archive_url": "https://api.github.com/repos/tharunekam/math-work/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/tharunekam/math-work/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/tharunekam/math-work/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/tharunekam/math-work/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/tharunekam/math-work/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/tharunekam/math-work/comments{/number}",
+      "commits_url": "https://api.github.com/repos/tharunekam/math-work/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/tharunekam/math-work/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/tharunekam/math-work/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/tharunekam/math-work/contributors",
+      "deployments_url": "https://api.github.com/repos/tharunekam/math-work/deployments",
+      "description": "Lean proofs, mathematical research, and reproducible verification.",
+      "downloads_url": "https://api.github.com/repos/tharunekam/math-work/downloads",
+      "events_url": "https://api.github.com/repos/tharunekam/math-work/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/tharunekam/math-work/forks",
+      "full_name": "tharunekam/math-work",
+      "git_commits_url": "https://api.github.com/repos/tharunekam/math-work/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/tharunekam/math-work/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/tharunekam/math-work/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/tharunekam/math-work/hooks",
+      "html_url": "https://github.com/tharunekam/math-work",
+      "id": 1481102258,
+      "issue_comment_url": "https://api.github.com/repos/tharunekam/math-work/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/tharunekam/math-work/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/tharunekam/math-work/issues{/number}",
+      "keys_url": "https://api.github.com/repos/tharunekam/math-work/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/tharunekam/math-work/labels{/name}",
+      "languages_url": "https://api.github.com/repos/tharunekam/math-work/languages",
+      "merges_url": "https://api.github.com/repos/tharunekam/math-work/merges",
+      "milestones_url": "https://api.github.com/repos/tharunekam/math-work/milestones{/number}",
+      "name": "math-work",
+      "node_id": "R_kgDOWEfTsg",
+      "notifications_url": "https://api.github.com/repos/tharunekam/math-work/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/87104995?v=4",
+        "events_url": "https://api.github.com/users/tharunekam/events{/privacy}",
+        "followers_url": "https://api.github.com/users/tharunekam/followers",
+        "following_url": "https://api.github.com/users/tharunekam/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tharunekam/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/tharunekam",
+        "id": 87104995,
+        "login": "tharunekam",
+        "node_id": "MDQ6VXNlcjg3MTA0OTk1",
+        "organizations_url": "https://api.github.com/users/tharunekam/orgs",
+        "received_events_url": "https://api.github.com/users/tharunekam/received_events",
+        "repos_url": "https://api.github.com/users/tharunekam/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/tharunekam/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tharunekam/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/tharunekam",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/tharunekam/math-work/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/tharunekam/math-work/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/tharunekam/math-work/stargazers",
+      "statuses_url": "https://api.github.com/repos/tharunekam/math-work/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/tharunekam/math-work/subscribers",
+      "subscription_url": "https://api.github.com/repos/tharunekam/math-work/subscription",
+      "tags_url": "https://api.github.com/repos/tharunekam/math-work/tags",
+      "teams_url": "https://api.github.com/repos/tharunekam/math-work/teams",
+      "trees_url": "https://api.github.com/repos/tharunekam/math-work/git/trees{/sha}",
+      "url": "https://api.github.com/repos/tharunekam/math-work"
+    },
+    "head_sha": "16fc18f645e4f699cf035bd1fe4715b70182b305",
+    "html_url": "https://github.com/tharunekam/math-work/actions/runs/49246934919",
+    "id": 49246934919,
+    "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/jobs",
+    "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/logs",
+    "name": "E1052 exact row718 bounded proof df99",
+    "node_id": "WFR_kwLOWEfTss8AAAALd1iXhw",
+    "path": ".github/workflows/e1052-row718-df99.yml",
+    "previous_attempt_url": null,
+    "pull_requests": [],
+    "referenced_workflows": [],
+    "repository": {
+      "archive_url": "https://api.github.com/repos/tharunekam/math-work/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/tharunekam/math-work/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/tharunekam/math-work/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/tharunekam/math-work/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/tharunekam/math-work/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/tharunekam/math-work/comments{/number}",
+      "commits_url": "https://api.github.com/repos/tharunekam/math-work/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/tharunekam/math-work/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/tharunekam/math-work/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/tharunekam/math-work/contributors",
+      "deployments_url": "https://api.github.com/repos/tharunekam/math-work/deployments",
+      "description": "Lean proofs, mathematical research, and reproducible verification.",
+      "downloads_url": "https://api.github.com/repos/tharunekam/math-work/downloads",
+      "events_url": "https://api.github.com/repos/tharunekam/math-work/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/tharunekam/math-work/forks",
+      "full_name": "tharunekam/math-work",
+      "git_commits_url": "https://api.github.com/repos/tharunekam/math-work/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/tharunekam/math-work/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/tharunekam/math-work/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/tharunekam/math-work/hooks",
+      "html_url": "https://github.com/tharunekam/math-work",
+      "id": 1481102258,
+      "issue_comment_url": "https://api.github.com/repos/tharunekam/math-work/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/tharunekam/math-work/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/tharunekam/math-work/issues{/number}",
+      "keys_url": "https://api.github.com/repos/tharunekam/math-work/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/tharunekam/math-work/labels{/name}",
+      "languages_url": "https://api.github.com/repos/tharunekam/math-work/languages",
+      "merges_url": "https://api.github.com/repos/tharunekam/math-work/merges",
+      "milestones_url": "https://api.github.com/repos/tharunekam/math-work/milestones{/number}",
+      "name": "math-work",
+      "node_id": "R_kgDOWEfTsg",
+      "notifications_url": "https://api.github.com/repos/tharunekam/math-work/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/87104995?v=4",
+        "events_url": "https://api.github.com/users/tharunekam/events{/privacy}",
+        "followers_url": "https://api.github.com/users/tharunekam/followers",
+        "following_url": "https://api.github.com/users/tharunekam/following{/other_user}",
+        "gists_url": "https://api.github.com/users/tharunekam/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/tharunekam",
+        "id": 87104995,
+        "login": "tharunekam",
+        "node_id": "MDQ6VXNlcjg3MTA0OTk1",
+        "organizations_url": "https://api.github.com/users/tharunekam/orgs",
+        "received_events_url": "https://api.github.com/users/tharunekam/received_events",
+        "repos_url": "https://api.github.com/users/tharunekam/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/tharunekam/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/tharunekam/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/tharunekam",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/tharunekam/math-work/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/tharunekam/math-work/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/tharunekam/math-work/stargazers",
+      "statuses_url": "https://api.github.com/repos/tharunekam/math-work/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/tharunekam/math-work/subscribers",
+      "subscription_url": "https://api.github.com/repos/tharunekam/math-work/subscription",
+      "tags_url": "https://api.github.com/repos/tharunekam/math-work/tags",
+      "teams_url": "https://api.github.com/repos/tharunekam/math-work/teams",
+      "trees_url": "https://api.github.com/repos/tharunekam/math-work/git/trees{/sha}",
+      "url": "https://api.github.com/repos/tharunekam/math-work"
+    },
+    "rerun_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919/rerun",
+    "run_attempt": 1,
+    "run_number": 1,
+    "run_started_at": "2026-12-14T08:43:55Z",
+    "status": "completed",
+    "triggering_actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/87104995?v=4",
+      "events_url": "https://api.github.com/users/tharunekam/events{/privacy}",
+      "followers_url": "https://api.github.com/users/tharunekam/followers",
+      "following_url": "https://api.github.com/users/tharunekam/following{/other_user}",
+      "gists_url": "https://api.github.com/users/tharunekam/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/tharunekam",
+      "id": 87104995,
+      "login": "tharunekam",
+      "node_id": "MDQ6VXNlcjg3MTA0OTk1",
+      "organizations_url": "https://api.github.com/users/tharunekam/orgs",
+      "received_events_url": "https://api.github.com/users/tharunekam/received_events",
+      "repos_url": "https://api.github.com/users/tharunekam/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/tharunekam/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/tharunekam/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/tharunekam",
+      "user_view_type": "public"
+    },
+    "updated_at": "2026-12-14T08:52:12Z",
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/49246934919",
+    "workflow_id": 453218459,
+    "workflow_url": "https://api.github.com/repos/tharunekam/math-work/actions/workflows/453218459"
+  },
+  "schema_version": 1,
+  "session_id": "sess-20261214-0410-df99",
+  "stage": "TERMINAL_API_ONLY_ARTIFACT_NOT_YET_AUTHENTICATED",
+  "workflow_binding": {
+    "bytes": 5424,
+    "git_blob": "6b5ac1ed0caccda4743bfeafaf19230023247959",
+    "sha256": "3a260c54e455db14239446340b9c268670d193450c9577cf754ae03faef272f9"
+  }
+}
