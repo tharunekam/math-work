@@ -1,0 +1,15 @@
+# Independent static review: rows 703, 704 and 705
+
+**Passed for the frozen controls. Actual proof verification remains pending.**
+
+The review retains the exact original theorem triples for ordinary bases 18013, 9649 and 21881, at table positions 564, 240 and 728. All nine type strings match their immutable original sources and the independently parsed original tables. Search exponent 53 and initial depth 55 remain unchanged; cutoff exponents are 53, 48 and 42. The encoded instruction counts 790, 789 and 793 are input metadata, not assumed termination counts. The generator must measure the actual full empty frontier with zero remaining code, including any implicit zero-code actions.
+
+The Lean generation template is unchanged from the accepted rows 679/681 run. The emitter changes only its heading and owned-row set. All mathematical, literal-state, residual-composition, native replay and named-axiom guards remain intact. Source origins retain the original files, the frozen residual helpers, exact contract checkpoint and genuine Lean/verifier pins. The wrapper's 14 embedded pins match the frozen files.
+
+The orchestration uses a shared 16,200-second execution allocation. Synchronous setup retains its existing independent bounds; its elapsed time reduces the allocation and is checked before a proof row starts. Each row receives the smaller of 7,200 seconds and the positive finite remaining allocation. Both child and wrapper check their deadlines before accepting results. Proof commands keep their 300-second limits and 3,500 MiB limits. The workflow has a nominal 1,800-second margin for cleanup, evidence packaging and publication. This describes deadline accounting and bounded child waits; it does not claim new asynchronous preemption of bootstrap work.
+
+Review identified and resolved an asynchronous-alarm cleanup race. The final wrapper removes that alarm, preserves complete descendant cleanup, refuses overlapping work when survivors remain, and explicitly resets exception outcomes to failed. The child now checks its budget immediately before success. The workflow refers to all three gates, while publication commits describe evidence persistence without asserting mathematical success.
+
+The publisher retains the unique owned run directory, complete hash/index checks, immediate pull/rebase before every nonforced push, and immutable readback. Credentials remain confined to their existing reviewed retrieval/publication paths; Lean subprocesses receive the restricted environment.
+
+`static-review.json` binds the 16 concrete control/input files and lists all checks. The executable wrapper is SHA256 `663bfa9af9e25e5819b7a5ad292072aeadff29b9cb2493e9dd0386a57c87482a`; the child controller is `69c8daefdcd3510690afcd8d2ba4e2ef115053f0d328ae212c83164320b2c8ab`. No local Lean command, runtime installation, trace generation, clone mutation or ref mutation occurred in this review. The actual hosted publication will receive a separate integer-preserving source, trace, contract and axiom review.

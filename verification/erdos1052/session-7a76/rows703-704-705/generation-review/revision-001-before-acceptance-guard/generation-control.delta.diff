@@ -1,0 +1,488 @@
+--- accepted679-681/generate_modules.py
++++ claimed703-704-705/generate_modules.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Emit complete-cursor proofs for only the exact pinned rows679/681.
++"""Emit complete-cursor proofs for only the exact pinned rows 703/704/705.
+ 
+ Serialization and proof assembly are adapted from the authenticated row607
+ emitter. Native trace values remain untrusted. Every complete transition is
+@@ -62,7 +62,7 @@
+ 
+ def validate_trace(spec, data):
+     row = spec["row"]
+-    require(row in {679, 681}, "Unowned row")
++    require(row in {703, 704, 705}, "Unowned row")
+     require(data["session_id"] == SESSION, "Wrong session")
+     require((data["row"], data["w"], data["e"], data["mode"], data["position"]) ==
+             (row, spec["w"], 53, spec["mode"], spec["position"]), "Wrong row identity")
+--- accepted679-681/reconstruct.py
++++ claimed703-704-705/reconstruct.py
+@@ -1,11 +1,15 @@
+ #!/usr/bin/env python3
+-"""Generate and verify only the exact owned original H3 rows679 or681.
++"""Generate and verify only the exact owned original H3 rows 703, 704 or 705.
+ 
+ Full-state trace generation is untrusted. Literal segment proofs retain the
+ original decoder, including implicit zero-code tail actions, and end only at
+ the actual cursor([],0). Canonical proof acceptance uses the unchanged runner.
+ """
+ from __future__ import annotations
++import time
++
++PROCESS_STARTED = time.monotonic()
++
+ import argparse
+ import base64
+ import hashlib
+@@ -18,25 +22,25 @@
+ import signal
+ import subprocess
+ import sys
+-import time
+ from datetime import datetime, timezone
+ from urllib.parse import quote
+ from urllib.request import Request, build_opener, HTTPRedirectHandler
+ 
+ SESSION = "sess-20261214-0603-7a76"
+-CLAIM = "3d0821b74d88388bc774a49d5e9c8327390ce3a3"
++CLAIM = "fa6d47d0b10be51f8057bf99f62a86647745c670"
+ BOOTSTRAP_SHA = "fd857fbeaa40e37bc6b0c49f944a0dde7146748cea9bf1dc55aa69c27b883c66"
+ RUNNER_SHA = "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044"
+ RUNTIME_SHA = "58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a"
+ CONTROL_PINS = {
+-    "source-origins.json": "43e631041a3ca6813b36ae52b35e6342b3d3f8b0e6226fe755283c0e05d2188a",
+-    "row-specs.json": "b835099398e11aea7fbb4c634e8574c2fa2066c7c990d5ef7fe029a206e75233",
++    "source-origins.json": "3fa4101673c156321abe14b3a00d62c479bc47f298b2e51bde5638808c0ddfc4",
++    "row-specs.json": "4fc49de00c660004eb2f864a95466be1892f0ef8947e1028f6eb11d69c0e8412",
+     "GenerateRow.lean.in": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2",
+-    "generate_modules.py": "6699d5acd66e804cda5d916630603c1ff69e98ff1811598e133c6d27e72e5ed4",
++    "generate_modules.py": "81a75e7e8b41c1ca14b497852031862403d5a109d7c48d168bd1f1a3cee67d3c"
+ }
+ CONTRACT_PINS = {
+-    679: "3db10ed79fbc2a32d83c861aaa89586ac5694a440d6d115733febfaf32c2ca5d",
+-    681: "f85727ff33608ee4a9f569822b999ca1dc0491269f617afd837edd6b610512ba",
++    703: "5bfa16f5d1759807117f15e17bdc6e0ca90181ee8106aed9dbd96104003c0663",
++    704: "0e5a6e15cf8c8cbe866ce170a2fea1854ec989ce7297e03013c7e53332ed65bf",
++    705: "6b3797ea55e6b7351a5dba3219f119307d7b9f2f686d458f90db9361a9c47838",
+ }
+ DEPENDENCIES = ["PureNumericDefault.lean", "lemmas/H3ResidualF2f3/Composition.lean",
+                 "lemmas/H3SegmentedF2f3/Adapter.lean"]
+@@ -78,7 +82,7 @@
+     require(repo == "tharunekam/math-work", "Unexpected source repository")
+     url = ("https://api.github.com/repos/" + repo + "/contents/" +
+            quote(entry["path"], safe="/") + "?ref=" + quote(entry["commit"], safe=""))
+-    headers = {"Accept": "application/vnd.github+json", "User-Agent": "rows679-681-hosted-7a76"}
++    headers = {"Accept": "application/vnd.github+json", "User-Agent": "rows703-704-705-hosted-7a76"}
+     token = os.environ.get("GITHUB_TOKEN")
+     if token:
+         headers["Authorization"] = "Bearer " + token
+@@ -175,14 +179,26 @@
+             "axiom_targets": targets}
+ 
+ 
++def ensure_budget(deadline, result, stage):
++    remaining = deadline - time.monotonic()
++    if remaining <= 0:
++        result["outer_timeout"] = True
++        result["outer_timeout_stage"] = stage
++        raise TimeoutError("Whole reconstruction budget exhausted before " + stage)
++    return remaining
++
++
+ def main():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--row", required=True, type=int, choices=[679, 681])
++    parser.add_argument("--row", required=True, type=int, choices=[703, 704, 705])
++    parser.add_argument("--outer-seconds", required=True, type=float)
+     parser.add_argument("--toolchain", required=True, type=Path)
+     parser.add_argument("--runtime-manifest", required=True, type=Path)
+     parser.add_argument("--runner", required=True, type=Path)
+     parser.add_argument("--output", required=True, type=Path)
+     args = parser.parse_args()
++    require(0 < args.outer_seconds <= 7200, "Outer budget must be finite, positive and at most 7200 seconds")
++    deadline = PROCESS_STARTED + args.outer_seconds
+     row = args.row
+     controls = Path(__file__).resolve().parent
+     output = args.output.resolve()
+@@ -194,6 +210,8 @@
+     generation.mkdir()
+     result = {"schema_version": 1, "status": "failed", "session_id": SESSION, "row": row,
+               "run_kind": "NEW_HOSTED_GENERATION", "claim_commit": CLAIM,
++              "outer_reconstruction_seconds": args.outer_seconds,
++              "outer_deadline_from_module_start": True,
+               "started_utc": datetime.now(timezone.utc).isoformat(),
+               "stock_checker_verdict": None, "upstream_publication": None,
+               "resource_limits": {"memory_mib": 3500, "compile_seconds": 300, "kernel_seconds": 300,
+@@ -204,6 +222,7 @@
+     observed = set()
+     write_json(output / "reconstruction-result.json", result)
+     try:
++        ensure_budget(deadline, result, "initialization")
+         control_copy = output / "controls"
+         control_copy.mkdir()
+         for name, expected in CONTROL_PINS.items():
+@@ -242,10 +261,13 @@
+         strict = [str(toolchain / "bin/lean"), "--trust=0", "-j1", "-DElab.async=false",
+                   "-DwarningAsError=true", "-M3500"]
+         for path in DEPENDENCIES:
++            ensure_budget(deadline, result, "generation-input-" + Path(path).stem)
+             recorder.run("generation-input-" + Path(path).stem,
+                          strict + ["-o", str(Path(path).with_suffix(".olean")), path], 300)
++        ensure_budget(deadline, result, "untrusted-full-cursor-generation")
+         recorder.run("untrusted-full-cursor-generation",
+                      strict + ["--run", f"GenerateRow{row}.lean"], 300)
++        ensure_budget(deadline, result, "literal-proof-emitter")
+         recorder.run("literal-proof-emitter", [sys.executable, "-I", str(project / "generate_modules.py")], 300)
+         emitter_spec = importlib.util.spec_from_file_location("pinned_full_cursor_emitter", project / "generate_modules.py")
+         emitter = importlib.util.module_from_spec(emitter_spec)
+@@ -282,19 +304,20 @@
+         write_json(output / "reconstruction-result.json", result)
+         stdout_path = output / "canonical-wrapper.stdout"
+         stderr_path = output / "canonical-wrapper.stderr"
+-        result["outer_canonical_wall_seconds"] = 7200
++        result["outer_canonical_wall_seconds"] = ensure_budget(deadline, result, "canonical-launch")
++        write_json(output / "reconstruction-result.json", result)
+         with stdout_path.open("wb") as stdout, stderr_path.open("wb") as stderr:
+             canonical_process = subprocess.Popen(argv, cwd=output, env=environment,
+                 stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr, start_new_session=True)
+-            deadline = time.monotonic() + 7200
+             while True:
+                 observed = bootstrap.descendants(observed | {canonical_process.pid})
+                 remaining = deadline - time.monotonic()
+                 if remaining <= 0:
+                     result["outer_timeout"] = True
++                    result["outer_timeout_stage"] = "canonical"
+                     result["descendant_cleanup"] = bootstrap.terminate_tree(canonical_process, observed)
+                     result["canonical_exit_code"] = canonical_process.returncode
+-                    raise RuntimeError("Outer canonical timeout; per-command300s limits unchanged")
++                    raise RuntimeError("Whole reconstruction timeout during canonical verification; per-command 300s limits unchanged")
+                 try:
+                     canonical_code = canonical_process.wait(timeout=min(20, remaining))
+                     break
+--- accepted679-681/row-specs.json
++++ claimed703-704-705/row-specs.json
+@@ -1,7 +1,7 @@
+ {
+   "schema_version": 1,
+   "session_id": "sess-20261214-0603-7a76",
+-  "claim_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
++  "claim_commit": "fa6d47d0b10be51f8057bf99f62a86647745c670",
+   "segment_fuel_bound": 16,
+   "generation_action_cap": 4096,
+   "initial_depth": 55,
+@@ -19,52 +19,76 @@
+   },
+   "rows": [
+     {
+-      "row": 679,
+-      "w": 19477,
++      "row": 703,
++      "w": 18013,
+       "e": 53,
+-      "mode": "sixHoles",
+-      "position": 58,
+-      "packed": "0x1ef6bed60036d60275dd5b7fbed01eb001f56d76bbaf6e8eddf5adeffbedff7ab401eb1d5e80003a00ea3a31d689effaffffbfffeeadd63b6bb407dada36087dbab683fffdbfed68ff5ffff6adffb6eadb7d5d776ffb406ee8d689effbed6f5f68eb7477d6d7daf7af7bbdb7fdbec7577ddefaba803dafbeaff6dd5f56ed36",
+-      "cutoff_exponent": 54,
+-      "cutoff": "18014398509481984",
+-      "encoded_actions": 711,
++      "mode": "ordinary",
++      "position": 564,
++      "packed": "0x751ebabfc6eeff7eaf7f5000074600c76d7ad6eafa8fafffff51bad7f5a3eac76ddefabdd1dfbfab1ba003efb7dfaa0eeddb5bab5dbeb5bdfb576b006eaebed75d6fd7dbab6fb5db475b46dec07af5d6d1ebb76d7db76bfb5f7d1feffdadff6b6f5ddf7aeef007a3d7d1ebebeb5ff5beaefab41befa8081bfebfeb5f576b5b77bdef7b7bfd5a031f6fb6fab5b35",
++      "cutoff_exponent": 53,
++      "cutoff": "9007199254740992",
++      "encoded_actions": 790,
++      "encoded_action_counts": {
++        "0": 58,
++        "1": 276,
++        "8": 456
++      },
++      "original_module": "CellOrdinary18013",
++      "original_namespace": "E1052H3Ced9.Remaining.Ordinary18013",
++      "original_source_sha256": "482cfba3e7d1765b0c6a95e316737bf9963b8e032f25cbce953f7727fff6f733",
++      "original_source_blob": "53bcada2f489b1766771e34933d9392017144c63",
++      "rows_name": "ordinaryRows",
++      "cells_name": "ordinaryCells",
++      "namespace": "E1052Session7a76.Row703",
++      "module": "lemmas.E1052Session7a76.Row703"
++    },
++    {
++      "row": 704,
++      "w": 9649,
++      "e": 53,
++      "mode": "ordinary",
++      "position": 240,
++      "packed": "0x4f5c06c7dabaefebfed7aa3d3fead7b5006eaeb7b5ff6a3add5b7dad8eb6b6fb5b7afffabbeb5fad07aea26efb57d5adad8f69d7b576d06b7aa0c7bded5eb5a7a7a7fd5af6a38fadaefeb5f7fd6bd7f680fbeaed6f518debd6bfeffaadd6ed1d06ff5ff6b7a8dbdbdebbbc7fd51dbeaea3afb575ebfffeab6f476b5ef7a8e8ebdefedbbdbef7d5a31f6ddaeadd30",
++      "cutoff_exponent": 48,
++      "cutoff": "281474976710656",
++      "encoded_actions": 789,
++      "encoded_action_counts": {
++        "0": 46,
++        "1": 293,
++        "8": 450
++      },
++      "original_module": "CellOrdinary9649",
++      "original_namespace": "E1052H3Ced9.Remaining.Ordinary9649",
++      "original_source_sha256": "1d27eceafddfe6eab925100c0913fb51e45c01661fc57a76a4130fd35baac082",
++      "original_source_blob": "75562bcde0e98a2b53bba2b48f5c99641dbf7ab8",
++      "rows_name": "ordinaryRows",
++      "cells_name": "ordinaryCells",
++      "namespace": "E1052Session7a76.Row704",
++      "module": "lemmas.E1052Session7a76.Row704"
++    },
++    {
++      "row": 705,
++      "w": 21881,
++      "e": 53,
++      "mode": "ordinary",
++      "position": 728,
++      "packed": "0x3fb68e8f5eba89f5ebd7f57001d1d1daed7aeddd01f5750747476f5ded7aec1f568c7d7d5f7abadeefefbf7ef5beb7ff7f5fff6a00fed758c7abd751bebea3b5d77683ada3b400078ea37eafea301fefbfeffba8c75ebbdfab5dbb7eb1d75b6ef7f5fdbbc1f568fabbf6d0006375d600dd75bfabffefefffb6ef6edef7d5a3b68ebbebaed7dadaef6ded6eaeadd2a",
++      "cutoff_exponent": 42,
++      "cutoff": "4398046511104",
++      "encoded_actions": 793,
+       "encoded_action_counts": {
+         "0": 65,
+-        "1": 230,
+-        "8": 416
++        "1": 273,
++        "8": 455
+       },
+-      "original_module": "CellSixHoles19477",
+-      "original_namespace": "E1052H3Ced9.Remaining.SixHoles19477",
+-      "original_source_sha256": "673f28a0f0d6bcc563ec73267e55fb7f41b8c4bd74bad429750684532afb5246",
+-      "original_source_blob": "e67cec0f1159962455d2b6b60cef3aad558ffe66",
+-      "rows_name": "sixHoleRows",
+-      "cells_name": "sixHolesCells",
+-      "namespace": "E1052Session7a76.Row679",
+-      "module": "lemmas.E1052Session7a76.Row679"
+-    },
+-    {
+-      "row": 681,
+-      "w": 7177,
+-      "e": 53,
+-      "mode": "ordinary",
+-      "position": 149,
+-      "packed": "0xed7000001f501dac1f6b8efa0ed6ea3a8efa3be8efa36ff7fffd7575aefaefaefdfbfffffea034000001efab4007d1bd1f44003d6fad043df7dd7feaeb07ad1f41e8fa24f5d401bdff7dff577beafab7580df47d7d6bfeffffbffff55b1fad7faffabab63fdff5a3ada37d7fd7f5776dfefbfebd777beb7bdf568ed7db6b5b30",
+-      "cutoff_exponent": 48,
+-      "cutoff": "281474976710656",
+-      "encoded_actions": 726,
+-      "encoded_action_counts": {
+-        "0": 79,
+-        "1": 212,
+-        "8": 435
+-      },
+-      "original_module": "CellOrdinary7177",
+-      "original_namespace": "E1052H3Ced9.Remaining.Ordinary7177",
+-      "original_source_sha256": "3021bfd9ae44764622c80c97b4ceac2edf54068a829e420d85ff5e478283ea89",
+-      "original_source_blob": "ca04ddf6fbb1b84b68b34e76dddb0d63787d61cb",
++      "original_module": "CellOrdinary21881",
++      "original_namespace": "E1052H3Ced9.Remaining.Ordinary21881",
++      "original_source_sha256": "26d0c1c2926cbe7e9a38abe4bdeb6d074fa0d15cb6d84a639d780316d0fae046",
++      "original_source_blob": "f786ce7ba80b6b5fd04d54cd75075ceace494ff9",
+       "rows_name": "ordinaryRows",
+       "cells_name": "ordinaryCells",
+-      "namespace": "E1052Session7a76.Row681",
+-      "module": "lemmas.E1052Session7a76.Row681"
++      "namespace": "E1052Session7a76.Row705",
++      "module": "lemmas.E1052Session7a76.Row705"
+     }
+   ]
+ }
+--- accepted679-681/source-origins.json
++++ claimed703-704-705/source-origins.json
+@@ -1,8 +1,8 @@
+ {
+   "schema_version": 1,
+   "session_id": "sess-20261214-0603-7a76",
+-  "claim_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+-  "scope": "Exact original rows679 and681, separately generated and verified",
++  "claim_commit": "fa6d47d0b10be51f8057bf99f62a86647745c670",
++  "scope": "Exact original rows 703, 704 and 705, separately generated and verified",
+   "original_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+   "template_commit": "82f1d13c0e815937f1a7f3d7308b62d40ec010a6",
+   "entries": [
+@@ -14,8 +14,9 @@
+       "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+       "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+@@ -26,8 +27,9 @@
+       "git_blob": "99f5e92b51879b5abea45d88790fe29eb2442891",
+       "sha256": "ce3b02f31ab334518261f09366ea86b3ce5b3bce84240d26e186d4603868739b",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+@@ -38,8 +40,9 @@
+       "git_blob": "e39ffdc48eb1df5529125e4c224eaedcd7fee6df",
+       "sha256": "3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+@@ -50,8 +53,9 @@
+       "git_blob": "31ee5e0eb7693fc297b96d2d64bb56d36686952c",
+       "sha256": "83a6118e7d23fedaad374b4cb0546613d9bcdc3b1dcd4e15c52ec9ae82ded992",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+@@ -62,8 +66,9 @@
+       "git_blob": "d66ee88a7148b2dd940e34bbf56e76382f9f5ef0",
+       "sha256": "a67745df2e273fdf8678075d1036590595e5378c7b7e058774e72315fc9980e0",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+@@ -74,49 +79,101 @@
+       "git_blob": "495b38b277d8e9a0689fa1be8b8db3977455877b",
+       "sha256": "bc584fd8dc3db0839f6f8ecc4d51be070a49ba76937fe02f266e5df9d8b61a04",
+       "rows": [
+-        679,
+-        681
++        703,
++        704,
++        705
+       ]
+     },
+     {
+-      "local_path": "original/CellSixHoles19477.lean",
++      "local_path": "original/CellOrdinary18013.lean",
+       "repository": "tharunekam/math-work",
+       "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+-      "path": "lemmas/E1052H3Ced9/remaining/CellSixHoles19477.lean",
+-      "git_blob": "e67cec0f1159962455d2b6b60cef3aad558ffe66",
+-      "sha256": "673f28a0f0d6bcc563ec73267e55fb7f41b8c4bd74bad429750684532afb5246",
++      "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary18013.lean",
++      "git_blob": "53bcada2f489b1766771e34933d9392017144c63",
++      "sha256": "482cfba3e7d1765b0c6a95e316737bf9963b8e032f25cbce953f7727fff6f733",
+       "rows": [
+-        679
++        703
+       ]
+     },
+     {
+-      "local_path": "original/CellOrdinary7177.lean",
++      "local_path": "original/CellOrdinary9649.lean",
+       "repository": "tharunekam/math-work",
+       "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+-      "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary7177.lean",
+-      "git_blob": "ca04ddf6fbb1b84b68b34e76dddb0d63787d61cb",
+-      "sha256": "3021bfd9ae44764622c80c97b4ceac2edf54068a829e420d85ff5e478283ea89",
++      "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary9649.lean",
++      "git_blob": "75562bcde0e98a2b53bba2b48f5c99641dbf7ab8",
++      "sha256": "1d27eceafddfe6eab925100c0913fb51e45c01661fc57a76a4130fd35baac082",
+       "rows": [
+-        681
++        704
++      ]
++    },
++    {
++      "local_path": "original/CellOrdinary21881.lean",
++      "repository": "tharunekam/math-work",
++      "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
++      "path": "lemmas/E1052H3Ced9/remaining/CellOrdinary21881.lean",
++      "git_blob": "f786ce7ba80b6b5fd04d54cd75075ceace494ff9",
++      "sha256": "26d0c1c2926cbe7e9a38abe4bdeb6d074fa0d15cb6d84a639d780316d0fae046",
++      "rows": [
++        705
+       ]
+     }
+   ],
+   "contracts": [
+     {
+-      "row": 679,
++      "row": 703,
+       "repository": "tharunekam/math-work",
+-      "commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+-      "path": "verification/erdos1052/session-7a76/rows679-681/row679/review/Row679Contract.lean",
+-      "git_blob": "b25d2f0d00dd3eb3c8e42a267a5d8cd5211acf7c",
+-      "sha256": "3db10ed79fbc2a32d83c861aaa89586ac5694a440d6d115733febfaf32c2ca5d"
++      "commit": "39878865056331a20b003ac7723570f5840841f9",
++      "path": "verification/erdos1052/session-7a76/rows703-704-705/row703/review/Row703Contract.lean",
++      "git_blob": "049d16ae62f0725bd800d3b23a8a3aa46c3eb68a",
++      "sha256": "5bfa16f5d1759807117f15e17bdc6e0ca90181ee8106aed9dbd96104003c0663"
+     },
+     {
+-      "row": 681,
++      "row": 704,
+       "repository": "tharunekam/math-work",
+-      "commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+-      "path": "verification/erdos1052/session-7a76/rows679-681/row681/review/Row681Contract.lean",
+-      "git_blob": "dcb244d101c1af2aa6a912bd5c9ede1352749d72",
+-      "sha256": "f85727ff33608ee4a9f569822b999ca1dc0491269f617afd837edd6b610512ba"
++      "commit": "39878865056331a20b003ac7723570f5840841f9",
++      "path": "verification/erdos1052/session-7a76/rows703-704-705/row704/review/Row704Contract.lean",
++      "git_blob": "fd1266e214a02f52ee194b81dae8e335ef9387bb",
++      "sha256": "0e5a6e15cf8c8cbe866ce170a2fea1854ec989ce7297e03013c7e53332ed65bf"
++    },
++    {
++      "row": 705,
++      "repository": "tharunekam/math-work",
++      "commit": "39878865056331a20b003ac7723570f5840841f9",
++      "path": "verification/erdos1052/session-7a76/rows703-704-705/row705/review/Row705Contract.lean",
++      "git_blob": "d63a2e74fbcad274467b25cac38a1f668d8c868f",
++      "sha256": "6b3797ea55e6b7351a5dba3219f119307d7b9f2f686d458f90db9361a9c47838"
+     }
+-  ]
++  ],
++  "adapted_controls": {
++    "commit": "e2f17afae5c50e3c15ca161ec896f4b042f820d9",
++    "prefix": "verification/erdos1052/session-7a76/rows679-681/hosted/control",
++    "accepted_run_id": 49238805693,
++    "files": [
++      {
++        "name": "GenerateRow.lean.in",
++        "git_blob": "f3c4d80334ee5cf89d5fb2129df4d64b3f351705",
++        "sha256": "19e90e1820955f2e0b4ad37b855f70ef89f56e568a327ee1ce8df7d4ab7fded2"
++      },
++      {
++        "name": "generate_modules.py",
++        "git_blob": "72ec8824a6a8be5158f3de1799c1d91c0af7e7c2",
++        "sha256": "6699d5acd66e804cda5d916630603c1ff69e98ff1811598e133c6d27e72e5ed4"
++      },
++      {
++        "name": "reconstruct.py",
++        "git_blob": "61589d85ef7a6608ab787ae4d7a5c9ad05ac2b56",
++        "sha256": "db3df62b2cb54e92adc3bf7a7ec25b1715536f357dec6f7cf3053250f615edee"
++      },
++      {
++        "name": "row-specs.json",
++        "git_blob": "3ff67fec893c72869f9d0c1162a2c8cf93370bee",
++        "sha256": "b835099398e11aea7fbb4c634e8574c2fa2066c7c990d5ef7fe029a206e75233"
++      },
++      {
++        "name": "source-origins.json",
++        "git_blob": "87df975e947f0c613ae5709afeab28ce74347c96",
++        "sha256": "43e631041a3ca6813b36ae52b35e6342b3d3f8b0e6226fe755283c0e05d2188a"
++      }
++    ]
++  }
+ }
