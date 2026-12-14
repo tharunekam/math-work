@@ -65,7 +65,7 @@ jobs:
           test "$(git -C controls rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C sources rev-parse HEAD)" = 02debd1b82682de8c110cbc7f93986bebf99f1ac
           printf '%s  %s\n' \
-            1a6e95cb8f0479f7ee8ccf664afb545a230d5e025df6afd10c4c8fa628e355c8 "controls/$DRIVER/root-group-check.py" \
+            25893fffc8c9320d8e087dba1a4b4a36195d8db570540137b0c44c1022a14c43 "controls/$DRIVER/root-group-check.py" \
             79a99a96210a417ca1bc1d29d4265a260be8a82a5c34a02a9f34e777464374c6 "controls/$DRIVER/bootstrap-runtime.py" \
             | sha256sum -c - > "$RUNNER_TEMP/root-group-bundle/context/control-digests.stdout"
           cp -a "controls/$DRIVER" "$RUNNER_TEMP/root-group-bundle/reviewed-controls"

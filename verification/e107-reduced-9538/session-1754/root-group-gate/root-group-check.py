@@ -528,7 +528,8 @@ def main():
                                          cwd=formal, text=True).strip()
         roots = [build] + [(formal / p).resolve() for p in search.split(os.pathsep) if p]
         roots.append(lean_bin.parent / "lib/lean")
-        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, roots)), LEAN_NUM_THREADS="1",
+        env = dict(os.environ, PATH=str(lean_bin) + os.pathsep + os.environ.get("PATH", ""),
+                   LEAN_PATH=os.pathsep.join(map(str, roots)), LEAN_NUM_THREADS="1",
                    MALLOC_ARENA_MAX="1")
         result["native_search_roots"] = [str(p) for p in roots]
         assembly, audit = request["assembly"], request["audit"]

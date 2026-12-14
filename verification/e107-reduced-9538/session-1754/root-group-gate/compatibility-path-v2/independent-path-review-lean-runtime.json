@@ -1,0 +1,63 @@
+{
+  "actual_failed_run": {
+    "attempt": 1,
+    "commands": [
+      {
+        "exit_code": 0,
+        "label": "E107Quadrant1Close8f15-compiler",
+        "stderr": {
+          "bytes": 0,
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "exit_code": 1,
+        "label": "E107Quadrant1Close8f15-kernel",
+        "stderr": {
+          "bytes": 107,
+          "git_blob": "d9b176045a1bfbe4cf154548dc8ebafe8a356d68",
+          "sha256": "ff52793c1359da73e2f47adc053207d541537af68801bd372345a867a5c7651a"
+        }
+      }
+    ],
+    "complete": false,
+    "failure": "Command failed: E107Quadrant1Close8f15-kernel",
+    "head_sha": "4b3756142ba2068423421c503784e05f8b9a4171",
+    "job_id": 151502427323,
+    "result": {
+      "bytes": 92674,
+      "git_blob": "4bb39f6acee869d650bb4f8f8508bfffe25958b8",
+      "sha256": "fb0ba3f461815fc3441fd7956473846eb6688f5d2f1c9d48fa3effd4062f9350"
+    },
+    "run_id": 49245550457
+  },
+  "axiom_or_import_guards_changed": false,
+  "bootstrap_changed": false,
+  "complete": true,
+  "driver": {
+    "bytes": 38436,
+    "git_blob": "accf3596e2c7a3e2db7e2bd4add5899d326c9df9",
+    "sha256": "25893fffc8c9320d8e087dba1a4b4a36195d8db570540137b0c44c1022a14c43"
+  },
+  "findings": [],
+  "limitation": "This patch addresses the observed external-process lookup failure. A new genuine run and independent result authentication are still required.",
+  "new_kernel_execution_performed": false,
+  "new_proof_acceptance": false,
+  "observed_utc": "2026-12-14T08:47:49.166527+00:00",
+  "only_driver_semantic_change": "Prepend the already resolved and executable-hash-validated Lean SDK bin directory to PATH in the exact child environment passed to compiler and kernel invocations.",
+  "only_workflow_change": "Update the driver SHA256 pin.",
+  "python_ast_parse": "PASS",
+  "reason": "The bootstrap PATH update exists only in its Python process. The later absolute leanchecker process invokes lean by name, so the gate child environment must include that exact SDK bin directory.",
+  "remote_mutation": false,
+  "reviewer": "sess-20261214-0557-1754/lean_runtime",
+  "schema": "e107-root-path-compatibility-review-v1",
+  "scope": "NARROW_SOURCE_PATCH_REVIEW",
+  "source_or_target_changed": false,
+  "strict_flags_changed": false,
+  "workflow": {
+    "bytes": 10728,
+    "git_blob": "0ce558d5ecb786fb2a649e6f9a4fd129249a8074",
+    "sha256": "d8d5bc1384c5204f45c7663bd9ce818412223b9309ca4875f3281e52702ae69b"
+  }
+}
