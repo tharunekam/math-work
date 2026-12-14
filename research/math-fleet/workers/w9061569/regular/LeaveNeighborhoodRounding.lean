@@ -24,8 +24,7 @@ theorem leave_slot_sum_bound {ι : Type*} (S : Finset ι)
   have h := Finset.sum_le_sum (fun i (_ : i ∈ S) => leave_slot_integer_plane (c i) k)
   simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const,
     nsmul_eq_mul] at h
-  rw [mul_comm (S.card : ℤ) (k*(k+1))] at h
-  exact h
+  nlinarith only [h]
 
 theorem leave_slot_local (ell d s b m T z k : ℤ)
     (h1 : z = ell^2+(d-1)*ell+s-T-b^2)
