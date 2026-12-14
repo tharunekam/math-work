@@ -1,0 +1,93 @@
+--- reviewed-two-prefix-helper.py
++++ four-prefix-helper.py
+@@ -63,6 +63,24 @@
+         "sha256": "f533b79e6976d6d5ba96092974a0191c2438cc8b9adcdaf116b8c5e944e61d5c",
+         "slice_end": 1831,
+         "slice_start": 0
++    },
++    {
++        "module": "E128HeavyChunk00Probe3kmy",
++        "bytes": 7578,
++        "sha256": "1b825404702c7f3400d87af8b3295363e6a7f3202e446c8bf80a4afc3682cae2",
++        "git_blob": "9807800be83296827d1ebff88c12d8be8f54448f",
++        "slice_start": 0,
++        "slice_end": 7557,
++        "appended_utf8": "\nend W160ConcreteFan\n"
++    },
++    {
++        "module": "E128HeavyChunk10Probe3kmy",
++        "bytes": 14121,
++        "sha256": "8e3f83758b08e38fe73faa36e21799046bb308c68cd1e83ea667f70668f55b41",
++        "git_blob": "25df0e0fbfabdd032b6fa78bb9e745835fe64499",
++        "slice_start": 0,
++        "slice_end": 14100,
++        "appended_utf8": "\nend W160ConcreteFan\n"
+     }
+ ]
+ GEOMETRY_THEOREMS = [
+@@ -612,14 +630,16 @@
+     return {"file": record, "receipt": {"path": report_path.name, **binding(report_path)}}
+ 
+ def derive_isolation_sources(heavy):
+-    """Two exact, separately named source prefixes; neither replaces HeavyMesh."""
++    """Four exact, separately named source prefixes; none replaces HeavyMesh."""
+     prior.require_binding(heavy, HEAVY, "Original HeavyMesh bytes changed before isolation")
+     imports_marker = b"namespace W160RouterFinal\n"
+     top_span_marker = b"#print axioms topSpan\n"
+-    check(heavy.count(imports_marker) == heavy.count(top_span_marker) == 1,
++    chunk_markers = [b"#print axioms linkedChunk00_3kmy\n", b"#print axioms linkedChunk10_3kmy\n"]
++    check(all(heavy.count(marker) == 1 for marker in [imports_marker, top_span_marker] + chunk_markers),
+           "Ambiguous immutable HeavyMesh prefix boundaries")
+     ends = [heavy.index(imports_marker), heavy.index(top_span_marker) + len(top_span_marker)]
+-    suffixes = [b"#check W160ConcreteFan.cover884\n", b"\nend W160ConcreteFan\n"]
++    ends += [heavy.index(marker) + len(marker) for marker in chunk_markers]
++    suffixes = [b"#check W160ConcreteFan.cover884\n"] + [b"\nend W160ConcreteFan\n"] * 3
+     result = []
+     for spec, end, suffix in zip(ISOLATION_DERIVATIONS, ends, suffixes):
+         check(spec["slice_start"] == 0 and spec["slice_end"] == end
+@@ -675,7 +695,7 @@
+         "isolation": {
+             "status": "not_started", "sources": [], "stages": [], "objects": [],
+             "private_object_receipts": [], "per_command_timeout_seconds": ISOLATION_TIMEOUT_SECONDS,
+-            "scope": "Two standalone diagnostic prefixes derived from exact HeavyMesh bytes. Their modules "
++            "scope": "Four standalone diagnostic prefixes derived from exact HeavyMesh bytes. Their modules "
+                      "are never imported by original sources or the original named-axiom audit and never "
+                      "substitute for the original RouterFinal/HeavyMesh compile/kernel/axiom gate.",
+         },
+@@ -920,7 +940,7 @@
+             heavy = (build / "HeavyMesh.lean").read_bytes()
+             generated = derive_isolation_sources(heavy)
+             isolated_names = [spec["module"] for spec, _ in generated]
+-            check(len(isolated_names) == len(set(isolated_names)) == 2
++            check(len(isolated_names) == len(set(isolated_names)) == 4
+                   and set(isolated_names).isdisjoint(names), "Isolation module collision")
+             for original in result["sources"]:
+                 original_raw = (build / (original["module"] + ".lean")).read_bytes()
+@@ -981,8 +1001,8 @@
+                 require_binding(build / (compiled["module"] + ".olean"), compiled)
+             for original in result["sources"]:
+                 require_binding(build / (original["module"] + ".lean"), original)
+-            isolation.update(status="passed", ended_at_utc=utc(), fresh_compile_count=2,
+-                             fresh_kernel_count=2, current_operation="completed")
++            isolation.update(status="passed", ended_at_utc=utc(), fresh_compile_count=4,
++                             fresh_kernel_count=4, current_operation="completed")
+             write_json(rec.root / "progress.json", result)
+ 
+         for module in COMPILE_TARGETS:
+--- reviewed-two-prefix-workflow.yml
++++ four-prefix-workflow.yml
+@@ -1,4 +1,4 @@
+-name: E128 bounded HeavyMesh RSS isolation (3kmy)
++name: E128 bounded HeavyMesh RSS four-prefix isolation (3kmy)
+ 
+ on:
+   push:
+@@ -60,7 +60,7 @@
+           python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
+             --report-resources --resource-report e128-3kmy-heavy-resource.json
+ 
+-      - name: Isolate imports and topSpan before the original bounded HeavyMesh gate
++      - name: Isolate imports, topSpan and finite chunks before the original bounded HeavyMesh gate
+         env:
+           GH_TOKEN: ${{ github.token }}
+         shell: bash

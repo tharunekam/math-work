@@ -8,7 +8,7 @@ The three parent geometry, sparse-half donor and selected59-support obligations 
 
 Run49248781783 passed seven strict compilations, independent kernels and named standard-axiom audits for MeshFifteen, CoversUnion, W160Mask, SupportLift, TenSupportHom, TenSupportTable and RouterFinal. Unique evidence and all seven fresh objects are preserved under `front/receipts/49248781783/`. Generic `mask_of_table` retains its `Target` premise; the actual donor and donor-fed59-support endpoint remain unaccepted.
 
-The first full run49231651555 completed with15 successful workers:1772 distinct numerical kernel checks and242 fresh strict compilation/kernel pairs. The failed s14 separately passed Root262/276/280, then reported four strict lints in Root552. Root552 was repaired in source; Root840 and s14's118 numerical checks need current replay. The final103-module join did not run. All15 original receipt ZIPs, verdicts and object-authentication reports remain under `full-harness/receipts/49231651555/`.
+The first full run49231651555 completed with15 successful workers:1772 distinct numerical kernel checks and242 fresh strict compilation/kernel pairs. The failed s14 separately passed Root262/276/280, then reported four strict lints in Root552. Root552 was repaired in source; the new sourcea566 s14 replay now independently passed Root552, Root840 and all118 numerical kernels. The final103-module join did not run. All15 original receipt ZIPs, verdicts and object-authentication reports remain under `full-harness/receipts/49231651555/`.
 
 ## Current resource investigation
 
@@ -41,3 +41,9 @@ Pull/rebase before shared publication, use expected-head nonforced updates, pres
 Full retry49256521557 now has authenticated s07 and s15 receipt/object pairs:236 disjoint numerical kernels,16 common replays and11 fresh strict compilation/kernel pairs. Both original receipt ZIPs and both complete new-object ZIPs are preserved under its run directory. s14 has reported GitHub success; its independent artifact authentication remains pending.
 
 Source411 diagnostic49263563017 separately passed the exact imports-only and topSpan-prefix strict/compiler-kernel pairs. The latter includes links_append and prints only propext, Classical.choice and Quot.sound. Whole HeavyMesh then reached8979877888 sampled RSS bytes over budget8978956288 after8.778268s, with empty streams. This proves successful standalone prefix boundaries, not the full module or an exact stopping declaration. Evidence and all fresh diagnostic/RouterFinal objects are retained under heavy/receipts/49263563017/. Exact chunk00/chunk10 source-prefix diagnostics are being prepared without a proof-source change.
+
+## Root552 repair accepted; finite-chunk diagnostic activated (2026-12-14T10:30:19Z)
+
+Current-run s04 and s14 are fully authenticated in addition to s07/s15:472 disjoint numerical checks and28 fresh strict compile/kernel pairs are now durable, including exact repaired Root552 and original Root840. All eight original receipt/object ZIPs are preserved. The final same-run gate remains pending.
+
+The reviewed diagnostic now adds exact prefixes through linkedChunk00 and linkedChunk10 to the two prior prefixes. New source sizes are7578 and14121 bytes; all four are derived from unchanged source411. Each diagnostic compiler/kernel has300 seconds, the five original proof commands retain1800 seconds, and the240-minute job retains50 minutes beyond the190-minute sum of command caps. Prefix success cannot replace original HeavyMesh or original named audits. See diagnostics/heavy-isolation4/.

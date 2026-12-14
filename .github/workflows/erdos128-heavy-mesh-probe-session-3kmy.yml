@@ -1,4 +1,4 @@
-name: E128 bounded HeavyMesh RSS isolation (3kmy)
+name: E128 bounded HeavyMesh RSS four-prefix isolation (3kmy)
 
 on:
   push:
@@ -60,7 +60,7 @@ jobs:
           python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
             --report-resources --resource-report e128-3kmy-heavy-resource.json
 
-      - name: Isolate imports and topSpan before the original bounded HeavyMesh gate
+      - name: Isolate imports, topSpan and finite chunks before the original bounded HeavyMesh gate
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
