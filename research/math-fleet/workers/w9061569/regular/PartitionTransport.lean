@@ -40,7 +40,6 @@ theorem partition_shifted_projection
       (h₁-p₁)^2+(h₂-p₂)^2+(h₃-p₃)^2 ≤
       (h₁-z₁)^2+(h₂-z₂)^2+(h₃-z₃)^2 := by
   have hm := congrArg (fun x : ℝ => s*x) hs
-  dsimp at hm
   nlinarith only [g₁,g₂,g₃,hm]
 
 theorem partition_three_transport_row
