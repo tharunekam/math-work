@@ -1,0 +1,211 @@
+{
+  "schema": "e107-group657-compact-packager-bounded-adaptation-v1",
+  "session": "sess-20261214-0410-df99",
+  "prepared_by": "root_kernel",
+  "observed_utc": "2026-12-14 07:28:06 UTC",
+  "baseline": {
+    "path": "verification/e107-reduced-9538/session-df99/group434/result-reader/package_success.py",
+    "commit": "f1c6e56fda9aafb0a65cc692eb2470fee0339aaa",
+    "bytes": 19017,
+    "sha256": "b3e5f88895ce1be719adc428cf6dee9dff9e30b7c7f18205b2ca388ab2b9e914",
+    "git_blob": "4ee041a65f41134f17de2c475793edaccb9aa1fa"
+  },
+  "candidate": {
+    "bytes": 18985,
+    "sha256": "2f1a8163a38d395e812114f122c6f03be0890a1f9b6bc9e302ef3feb610a9924",
+    "git_blob": "22caa4149feafa8ca79aa7300907797034362370",
+    "path": "verification/e107-reduced-9538/session-df99/group657/result-reader/package_success.py"
+  },
+  "substitutions": [
+    {
+      "id": "scope_docstring",
+      "before": "\"\"\"Package a newly authenticated Group0/434 artifact after workspace loss. No Lean execution.\"\"\"",
+      "after": "\"\"\"Package a newly authenticated Group657 artifact. No Lean execution or prior success claim.\"\"\"",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "only_group657_CLI",
+      "before": "p.add_argument('--group', choices=['0','434'], required=True)",
+      "after": "p.add_argument('--group', choices=['657'], required=True)",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "fixed_group657_identity_and_no_prior_report",
+      "before": "cfg={\n '0':dict(reader='53fd09047061b0ca7f142d01b1822c6a8086c474359ab8d5a1331ea3c1343aba',run=49215516278,workflow=453009188,job=151404930457,artifact=16721478284,head='98b1876804f7b45cf6fa50340a866d4ae684c423',old_report='18c3ff8d57a2725497fd5bdd3e2c7337d7c7022d26fac05d1a1ab31aae5a6936',interval=[0,163],leaves=['leaf00','leaf01','leaf02']),\n '434':dict(reader='65e8cae4babf9433e00ae35ef7b33620a073fdae9c2cc54f48848e2d89e5c4d8',run=49217935260,workflow=453023572,job=151412630839,artifact=16722225076,head='1e84f05dc7c38b3de5ba1bafa76d74f28912b297',old_report='13c3f9a005518d14817c9031155f1cbf5c68a159076d0bf1bdd9a6fe5350e91e',interval=[434,512],leaves=['leaf16','leaf17','leaf18'])\n}[a.group]\n",
+      "after": "cfg={\n '657':dict(reader='9ebbdefe922448ec97eb91fc17bc24db322ea4f881f00cd74fb37c5713f7bc65',run=49222780031,workflow=453053233,job=151428024870,artifact=16724652564,artifact_bytes=45887534,artifact_sha256='1856bee988d332b0ac4e564cacbd7392d39ac772145768c2530697a3d510269c',head='aa9e66dfae21b9dabf6a29ac703c0dd899a1630a',old_report=None,interval=[657,716],leaves=['leaf23','leaf24','leaf25','leaf26'])\n}[a.group]\n",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "exact_report_counts",
+      "before": "('stock_stages',6),('strict_compiler_passes',14),('independent_kernel_passes',14),('exact_type_checks',16),('source_positioned_audit_messages',56),('raw_command_receipts',34),('raw_streams_and_resources',102)",
+      "after": "('stock_stages',7),('strict_compiler_passes',17),('independent_kernel_passes',17),('exact_type_checks',21),('source_positioned_audit_messages',74),('raw_command_receipts',41),('raw_streams_and_resources',123)",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "restrictive_fixed_original_ZIP_guard",
+      "before": "zsha=zh.hexdigest()\n",
+      "after": "zsha=zh.hexdigest()\nneed(a.zip.stat().st_size==cfg['artifact_bytes'] and zsha==cfg['artifact_sha256'],'fixed original Group657 ZIP bytes')\n",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "41_distinct_commands",
+      "before": "commands=s['commands']; need(len(commands)==34 and len({c['label'] for c in commands})==34,'34 distinct actual commands')",
+      "after": "commands=s['commands']; need(len(commands)==41 and len({c['label'] for c in commands})==41,'41 distinct actual commands')",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "raw_receipt_label",
+      "before": "'all 34 receipts and 102 raw streams'",
+      "after": "'all 41 receipts and 123 raw streams'",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "stock_label",
+      "before": "'six actual stock stages'",
+      "after": "'seven actual stock stages'",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "17_modules_6_canonical_inputs",
+      "before": "need(len(s['native'])==14 and len(s['native_canonical_inputs'])==6,'14 native modules and six genuine canonical seeds')",
+      "after": "need(len(s['native'])==17 and len(s['native_canonical_inputs'])==6,'17 native modules and six genuine canonical seeds')",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "37_public_axioms",
+      "before": "need(len(r['public_axiom_reports'])==28 and all(set(x['axioms'])<={'propext','Classical.choice','Quot.sound'} for x in r['public_axiom_reports']),'28 allowed public axiom reports')",
+      "after": "need(len(r['public_axiom_reports'])==37 and all(set(x['axioms'])<={'propext','Classical.choice','Quot.sound'} for x in r['public_axiom_reports']),'37 allowed public axiom reports')",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "review_no_prior_success",
+      "before": "'prior_observed_report_sha256_not_recreated':cfg['old_report'],'lost_old_success_package_recreated':False",
+      "after": "'prior_observed_report_sha256_not_recreated':cfg['old_report'],'prior_successful_artifact_authentication_report_exists':False,'lost_old_success_package_recreated':False",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "completion_no_prior_success",
+      "before": "'prior_report_sha256_historical_only':cfg['old_report'],'exact_closed_declaration':exact",
+      "after": "'prior_report_sha256_historical_only':cfg['old_report'],'prior_successful_artifact_authentication_report_exists':False,'exact_closed_declaration':exact",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "completion_exact_counts",
+      "before": "'counts':{'stock':6,'native_compiler':14,'independent_kernel':14,'exact_types':16,'public_axiom_reports':28,'raw_commands':34,'raw_streams_and_resources':102,'trusted_inputs':109}",
+      "after": "'counts':{'stock':7,'native_compiler':17,'independent_kernel':17,'exact_types':21,'public_axiom_reports':37,'raw_commands':41,'raw_streams_and_resources':123,'trusted_inputs':109}",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "README_scope_heading",
+      "before": "# Recovered Group%s authenticated success evidence",
+      "after": "# Group%s authenticated success evidence",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "README_no_invented_lost_report",
+      "before": "This package preserves a NEW successful execution of the unchanged frozen artifact reader against the original GitHub workflow artifact. The prior scratch workspace, prior report bytes, and unpublished success archive were lost. Their historical report identity is recorded only as a prior observation; this package does not claim to recreate those bytes or timestamps.",
+      "after": "This package preserves a NEW successful execution of the unchanged frozen Group657 artifact reader against the original GitHub workflow artifact. No prior successful Group657 artifact-authentication report is represented: the historical report fields are null and the prior-success flag is false. This package does not invent or recreate any earlier report bytes, success, or timestamp.",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "README_raw_counts",
+      "before": "all 34 command receipts and 102 stdout/stderr/resource streams",
+      "after": "all 41 command receipts and 123 stdout/stderr/resource streams",
+      "expected_occurrences": 1
+    },
+    {
+      "id": "README_result_counts",
+      "before": "Six stock stages, 14 native compiler passes, 14 independent kernel replays, 16 exact types, and 28 public axiom reports are authenticated.",
+      "after": "Seven stock stages, 17 native compiler passes, 17 independent kernel replays, 21 exact types, and 37 public axiom reports are authenticated.",
+      "expected_occurrences": 1
+    }
+  ],
+  "forward_substitution_count": 17,
+  "inverse": {
+    "equal": true,
+    "baseline_sha256": "b3e5f88895ce1be719adc428cf6dee9dff9e30b7c7f18205b2ca388ab2b9e914",
+    "inverse_sha256": "b3e5f88895ce1be719adc428cf6dee9dff9e30b7c7f18205b2ca388ab2b9e914",
+    "substitutions": 17
+  },
+  "unchanged_complete_top_level_helpers": [
+    {
+      "name": "need",
+      "unchanged": true,
+      "sha256": "116e52d1c9758db64361d2b73ac129b6fa4e270e839b960818ff45149d5bba56"
+    },
+    {
+      "name": "sha",
+      "unchanged": true,
+      "sha256": "8c62ec29bc04c726d98da2222e3947e1306848fca5f401e205da48af4d70628d"
+    },
+    {
+      "name": "fp",
+      "unchanged": true,
+      "sha256": "8678b315844823e7c0cb261ffe68516ec9f12b89dc1e24bc75f96949053dc16a"
+    },
+    {
+      "name": "strict",
+      "unchanged": true,
+      "sha256": "6b6217275100801c28c1a987fb90d26ca4861036c39d6e4a2d6e6c17eea52ac0"
+    },
+    {
+      "name": "encoded",
+      "unchanged": true,
+      "sha256": "bacd9c71842a03116cd2df04278964495535674391e8439b7a741f9ede7ed97c"
+    },
+    {
+      "name": "read",
+      "unchanged": true,
+      "sha256": "f2b1a28f65c6ebf3759b8afb35f69c576de59052a9889f1c83e0487a9af28d6a"
+    },
+    {
+      "name": "safe",
+      "unchanged": true,
+      "sha256": "806f5937b8d93e9eba325ae499d57be1a3b4e2515e59b441fb9dd1c0bbe5037e"
+    },
+    {
+      "name": "archive_bytes",
+      "unchanged": true,
+      "sha256": "eb44814a5febfc97b4a2632ddd64d59abe8db5ffaabd31a7deda2ba7ba7d1f85"
+    }
+  ],
+  "new_restrictive_guard": "Exact original artifact byte count and SHA256 must match fixed Group657 literals in addition to all existing external metadata/report bindings.",
+  "existing_validation_removed": false,
+  "former_modes_retained": false,
+  "former_modes_note": "This is a separately scoped standalone --group 657 packager; the unchanged Group0/434 baseline remains available in its existing immutable location.",
+  "new_lean_execution": false,
+  "synthetic_acceptance_data_used": false,
+  "actual_artifact_authentication_performed": false,
+  "revision": 2,
+  "independent_review_correction": {
+    "superseded_source": {
+      "bytes": 18987,
+      "sha256": "01c18def51356f45ce73a7943a4884922ca0b74a39b8ec6cb12000c039199235",
+      "git_blob": "f5ffc010c49deef5ac298915e2ab80e37aa51732"
+    },
+    "found_by": "root_review",
+    "finding": "Canonical seed modules are6, not the7 stock stages. V1 would fail every authentic Group657 result; no v1 execution occurred.",
+    "exact_before": "need(len(s['native'])==17 and len(s['native_canonical_inputs'])==7,'17 native modules and seven genuine canonical seeds')",
+    "exact_after": "need(len(s['native'])==17 and len(s['native_canonical_inputs'])==6,'17 native modules and six genuine canonical seeds')",
+    "source_changed_elsewhere": false,
+    "corrected_source": {
+      "bytes": 18985,
+      "sha256": "2f1a8163a38d395e812114f122c6f03be0890a1f9b6bc9e302ef3feb610a9924",
+      "git_blob": "22caa4149feafa8ca79aa7300907797034362370"
+    },
+    "validation_anchor": {
+      "request_sha256": "b6e508158352b014bf8a05d57ea1a74fad7affbb6c97cac3c926f3cd5c865f38",
+      "canonical_modules": [
+        "OMAReductions.R_Erdos107_erdos_107_R1",
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1",
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1",
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1",
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1",
+        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1"
+      ],
+      "reader_sha256": "9ebbdefe922448ec97eb91fc17bc24db322ea4f881f00cd74fb37c5713f7bc65"
+    },
+    "author_self_checks_v1_incomplete": true,
+    "independent_final_review_pending": true
+  }
+}
