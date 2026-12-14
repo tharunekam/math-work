@@ -602,3 +602,39 @@ theorem density_island_deficit {rho rhoStar V M : ℝ}
   nlinarith only [h]
 
 end W57.ShapeDeficit
+
+
+/-! Scalar interfaces for SHARP-BOUNDARY-COLLAR-COUNT.md.
+The geometric horizontal spacing and the reference-packing count
+remain separate hypotheses. -/
+namespace W57.SharpBoundaryCollar
+
+/-- The endpoint-anchored spacing bound charges an escaping-site
+count directly to length excess, without a rectangle-area factor. -/
+theorem collar_excess_charge {eta l m : ℝ}
+    (he : 0 ≤ eta) (he' : eta ≤ 1) (hl : 1+eta ≤ l)
+    (hm : (1+eta)*(m+1) ≤ 2*l) :
+    eta*m ≤ l-1 := by
+  have h1 := mul_le_mul_of_nonneg_left hm he
+  have h2 := mul_nonneg (sub_nonneg.mpr he') (sub_nonneg.mpr hl)
+  have h3 : (1+eta)*(eta*m-(l-1)) ≤ 0 := by
+    nlinarith only [h1,h2]
+  by_contra! hbad
+  have hp := mul_pos (show 0 < 1+eta by linarith) (sub_pos.mpr hbad)
+  linarith only [hp,h3]
+
+/-- Squared value of the optimized two-term shell cost, using
+denominator-cleared balancing hypotheses. -/
+theorem balanced_cost_square {k D E eta q : ℝ}
+    (hq : q = 2*k*D*eta) (hE : E = q*eta) :
+    (2*k*D*eta+q)^2 = 8*k*D*E := by
+  rw [hq] at hE ⊢
+  rw [hE]
+  ring
+
+/-- Exact rational lower bound for the new asymptotic excess floor. -/
+theorem explicit_excess_floor :
+    ((73 : ℝ)/10000)^2*(17/10)*(7/88) > 7/1000000 := by
+  norm_num
+
+end W57.SharpBoundaryCollar
