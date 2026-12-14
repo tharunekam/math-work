@@ -1,0 +1,254 @@
+{
+  "name": "E128 Fin10: closed donor and selected support",
+  "on": {
+    "push": {
+      "branches": [
+        "swarm/problem-Erdos128.erdos_128"
+      ],
+      "paths": [
+        ".github/workflows/erdos128-fin10-full-session-3kmy.yml"
+      ]
+    }
+  },
+  "permissions": {
+    "contents": "read",
+    "actions": "read"
+  },
+  "concurrency": {
+    "group": "e128-fin10-full-3kmy-${{ github.sha }}",
+    "cancel-in-progress": false
+  },
+  "jobs": {
+    "workers": {
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 300,
+      "strategy": {
+        "fail-fast": false,
+        "max-parallel": 16,
+        "matrix": {
+          "worker": [
+            "s00",
+            "s01",
+            "s02",
+            "s03",
+            "s04",
+            "s05",
+            "s06",
+            "s07",
+            "s08",
+            "s09",
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "s14",
+            "s15"
+          ]
+        }
+      },
+      "env": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-3kmy/full-harness"
+          }
+        },
+        {
+          "name": "Fetch the pinned complete source and reviewed freezer",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '3ee800ea1078dc48b6f875d5cd2d76762d418b7b'"
+        },
+        {
+          "name": "Freeze the exact committed proof packet on the hosted runner",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/freeze.py --repository control --source-commit 3ee800ea1078dc48b6f875d5cd2d76762d418b7b --output control/verification/erdos128/session-3kmy/full-harness/requests/full.json --active-output control/verification/erdos128/session-3kmy/full-harness/active.draft.json --overrides verification/erdos128/session-3kmy/full-harness/overrides.json"
+        },
+        {
+          "name": "Install the generated immutable request selector",
+          "run": "cp control/verification/erdos128/session-3kmy/full-harness/active.draft.json control/verification/erdos128/session-3kmy/full-harness/active.json"
+        },
+        {
+          "name": "Bind the immutable donor request and executable controls",
+          "id": "request",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/bind.py --repository control"
+        },
+        {
+          "name": "Prepare the original pinned Lean and Mathlib runtime",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e128-full-toolchain\" --formal-dir \"$RUNNER_TEMP/e128-full-formal\" --output \"$GITHUB_WORKSPACE/e128-full-environment\""
+        },
+        {
+          "name": "Run strict compilation and independent kernels",
+          "id": "proof",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/run.py --repository control --request 'control/${{ steps.request.outputs.path }}' --runtime e128-full-environment/runtime.json --role '${{ matrix.worker }}' --output e128-full-proof",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          }
+        },
+        {
+          "name": "Expose original failed Lean diagnostics during executor outage",
+          "if": "failure()",
+          "run": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nroot = Path('e128-full-proof')\nverdict = root / 'verdict.json'\nif verdict.is_file():\n    data = json.loads(verdict.read_bytes())\n    print('Proof verdict:', data.get('status'), data.get('error', ''))\ncommands = root / 'commands.json'\nif commands.is_file():\n    for record in json.loads(commands.read_bytes()):\n        label = record.get('label', '')\n        if (label.startswith(('compile-', 'kernel-')) or label == 'named-axioms') and (record.get('exit_code') != 0 or record.get('timed_out')):\n            print('FAILED LEAN COMMAND:', label, 'exit=', record.get('exit_code'))\n            for stream in ('stdout', 'stderr'):\n                name = record[stream]['path']\n                if Path(name).name != name:\n                    raise ValueError('Non-flat diagnostic path')\n                raw = (root / name).read_bytes()\n                print(stream + ':')\n                print(raw.decode('utf-8', errors='replace')[:100000])\n                if len(raw) > 100000:\n                    print('Diagnostic display truncated; original bytes remain in the receipt artifact.')\nPY"
+        },
+        {
+          "name": "Package raw receipts separately from new objects",
+          "id": "bundle",
+          "if": "always()",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/bundle.py --evidence e128-full-proof --environment e128-full-environment --role '${{ matrix.worker }}' --output e128-full-bundle"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e1283kmy-full-receipt-${{ matrix.worker }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/receipt",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e1283kmy-full-summary-${{ matrix.worker }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/summary.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "steps.proof.outcome == 'success' && steps.bundle.outcome == 'success'",
+          "with": {
+            "name": "e1283kmy-full-objects-${{ matrix.worker }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/objects",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "failure() && steps.bundle.outcome != 'success'",
+          "with": {
+            "name": "e1283kmy-full-unpackaged-failure-${{ matrix.worker }}-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-environment\ne128-full-proof/*.json\ne128-full-proof/*.stdout\ne128-full-proof/*.stderr\ncontrol/verification/erdos128/session-3kmy/full-harness",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    },
+    "final": {
+      "needs": "workers",
+      "if": "needs.workers.result == 'success'",
+      "runs-on": "ubuntu-24.04",
+      "timeout-minutes": 240,
+      "env": {
+        "LEAN_NUM_THREADS": "1"
+      },
+      "steps": [
+        {
+          "uses": "actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "with": {
+            "path": "control",
+            "persist-credentials": false,
+            "fetch-depth": 1,
+            "filter": "blob:none",
+            "sparse-checkout": "verification/erdos128/session-3kmy/full-harness"
+          }
+        },
+        {
+          "name": "Fetch the pinned complete source and reviewed freezer",
+          "run": "git -C control fetch --filter=blob:none --depth=1 --no-tags origin '3ee800ea1078dc48b6f875d5cd2d76762d418b7b'"
+        },
+        {
+          "name": "Freeze the exact committed proof packet on the hosted runner",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/freeze.py --repository control --source-commit 3ee800ea1078dc48b6f875d5cd2d76762d418b7b --output control/verification/erdos128/session-3kmy/full-harness/requests/full.json --active-output control/verification/erdos128/session-3kmy/full-harness/active.draft.json --overrides verification/erdos128/session-3kmy/full-harness/overrides.json"
+        },
+        {
+          "name": "Install the generated immutable request selector",
+          "run": "cp control/verification/erdos128/session-3kmy/full-harness/active.draft.json control/verification/erdos128/session-3kmy/full-harness/active.json"
+        },
+        {
+          "name": "Bind the immutable donor request and executable controls",
+          "id": "request",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/bind.py --repository control"
+        },
+        {
+          "name": "Authenticate the current sixteen receipt and object pairs",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/artifacts.py --output e128-full-workers",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          }
+        },
+        {
+          "name": "Prepare the original pinned Lean and Mathlib runtime",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/prepare.py --bootstrap --toolchain-dir \"$RUNNER_TEMP/e128-full-toolchain\" --formal-dir \"$RUNNER_TEMP/e128-full-formal\" --output \"$GITHUB_WORKSPACE/e128-full-environment\""
+        },
+        {
+          "name": "Run strict compilation and independent kernels",
+          "id": "proof",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/run.py --repository control --request 'control/${{ steps.request.outputs.path }}' --runtime e128-full-environment/runtime.json --role 'final' --output e128-full-proof --workers e128-full-workers",
+          "env": {
+            "GH_TOKEN": "${{ github.token }}"
+          }
+        },
+        {
+          "name": "Expose original failed Lean diagnostics during executor outage",
+          "if": "failure()",
+          "run": "python3 - <<'PY'\nfrom pathlib import Path\nimport json\nroot = Path('e128-full-proof')\nverdict = root / 'verdict.json'\nif verdict.is_file():\n    data = json.loads(verdict.read_bytes())\n    print('Proof verdict:', data.get('status'), data.get('error', ''))\ncommands = root / 'commands.json'\nif commands.is_file():\n    for record in json.loads(commands.read_bytes()):\n        label = record.get('label', '')\n        if (label.startswith(('compile-', 'kernel-')) or label == 'named-axioms') and (record.get('exit_code') != 0 or record.get('timed_out')):\n            print('FAILED LEAN COMMAND:', label, 'exit=', record.get('exit_code'))\n            for stream in ('stdout', 'stderr'):\n                name = record[stream]['path']\n                if Path(name).name != name:\n                    raise ValueError('Non-flat diagnostic path')\n                raw = (root / name).read_bytes()\n                print(stream + ':')\n                print(raw.decode('utf-8', errors='replace')[:100000])\n                if len(raw) > 100000:\n                    print('Diagnostic display truncated; original bytes remain in the receipt artifact.')\nPY"
+        },
+        {
+          "name": "Package raw receipts separately from new objects",
+          "id": "bundle",
+          "if": "always()",
+          "run": "python3 -I control/verification/erdos128/session-3kmy/full-harness/bundle.py --evidence e128-full-proof --environment e128-full-environment --role 'final' --output e128-full-bundle"
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e1283kmy-full-receipt-final-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/receipt",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "always()",
+          "with": {
+            "name": "e1283kmy-full-summary-final-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/summary.json",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "steps.proof.outcome == 'success' && steps.bundle.outcome == 'success'",
+          "with": {
+            "name": "e1283kmy-full-objects-final-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-bundle/objects",
+            "if-no-files-found": "error",
+            "retention-days": 90
+          }
+        },
+        {
+          "uses": "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+          "if": "failure() && steps.bundle.outcome != 'success'",
+          "with": {
+            "name": "e1283kmy-full-unpackaged-failure-final-${{ github.run_id }}-${{ github.run_attempt }}",
+            "path": "e128-full-environment\ne128-full-proof/*.json\ne128-full-proof/*.stdout\ne128-full-proof/*.stderr\ncontrol/verification/erdos128/session-3kmy/full-harness",
+            "if-no-files-found": "warn",
+            "retention-days": 90
+          }
+        }
+      ]
+    }
+  }
+}

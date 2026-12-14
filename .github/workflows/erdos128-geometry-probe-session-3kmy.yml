@@ -1,0 +1,117 @@
+name: E128 targeted geometry continuation probe (3kmy)
+
+on:
+  push:
+    branches: [swarm/problem-Erdos128.erdos_128]
+    paths:
+      - .github/workflows/erdos128-geometry-probe-session-3kmy.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: e128-geometry-probe-3kmy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  E128_PROBE_SOURCE: 3ee800ea1078dc48b6f875d5cd2d76762d418b7b
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Checkout reviewed probe controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            verification/erdos128/session-3kmy/diagnostics
+            verification/erdos128/session-3kmy/harness
+
+      - name: Fetch immutable patched source and preserve original environment controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C control fetch --no-tags --depth=1 origin "$E128_PROBE_SOURCE"
+          test "$(git -C control rev-parse "$E128_PROBE_SOURCE^{commit}")" = "$E128_PROBE_SOURCE"
+          git -C control diff --exit-code "$E128_PROBE_SOURCE" HEAD -- verification/erdos128/session-3kmy/harness
+          python3 -m py_compile control/verification/erdos128/session-3kmy/diagnostics/probe_geometry.py
+
+      - name: Prepare exact original Lean and Mathlib runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I control/verification/erdos128/session-3kmy/harness/prepare.py \
+            --bootstrap \
+            --toolchain-dir "$RUNNER_TEMP/e128-3kmy-probe/lean" \
+            --formal-dir "$RUNNER_TEMP/e128-3kmy-probe/formal-conjectures" \
+            --output e128-3kmy-probe-environment
+
+      - name: Authenticate 54 prior objects and probe four continuation modules
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_geometry.py \
+            --repository control \
+            --source-commit "$E128_PROBE_SOURCE" \
+            --runtime e128-3kmy-probe-environment/runtime.json \
+            --output e128-3kmy-geometry-probe
+
+      - name: Display failed probe diagnostics
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          import secrets
+          root = Path("e128-3kmy-geometry-probe")
+          marker = secrets.token_hex(16)
+          print("::stop-commands::" + marker, flush=True)
+          verdict = root / "verdict.json"
+          if verdict.is_file():
+              result = json.loads(verdict.read_bytes())
+              print("TARGETED_PROBE_STATUS", result.get("status"), result.get("error"), flush=True)
+          path = root / "commands.json"
+          if path.is_file():
+              for row in json.loads(path.read_bytes()):
+                  if row.get("exit_code") == 0 and not row.get("timed_out") and not row.get("launch_error"):
+                      continue
+                  if not row.get("label", "").startswith(("compile-", "kernel-", "named-axioms")):
+                      continue
+                  print(json.dumps({key: row.get(key) for key in ("label", "exit_code", "seconds")}), flush=True)
+                  for channel in ("stdout", "stderr"):
+                      name = row.get(channel, {}).get("path", "")
+                      if not name or Path(name).name != name:
+                          continue
+                      source = root / name
+                      if source.is_file():
+                          raw = source.read_bytes()
+                          print(channel.upper(), "bytes", len(raw), flush=True)
+                          print(raw[:100000].decode("utf-8", errors="replace"), flush=True)
+                          if len(raw) > 100000:
+                              print("[Display truncated; original artifact preserves all bytes.]", flush=True)
+          print("::" + marker + "::", flush=True)
+          PY
+
+      - name: Retain targeted probe and environment evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e128-geometry-probe-3kmy-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            e128-3kmy-probe-environment
+            e128-3kmy-geometry-probe
+            control/verification/erdos128/session-3kmy/diagnostics/probe_geometry.py
+            control/verification/erdos128/session-3kmy/diagnostics/recover_geometry.py
+          retention-days: 30
+          if-no-files-found: warn
+
