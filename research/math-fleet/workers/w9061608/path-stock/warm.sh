@@ -25,12 +25,4 @@ lean --version > "$result/lean-version.txt"
 cd "$canonical"
 git diff --exit-code HEAD
 git rev-parse HEAD > "$result/checked-commit.txt"
-sha256sum "$file" > "$result/proof.sha256"
-printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$formal" "$file" "$result/verdict.json" > "$result/command.txt"
-rc=0
-OMA_FC="$formal" bash tools/check.sh "$file" "$result/verdict.json" > "$result/stdout.log" 2> "$result/stderr.log" || rc=$?
-printf '%d\n' "$rc" > "$result/exit-code.txt"
-cat "$result/stdout.log" "$result/stderr.log"
-test -s "$result/verdict.json" && cat "$result/verdict.json"
-test "$rc" -eq 0
-python3 -I -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["verdict"]=="accepted" and d["file"]==sys.argv[2] and d["theorem"]=="OMA.solution"' "$result/verdict.json" "$file"
+# The warm phase has no submission file. The matrix calls check.sh separately.
