@@ -1,0 +1,141 @@
+[
+  {
+    "argv": [
+      "curl",
+      "-fL",
+      "--retry",
+      "3",
+      "--connect-timeout",
+      "30",
+      "--max-time",
+      "290",
+      "-o",
+      "/home/runner/work/_temp/e1052-row677-1754/lean.tar.zst",
+      "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+    ],
+    "cwd": "/home/runner/work/_temp/e1052-row677-1754",
+    "elapsed_seconds": 1.8509172349999972,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "/home/runner/work/_temp/e1052-row677-1754/tmp"
+    },
+    "exit_code": 0,
+    "failure_reason": null,
+    "finished_utc": "2026-12-14T07:31:36.161262+00:00",
+    "index": 0,
+    "label": "download-official-lean",
+    "peak_sampled_group_rss_bytes": 20611072,
+    "pid": 2629,
+    "resources": {
+      "bytes": 785,
+      "path": "logs/000-download-official-lean.resources.jsonl",
+      "sha256": "1c1c2118c96ea0a1219aafc45272f5ccbb89a77ca85b7448efad50e166dc6937"
+    },
+    "rss_limit_mib": 3500,
+    "rss_sampling_seconds": 0.2,
+    "shell_display": "curl -fL --retry 3 --connect-timeout 30 --max-time 290 -o /home/runner/work/_temp/e1052-row677-1754/lean.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "started_utc": "2026-12-14T07:31:34.310187+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 555,
+      "path": "logs/000-download-official-lean.stderr",
+      "sha256": "9a8bb06223dd8e227ba610176f5d4058aa1a0dea0f4e16f97e70c38c6361ee9d"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "logs/000-download-official-lean.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 300
+  },
+  {
+    "argv": [
+      "tar",
+      "--zstd",
+      "-xf",
+      "/home/runner/work/_temp/e1052-row677-1754/lean.tar.zst",
+      "-C",
+      "/home/runner/work/_temp/e1052-row677-1754"
+    ],
+    "cwd": "/home/runner/work/_temp/e1052-row677-1754",
+    "elapsed_seconds": 9.658761009000003,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "/home/runner/work/_temp/e1052-row677-1754/tmp"
+    },
+    "exit_code": 0,
+    "failure_reason": null,
+    "finished_utc": "2026-12-14T07:31:46.173944+00:00",
+    "index": 1,
+    "label": "extract-official-lean",
+    "peak_sampled_group_rss_bytes": 17473536,
+    "pid": 2632,
+    "resources": {
+      "bytes": 3988,
+      "path": "logs/001-extract-official-lean.resources.jsonl",
+      "sha256": "97458354ce282f13309001d46ef4da2aa5a89b4270f8336fc9448f578e7220e1"
+    },
+    "rss_limit_mib": 3500,
+    "rss_sampling_seconds": 0.2,
+    "shell_display": "tar --zstd -xf /home/runner/work/_temp/e1052-row677-1754/lean.tar.zst -C /home/runner/work/_temp/e1052-row677-1754",
+    "started_utc": "2026-12-14T07:31:36.514645+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "path": "logs/001-extract-official-lean.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 0,
+      "path": "logs/001-extract-official-lean.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timeout_seconds": 300
+  },
+  {
+    "argv": [
+      "/home/runner/work/_temp/e1052-row677-1754/lean-4.33.1-linux/bin/lean",
+      "--version"
+    ],
+    "cwd": "/home/runner/work/_temp/e1052-row677-1754",
+    "elapsed_seconds": 0.21173395299999953,
+    "environment": {
+      "LANG": "C.UTF-8",
+      "LC_ALL": "C.UTF-8",
+      "PATH": "/usr/bin:/bin",
+      "TMPDIR": "/home/runner/work/_temp/e1052-row677-1754/tmp"
+    },
+    "exit_code": 0,
+    "failure_reason": null,
+    "finished_utc": "2026-12-14T07:31:55.863246+00:00",
+    "index": 2,
+    "label": "compiler-version-before-generation",
+    "peak_sampled_group_rss_bytes": 24113152,
+    "pid": 2642,
+    "resources": {
+      "bytes": 155,
+      "path": "logs/002-compiler-version-before-generation.resources.jsonl",
+      "sha256": "aeb92741255d072868e5c360885c16dc19f82bf8e36dd0b2b93729c6002da228"
+    },
+    "rss_limit_mib": 3500,
+    "rss_sampling_seconds": 0.2,
+    "shell_display": "/home/runner/work/_temp/e1052-row677-1754/lean-4.33.1-linux/bin/lean --version",
+    "started_utc": "2026-12-14T07:31:55.650981+00:00",
+    "status": "passed",
+    "stderr": {
+      "bytes": 0,
+      "path": "logs/002-compiler-version-before-generation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 106,
+      "path": "logs/002-compiler-version-before-generation.stdout",
+      "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+    },
+    "timeout_seconds": 30
+  }
+]
