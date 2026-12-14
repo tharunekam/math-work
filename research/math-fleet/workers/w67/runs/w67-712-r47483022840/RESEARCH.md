@@ -1214,3 +1214,8 @@ Official run 49168622976, job 151253927542, failed under Lean 4.33.1: line 46 `N
 
 
 [Authenticated degree-cap native success](verification/receipts/hosted-49215480216-degree-cap-success-20261214.json): actual ZIP, nested archive, olean, request and source hashes independently recomputed; all four named audits permitted, compiler and audit exits zero, empty diagnostics. Nine historical logs freshly checked, eight exit 1 and one exit 143; repaired live pins reconciled. No full core replay, no new compiler failure in current lower-strand module. Foreground checkpoint unchanged. Root IN_PROGRESS.
+
+
+## December 14 complement-capped degree envelope
+
+[Proof](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-complement-cap-20261214.md), [replay](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-complement-cap-20261214.js), [receipt](computations/higher-rank-link-extension/occupancy-recursive-omitted-pair-complement-cap-20261214-receipt.json). Complement wedge and triangle identities strengthen the cap; seven restricted global graph optima at refined partition rates, strict additional improvements at ranks five and seven. Previous cap also suffices in these seven cases. Independent exhaustive small-graph regression; three [native candidates](verification/requests/occupancy-recursive-omitted-pair-complement-cap-20261214.json), no new kernel credit. Root IN_PROGRESS; foreground unchanged.
