@@ -1,0 +1,118 @@
+name: Read-only E107 full artifact authentication 026b
+
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths: ['.github/workflows/e107-root-artifact-auth-026b.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  authenticate-original-full-artifact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    concurrency:
+      group: e107-read-only-full-auth-026b-49248379289
+      cancel-in-progress: false
+    env:
+      PACKET: verification/e107-reduced-9538/session-026b/artifact-auth-v2
+      AUTH_PACKET_COMMIT: '__AUTH_PACKET_COMMIT__'
+      AUTH_REQUEST_SHA256: '__AUTH_REQUEST_SHA256__'
+      AUTH_DRIVER_SHA256: '85b3b275d79bc09232fb6edd8791826148cec98f54efb8323b1a07cc7f7c8b83'
+    steps:
+      - name: Reserve authentication context and failure evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/e107-artifact-auth-v2/context"
+          python3 - <<'PY_CONTEXT' > "$RUNNER_TEMP/e107-artifact-auth-v2/context/workflow-context.json"
+          import json, os
+          keys = ['GITHUB_REPOSITORY', 'GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA',
+                  'GITHUB_WORKFLOW_REF', 'GITHUB_WORKFLOW_SHA', 'GITHUB_EVENT_NAME', 'GITHUB_REF']
+          print(json.dumps({k: os.environ.get(k) for k in keys}, indent=2, sort_keys=True))
+          PY_CONTEXT
+      - name: Read the immutable reviewed authentication packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: '__AUTH_PACKET_COMMIT__'
+          path: auth-packet
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-026b/artifact-auth-v2/
+      - name: Read exact native-run controls without executing them
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 6e3d55980085991e7a32fd478e690f8e9ffee5ed
+          path: native-controls
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-1754/root-group-gate/request.json
+            /verification/e107-reduced-9538/session-1754/root-group-gate/root-group-check.py
+            /verification/e107-reduced-9538/session-1754/root-group-gate/bootstrap-runtime.py
+            /verification/e107-reduced-9538/session-1754/root-group-gate/workflow.yml
+            /verification/e107-reduced-9538/session-1754/root-group-gate/emit-text-evidence.py
+            /.github/workflows/e107-root-group-integration-1754.yml
+      - name: Read the six exact original source blobs without executing them
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 02debd1b82682de8c110cbc7f93986bebf99f1ac
+          path: original-sources
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E107Session8f15/Assemblies/Quadrant1/CloseQuadrant.lean
+            /lemmas/E107Session8f15/Assemblies/Quadrant2/Assembly.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant3/CloseQuadrant.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant4/CloseQuadrant.lean
+            /lemmas/E107Session1754/Assemblies/Root/Assembly.lean
+            /lemmas/E107Session1754/Assemblies/Root/Audit.lean
+      - name: Check every executable and request before starting authentication
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$AUTH_PACKET_COMMIT" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$AUTH_REQUEST_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          printf '%s  %s\n' \
+            "$AUTH_DRIVER_SHA256" "auth-packet/$PACKET/run_auth.py" \
+            807d477d2f6554d0bdc3da3a963873e570b26dc29ff64533a9a03f53fd97adfc "auth-packet/$PACKET/authenticate_root_gate_v2.py" \
+            a78bb4583a9746dea78570c1885500356da9bd1ecebdcb199645cf42709d890d "auth-packet/$PACKET/lean-module.cpp" \
+            "$AUTH_REQUEST_SHA256" "auth-packet/$PACKET/request.json" \
+            | sha256sum -c - > "$RUNNER_TEMP/e107-artifact-auth-v2/context/pin-check.stdout" \
+              2> "$RUNNER_TEMP/e107-artifact-auth-v2/context/pin-check.stderr"
+      - name: Authenticate both exact artifacts with the reviewed full reader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$GITHUB_WORKSPACE/auth-packet/$PACKET/run_auth.py" \
+            --packet-dir "$GITHUB_WORKSPACE/auth-packet/$PACKET" \
+            --packet-repo "$GITHUB_WORKSPACE/auth-packet" \
+            --repo "$GITHUB_WORKSPACE/native-controls" \
+            --source-repo "$GITHUB_WORKSPACE/original-sources" \
+            --packet-commit "$AUTH_PACKET_COMMIT" \
+            --request-sha256 "$AUTH_REQUEST_SHA256" \
+            --driver-sha256 "$AUTH_DRIVER_SHA256" \
+            --output "$RUNNER_TEMP/e107-artifact-auth-v2/result" \
+            --downloads "$RUNNER_TEMP/e107-artifact-downloads-v2" \
+            > "$RUNNER_TEMP/e107-artifact-auth-v2/context/driver.stdout" \
+            2> "$RUNNER_TEMP/e107-artifact-auth-v2/context/driver.stderr"
+      - name: Retain complete authentication report and raw command streams even on failure
+        if: ${{ always() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-full-artifact-auth-026b-49248379289-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/e107-artifact-auth-v2
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 9

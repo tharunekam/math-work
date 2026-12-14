@@ -1,0 +1,97 @@
+{
+  "schema": "e107-026b-peer1754-anchor-advisory-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "reviewer": "/root/audit_prs",
+  "status": "ADVISORY_ONLY_NOT_APPLIED_OR_EXECUTED",
+  "peer_control_commit": "736b639e7d7fbfc13320cf11efbc5006498504a5",
+  "source_path": "verification/e107-reduced-9538/session-1754/root-group-gate/artifact-auth-v2/audit_artifact.py",
+  "base_reader": {
+    "bytes": 43939,
+    "sha256": "891d4e0a58cce6f67f367ef2f52aed83e502d776aefa17d670b301e662dd847c",
+    "computed_git_blob": "7ffd02cc9914fe243cd518828755975fdf57a436"
+  },
+  "proposed_reader": {
+    "bytes": 43971,
+    "sha256": "94d8617db548cd4a1b5be091d23810399ccf25d25916e1ebd74943a8b131cc3f",
+    "computed_git_blob": "940ca8ead7127daacd1f3d80eb91359516a2d6d9"
+  },
+  "patch": {
+    "bytes": 1116,
+    "sha256": "b2538ec87a579981c15aa5b44fd5c627e0489c762d6a6130f16cd77eb66a349d",
+    "computed_git_blob": "4d6da99684fc98f902a56843b733173b9aac2a16"
+  },
+  "actual_native_run_id": 49248379289,
+  "actual_native_job_id": 151511960620,
+  "actual_failed_auth_run_id": 49250930116,
+  "known_failure": "ValueError: Unique actual root result member",
+  "actual_manifest_suffix_matches": [
+    "native-result/result.json",
+    "reviewed-controls/runs/49245550457/failure/native-result/result.json"
+  ],
+  "complete_original_reader_inverse_byte_match": true,
+  "syntax": "PASS",
+  "offline_fixture_count": 9,
+  "offline_fixtures": [
+    {
+      "case": "actual508member manifest with two result suffixes",
+      "expected_accept": true,
+      "actual_accept": true,
+      "failure": null
+    },
+    {
+      "case": "active plus historical result context and index",
+      "expected_accept": true,
+      "actual_accept": true,
+      "failure": null
+    },
+    {
+      "case": "missing exact native-result/result.json",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Exact active top-level result/context/index members"
+    },
+    {
+      "case": "missing exact context/run.json",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Exact active top-level result/context/index members"
+    },
+    {
+      "case": "missing exact file-index.json",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Exact active top-level result/context/index members"
+    },
+    {
+      "case": "wrapped root cannot substitute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Exact active top-level result/context/index members"
+    },
+    {
+      "case": "active anchor cannot be directory",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Exact active top-level result/context/index members"
+    },
+    {
+      "case": "unindexed historical member remains rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Complete original retained file index"
+    },
+    {
+      "case": "unindexed ordinary member remains rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "failure": "Complete original retained file index"
+    }
+  ],
+  "remaining_original_hash_crc_source_object_import_contract_axiom_gates_unchanged": true,
+  "historical_members_removed": 0,
+  "actual_full_artifact_authentication_by_reviewer": false,
+  "native_lean_execution": false,
+  "remote_edits_or_workflow_activation": false,
+  "owner_next_step": "1754 reviews/applies the minimal selector change and updates exact reader pins in its own request and workflow, retains the genuine refusal, then reruns only its Python artifact reader. No native Lean rerun is needed.",
+  "acceptance_requirement": "A failed reader cannot discharge Q1/Q2 payload authentication. Only a separately source-bound successful full reader receipt with all original archive/hash/import/contract gates retained can discharge it."
+}

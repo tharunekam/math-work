@@ -1,0 +1,223 @@
+{
+  "schema": "e107-026b-host-auth-draft-peer-review-v1",
+  "session_id": "sess-20261214-0607-026b",
+  "reviewer": "/root/audit_prs",
+  "status": "PASS_INERT_DRAFT",
+  "driver": {
+    "bytes": 21724,
+    "sha256": "85b3b275d79bc09232fb6edd8791826148cec98f54efb8323b1a07cc7f7c8b83",
+    "computed_git_blob": "af2a0d1a7f5455840bfc4bb4d11ae38a801c20a5"
+  },
+  "request": {
+    "bytes": 2365,
+    "sha256": "1a61b4891379dcf517f806f74b7eeab4c30bfa9aacbddd0190a1c9121f66980b",
+    "computed_git_blob": "6939d626312b5a7b9a02317bf53a2f0ee3342f04"
+  },
+  "workflow": {
+    "bytes": 5934,
+    "sha256": "f5dbe56e2399e87a64c3a62b78eed0eb4a215fe1b76cc5bf7cbfcc6c9b7af09c",
+    "computed_git_blob": "2deb9b3f63c13d66a06ba442dff130d9b8a8339f"
+  },
+  "code_bindings": {
+    "authenticate_root_gate_v2.py": {
+      "bytes": 44550,
+      "sha256": "807d477d2f6554d0bdc3da3a963873e570b26dc29ff64533a9a03f53fd97adfc",
+      "computed_git_blob": "310dde1b682f862f21e9fa5f519db8713a6ac1ab"
+    },
+    "lean-module.cpp": {
+      "bytes": 29583,
+      "sha256": "a78bb4583a9746dea78570c1885500356da9bd1ecebdcb199645cf42709d890d",
+      "computed_git_blob": "be31567876a7965f01e6ff17f19709298b70caa8"
+    },
+    "run_auth.py": {
+      "bytes": 21724,
+      "sha256": "85b3b275d79bc09232fb6edd8791826148cec98f54efb8323b1a07cc7f7c8b83",
+      "computed_git_blob": "af2a0d1a7f5455840bfc4bb4d11ae38a801c20a5"
+    },
+    "workflow.inert.yml": {
+      "bytes": 5934,
+      "sha256": "f5dbe56e2399e87a64c3a62b78eed0eb4a215fe1b76cc5bf7cbfcc6c9b7af09c",
+      "computed_git_blob": "2deb9b3f63c13d66a06ba442dff130d9b8a8339f"
+    }
+  },
+  "python_syntax": "PASS",
+  "yaml_parse": "PASS",
+  "bash_blocks_syntax_passed": 3,
+  "fixture_count": 27,
+  "fixtures": [
+    {
+      "case": "disabled request permitted only for inert review",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "disabled request rejected by actual runner",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Authentication request is disabled or unbound"
+    },
+    {
+      "case": "exact enabled request passes",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "wrong run",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Unreviewed target or artifacts"
+    },
+    {
+      "case": "weakened full requirement",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Unreviewed execution policy"
+    },
+    {
+      "case": "write permissions",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Unreviewed permissions"
+    },
+    {
+      "case": "exact observed terminal run jobs artifacts pass",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "failed native run",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Target run is not the exact successful terminal attempt"
+    },
+    {
+      "case": "nonterminal native run",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Target run is not the exact successful terminal attempt"
+    },
+    {
+      "case": "rerun attempt2",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Target run is not the exact successful terminal attempt"
+    },
+    {
+      "case": "wrong native head",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Target run is not the exact successful terminal attempt"
+    },
+    {
+      "case": "artifact digest substitution",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact identity differs"
+    },
+    {
+      "case": "exact full reader result accepted",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "compact-only reader rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Reader did not authenticate the complete full artifact"
+    },
+    {
+      "case": "missing payload authentication rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Reader did not authenticate the complete full artifact"
+    },
+    {
+      "case": "missing original ZIP verification rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Reader did not authenticate the complete full artifact"
+    },
+    {
+      "case": "partial reader result rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Reader did not authenticate the complete full artifact"
+    },
+    {
+      "case": "reported upstream acceptance rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Reader identity or acceptance boundary differs"
+    },
+    {
+      "case": "valid signed HTTPS allowed",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "HTTP downgrade rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    },
+    {
+      "case": "embedded username rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    },
+    {
+      "case": "embedded password rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    },
+    {
+      "case": "nonstandard port rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    },
+    {
+      "case": "fragment rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    },
+    {
+      "case": "HTTPS redirect preserves no credential",
+      "expected_accept": true,
+      "actual_accept": true,
+      "reason": null
+    },
+    {
+      "case": "credential-bearing redirect rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Unexpected redirect credential"
+    },
+    {
+      "case": "redirect downgrade rejected",
+      "expected_accept": false,
+      "actual_accept": false,
+      "reason": "Artifact transport must remain credential-free HTTPS"
+    }
+  ],
+  "actual_native_metadata_fixture": true,
+  "actual_attempt_api_not_independently_fetched_in_this_review": true,
+  "network_used_by_review": false,
+  "native_lean_executed": false,
+  "actual_artifact_authentication_executed": false,
+  "remote_mutation": false,
+  "activation_required_delta": [
+    "enabled false to true and exact READY_AFTER_NATIVE_SUCCESS status",
+    "workflow packet-commit placeholder to immutable packet commit",
+    "workflow request-SHA placeholder to exact enabled request SHA"
+  ],
+  "note": "Code and fixture review only; actual full reader output and hosted job metadata still require authentication."
+}

@@ -1,0 +1,16 @@
+--- a/verification/e107-reduced-9538/session-1754/root-group-gate/artifact-auth-v2/audit_artifact.py
++++ b/verification/e107-reduced-9538/session-1754/root-group-gate/artifact-auth-v2/audit_artifact.py
+@@ -335,9 +335,10 @@
+         report.update(artifact_id=artifact["id"], artifact=archive_identity,
+                       metadata={k: fp(v) for k, v in meta_data.items()})
+         outer = ZipEvidence(args.archive, "root", args.text_output)
+-        result_names = [n for n in outer.entries if PurePosixPath(n).parts[-2:] == ("native-result", "result.json")]
+-        need(len(result_names) == 1, "Unique actual root result member")
+-        prefix = result_names[0][:-len("native-result/result.json")]
++        active_anchors = ("native-result/result.json", "context/run.json", "file-index.json")
++        need(all(name in outer.entries and not outer.entries[name].is_dir()
++                 for name in active_anchors), "Exact active top-level result/context/index members")
++        prefix = ""
+         report["result_zip_prefix"] = prefix
+         def read(rel):
+             return outer.read(prefix + rel)
