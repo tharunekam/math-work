@@ -293,7 +293,7 @@ def main():
         env = {k: v for k, v in os.environ.items() if k not in
                {"GH_TOKEN", "GITHUB_TOKEN", "ACTIONS_RUNTIME_TOKEN", "ACTIONS_ID_TOKEN_REQUEST_TOKEN"}}
         env.update(LEAN_NUM_THREADS="1", MALLOC_ARENA_MAX="1")
-        command("pinned-formal-base", [lake, "build", "FormalConjectures.ErdosProblems.107"],
+        command("pinned-formal-base", [lake, "build", "FormalConjectures.ErdosProblems.«107»"],
                 formal, env, 1200)
         build = output / "native/build"
         need(not build.exists(), "Candidate output root is not fresh")

@@ -1,0 +1,44 @@
+{
+  "schema": "e107-minimal-repair-activation-v1",
+  "session": "sess-20261214-0558-5a57",
+  "failed_activation": "4e1349345f75f0dfa8704617e82e92633752f255",
+  "failed_evidence_commit": "8c1a613eb9b530de9258c04d1709274711199621",
+  "source_commit": "98dc8cfe302d3d23618fafee1f238fce143ad6f7",
+  "parent": "8c1a613eb9b530de9258c04d1709274711199621",
+  "driver_blob": "d89ad11579089beeac85e81317aefc092800acd9",
+  "workflow3_blob": "fa2da7c5fc707d4b1997b8561da7c6105a95c986",
+  "workflow4_blob": "a99d559bc04ace80a9de70359255a8abf11eaf3e",
+  "request3_blob": "0f6ba014a9a81c6513f3a9e3b8f5f76fa1fae944",
+  "request4_blob": "350880400198055743c12262ce1170d8ca9c87cb",
+  "test_receipt_blob": "c84a174bc03e2259623e65e998a86469e715f7b8",
+  "independent_review_blob": "348caece6879f80a80c86272d29f4a041bcf232a",
+  "root_inverse_diffs_passed": true,
+  "source_runtime_hypotheses_strictness_unchanged": true,
+  "native_sync": {
+    "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-repair-readback-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\npython3 - \"$sync_dir\" <<'PY_BIN_READ_5A57'\nimport json,sys,subprocess,hashlib\nrepo=sys.argv[1]\nitems=json.loads(\"[{\\\"path\\\":\\\"verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/original.zip\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"a8ba0efdb797e178e8963537bb6d5718624d21de\\\"},{\\\"path\\\":\\\"verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/original.zip\\\",\\\"mode\\\":\\\"100644\\\",\\\"type\\\":\\\"blob\\\",\\\"sha\\\":\\\"6aa83c45e807f3b35ca97221414afe4af4e221b9\\\"}]\")\nexpected=json.loads(\"{\\\"3\\\":\\\"0987fa40264506e707c6e76ba99178fe8e8040acd282bedffc9f32862dc66615\\\",\\\"4\\\":\\\"9ba0fa0d98668e4339e14f40c2a28628f9903c6c10ceb1c2ed888d643d3a8201\\\"}\")\nfor e in items:\n oid=subprocess.check_output(['git','-C',repo,'rev-parse','HEAD:'+e['path']],text=True).strip();assert oid==e['sha']\n b=subprocess.check_output(['git','-C',repo,'show','HEAD:'+e['path']]);q=3 if '/quadrant3/' in e['path'] else 4;h=hashlib.sha256(b).hexdigest();assert h==expected[str(q)]\n print(json.dumps({'quadrant':q,'path':e['path'],'git_blob':oid,'bytes':len(b),'sha256':h,'readback':True}))\nPY_BIN_READ_5A57\n",
+    "launch": {
+      "chunk_id": "4a3c73",
+      "wall_time_seconds": 1.000853856,
+      "session_id": 39063,
+      "original_token_count": 20,
+      "output": "Cloning into '/workspace/scratch/4a9587a81800/native-repair-readback-5a57'...\n"
+    },
+    "intermediate": {
+      "chunk_id": "a6f788",
+      "wall_time_seconds": 5.001352549,
+      "session_id": 39063,
+      "original_token_count": 111,
+      "output": "Already on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nYour branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\nFrom https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\nAlready up to date.\n8c1a613eb9b530de9258c04d1709274711199621\n99fcf1e51215c77866bce1422bef1952891bbe17\n"
+    },
+    "completion": {
+      "chunk_id": "4c4973",
+      "wall_time_seconds": 0.00003246,
+      "exit_code": 0,
+      "original_token_count": 146,
+      "output": "{\"quadrant\": 3, \"path\": \"verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant3/original.zip\", \"git_blob\": \"a8ba0efdb797e178e8963537bb6d5718624d21de\", \"bytes\": 27136, \"sha256\": \"0987fa40264506e707c6e76ba99178fe8e8040acd282bedffc9f32862dc66615\", \"readback\": true}\n{\"quadrant\": 4, \"path\": \"verification/e107-reduced-9538/session-5a57/source-clean/failed-first-run/quadrant4/original.zip\", \"git_blob\": \"6aa83c45e807f3b35ca97221414afe4af4e221b9\", \"bytes\": 26258, \"sha256\": \"9ba0fa0d98668e4339e14f40c2a28628f9903c6c10ceb1c2ed888d643d3a8201\", \"readback\": true}\n"
+    }
+  },
+  "all_failed_payloads_read_back": true,
+  "proof_acceptance": false,
+  "note": "Native pull/rebase and exact original ZIP readback preceded this expected-head activation. New actual runs must be bound and authenticated separately."
+}

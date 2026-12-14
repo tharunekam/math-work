@@ -1,0 +1,102 @@
+{
+  "schema": "e107-source-clean-independent-minimal-repair-review-v1",
+  "session": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "status": "PASS_STATIC_REVIEW",
+  "actual_native_acceptance": false,
+  "lean_executed_by_reviewer": false,
+  "ref_mutations": false,
+  "fixes": {
+    "driver-fixed": {
+      "git_blob": "d89ad11579089beeac85e81317aefc092800acd9",
+      "bytes": 22594,
+      "sha256": "043d0148d72760e167ebb56f4e852446a136ed842860aaa1112036e125f66609"
+    },
+    "q3workflow-fixed": {
+      "git_blob": "fa2da7c5fc707d4b1997b8561da7c6105a95c986",
+      "bytes": 7376,
+      "sha256": "c8717a3857a184aca9b32cd021ac75ee477542310a0108742e45e8f2db990351"
+    },
+    "q4workflow-fixed": {
+      "git_blob": "a99d559bc04ace80a9de70359255a8abf11eaf3e",
+      "bytes": 6810,
+      "sha256": "d07b92a9416bc0a156bdf16a911a097c2c4f3c2497c8a52c44c82139c0d9adac"
+    }
+  },
+  "compared_previous_driver": "3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0",
+  "compared_previous_workflows": {
+    "3": "668d034ab39de30e1a934d7a44ee5844ffe85dfa",
+    "4": "82f41a8dc4371f9d673f2a1db2404479dc739db7"
+  },
+  "observed_failed_runs": {
+    "head": "4e1349345f75f0dfa8704617e82e92633752f255",
+    "q3": 49227056220,
+    "q4": 49227056240,
+    "stage": "pinned-formal-base",
+    "candidate_modules_compiled": 0,
+    "root_authentication_review_blob": "e79a84580fb8a9eb77fad696d8fb63d701c71412",
+    "artifact_bytes_independently_downloaded_by_this_reviewer": false
+  },
+  "independent_checks": [
+    "Fetched complete new driver and both new workflows by immutable blobs.",
+    "Replacing only the new base target literal with the old unquoted target reconstructs the previous driver byte-for-byte.",
+    "Deleting only the new include-hidden-files: true line reconstructs each previous workflow byte-for-byte.",
+    "The upload option is placed under the existing result-only upload-artifact step. It includes the already-preserved provenance/.github/workflows file omitted from the failed first-run ZIPs.",
+    "Read all four exact pinned Lean/Lake source files listed below. Their definitions independently explain the empty source path and support the exact literal guillemet-escaped module target.",
+    "Reviewed author evidence c84a174b, including exact previous/new hashes, original failure strings and identity records, 22 rerun static cases, both workflow YAML checks and all ten shell syntax checks.",
+    "No proof source, active request, source commit, upstream commit, runtime pin, strict compiler option, timeout or resource limit changes."
+  ],
+  "name_resolution_evidence": {
+    "repository": "leanprover/lean4",
+    "commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "files": [
+      {
+        "path": "src/lake/Lake/CLI/Build.lean",
+        "git_blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+        "lines": [
+          144,
+          165
+        ],
+        "finding": "Ordinary target syntax is parsed by stringToLegalOrSimpleName."
+      },
+      {
+        "path": "src/lake/Lake/Util/Name.lean",
+        "git_blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
+        "lines": [
+          20,
+          25
+        ],
+        "finding": "Legal names are parsed through String.toName."
+      },
+      {
+        "path": "src/Init/Meta/Defs.lean",
+        "git_blob": "201680de486432949cac7a2da67f00faabd021da",
+        "lines": [
+          1228,
+          1242
+        ],
+        "finding": "Bare numeric component 107 produces Name.num; escaped component «107» produces Name.str with string 107."
+      },
+      {
+        "path": "src/Lean/Util/Path.lean",
+        "git_blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+        "lines": [
+          45,
+          52
+        ],
+        "finding": "Module filesystem paths are built from Name.str; Name.num triggers the ill-formed-import branch."
+      }
+    ],
+    "previous_target": "FormalConjectures.ErdosProblems.107",
+    "corrected_target": "FormalConjectures.ErdosProblems.«107»",
+    "prefix_plus_required": false
+  },
+  "author_test_evidence_blob": "c84a174bc03e2259623e65e998a86469e715f7b8",
+  "allowed_next_step": "Commit the reviewed exact repair and let the existing enabled workflows create new runs; bind new actual run identities and authenticate their terminal artifacts separately.",
+  "limitations": [
+    "This confirms the minimal repair and preservation of the proof gate, not a successful native proof.",
+    "The original failed runs remain failed and cannot be reclassified by a later repair.",
+    "The artifact authenticator must bind the revised driver/workflows and corrected base argv before accepting future evidence."
+  ],
+  "blockers": []
+}

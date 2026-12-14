@@ -1,0 +1,196 @@
+{
+  "schema": "e107-source-clean-minimal-repair-review-v1",
+  "session": "sess-20261214-0558-5a57",
+  "failed_head": "4e1349345f75f0dfa8704617e82e92633752f255",
+  "failures": [
+    {
+      "quadrant": 3,
+      "run_id": 49227056220,
+      "job_id": 151441867082,
+      "artifact_id": 16722848738,
+      "artifact_bytes": 27136,
+      "artifact_sha256": "0987fa40264506e707c6e76ba99178fe8e8040acd282bedffc9f32862dc66615"
+    },
+    {
+      "quadrant": 4,
+      "run_id": 49227056240,
+      "job_id": 151441867002,
+      "artifact_id": 16722888255,
+      "artifact_bytes": 26258,
+      "artifact_sha256": "9ba0fa0d98668e4339e14f40c2a28628f9903c6c10ceb1c2ed888d643d3a8201"
+    }
+  ],
+  "failure_stage": "pinned-formal-base",
+  "native_candidates_compiled": 0,
+  "base_exit_code": 1,
+  "stdout": "✖ [2/2] Running FormalConjectures.ErdosProblems.107\nerror: no such file or directory (error code: 4294967294)\n  file: \nSome required targets logged failures:\n- FormalConjectures.ErdosProblems.107\n",
+  "stderr": "error: build failed\n",
+  "stdout_sha256": "1831fb842dac81d20ac8cbe826ef0c1353a06c75c36cd4895fa3d9c8f15eb903",
+  "stderr_sha256": "c4a27db198c4d8632369ee6102944ef46e83c20d685f7c17a6aaff9cfcfc710f",
+  "diagnosis": {
+    "runtime_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "primary_sources": [
+      {
+        "path": "src/lake/Lake/CLI/Build.lean",
+        "blob": "273a5eb58721bb87d70c485ffed9ab064c4e7e4a",
+        "finding": "Target names are parsed through stringToLegalOrSimpleName (or String.toName for + syntax)."
+      },
+      {
+        "path": "src/lake/Lake/Util/Name.lean",
+        "blob": "c2c70cb49e3c18895b85399cc4d58886bbc12073",
+        "finding": "stringToLegalOrSimpleName uses String.toName for legal names."
+      },
+      {
+        "path": "src/Init/Meta/Defs.lean",
+        "blob": "201680de486432949cac7a2da67f00faabd021da",
+        "finding": "toName parses bare numeric components into Name.num, but guillemet-escaped components into Name.str."
+      },
+      {
+        "path": "src/Lean/Util/Path.lean",
+        "blob": "09c0253b7066a88d65ab556dcc224463479090ea",
+        "finding": "modToFilePath constructs Name.str paths and panics on Name.num."
+      }
+    ],
+    "minimal_fix": "Replace only the base-build target literal with FormalConjectures.ErdosProblems.«107».",
+    "archive_finding": "Each original artifact omitted exactly provenance/.github/workflows/e107-quadrantN-5a57.yml, which was present in its SHA256SUMS. All other 15 checksum-listed files matched.",
+    "archive_fix": "Set include-hidden-files: true in each result-only upload step."
+  },
+  "tests": {
+    "bash_syntax_snippets": 10,
+    "controls": {
+      "driver": {
+        "after": {
+          "bytes": 22594,
+          "git_blob": "d89ad11579089beeac85e81317aefc092800acd9",
+          "sha256": "043d0148d72760e167ebb56f4e852446a136ed842860aaa1112036e125f66609"
+        },
+        "before": {
+          "bytes": 22590,
+          "git_blob": "3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0",
+          "sha256": "6650c7717699c03085684dba795cfb2408b6fab93baf1b3882df60dd831da531"
+        }
+      },
+      "request3": {
+        "unchanged_active": {
+          "bytes": 17053,
+          "git_blob": "0f6ba014a9a81c6513f3a9e3b8f5f76fa1fae944",
+          "sha256": "87746a03d9827cf952ec216c66862b7f8ae2b9f09a32132f75c4234ba87eb4f0"
+        }
+      },
+      "request4": {
+        "unchanged_active": {
+          "bytes": 13129,
+          "git_blob": "350880400198055743c12262ce1170d8ca9c87cb",
+          "sha256": "6d1d69e12823293c20bdf599dba6af1f98c5604c91753607f12d7aa749324361"
+        }
+      },
+      "workflow3": {
+        "after": {
+          "bytes": 7376,
+          "git_blob": "fa2da7c5fc707d4b1997b8561da7c6105a95c986",
+          "sha256": "c8717a3857a184aca9b32cd021ac75ee477542310a0108742e45e8f2db990351"
+        },
+        "before": {
+          "bytes": 7339,
+          "git_blob": "668d034ab39de30e1a934d7a44ee5844ffe85dfa",
+          "sha256": "29534e99309928722ebd995e065aebdc502b83c5193ea94bd23076011b9fd767"
+        }
+      },
+      "workflow4": {
+        "after": {
+          "bytes": 6810,
+          "git_blob": "a99d559bc04ace80a9de70359255a8abf11eaf3e",
+          "sha256": "d07b92a9416bc0a156bdf16a911a097c2c4f3c2497c8a52c44c82139c0d9adac"
+        },
+        "before": {
+          "bytes": 6773,
+          "git_blob": "82f41a8dc4371f9d673f2a1db2404479dc739db7",
+          "sha256": "d893fbb450620646a7bb6deb9fa5f916214f46d4feb567234ee70f4894388d83"
+        }
+      }
+    },
+    "diffs": {
+      "driver": "--- check.py.before\n+++ check.py.after\n@@ -293,7 +293,7 @@\n         env = {k: v for k, v in os.environ.items() if k not in\n                {\"GH_TOKEN\", \"GITHUB_TOKEN\", \"ACTIONS_RUNTIME_TOKEN\", \"ACTIONS_ID_TOKEN_REQUEST_TOKEN\"}}\n         env.update(LEAN_NUM_THREADS=\"1\", MALLOC_ARENA_MAX=\"1\")\n-        command(\"pinned-formal-base\", [lake, \"build\", \"FormalConjectures.ErdosProblems.107\"],\n+        command(\"pinned-formal-base\", [lake, \"build\", \"FormalConjectures.ErdosProblems.«107»\"],\n                 formal, env, 1200)\n         build = output / \"native/build\"\n         need(not build.exists(), \"Candidate output root is not fresh\")\n",
+      "workflow3": "--- workflow3.before\n+++ workflow3.after\n@@ -137,3 +137,4 @@\n           path: ${{ runner.temp }}/result/\n           retention-days: 30\n           if-no-files-found: error\n+          include-hidden-files: true\n",
+      "workflow4": "--- workflow4.before\n+++ workflow4.after\n@@ -130,3 +130,4 @@\n           path: ${{ runner.temp }}/result/\n           retention-days: 30\n           if-no-files-found: error\n+          include-hidden-files: true\n"
+    },
+    "inverse_diff_checks": [
+      "driver_one_target_replacement",
+      "driver_inverse_exact_bytes",
+      "driver_ast_parse",
+      "q3_one_upload_setting",
+      "q3_inverse_exact_bytes",
+      "q3_yaml_parse",
+      "q4_one_upload_setting",
+      "q4_inverse_exact_bytes",
+      "q4_yaml_parse"
+    ],
+    "lean_executed": false,
+    "proof_acceptance": false,
+    "result": "PASS",
+    "schema": "e107-source-clean-minimal-repair-tests-v1",
+    "static_tests": {
+      "adverse_and_boundary_checks": [
+        "duplicate",
+        "forward_cycle",
+        "foreign",
+        "source_cap",
+        "count",
+        "audit_order",
+        "q3_forbidden_axiom",
+        "q3_wrong_position",
+        "q3_missing_report",
+        "q3_changed_literal_type",
+        "q3_changed_source_detected",
+        "q4_forbidden_axiom",
+        "q4_wrong_position",
+        "q4_missing_report",
+        "q4_changed_literal_type",
+        "q4_changed_source_detected",
+        "companion_mutation",
+        "extra_companion_visible",
+        "quoted_numeric_boundary",
+        "sdk_root_order_preserving_deduplication",
+        "foreign_search_root",
+        "candidate_fallback"
+      ],
+      "driver": {
+        "bytes": 22594,
+        "git_blob": "d89ad11579089beeac85e81317aefc092800acd9",
+        "sha256": "043d0148d72760e167ebb56f4e852446a136ed842860aaa1112036e125f66609"
+      },
+      "lean_executed": false,
+      "literal_examples": [
+        5,
+        4
+      ],
+      "positive_graphs": [
+        27,
+        20
+      ],
+      "proof_acceptance": false,
+      "result": "PASS",
+      "schema": "e107-source-clean-static-test-result-v1"
+    },
+    "unchanged_requests_enabled": true
+  },
+  "new_blobs": {
+    "driver": {
+      "sha": "d89ad11579089beeac85e81317aefc092800acd9"
+    },
+    "workflow3": {
+      "sha": "fa2da7c5fc707d4b1997b8561da7c6105a95c986"
+    },
+    "workflow4": {
+      "sha": "a99d559bc04ace80a9de70359255a8abf11eaf3e"
+    }
+  },
+  "proof_sources_changed": false,
+  "runtime_pins_changed": false,
+  "strictness_changed": false,
+  "resource_limits_changed": false,
+  "active_requests_changed": false,
+  "lean_executed": false,
+  "proof_acceptance": false,
+  "ref_mutations": false
+}
