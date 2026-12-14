@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Registry revision 6921, live G26 with original run ID and expiry 2026-12-14T12:37:31.209442Z; base 5ada4aa05251420045944bc33dd3abe0acb96081. Legacy control rev 1792 no assignment. Integrate under expected SHA; stock planner renewal only after verified state.",
+  "coordination": "Registry revision 6923, live G26 original run ID, expiry 2026-12-14T13:19:29.894830Z; base 7964c3fe1051ee238d08e34659215119bd3d6a3b. Legacy control rev 1792 no assignment. Expected-SHA integration, stock planner renewal only after verified state.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -5151,6 +5151,40 @@
         "result_sha256": "73f4308875a5f5bd5a713d41be6849913032d184bb3873d738611bd8bcff60",
         "scope": "Two byte-identical local executions; previous graph-generator helper attachment required. No remote audit bytes claimed. No finite strict improvement over sum of individually optimized prior local caps in sample; strict limiting scalar separation only."
       }
+    },
+    "g26_cross_extreme_mixing": {
+      "proof": "79f11d3c97a6de20eda67d0013fc2845ef34aaa5",
+      "proof_path": "research/math-fleet/workers/w9061569/cross_extreme_mixing.md",
+      "verification_branch": "verification/w9061569-g26-cross-extreme-mixing-20261214",
+      "scope": "Actual fixed-offset graphs, threshold a∈(0,1), P=E(t-a)_+, Q=E(a-t)_+, V_± corresponding second moments. Weighted A=B+C edge capacity plus centered mixing gives PQ+(1-a)V_-+a V_+<=a(1-a)(P+Q). Regular nearest bands: kappa<=sqrt(7+4(tau-1/2)^2)-7/4-(tau-1/2), strictly strengthens paired slots for 1/3<tau<2/3, at tau=1/2 cap sqrt(7)-7/4≈.895751 vs 11/12; scalar profile kappa=.9 excluded. Every fixed offset, a=frac(beta-alpha), tau=a interior, M=max(a,1-a), m=1-M, H=floor(beta-alpha)-alpha, R=2m(1+M−sqrt(1+M+M²)): kappa<=H+mM−2R, strictly improves paired-slot cap H−m²M/(1+M). Graph extraction/asymptotic transfer mathematical; root open.",
+      "module": {
+        "source": "regular/CrossExtremeMixing.lean",
+        "source_commit": "2f2df187a8960d56b4334e0b9467f875baf514ae",
+        "run": 49280397894,
+        "job": 151621412252,
+        "blob": "d1b3e26a65c5454395b568543061cd007ed0f254",
+        "sha256": "424a74566aea25147b0410e9fca2f9c129eede7cff0101f67a7382c2bd3d4a1a",
+        "declarations": 8,
+        "exit_code": 0,
+        "failed_run": 49279958843,
+        "repair": "Explicit scaled positive-factor cancellation instead of incorrect field projection; signatures unchanged."
+      },
+      "receipt_commit": "a85e34432a9cd3a7420e70735d36ebaddddee448",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/cross-extreme-mixing-receipt.json",
+      "audit": {
+        "graphs": 167,
+        "irregular": 114,
+        "weighted_graph_ledgers": 835,
+        "centered_mixing_checks": 835,
+        "both_extremes": 357,
+        "strict_edge_split": 90,
+        "nearest_optimization_checks": 10201,
+        "general_central_checks": 10050,
+        "strict_central_improvements": 10050,
+        "source_sha256": "5964faf30d94076c0165c285f9a1e2b158113d0e9f76f635b8b0c7e296ff9f54",
+        "result_sha256": "5a3d97e2afec30a45dd22b855489b6b02e0d6115b711347f1028c7e5b3c1da8b",
+        "scope": "Two byte-identical local runs, overlapping actual graphs with previous audit, exact rational finite discrepancies. Local attachments, previous graph-generator helper required. No remote audit bytes claimed."
+      }
     }
   },
   "results": [
@@ -5823,7 +5857,7 @@
       "hash_receipt": "research/math-fleet/workers/w9061569/verification/g26/opposed-conjugacy-hash-receipts.json"
     }
   },
-  "next_action": "Use paired-slot equality and row/column residual transport to obtain further graph-level lower bounds on leave triangles or forced configurations; prioritize unrestricted forbidden orders, not repeated auxiliaries.",
+  "next_action": "Use arbitrary local integer shifts and exact antisymmetric pair residuals to strengthen optimal finite rounded caps, then exploit equality/transport for unrestricted forbidden orders.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -6133,14 +6167,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Paired far-neighborhood residual squares and mixed original wedges, all fixed offsets; root open.",
+  "current_scope": "Paired far-slot debit and weighted cross-extreme mixing at fixed offsets, optimized central-incidence caps; unrestricted root open.",
   "most_recent_pinned_check": {
     "runs": [
-      49278712855
+      49278712855,
+      49280397894
     ],
-    "status": "success first compilation; exact current/immutable source bytes and compiler output",
-    "declarations": 7,
-    "receipt": "2793d7642e2ba9989e1c197b44a516471c9678af"
+    "status": "first accepted; second accepted after positive-factor cancellation repair",
+    "declarations": 15,
+    "receipts": [
+      "2793d7642e2ba9989e1c197b44a516471c9678af",
+      "a85e34432a9cd3a7420e70735d36ebaddddee448"
+    ]
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
