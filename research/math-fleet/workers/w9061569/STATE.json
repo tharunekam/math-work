@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 designated run_id live at registry revision 6831; checkpoint eff682ca30566a9c1fb3f2b1d2c4a13f8e80077b, expiry 2026-12-14T03:26:23.394142Z. Worker base 1e04bb38c26eba1996c62f2f92a620f617cb0dde. Guarded integration then stock planner renewal.",
+  "coordination": "G26 same designated run_id; first stock-planner renewal read back revision 6832 at a303ad8c9f3376fd8fd02ad22125d1a8df8f53b5, checkpoint 4f4488c0eae6653054cb340ee811c5f50d565142, expiry 2026-12-14T04:28:50.318978Z. Read again at revision 6833 with same record. Verified second milestone for guarded integration and heartbeat.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4620,6 +4620,20 @@
       "audit_source_commit": "c28fb98d900165c2276124211fc0460c9924b7d2",
       "audit_result_commit": "9fba0b84fec20cee80fc95f296fbf480e4914af0",
       "scope": "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical."
+    },
+    "g26_raw_mixed_budget": {
+      "proof": "a492f5a1709b200e6812f9a1c7b74f8c9388fdd0",
+      "proof_path": "research/math-fleet/workers/w9061569/raw_mixed_budget.md",
+      "lean_source": "106bcd666cf71a03c7daffb22f3ef710d099b189",
+      "checker_run": 49202791571,
+      "checker_job": 151364020467,
+      "source_blob": "64f9ab081780c1930163302d49705093f3b9fa15",
+      "source_sha256": "80265aa7c9e7a92adf738ef59c66179eaade92d3114cf39ff13da868c34ba33b",
+      "accepted_declarations": 9,
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json",
+      "audit_source_commit": "a492f5a1709b200e6812f9a1c7b74f8c9388fdd0",
+      "audit_result_commit": "a492f5a1709b200e6812f9a1c7b74f8c9388fdd0",
+      "scope": "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open."
     }
   },
   "results": [
@@ -4674,7 +4688,8 @@
     "G26 localized-spectrum and finite quotient: all invisible nonzero exceptional odd moments are nonnegative by nonnegative polylogarithmic compression; a sole invisible mode at shift-three r=R+1 must be positive. Limiting visible lattice support is finite and sqrt(2)-separated, produces a weighted integer/nonnegative square-root quotient with actual leave-neighbor concentration. Equality simplex also forces centered adjacency class counts to o(sqrt(d)) in normalized L2. Abstract next-rank 29-class control at residue0 survives. Eight new kernel-accepted auxiliaries, ten historical revalidated.",
     "Actual induced odd traces constrain signed projection overlap; |z|<=sqrt((8/3)pS)+(S+V)/m. |z|>=1/4 forces E1>=0.21628. Near-optimal E1<=0.208 forces |z|<=0.036, each adjacency sign has >=17.9% high f and >=18.8% low f; >=34.1% nonintegral roots total and >=9.8% of entire spectrum nonintegral of each sign uniformly in integer degrees. Full root open; analytic transfer not end-to-end Lean.",
     "Wider regime E1<=21/100 forces at least 1/4 nonintegral roots, all integer degree sequences and every fixed offset. Consequently asymptotically integral spectra cannot attain this regime. No unconditional improvement of unsigned universal bound or root proof.",
-    "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical."
+    "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical.",
+    "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open."
   ],
   "lean_verification": {
     "toolchain": "Lean 4.33.1",
@@ -5195,9 +5210,20 @@
       "source_blob": "5a5d68211377679c3ba47b6db37a2fa6409282b3",
       "source_sha256": "696af3db4d78d55f7c86e0ffeafc119de3796cc015963c24111baea5f2fbc9c9",
       "original_ten_revalidated": true
+    },
+    "g26_raw_mixed_budget": {
+      "status": "success after kernel-evaluation repair",
+      "declarations": 9,
+      "run": 49202791571,
+      "job": 151364020467,
+      "source_blob": "64f9ab081780c1930163302d49705093f3b9fa15",
+      "source_sha256": "80265aa7c9e7a92adf738ef59c66179eaade92d3114cf39ff13da868c34ba33b",
+      "failed_run": 49202554469,
+      "repair": "ordinary decide elaborator reduction stuck on closed Rat recursion; same statement proved using decide +kernel",
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json"
     }
   },
-  "next_action": "Retain the raw one-sign energy bound and jointly optimize with integer nearest-magnitude mass, clipped trace/defect and the degree-mean square slack. Seek stronger unrestricted graph incidence and the universal forbidden-order theorem; no prize filing for partial results.",
+  "next_action": "Use the actual mixed-sign conjugacy lower bounds with irreducible factor trace/arithmetic restrictions and degree-class mixed moments. Formalize the real-domain soundness of adaptive certificates and seek an unconditional forbidden-order contradiction. No prize filing for partial results.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5507,14 +5533,15 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Actual graph fixed-offset spectral conjugacy: for arbitrary irreducible characteristic factor degrees, two-integer norms give exact finite one-sign nonlinear excess budget (3-4c)M+[1-theta+4(1-u)^2]L_theta minus vanishing normalized error, including omitted irrational principal correction. Joint energy charging proves >=1/3 mixed-sign-factor roots (>=8.2% of the whole spectrum on each sign) if E1<=26/125; >=23.3% if E1<=21/100. No root proof. Full analytic graph transfer remains mathematical.",
+  "current_scope": "Raw one-sign norm energy + coupled degree-mean/clipped-defect budget yields uniform mixed-sign irreducible characteristic-factor fractions >=7% at E1<=.220, >=3% at .223, >=1.5% at .224, >=.4% at .225. In particular o(N) mixed-sign multiplicity excludes limiting E1<=9/40. Works for arbitrary factor degrees and all fixed j, both regular/irregular. Exact dyadic covers of entire two-variable continuous domain have 172,265,265,583 excluded leaf cells. Five scalar lemmas and four closed rational coverage certificates accepted by pinned Lean kernel. Real-domain cover soundness and graph transfer given mathematically. Root open.",
   "most_recent_pinned_check": {
-    "run": 49201156164,
-    "job": 151358802242,
-    "accepted_declarations": 8,
+    "run": 49202791571,
+    "job": 151364020467,
+    "accepted_declarations": 9,
+    "new_total_this_run": 17,
     "original_ten_revalidated": true,
     "pins": "Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
-    "archive": "research/math-fleet/workers/w9061569/verification/g26/two-integer-norm-and-g16-receipts.json"
+    "archive": "research/math-fleet/workers/w9061569/verification/g26/raw-mixed-budget-receipt.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -7005,6 +7032,23 @@
       "result_sha256": "ecdef0d0d164f7445b96f3e515a95044e98abfe9a2508b5869e049e153982b07",
       "repeat_byte_identical": true,
       "immutable_source_output_match": true
+    },
+    "g26_raw_mixed_budget": {
+      "source_blob": "21c3440a69e323fd7e9dd22932b2bbe3f2df7c16",
+      "result_blob": "6cdf2acc2fca72b34c93018ff0b42541f3d0bdb0",
+      "source_sha256": "da0689714c891d4ff5135af3b14f654f8859d8980169b65310f9dcdd456573fe",
+      "result_sha256": "e69de1d7c4f7579353fc217cd6182564346cef0f89e1a4abd7bb017535406af8",
+      "repeat_byte_identical": true,
+      "immutable_source_output_match": true,
+      "adaptive_covers": 4,
+      "leaf_counts": [
+        172,
+        265,
+        265,
+        583
+      ],
+      "total_leaf_count": 1285,
+      "scope": "Exact rational full-domain adaptive certificates; not numerical sampling or graph realizations. Both local replays byte identical and archive blobs match."
     }
   },
   "computational_audits": {
