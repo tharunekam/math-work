@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "Stock planner run 49221937861 success; registry revision 6863 confirmed renewed G26 to 2026-12-14T07:16:40.152124Z and checkpoint e385b07d05158358ccc986d70c74b58a4a2299c4. Latest registry revision 6863 still same designated G26. Second verified branch base f3dbfae13280eb86bca231917cf7ccfe266cddf4.",
+  "coordination": "Fresh read of agent-operations revision 6875 confirmed same live G26 owner, checkpoint 144367c9 and expiry 2026-12-14T07:21:20.859845Z; legacy math-fleet-control revision 1792 has no matching record. Independent verification branch starts at guarded worker base 4d7b14bf42519d00373ff0bf3fe13f70664fb4e9.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4784,6 +4784,60 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-quartic-receipt.json",
       "receipt_commit": "6f5bad18896bb69be5bf8f4f8eb029b953f14767",
       "scope": "Nearest-band full nonprincipal spectrum: for every fixed 0<c<2/3, sum raw f >= 4n-4S0-6S1+c|B|-O(n/d), B=signed eigenvalue count, n=N-1. Exact centered quartic expansion pays odd component debit without large-outlier truncation, small discarded magnitudes pay their own matching costs. Thus q>=1/4+alpha_d/5+c|B|/(10N)-O(1/d). Triangle-sensitive rigidity forces hB/N→1/4 when q→1/4. Consequently liminf sqrt(d)(q-1/4)>=1/60 unconditionally, including irregular graphs. Six new scalar Lean declarations accepted first attempt; full graph transfer mathematical. 12 total new declarations and ten historical revalidated this run. Root remains open."
+    },
+    "g26_reflection_integer_lattice": {
+      "proof": "a083275bc1f3963a3823a57ef4d7f8ed61ce38e9",
+      "proof_path": "research/math-fleet/workers/w9061569/reflection_integer_lattice.md",
+      "verification_branch": "verification/w9061569-g26-reflection-integer-lattice-20261214",
+      "modules": [
+        {
+          "source": "ReflectionIntegerLattice.lean",
+          "source_commit": "e80e5bfc8761fdb7f5885d9891c5a89c986ca8bc",
+          "run": 49229669151,
+          "job": 151450364990,
+          "blob": "8463336dd126211a0adf556cb3b1e9574e33302e",
+          "sha256": "52a8475534e4f08ea140605d6f4e0d04ee61b347bbedb02219e528dd47fe345e",
+          "declarations": 10,
+          "exit_code": 0
+        },
+        {
+          "source": "ReflectionGeneralLattice.lean",
+          "source_commit": "0750497bdd7a83c83236007f147999ee694b4b41",
+          "run": 49230068382,
+          "job": 151451671165,
+          "blob": "1501a0d054a4a4cd748bc4e5a5f01e602ce90b4a",
+          "sha256": "246a19042344a365e2fb5154d2baeb8d6b6a9281731b874afd9dfef14af4a385",
+          "declarations": 5,
+          "exit_code": 0
+        }
+      ],
+      "accepted_declarations": 15,
+      "receipt_commit": "16aec224cf0c075ce28958e30733ec69f5999cc5",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/reflection-integer-lattice-receipts.json",
+      "historical_receipt_commit": "8ff7201afc11cf1595659d3133cfceaf5b6c8582",
+      "historical_receipt_path": "research/math-fleet/workers/w9061569/verification/g26/g16-historical-receipts-20261214.json",
+      "audits": [
+        {
+          "source": "a55502875111a54aaf73e1320a9a8e4ca723442a",
+          "result": "77cba30481af2a810f45fceabe9249ba2b39f6ba",
+          "actual_graphs": 5770,
+          "irregular_graphs": 5659,
+          "actual_graph_plane_checks": 28850,
+          "integral_paths": 81984,
+          "nonintegral_paths": 81984,
+          "mixed_multisets": 81984,
+          "repeat_byte_identical": true
+        },
+        {
+          "source": "1a253216bf63b33a0c63051c7eb549c9392e74db",
+          "result": "1ec4075b390edf5e8d23bcf496cff7c2d2b5bdb0",
+          "weighted_checks": 669624,
+          "odd_scalar_checks": 14004,
+          "sharp_quarter_contacts": 60,
+          "repeat_byte_identical": true
+        }
+      ],
+      "scope": "Actual regular and irregular simple C4-free minimum-degree graphs at every fixed Ramsey offset, any selected nonprincipal submultiset: U_m s0+V_m s1>=m² b+4 min(r,1/2-r)^2 i-sigma+2alpha asymptotically, all fixed positive integers m and square-root residues r, where i is the integral fraction of N. Odd paths supply exact additional variance l(l+1)/(2l+1), and odd denominator quarter lattice supplies missing debit. At nearest bands q>=1/4+alpha/5+k(r)i/10; r→1/4 yields q>=1/4+alpha/5+i/40. Additional integral-only plane (8+8r)q>= (4+4r²)i-sigma+2alpha; asymptotically integral spectrum at j=0 forces q>=sqrt(13/8)-1 uniformly, square endpoint 5/16, half-integer endpoint 7/24. 15 supporting declarations accepted on first checker attempts; ten G16 revalidated. Graph transfer mathematical. Not unrestricted forbidden orders."
     }
   },
   "results": [
@@ -5427,7 +5481,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
     }
   },
-  "next_action": "Pursue actual graph incidence beyond the exact reflection-symmetry regime, using triangle density and full centered moments/leave constraints to attack the unrestricted minimum-degree problem. The near-sharp reflection regime now has a strict square-root correction; no root proof, no partial prize filing.",
+  "next_action": "Seek original graph incidence that forces spectral pairing or limits the unmatched fractions, and use algebraic conjugate multiplicities beyond integral paths. New all-m lattice debit applies to every fixed offset, but no universal forbidden-order contradiction yet. Continue actual graph leave constraints as a disjoint direction; no partial prize filing.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5737,19 +5791,19 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Nearest-band full nonprincipal spectrum: for every fixed 0<c<2/3, sum raw f >= 4n-4S0-6S1+c|B|-O(n/d), B=signed eigenvalue count, n=N-1. Exact centered quartic expansion pays odd component debit without large-outlier truncation, small discarded magnitudes pay their own matching costs. Thus q>=1/4+alpha_d/5+c|B|/(10N)-O(1/d). Triangle-sensitive rigidity forces hB/N→1/4 when q→1/4. Consequently liminf sqrt(d)(q-1/4)>=1/60 unconditionally, including irregular graphs. Six new scalar Lean declarations accepted first attempt; full graph transfer mathematical. 12 total new declarations and ten historical revalidated this run. Root remains open.",
+  "current_scope": "Actual regular and irregular simple C4-free minimum-degree graphs at every fixed Ramsey offset, any selected nonprincipal submultiset: U_m s0+V_m s1>=m² b+4 min(r,1/2-r)^2 i-sigma+2alpha asymptotically, all fixed positive integers m and square-root residues r, where i is the integral fraction of N. Odd paths supply exact additional variance l(l+1)/(2l+1), and odd denominator quarter lattice supplies missing debit. At nearest bands q>=1/4+alpha/5+k(r)i/10; r→1/4 yields q>=1/4+alpha/5+i/40. Additional integral-only plane (8+8r)q>= (4+4r²)i-sigma+2alpha; asymptotically integral spectrum at j=0 forces q>=sqrt(13/8)-1 uniformly, square endpoint 5/16, half-integer endpoint 7/24. 15 supporting declarations accepted on first checker attempts; ten G16 revalidated. Graph transfer mathematical. Not unrestricted forbidden orders.",
   "most_recent_pinned_check": {
-    "run": 49222147901,
-    "job": 151426016291,
-    "accepted": 6,
+    "run": 49230068382,
+    "job": 151451671165,
+    "accepted": 5,
     "exit_code": 0,
-    "source_sha256": "e6aafe9ea4d4ebcc5bd42acc47dae303382ba036b197e77cc20febb68d6a5eaf",
-    "new_accepted_this_run": 12,
+    "source_sha256": "246a19042344a365e2fb5154d2baeb8d6b6a9281731b874afd9dfef14af4a385",
+    "new_accepted_this_run": 15,
     "historical_revalidated": 10
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement open, canonical proof path 404.",
+    "root": "Public exact statement open on fresh read; open-PR exact ID search empty. Fresh canonical path read rate-limited (HTTP 429), prior 404 retained as historical only.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5776,7 +5830,7 @@
       "canonical_match": true
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only.",
-    "limitations": "Signed API submission endpoints inaccessible. Independent helpers unavailable. No duplicate filing."
+    "limitations": "Signed API submission endpoints inaccessible; independent parallel helpers unavailable. No duplicate filing. Canonical H2, H3 and descendant blobs freshly matched, immutable landing attribution rechecked, PR 328 merged. W121 existing jobs read-only unchanged."
   },
   "formalization": {
     "g23_binary_rank_profile": {
