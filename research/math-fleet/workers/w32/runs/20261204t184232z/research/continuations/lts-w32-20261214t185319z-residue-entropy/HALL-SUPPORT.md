@@ -1,0 +1,17 @@
+# Hall-matched support divisors for majority-line masks
+
+RESEARCH_ONLY. Use the exact common affine-line support model and secant divisor from LINE-SUPPORT.md, not strict orientation fingerprints. Let b=2h-1, h>=2, and let both colors occupy every h-subset T of the b split primes (arbitrary positive quotas). Let X bound all attained squared distances, and Delta_T^A, Delta_T^B be squared cell diameters.
+
+The bipartite inclusion graph between h-subsets T and (h-1)-subsets D has degree h on both sides, and equal side cardinality. Counting edges leaving any subset of the left vertices proves Hall's condition; hence there exists a bijective matching T→D(T)⊂T. For each T, choose an opposite pin in the occupied cell S(T)=D(T)∪{j}, j outside T. The common-line divisor for those actual distances is P_D(T). The secant divisor is P_T p_i where i is the one omitted element T\D(T). If Delta_T < P_T p_i then the pin is injective on its target cell. A sufficient hypothesis for a full matching in either direction is Delta_T < P_T min_{i∈T}p_i. More generally, delete inadmissible inclusion edges, and any actual matching gives a certificate on the sum of quotas of its matched target cells. This works with partial target supports and only requires the selected opposite pin cells to be occupied.
+
+Let r=max{|U|:P_U≤X}, computed by multiplying the smallest primes. Each actual L≤X is divisible by at most r selected primes and therefore lies in at most binom(r,h-1) distinct matched-divisor classes. Since each chosen pinned palette contains the complete target quota and no divisor D repeats, counting actual label-cell incidences gives
+
+    K ≥ (sum of matched target quotas)/binom(r,h-1).
+
+In particular under the full diameter hypotheses and X < product of the h+1 smallest primes, r≤h, and K≥max(m,n)/h. This bound is uniform in the unequal quotas and the color ratio. For h ≤ C sqrt(log N) with N=max(m,n), it excludes little-o at the requested scale in this restricted model; for fixed h the bound is linear. It does not exclude h growing faster, very widely separated primes for which the diameter and height conditions fail, or partial matching covering negligible point mass. No unconditional root bound is implied. The hypothesis may be stated using an independent geometric X bound rather than a measured maximum label.
+
+## Executed exact instances
+
+Five pools (including widely separated blocks), b=5 or 7, all 10 or 35 support cells occupied in each color, quotas 1,2,4. In each pool choose split generators and nearest exact support multipliers, no label optimization. All fifteen configurations primitive; all edges covered by selected primes; full matching feasible in both directions. 10 configurations satisfy X<product of h+1 smallest primes. The larger seven-block cases have n=140, actual K=9685 or 9536, and Hall bounds 35 or 14. Every assigned pinned palette happens to be disjoint across the matched divisors in these examples, although the theorem permits up to h or more overlaps. This disjointness is actual finite data, not a theorem for arbitrary masks. The finite pools do not establish divergent weighted mass or asymptotic compression.
+
+A separate replay recovers the split projection roots from the actual point tags instead of the generator, recomputes 4N=(2x-y)^2+3y^2, all 57750 mixed edges, 600 assigned exact diameter checks and 1400 pinned incidences. All arithmetic uses BigInt. Same worker, no external reviewer. Search choices and prime pools worker-selected; no global optimum claim.
