@@ -43,7 +43,6 @@ theorem exists_linear_integration (hX : SmoothProj n d X)
       (smooth v) (closed v)).exists c hx hs hz
   refine ⟨{ toFun := a, map_add' := ?_, map_smul' := ?_ }, ?_⟩
   · intro v w
-    change a (v + w) = a v + a w
     apply W863DonorPeriods.eq_of_eval_eq
     intro z
     obtain ⟨c, hx, hs, hz, hclass⟩ :=
