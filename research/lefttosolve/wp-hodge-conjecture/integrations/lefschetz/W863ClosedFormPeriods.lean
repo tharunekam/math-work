@@ -45,8 +45,9 @@ theorem boundary_zero (hX : SmoothProj n d X) (hform : ContDiff ℝ 1 form)
         intro u hu
         have hin : ∀ᶠ y in 𝓝 u, g y ∈ X := by
           filter_upwards [mem_interior_iff_mem_nhds.mp hu] with y hy
-          have he := agree (W863SimplexInterior.bary y hy)
-          rw [W863SimplexInterior.affine_bary] at he
+          have he : g y = s (W863SimplexInterior.bary y hy) :=
+            (congrArg g (W863SimplexInterior.affine_bary y hy)).symm.trans
+              (agree (W863SimplexInterior.bary y hy))
           rw [he]
           exact hs _
         obtain ⟨U, z, p, hlift, hp, he, D, hD⟩ :=
