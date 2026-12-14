@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0559-b74a",
+  "environment": "functions V8; no filesystem/network in helper; native Python/Lean unavailable",
+  "source": {
+    "bytes": 7649,
+    "sha256": "fc1d104f9227e5e0863be6efa25b01234d492ff06decd526fb02fb40fc18eb0a",
+    "git_blob": "9b79b7146e96d89d9810f1034de9019ff0d007f4"
+  },
+  "checks": [
+    {
+      "name": "SHA256 empty",
+      "passed": true,
+      "expected": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "SHA256 abc",
+      "passed": true,
+      "expected": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    {
+      "name": "SHA1 empty",
+      "passed": true,
+      "expected": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+    },
+    {
+      "name": "SHA1 abc",
+      "passed": true,
+      "expected": "a9993e364706816aba3e25717850c26c9cd0d89d"
+    },
+    {
+      "name": "Git empty blob",
+      "passed": true,
+      "expected": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "name": "SHA256 Unicode e-acute",
+      "passed": true,
+      "expected": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c"
+    },
+    {
+      "name": "UTF8 fixture bytes",
+      "passed": true,
+      "expected": "206,187,226,136,167,195,169,240,159,152,128,0,10"
+    },
+    {
+      "name": "UTF8 fixture roundtrip",
+      "passed": true,
+      "expected": "λ∧é😀\u0000\n"
+    },
+    {
+      "name": "Base64 ",
+      "passed": true,
+      "expected": ""
+    },
+    {
+      "name": "Base64 YQ==",
+      "passed": true,
+      "expected": "a"
+    },
+    {
+      "name": "Base64 YWI=",
+      "passed": true,
+      "expected": "ab"
+    },
+    {
+      "name": "Base64 YWJj",
+      "passed": true,
+      "expected": "abc"
+    },
+    {
+      "name": "Base64 w6k=",
+      "passed": true,
+      "expected": "é"
+    },
+    {
+      "name": "Base64 8J+YgA==",
+      "passed": true,
+      "expected": "😀"
+    },
+    {
+      "name": "Reject base64 \"A\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"AAA\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"====\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"YWJj\\n\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"AB==\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"AAB=\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"YQ-_\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"YQ=Z\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"YW=J\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject base64 \"YQ==AAAA\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 192,128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 194",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 224,128,128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 237,160,128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 244,144,128,128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 245,128,128,128",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject UTF8 226,40,161",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject unpaired UTF16 \"\\ud800\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject unpaired UTF16 \"\\udc00\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Reject unpaired UTF16 \"\\ud800A\"",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Native Capacity bytes",
+      "passed": true,
+      "expected": 7531
+    },
+    {
+      "name": "Native Capacity SHA256",
+      "passed": true,
+      "expected": "47e482471a535ca36ee79a29a449d642672ea7b387f32af3ad5739cf7cb16ac5"
+    },
+    {
+      "name": "Native Capacity Git blob",
+      "passed": true,
+      "expected": "91dd62a1873b9409c41dd331b97b9fc5e8edf681"
+    },
+    {
+      "name": "Native Capacity UTF8 roundtrip",
+      "passed": true,
+      "expected": true
+    },
+    {
+      "name": "Helper hash agrees earlier core",
+      "passed": true,
+      "expected": "fc1d104f9227e5e0863be6efa25b01234d492ff06decd526fb02fb40fc18eb0a"
+    },
+    {
+      "name": "Helper Git hash agrees earlier core",
+      "passed": true,
+      "expected": "9b79b7146e96d89d9810f1034de9019ff0d007f4"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Export pinned GPath verification artifact
+on:
+  push:
+    branches: [swarm/problem-Erdos128.erdos_128]
+    paths:
+      - 'verification/erdos128/session-b74a/gpath/export/request.json'
+      - '.github/workflows/erdos128-gpath-artifact-export-session-b74a.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: erdos128-gpath-artifact-export-session-b74a
+  cancel-in-progress: false
+jobs:
+  export:
+    name: Export the pinned GPath artifact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            verification/erdos128/session-b74a/gpath/export
+      - name: Validate artifact identity and emit exact indexed payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I evidence/verification/erdos128/session-b74a/gpath/export/export_artifact.py
