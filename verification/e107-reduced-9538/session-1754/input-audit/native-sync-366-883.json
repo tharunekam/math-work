@@ -1,0 +1,93 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "27edff89d9b2660129feff143b4618466d4a5505\n"
+    },
+    {
+      "argv": [
+        "git",
+        "pull",
+        "--rebase"
+      ],
+      "exit_code": 0,
+      "stderr": "From https://github.com/tharunekam/math-work\n   9e23ac25..31250a96  swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\nUpdating files: 100% (1/1)\nUpdating files: 100% (1/1), done.\n",
+      "stdout": "Updating 27edff89..31250a96\nFast-forward\n .../e107-group657-artifact-recovery-df99.yml       |    58 +\n .github/workflows/e107-quadrant3-5a57.yml          |     4 +-\n .github/workflows/e107-quadrant4-5a57.yml          |     4 +-\n SWARM_STATE.md                                     |    57 +\n .../CanonicalCompat/R1H1R1H2R1.lean                |    89 +\n .../session-1754/input-audit/README.md             |    14 +\n .../input-audit/group512/audit_artifact.py         |   587 +\n .../group512/compact-evidence-manifest.json        |  1244 ++\n .../group512/compact-evidence.tar.gz.base64        |     1 +\n .../input-audit/group512/execution.json            |    52 +\n .../group512/frozen-reader-binding.json            |   135 +\n .../input-audit/group512/independent-audit.json    |  1062 ++\n .../input-audit/group512/reader.stderr             |     0\n .../input-audit/group512/reader.stdout             |     1 +\n .../input-audit/group768/audit_artifact.py         |   587 +\n .../group768/compact-evidence-manifest.json        |  1070 ++\n .../group768/compact-evidence.tar.gz.base64        |     1 +\n .../input-audit/group768/execution.json            |    52 +\n .../group768/frozen-reader-binding.json            |   135 +\n .../input-audit/group768/independent-audit.json    |   846 ++\n .../input-audit/group768/reader.stderr             |     0\n .../input-audit/group768/reader.stdout             |     1 +\n .../input-audit/native-family-comparison.json      |   430 +\n .../session-1754/input-audit/native-sync.json      |    73 +\n .../input-audit/root-input-review.json             |   284 +\n .../actual-runs-v3/failure-exporter.py             |    79 +\n .../full-authentication-export.json                |   442 +\n .../terminal-failure/original-native-receipt.json  |  1223 ++\n .../quadrant3/terminal-failure/terminal-job.log    |   661 +\n .../unchanged-reader-rejection.json                |    53 +\n .../full-authentication-export.json                |   442 +\n .../terminal-failure/original-native-receipt.json  |  1136 ++\n .../quadrant4/terminal-failure/terminal-job.log    |   646 +\n .../unchanged-reader-rejection.json                |    53 +\n .../actual-runs-v3/terminal-failure-index.json     |    69 +\n .../actual-runs-v4/binding-receipt.json            |    89 +\n .../source-clean/actual-runs-v4/native-sync.json   |     9 +\n .../actual-runs-v4/quadrant3/binding.json          |    28 +\n .../actual-runs-v4/quadrant3/jobs-initial.json     |     1 +\n .../actual-runs-v4/quadrant3/run-initial.json      |     1 +\n .../actual-runs-v4/quadrant4/binding.json          |    28 +\n .../actual-runs-v4/quadrant4/jobs-initial.json     |     1 +\n .../actual-runs-v4/quadrant4/run-initial.json      |     1 +\n .../session-5a57/source-clean/audit_artifact.py    |     2 +-\n .../source-clean/canonical-compatibility-h2.json   |    80 +\n .../session-5a57/source-clean/check.py             |     2 +-\n .../compatibility-v4/audit_artifact.py             |   439 +\n .../source-clean/compatibility-v4/check.py         |   395 +\n .../compatibility-v4/independent-review.json       |   588 +\n .../source-clean/compatibility-v4/packet.json      |   228 +\n .../compatibility-v4/quadrant3-source-map.json     |   876 ++\n .../compatibility-v4/quadrant3.request.json        |   539 +\n .../compatibility-v4/quadrant4-source-map.json     |   560 +\n .../compatibility-v4/quadrant4.request.json        |   452 +\n .../compatibility-v4/root-activation-packet.json   |   198 +\n .../source-independent-review.json                 |   132 +\n .../compatibility-v4/source-root-review.json       |   242 +\n .../compatibility-v4/workflow-quadrant3.yml        |   144 +\n .../compatibility-v4/workflow-quadrant4.yml        |   137 +\n .../source-clean/quadrant3.request.json            |   166 +-\n .../source-clean/quadrant4.request.json            |   166 +-\n .../session-df99/group657/success/INVENTORY.json   |   152 +\n .../session-df99/group657/success/README.md        |    17 +\n .../session-df99/group657/success/SHA256SUMS       |    26 +\n .../group657/success/VERIFIED_RESULT.json          |    77 +\n .../group657/success/actual/authenticate.stderr    |     0\n .../group657/success/actual/authenticate.stdout    |     1 +\n .../success/actual/authenticator-execution.json    |    49 +\n .../group657/success/actual/independent-audit.json |  1125 ++\n .../group657/success/host-metadata/PROVENANCE.json |   300 +\n .../success/host-metadata/artifacts-final.json     |     1 +\n .../group657/success/host-metadata/job.log         |   456 +\n .../group657/success/host-metadata/jobs-final.json |     1 +\n .../group657/success/host-metadata/run-final.json  |     1 +\n .../success/host-metadata/workflow-final.json      |     1 +\n .../group657/success/package/COMPLETION.json       |    54 +\n .../success/package/EVIDENCE_MANIFEST.json         |  1244 ++\n .../success/package/PACKAGE_INVENTORY.json         |    44 +\n .../group657/success/package/README.md             |    11 +\n .../group657/success/package/REPLAY.json           |    33 +\n .../group657/success/package/SHA256SUMS            |     8 +\n .../success/package/authenticated-evidence.tar.gz  |   Bin 0 -> 214024 bytes\n .../success/package/bounded-confirmation.json      | 11911 +++++++++++++++++++\n .../group657/success/package/package_success.py    |   179 +\n .../session-df99/group657/success/review/decode.js |   246 +\n .../success/review/decoder-adaptation.json         |   152 +\n .../success/review/frame-confirmation.json         |  4442 +++++++\n .../success/review/inner-confirmation.json         |  4332 +++++++\n 88 files changed, 41862 insertions(+), 96 deletions(-)\n create mode 100644 .github/workflows/e107-group657-artifact-recovery-df99.yml\n create mode 100644 lemmas/E107Session5a57/CanonicalCompat/R1H1R1H2R1.lean\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/README.md\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/audit_artifact.py\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/compact-evidence-manifest.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/compact-evidence.tar.gz.base64\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/execution.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/frozen-reader-binding.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/independent-audit.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/reader.stderr\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group512/reader.stdout\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/audit_artifact.py\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/compact-evidence-manifest.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/compact-evidence.tar.gz.base64\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/execution.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/frozen-reader-binding.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/independent-audit.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/reader.stderr\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/group768/reader.stdout\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/native-family-comparison.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/native-sync.json\n create mode 100644 verification/e107-reduced-9538/session-1754/input-audit/root-input-review.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/failure-exporter.py\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant3/terminal-failure/full-authentication-export.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant3/terminal-failure/original-native-receipt.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant3/terminal-failure/terminal-job.log\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant3/terminal-failure/unchanged-reader-rejection.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant4/terminal-failure/full-authentication-export.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant4/terminal-failure/original-native-receipt.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant4/terminal-failure/terminal-job.log\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/quadrant4/terminal-failure/unchanged-reader-rejection.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v3/terminal-failure-index.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/binding-receipt.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/native-sync.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant3/binding.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant3/jobs-initial.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant3/run-initial.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant4/binding.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant4/jobs-initial.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/actual-runs-v4/quadrant4/run-initial.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/canonical-compatibility-h2.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/audit_artifact.py\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/check.py\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/independent-review.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/packet.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant3-source-map.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant3.request.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant4-source-map.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/quadrant4.request.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/root-activation-packet.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/source-independent-review.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/source-root-review.json\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/workflow-quadrant3.yml\n create mode 100644 verification/e107-reduced-9538/session-5a57/source-clean/compatibility-v4/workflow-quadrant4.yml\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/INVENTORY.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/README.md\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/SHA256SUMS\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/VERIFIED_RESULT.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/actual/authenticate.stderr\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/actual/authenticate.stdout\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/actual/authenticator-execution.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/actual/independent-audit.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/PROVENANCE.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/artifacts-final.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/job.log\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/jobs-final.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/run-final.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/host-metadata/workflow-final.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/COMPLETION.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/EVIDENCE_MANIFEST.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/PACKAGE_INVENTORY.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/README.md\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/REPLAY.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/SHA256SUMS\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/authenticated-evidence.tar.gz\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/bounded-confirmation.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/package/package_success.py\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/review/decode.js\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/review/decoder-adaptation.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/review/frame-confirmation.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success/review/inner-confirmation.json\n"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "31250a96ab5d59a76ad0a7134347f5766d319fb4\n"
+    },
+    {
+      "argv": [
+        "git",
+        "pull",
+        "--rebase"
+      ],
+      "exit_code": 0,
+      "observed_utc": "2026-12-14T08:11:09.914099+00:00",
+      "stderr": "From https://github.com/tharunekam/math-work\n   31250a96..eab4723a  swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2\nUpdating files: 100% (1/1)\nUpdating files: 100% (1/1), done.\n",
+      "stdout": "Updating 31250a96..eab4723a\nFast-forward\n SWARM_STATE.md                                     |  11 +\n .../success-publication/guarded-update.json        | 445 +++++++++++++++++++++\n .../group657/success-publication/readback.json     | 294 ++++++++++++++\n 3 files changed, 750 insertions(+)\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success-publication/guarded-update.json\n create mode 100644 verification/e107-reduced-9538/session-df99/group657/success-publication/readback.json\n"
+    },
+    {
+      "argv": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "observed_utc": "2026-12-14T08:11:09.916355+00:00",
+      "stderr": "",
+      "stdout": "eab4723ac4ffedaec31d13dd1898f440fd9212e1\n"
+    },
+    {
+      "argv": [
+        "git",
+        "status",
+        "--porcelain"
+      ],
+      "exit_code": 0,
+      "observed_utc": "2026-12-14T08:11:09.951394+00:00",
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "cwd": "/workspace/scratch/dd8908015711/prefix-comparison-sync-jqjh8ife/repo",
+  "observed_utc": "2026-12-14T08:09:58.151402+00:00",
+  "pull_attempted": true,
+  "pull_exit_code": 0,
+  "schema": "e107-owned-input-audit-native-sync-v1",
+  "session": "sess-20261214-0557-1754"
+}
