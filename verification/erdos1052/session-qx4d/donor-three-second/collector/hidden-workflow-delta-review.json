@@ -1,0 +1,49 @@
+{
+  "schema": "e1052-donor-collector-hidden-workflow-delta-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "parent_commit": "d145226362b8bc41976092677b7c3536a9a69b6d",
+  "change": "Permit only the one actual omitted hidden workflow input using exact pinned external workflow bytes equal to the archived prepared template; disclose provenance and archive absence.",
+  "original_run": 49237132474,
+  "original_artifact": {
+    "id": 16728009040,
+    "bytes": 7567012,
+    "sha256": "dff27390cc2d37e78e46061792d6106a789eb732cc95641e1989205c0e100696"
+  },
+  "reported_actual_zip_members": 252,
+  "reported_omitted_tracked_sources": 1,
+  "omitted_member": "donor-three-second-qx4d/input-sources/evidence/.github/workflows/e1052-donor-three-second-qx4d.yml",
+  "archived_prepared_template": {
+    "path": "donor-three-second-qx4d/input-sources/evidence/verification/erdos1052/session-qx4d/donor-three-second/gate/prepared-workflow.yml",
+    "bytes": 5902,
+    "sha256": "8f5db664cb1503f5cc09bfe6384e15892ac6c80c049ed654521144058781d35a",
+    "git_blob": "f0e2d468cac0ceadbb768b583b7d3c8186a0e1c6"
+  },
+  "inventory_provenance": "Parent independently downloaded exact original ZIP, authenticated its size/SHA256 and reported the complete252-member inventory; this subagent did not duplicate the download.",
+  "script_sha256": "95f9980145f642d0f2dc5e902a378f4e9f665d4edfc74ef43fead02172b63df9",
+  "delta_tests": {
+    "checks_passed": 12,
+    "checks": [
+      "AST/compile",
+      "READY exact schema",
+      "actual external workflow SHA256/Git blob",
+      "present active member uses actual ZIP bytes",
+      "one omitted active member discloses external byte-identical provenance",
+      "different missing source rejected",
+      "wrong repository rejected",
+      "different requested active path rejected",
+      "divergent external workflow rejected",
+      "missing prepared workflow rejected",
+      "divergent archived template rejected",
+      "matching forged template/external bytes still fail frozen workflow pin"
+    ],
+    "script_sha256": "95f9980145f642d0f2dc5e902a378f4e9f665d4edfc74ef43fead02172b63df9",
+    "synthetic_full_acceptance": false,
+    "actual_artifact_verification": false,
+    "Lean_execution": false
+  },
+  "other_members_remain_mandatory": true,
+  "original_receipt_mutated": false,
+  "proof_sources_mutated": false,
+  "Lean_executed": false,
+  "actual_full_artifact_acceptance": "PENDING"
+}

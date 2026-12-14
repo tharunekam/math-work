@@ -1,0 +1,49 @@
+# INERT outside .github/workflows/. Do not activate with pending terminal pins.
+# Session: sess-20261214-0559-qx4d. Reads existing artifacts; never reruns Lean.
+name: Collect final donor evidence qx4d
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - 'verification/erdos1052/session-qx4d/donor-three-second/collector/collect.py'
+      - 'verification/erdos1052/session-qx4d/donor-three-second/collector/pins.json'
+      - '.github/workflows/e1052-donor-three-second-qx4d-collect.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: e1052-donor-three-second-qx4d-collect
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out reviewed collection packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/erdos1052/session-qx4d/donor-three-second/collector/
+      - name: Authenticate original terminal artifact and export exact evidence
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          area=driver/verification/erdos1052/session-qx4d/donor-three-second/collector
+          python3 -m py_compile "$area/collect.py"
+          python3 -I "$area/collect.py" --pins "$area/pins.json" --output-dir collected
+      - name: Preserve full original bytes, receipts, and verification outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: donor-three-second-qx4d-collected-${{ github.run_id }}-${{ github.run_attempt }}
+          path: collected/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

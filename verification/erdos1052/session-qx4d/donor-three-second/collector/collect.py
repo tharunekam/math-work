@@ -220,6 +220,27 @@ def axiom_messages(raw, names):
     return found
 
 
+
+def input_source_body(archive, source, external_workflow, active_workflow_path):
+    """Read a real ZIP member, with one explicitly disclosed hidden-file fallback."""
+    member = PREFIX + "input-sources/" + source["repository"] + "/" + source["path"]
+    provenance = {"repository": source["repository"], "path": source["path"],
+                  "origin": "original artifact ZIP", "zip_member": member}
+    if member in archive.namelist():
+        return archive.read(member), provenance
+    need(source["repository"] == "evidence" and source["path"] == active_workflow_path ==
+         ".github/workflows/e1052-donor-three-second-qx4d.yml",
+         "Missing mandatory archived input source: " + member)
+    template = PREFIX + "input-sources/evidence/" + AREA + "/prepared-workflow.yml"
+    need(archive.read(template) == external_workflow,
+         "External pinned active workflow differs from archived prepared workflow")
+    return external_workflow, {
+        "repository": source["repository"], "path": source["path"],
+        "origin": "external pinned activation Git workflow",
+        "zip_member": None, "omitted_zip_member": member, "external_input": "workflow.yml",
+        "byte_identical_archived_template": template,
+    }
+
 def verify(inputs, pins, output):
     for filename, key in [("request.json", "request"), ("verify.py", "driver"), ("workflow.yml", "workflow")]:
         exact_identity(inputs[filename], pins[key], filename)
@@ -307,6 +328,7 @@ def verify(inputs, pins, output):
     need(rec["native_archive"]["members"] == len(native) and
          rec["native_archive"]["includes_partial_failure_outputs"] is False, "Partial/missing native archive")
     archive_manifest, input_manifest, canonical_manifest, native_manifest = {}, [], {}, {}
+    input_provenance, omitted_input_members = [], []
     exports = {}
     with zipfile.ZipFile(io.BytesIO(inputs["artifact.zip"])) as archive:
         infos = archive.infolist()
@@ -328,8 +350,11 @@ def verify(inputs, pins, output):
         tracked = tracked_inputs(request, pins)
         need(len(before["files"]) == 17, "Wrong bound file inventory")
         for source, actual in zip(tracked, before["files"], strict=True):
-            name = "input-sources/" + source["repository"] + "/" + source["path"]
-            raw = read(name)
+            raw, provenance = input_source_body(archive, source, inputs["workflow.yml"],
+                                                request["active_workflow_path"])
+            input_provenance.append(provenance)
+            if provenance["zip_member"] is None:
+                omitted_input_members.append(provenance["omitted_zip_member"])
             need(actual["repository"] == source["repository"] and actual["path"] == source["path"],
                  "Bound source order/path differs")
             exact_identity(raw, actual, source["path"])
@@ -448,10 +473,15 @@ def verify(inputs, pins, output):
         expected_zip |= {PREFIX + name for name in staged}
         expected_zip |= {PREFIX + "canonical-sources/" + name for name in canonical_manifest}
         expected_zip |= {PREFIX + c["label"] + "." + side for c in rec["commands"] for side in ["stdout", "stderr"]}
+        need(len(omitted_input_members) <= 1, "More than the one permitted hidden workflow omission")
+        expected_zip.difference_update(omitted_input_members)
         need(set(archive_manifest) == expected_zip, "Missing or extra ZIP members")
     verification = {"schema": "e1052-donor-artifact-authentication-v1", "session": SESSION,
         "success": True, "source_run_id": pins["run_id"], "activation": pins["activation"],
         "artifact": pins["artifact"], "source_hashes": input_manifest,
+        "input_source_provenance": input_provenance,
+        "archived_input_source_count": len(input_manifest) - len(omitted_input_members),
+        "omitted_input_members": omitted_input_members,
         "staged_source_hashes": staged, "canonical_source_hashes": canonical_manifest,
         "native_objects": native_manifest, "zip_members": archive_manifest,
         "commands_authenticated": 108, "command_streams_authenticated": 216,

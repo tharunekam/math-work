@@ -1,0 +1,65 @@
+{
+  "schema": "e1052-donor-local-collection-attempts-v1",
+  "session": "sess-20261214-0559-qx4d",
+  "observed_utc": "2026-12-14 07:58:47 UTC",
+  "attempts": [
+    {
+      "index": 1,
+      "stage": "bootstrap_archive_acquisition",
+      "exit_code": 1,
+      "actual_artifact_bytes_verified": true,
+      "error": "QX4D_LOCAL_EXCEPTION {\"type\": \"KeyError\", \"details\": \"\\\"There is no item named 'donor-three-second-qx4d/input-sources/evidence/.github/workflows/e1052-donor-three-second-qx4d.yml' in the archive\\\"\"}\n",
+      "collector_executed": false
+    },
+    {
+      "index": 2,
+      "stage": "bootstrap_archive_acquisition",
+      "exit_code": 1,
+      "error": "QX4D_LOCAL_EXCEPTION {\"type\": \"HTTPError\", \"details\": \"See exception type; no download URL printed\"}\n",
+      "collector_executed": false,
+      "cause": "HTTP error; code not retained, no expiry cause asserted"
+    },
+    {
+      "index": 3,
+      "stage": "executor_start",
+      "exit_code": 1,
+      "error": "bwrap: Can't create file /workspace/scratch/e6895b446a98/.aws: No space left on device\r\n",
+      "collector_executed": false
+    }
+  ],
+  "actual_zip_inventory": {
+    "artifact_bytes": 7567012,
+    "artifact_sha256": "dff27390cc2d37e78e46061792d6106a789eb732cc95641e1989205c0e100696",
+    "zip_members": 252,
+    "expected_tracked_sources": 17,
+    "missing_tracked_sources": [
+      "donor-three-second-qx4d/input-sources/evidence/.github/workflows/e1052-donor-three-second-qx4d.yml"
+    ],
+    "archived_template": {
+      "path": "donor-three-second-qx4d/input-sources/evidence/verification/erdos1052/session-qx4d/donor-three-second/gate/prepared-workflow.yml",
+      "bytes": 5902,
+      "sha256": "8f5db664cb1503f5cc09bfe6384e15892ac6c80c049ed654521144058781d35a",
+      "git_blob": "f0e2d468cac0ceadbb768b583b7d3c8186a0e1c6"
+    },
+    "all_input_source_paths": [
+      "donor-three-second-qx4d/input-sources/application/verification/erdos1052/session-qx4d/donor-three-second/source-review/type-audit.lean",
+      "donor-three-second-qx4d/input-sources/canonical/data/catalog.json",
+      "donor-three-second-qx4d/input-sources/application/lemmas/E1052SessionQx4d/DonorThreeSecondApplicationQx4d.lean",
+      "donor-three-second-qx4d/input-sources/canonical/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R3.H2.R3.lean",
+      "donor-three-second-qx4d/input-sources/canonical/reductions/Erdos1052.erdos_1052.R2.H2.R1.H2.R4.lean",
+      "donor-three-second-qx4d/input-sources/canonical/tools/oma_stage.lean",
+      "donor-three-second-qx4d/input-sources/core/lemmas/E1052SessionQx4d/DonorThreeSecondCoreQx4d.lean",
+      "donor-three-second-qx4d/input-sources/evidence/verification/erdos1052/session-qx4d/donor-three-second/gate/prepared-workflow.yml",
+      "donor-three-second-qx4d/input-sources/evidence/verification/erdos1052/session-qx4d/donor-three-second/gate/request.json",
+      "donor-three-second-qx4d/input-sources/evidence/verification/erdos1052/session-qx4d/donor-three-second/gate/verify.py",
+      "donor-three-second-qx4d/input-sources/formal/lake-manifest.json",
+      "donor-three-second-qx4d/input-sources/formal/lean-toolchain",
+      "donor-three-second-qx4d/input-sources/prior/lemmas/DonorThreeFirst7759.lean",
+      "donor-three-second-qx4d/input-sources/prior/verification/erdos1052/session-7759/donor-three-first/inputs.json",
+      "donor-three-second-qx4d/input-sources/prior/verification/erdos1052/session-7759/donor-three-first/verify.py",
+      "donor-three-second-qx4d/input-sources/prior/verification/erdos1052/session-7759/donor-three-first/workflow.yml"
+    ],
+    "native_archive_present": true
+  },
+  "fallback": "Activate unchanged reviewed read-only hosted collector; no Lean rerun or proof source change."
+}
