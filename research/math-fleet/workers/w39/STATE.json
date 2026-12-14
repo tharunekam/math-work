@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "w39-recovery-20261214t1406z",
+  "run_id": "w39-recovery-20261214t1506z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T14:21:48.060Z",
+  "updated_at": "2026-12-14T15:15:40Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 92,
-  "operations_claim_commit": "4e151225eb563a05ade07ca1ee5527c22245e544",
+  "operations_generation": 93,
+  "operations_claim_commit": "0129bb766449edd880009c663d98bf607d7445e8",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Continue unrestricted target from exact G92 certified unique minimum 10 near 2^78. No need to repeat completed census or slow primary Node replay. Next contiguous untested 50025600983041.",
+  "next_action": "Continue the unrestricted target. New G93 80-bit odd local-optimum census has exact minimum 10, no zero; investigate two-coordinate CRT optimization or other disjoint range. Next contiguous untested 50025600983041.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation92-78bit-selected-classes/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation93-80bit-coordinate-classes/RECEIPT.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -13452,5 +13452,128 @@
       "status": "unfinished",
       "reason": "Initial streaming execution rejected before starting. Ordinary bounded local Node v22.16.0 replay of exact primary.js timed out, yielding zero bytes. This does not reverse the completed initial JS census or the independent C++ audit, but byte-for-byte raw stream agreement remains unverified. Do not repeat this slow resource envelope; use faster independent implementation if row-level replay is needed."
     }
+  },
+  "generation93_80bit_coordinate_classes": {
+    "generation": 93,
+    "run_id": "w39-recovery-20261214t1506z",
+    "claim_commit": "0129bb766449edd880009c663d98bf607d7445e8",
+    "parent": "82cc9ba29796bb30d50055ad3be14976077f86ef",
+    "planner_run": 49317634888,
+    "planner_job": 151751886803,
+    "planner_proposal_sha256": "f526d90a520a28cfe4e5bfce5897ad5742077fcd277e818efdf700187301b527",
+    "registered_statement_blob": "0272067ceb5dbe22f40398c65439db9d639994f3",
+    "scope": "All lifts of 128 coordinate-optimized odd CRT classes on a disjoint constant-inventory plateau near 2^80, not the entire interval. Independent audit path recomputes Catalan binomials and performs direct residual sieving over every distinct eligible shift; exact full stream matches. Same translation unit and GMP deterministic MR bound, not independent human or kernel review.",
+    "interval": [
+      "1066463072205006856377019",
+      "1264937032042997393488325"
+    ],
+    "center": "1208925819614629174706176",
+    "modulus": "1922760350154212639070",
+    "wheel_primes_through": 59,
+    "late_primes_through": 4093,
+    "random_seed": "0xA15440493",
+    "restarts": 1024,
+    "unique_local_optima": 670,
+    "selected_classes": 128,
+    "survivor_min": 189,
+    "survivor_max_selected": 200,
+    "single_coordinate_local_optimality": "All 128 selected classes independently checked for each of 16 odd prime coordinates, holding parity and all other coordinates fixed. Removing one coordinate and replacing with the maximum-hit residue strictly decreases survivors whenever changed; tie retains the incumbent. This terminates in a finite number of strict decreases; no global optimality claim.",
+    "targets": 13204,
+    "distinct_shifts": 5050,
+    "indexed_pairs": 5059,
+    "distinct_occurrences": 349432,
+    "indexed_occurrences": 350591,
+    "minimum": 10,
+    "maximum": 46,
+    "zero": 0,
+    "minimizers": [
+      "1150737998754199426332763",
+      "1200683040282987293882851"
+    ],
+    "tests": 1307184,
+    "stream": {
+      "format": "n TAB distinct_count TAB indexed_count TAB sorted comma-separated shifts LF",
+      "bytes": 6021567,
+      "sha256": "4b7f8b9aad47748267872f4bc917e298ddafe11f7fe71eac0eb7366eded427c7",
+      "byte_identical": true,
+      "raw_streams_archived": false
+    },
+    "primality": {
+      "bound": "3317044064679887385961981",
+      "bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23,
+        29,
+        31,
+        37,
+        41
+      ],
+      "reference": "Sorenson–Webster, Strong pseudoprimes to twelve prime bases, Math. Comp. 86 (2017) 985–1003, DOI 10.1090/mcom/3134, Theorem 1.1 and 13-base result."
+    },
+    "minima_certificate": {
+      "scope": "Both exact indexed minima; standard-library-only verify, full recursive Lucas primality and exhaustive residual regeneration; no dependence on MR completeness.",
+      "indexed_pairs": 10118,
+      "distinct_residuals_classified": 10100,
+      "even": 6374,
+      "proper_divisor": 3549,
+      "fermat_composite": 157,
+      "prime": 20,
+      "nonbase_Lucas_nodes": 205,
+      "base": 2,
+      "extra_composite_divisors": 0,
+      "exit_status": 0
+    },
+    "environment": {
+      "compiler": "g++ Debian 14.2.0-19 14.2.0, GMP",
+      "python": "3.13.5",
+      "sympy_generation": "1.14.0",
+      "primary_seconds": 7.89,
+      "audit_seconds": 11.77
+    },
+    "sha256": {
+      "search.cpp": "897a8a30a694e183fbead242ec36444f6d5167623c17512f49e1e1658543676e",
+      "classes.tsv": "94e6ec0acf4fc6c3a477a7024794254d70182d579976c8e4d92c2f9571b572d8",
+      "primary.log": "67880b31b950e4e8a2b5d777ccc9dc6c4da30e2569e36b87bdf626a2ab40863a",
+      "audit.log": "dde6d0a5ea0ac2957e95a99c872ba4a800b8ddf48c1c3c4a1d4a4d29df3b1059",
+      "certify.py": "8720a2e492e31cb40373ebaab671972ff9edafd3cddd95272fbe468608914796",
+      "lucas.json": "3f1fec3f2bedc2bb73a1a00e8c456ee377a2651a0cb8711d021d8d85e148bd90",
+      "verify.log": "599d51c40637a11b3d4d692afcb887a6376d4d5efc2fc427ab82d1771bbc779c"
+    },
+    "git_blobs": {
+      "search.cpp": "e4c9e0a81e6148e6b38a271d63bfdcc915891030",
+      "certify.py": "35999a034a48f364f62ba15572ec37cb63ab5b32",
+      "lucas.json": "982653651da63571e2e2503e67b314d02d1e9bd7",
+      "classes.tsv": "3ff089b6b68aa2e59be3898e053e6d0e49ecc59f",
+      "primary.log": "1f2d263d16105ea6b7d9b8256301f5790ae53f58",
+      "audit.log": "89f9c3c9b8b151afe710b185f35f5f0dbb7810c7",
+      "verify.log": "a21492e8ca4a9f217b09ab54c8353f0495a3082e"
+    },
+    "reproduce": [
+      "g++ -O3 -std=c++20 -Wall -Wextra search.cpp -lgmpxx -lgmp -o search",
+      "./search search > primary.log",
+      "./search audit > audit.log",
+      "cmp primary.tsv audit.tsv",
+      "python -I certify.py verify > verify.log",
+      "sha256sum search.cpp classes.tsv primary.tsv audit.tsv primary.log audit.log certify.py lucas.json verify.log"
+    ],
+    "prior_art": "G90/G92 beam-selected CRT searches and registered exact shift multiplicities; coordinate descent revisits each prime rather than permanently fixing each residue in a sequential beam. Reuse 13-base deterministic bound from G92 audit. Preserves original W39 evidence.",
+    "limitations": [
+      "Selected odd classes only; not consecutive coverage or universal positivity.",
+      "The two audit paths are distinct algorithms for residue screening but share the translation unit, prime theorem, and GMP; exact per-row streams match. Standalone Lucas verification supplies an independent proof for both minima only.",
+      "No fresh upstream statement fetch, no new Lean verification or independent human review. Pinned registered index restrictions used.",
+      "Raw 6 MB streams are not pushed; exact byte hashes, archived classes, sources, logs and explicit certificates make reproduction possible. Search restart ordering may depend on std::shuffle implementation; archived classes allow direct audit.",
+      "Initial attempt to use streaming execution was rejected before starting; normal local execution succeeded."
+    ],
+    "root_proved": false,
+    "lean_checked": false,
+    "official_checked": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation93-80bit-coordinate-classes/RECEIPT.json"
   }
 }
