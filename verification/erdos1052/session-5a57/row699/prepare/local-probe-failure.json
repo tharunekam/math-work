@@ -1,0 +1,130 @@
+{
+  "claim": "ce25eb5a7ade3baaf12436da6cd0b7464ded0941",
+  "failure": {
+    "message": "Pinned runtime setup failed",
+    "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 30, in <module>\nRuntimeError: Pinned runtime setup failed\n",
+    "type": "RuntimeError"
+  },
+  "generator": {
+    "bytes": 2963,
+    "git_blob": "c3efffe41fce49cc07a24f050a78545a25e77e02",
+    "sha256": "b23778eb27fb561c1af96d37fda6098864e3ee795c9f3b9565e424a4fbb23eea"
+  },
+  "git_commands": [
+    {
+      "argv": [
+        "git",
+        "clone",
+        "--filter=blob:none",
+        "--depth",
+        "1",
+        "--no-checkout",
+        "--single-branch",
+        "--branch",
+        "swarm/problem-Erdos1052.erdos_1052",
+        "https://github.com/tharunekam/math-work.git",
+        "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/input"
+      ],
+      "exit_code": 0,
+      "stderr": "Cloning into '/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/input'...\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/input",
+        "fetch",
+        "--depth",
+        "1",
+        "origin",
+        "ce25eb5a7ade3baaf12436da6cd0b7464ded0941"
+      ],
+      "exit_code": 0,
+      "stderr": "From https://github.com/tharunekam/math-work\n * branch            ce25eb5a7ade3baaf12436da6cd0b7464ded0941 -> FETCH_HEAD\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/input",
+        "sparse-checkout",
+        "set",
+        "--no-cone",
+        "/lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+        "/lemmas/H3ResidualF2f3/Composition.lean",
+        "/lemmas/H3SegmentedF2f3/Adapter.lean",
+        "/lemmas/E1052H3Ced9/remaining/CellSixHoles19913.lean"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/input",
+        "checkout",
+        "--detach",
+        "ce25eb5a7ade3baaf12436da6cd0b7464ded0941"
+      ],
+      "exit_code": 0,
+      "stderr": "HEAD is now at ce25eb5 [problem-Erdos1052][sess-20261214-0558-5a57] checkpoint: claim exact row699 sixHoles19913 | remaining sorrys: 0 (one unproved row)\n",
+      "stdout": ""
+    }
+  ],
+  "native_row_proved": false,
+  "proof_acceptance": false,
+  "schema": "row699-untrusted-cursor-probe-v1",
+  "session": "sess-20261214-0558-5a57",
+  "setup_command": {
+    "argv": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/setup_runtime.py",
+      "--destination",
+      "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/sdk",
+      "--evidence",
+      "/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/evidence/setup"
+    ],
+    "exit_code": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/setup_runtime.py\", line 121, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/workspace/scratch/4a9587a81800/row699-generation-cryt0gic/setup_runtime.py\", line 80, in main\n    stream.extract(member, path=root, filter=\"data\")\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2421, in extract\n    self._extract_one(tarinfo, path, set_attrs, numeric_owner,\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2470, in _extract_one\n    self._handle_fatal_error(e)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2464, in _extract_one\n    self._extract_member(tarinfo, os.path.join(path, tarinfo.name),\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2553, in _extract_member\n    self.makefile(tarinfo, targetpath)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 2610, in makefile\n    copyfileobj(source, target, tarinfo.size, ReadError, bufsize)\n  File \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/tarfile.py\", line 254, in copyfileobj\n    dst.write(buf)\nOSError: [Errno 28] No space left on device\n",
+    "stdout": "{\"status\": \"failed\", \"url\": \"https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst\", \"expected_sha256\": \"890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235\", \"expected_bytes\": 570405234, \"started_utc\": \"2026-12-14T07:54:44.308495+00:00\", \"proof_executed\": false, \"archive_bytes\": 570405234, \"archive_sha256\": \"890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235\", \"failure\": {\"type\": \"OSError\", \"message\": \"[Errno 28] No space left on device\"}, \"finished_utc\": \"2026-12-14T07:55:01.285350+00:00\"}\n"
+  },
+  "source_pins": [
+    {
+      "bytes": 350975,
+      "git_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+      "module": "PureNumericDefault",
+      "path": "PureNumericDefault.lean",
+      "repository_path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+      "sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c"
+    },
+    {
+      "bytes": 10183,
+      "git_blob": "99f5e92b51879b5abea45d88790fe29eb2442891",
+      "module": "lemmas.H3ResidualF2f3.Composition",
+      "path": "lemmas/H3ResidualF2f3/Composition.lean",
+      "repository_path": "lemmas/H3ResidualF2f3/Composition.lean",
+      "sha256": "ce3b02f31ab334518261f09366ea86b3ce5b3bce84240d26e186d4603868739b"
+    },
+    {
+      "bytes": 3935,
+      "git_blob": "e39ffdc48eb1df5529125e4c224eaedcd7fee6df",
+      "module": "lemmas.H3SegmentedF2f3.Adapter",
+      "path": "lemmas/H3SegmentedF2f3/Adapter.lean",
+      "repository_path": "lemmas/H3SegmentedF2f3/Adapter.lean",
+      "sha256": "3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f"
+    },
+    {
+      "bytes": 1137,
+      "git_blob": "3946cd9447a505b52e4822657e6f237bfef75944",
+      "path": "original/CellSixHoles19913.lean",
+      "repository_path": "lemmas/E1052H3Ced9/remaining/CellSixHoles19913.lean",
+      "sha256": "5fa9433ca92827079cc1146f461c7ebbe12af1e278a508dfcb861a8323129d76"
+    }
+  ],
+  "status": "failed"
+}

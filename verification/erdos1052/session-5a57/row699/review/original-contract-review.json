@@ -1,0 +1,103 @@
+{
+  "schema": "e1052-row699-independent-original-literal-contract-review/v1",
+  "session_id": "sess-20261214-0558-5a57",
+  "reviewer": "/root/audit_swarm",
+  "status": "PASS_STATIC_CONTRACT",
+  "claim_commit": "ce25eb5a7ade3baaf12436da6cd0b7464ded0941",
+  "claim_blob": "d9e3f452603fbc1892ae4fab94dda68a6f5ebc54",
+  "original": {
+    "commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+    "path": "lemmas/E1052H3Ced9/remaining/CellSixHoles19913.lean",
+    "blob": "3946cd9447a505b52e4822657e6f237bfef75944",
+    "bytes": 1137,
+    "sha256": "5fa9433ca92827079cc1146f461c7ebbe12af1e278a508dfcb861a8323129d76"
+  },
+  "owned_contract": {
+    "path": "verification/erdos1052/session-5a57/row699/review/Row699Contract.lean",
+    "staged_path": "review/Row699Contract.lean",
+    "git_blob": "e2f87cab94feff3a16c4d4a8158eb9cfe41ed939",
+    "bytes": 1524,
+    "sha256": "3fd3de143e49e86abffc6f40e02e05195dc13e13e52be2d1b57280685dd619e0",
+    "module": "review.Row699Contract",
+    "names": [
+      "Row699Contract.position",
+      "Row699Contract.accepted",
+      "Row699Contract.closed"
+    ]
+  },
+  "independent_checks": {
+    "original": {
+      "blob": "3946cd9447a505b52e4822657e6f237bfef75944",
+      "bytes": 1137,
+      "sha256": "5fa9433ca92827079cc1146f461c7ebbe12af1e278a508dfcb861a8323129d76"
+    },
+    "contract": {
+      "bytes": 1524,
+      "sha256": "3fd3de143e49e86abffc6f40e02e05195dc13e13e52be2d1b57280685dd619e0",
+      "module": "review.Row699Contract",
+      "names": [
+        "Row699Contract.position",
+        "Row699Contract.accepted",
+        "Row699Contract.closed"
+      ]
+    },
+    "exactThreeTypes": true,
+    "explicitBinderFree": true,
+    "silent": true,
+    "noForbiddenTokens": true,
+    "originalPinsMatch": true,
+    "diagnostic": {
+      "encodedDigits": 769,
+      "digitCounts": {
+        "0": 58,
+        "1": 263,
+        "8": 448
+      },
+      "cutoffExponent": 56,
+      "cutoff": "72057594037927936",
+      "nominalFuel32Segments": 25,
+      "status": "UNTRUSTED_DIAGNOSTIC_NOT_A_PROOF_OR_COMPLETE_ACTION_COUNT"
+    },
+    "originalTableNames": {
+      "rows": "sixHoleRows",
+      "cells": "sixHolesCells"
+    }
+  },
+  "literal_contract": {
+    "position": "sixHoleRows[60]? = some 19913 ∧ sixHolesCells[60]? = some <full unchanged original hexadecimal certificate>",
+    "accepted": "test .sixHoles 19913 <full unchanged original hexadecimal certificate> = true",
+    "closed": "(searchMode 19913 53 .sixHoles).unresolved = 0",
+    "certificate": "0x1e003efabedad83e83f57b5bf5f5683feae8eba00000f6d1f5affab63eb5d7dabfed58efabb75f57683ada0ffbfeffbfeffb51fbeaedb41d60fb757756bead1daedf6ea00000e838ebaf6f51b80eff57fab6fa8ea3ed5d75ddb7dbfeddb7dba8eb5aeddf7ddf7befbee0eb5d6edefbeefbb7befb7fd7fdff6aeddb5d5ddbdebbbddef7d5a37db6b5b38",
+    "table_spelling": "sixHoleRows is singular Hole; sixHolesCells is plural Holes. Both spellings are copied exactly from the original source.",
+    "no_added_binders": true,
+    "proof_terms": "Each independent theorem is supplied by its corresponding E1052Session5a57.Row699 declaration; native Lean must validate the exact original literal type."
+  },
+  "failure": {
+    "manifest_blob": "0e9d51ed991bc2bfff772d770945fe692dbab18f",
+    "index": 699,
+    "row_id": "sixHoles-60-19913",
+    "exit_code": 1,
+    "seconds": 62.162513,
+    "stdout_sha256": "c3a2d95f705befe8140ac13dad4e099f9b2a659d0e5ff188492b87153f82b90e",
+    "classification": "Actual kernel excessive memory error at unchanged monolithic decision; no certificate falsity, timeout or external RSS kill is inferred."
+  },
+  "generator_constraints": [
+    "769 encoded digits and 25 nominal fuel32 segments are only a diagnostic; all pending full-cursor fields and every zero-code tail must be retained until exactly ([],0).",
+    "Keep original sixHoles mode, base19913, search exponent53, initial state, original packed certificate and all four configuration/test guards.",
+    "Cutoff exponent56 is separate from search exponent53; exact cutoff is72057594037927936.",
+    "Do not reuse generated .olean files in the fresh proof project. Preserve strict source/kernel/type/axiom/resource/runtime checks and original authorship."
+  ],
+  "gate_counts_if_exactly_25_segments": {
+    "source_modules": 31,
+    "native_commands": 65,
+    "named_axiom_reports": 48
+  },
+  "scope": {
+    "native_row_proved": false,
+    "root_problem_proved": false,
+    "official_stock_accepted": false,
+    "publication_performed": false,
+    "ref_mutation": false
+  },
+  "review_method": "Actual immutable source/claim reads, independent exact type extraction/comparison, byte/SHA256 computation, no-output/no-placeholder scans, and independent arbitrary-precision bit-packed expansion. No Lean execution or semantic cursor acceptance is claimed."
+}
