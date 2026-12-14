@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "First stock-planner run 49215355470 succeeded; agent-operations revision 6854 confirmed G26 checkpoint b62812af and expiry 2026-12-14T06:23:05.076505Z. Second verification branch base e31b1804e0654c1b6cacccbdc52a289be9ed5fc5. Honor live G26 label; no competing lease.",
+  "coordination": "Registry revision 6862 confirms original designated G26 worker, expiry 2026-12-14T06:30:35.849808Z. Verification branch based on 16a4c18ca83f705667220baf6b031fcb82bfb326; no competing lease.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4748,6 +4748,24 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json",
       "receipt_commit": "8c1dfb04fc48af5516a286ba02a7047b24637f38",
       "scope": "Sharp central support strengthens G26 reflection path theorem. For m>=1, D=(4m³+2m)/3, U=D/2-m, V=D/2. Finite raw deviation energy E>=m² n-U S0-V S1. At any fixed Ramsey offset, for arbitrary submultiset density b of actual nonprincipal spectrum and mean surplus alpha, U s0+V s1>=m² b-sigma+2alpha; max >= (m² b-sigma+2alpha)_+ / ((4m³-m)/3). Nearest full spectra max>=1/4+alpha/5, superseding 45/188 while retaining earlier asymmetric bounds. Abstract multiset sharp at each m; four mixed-sign irreducible integer quadratics at d=n²+1 yield exact raw energy average 3/2+1/(2d), both unmatched fractions 1/4, so conjugacy + raw energy alone cannot improve the constant (trace -2, not graph spectrum). 5 additional scalar and finite sum Lean declarations verified on first attempt. 17 new declarations this run, original ten revalidated. Full graph transfer mathematical, root open."
+    },
+    "g26_reflection_triangles": {
+      "proof": "c4db76844f7136404175b52232546748659372f9",
+      "proof_path": "research/math-fleet/workers/w9061569/reflection_triangles.md",
+      "verification_branch": "verification/w9061569-g26-reflection-triangles-20261214",
+      "module": {
+        "source": "ReflectionTriangles.lean",
+        "source_commit": "dad889ab7ce4e61745c526a0ccf1bb064af62880",
+        "run": 49221184814,
+        "job": 151422951604,
+        "blob": "3e3b65d74af17330718de0ea6837f3a589a6d6e9",
+        "sha256": "d1b1cd11f48905a0b2afa3b07a7283b6cb8f8da307c6702311717588844ee898",
+        "declarations": 6,
+        "exit_code": 0
+      },
+      "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-triangles-receipt.json",
+      "receipt_commit": "46d0fb867afcd52675c2fc4bb239247fd596d77f",
+      "scope": "For full actual nonprincipal spectra at every fixed offset, signed path defect |s0-(1-rho)/2| <= sigma-2alpha-4+4s0+6s1, with rho=tr(A³)/(Nd). Nearest bands q=max(s0,s1)>=max((3+2alpha-rho/2)/11,(2+2alpha+rho/2)/9). At q=1/4 force alpha=0, rho=1/2, path sizes 4 except o(N), balanced two even types and spectral raw f distribution masses 1/4,1/2,1/4 at 0,1,4; E1→3/4. Quantitative bad-path mass <=9/2 times signed defect upper budget. Six scalar Lean declarations accepted first attempt. Graph transfer mathematical, not root."
     }
   },
   "results": [
@@ -5391,7 +5409,7 @@
       "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
     }
   },
-  "next_action": "Use additional actual graph signed moments and incidence constraints to rule out or restrict balanced alternating reflection paths. The sharp algebraic controls prove raw energy and full conjugacy alone are insufficient at nearest-band 1/4 boundary. Seek universal forbidden orders, not mere constant optimization. No partial prize filing.",
+  "next_action": "Exploit the equality regime rho=1/2 and E1=3/4 using original incidence, signed trace balance and additional centered moments; consider a finite signed-path correction before truncation. Seek universal forbidden orders. Do not replay previous path or private-pair discoveries, and do not file partial prize result.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5701,17 +5719,14 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Sharp central support strengthens G26 reflection path theorem. For m>=1, D=(4m³+2m)/3, U=D/2-m, V=D/2. Finite raw deviation energy E>=m² n-U S0-V S1. At any fixed Ramsey offset, for arbitrary submultiset density b of actual nonprincipal spectrum and mean surplus alpha, U s0+V s1>=m² b-sigma+2alpha; max >= (m² b-sigma+2alpha)_+ / ((4m³-m)/3). Nearest full spectra max>=1/4+alpha/5, superseding 45/188 while retaining earlier asymmetric bounds. Abstract multiset sharp at each m; four mixed-sign irreducible integer quadratics at d=n²+1 yield exact raw energy average 3/2+1/(2d), both unmatched fractions 1/4, so conjugacy + raw energy alone cannot improve the constant (trace -2, not graph spectrum). 5 additional scalar and finite sum Lean declarations verified on first attempt. 17 new declarations this run, original ten revalidated. Full graph transfer mathematical, root open.",
+  "current_scope": "For full actual nonprincipal spectra at every fixed offset, signed path defect |s0-(1-rho)/2| <= sigma-2alpha-4+4s0+6s1, with rho=tr(A³)/(Nd). Nearest bands q=max(s0,s1)>=max((3+2alpha-rho/2)/11,(2+2alpha+rho/2)/9). At q=1/4 force alpha=0, rho=1/2, path sizes 4 except o(N), balanced two even types and spectral raw f distribution masses 1/4,1/2,1/4 at 0,1,4; E1→3/4. Quantitative bad-path mass <=9/2 times signed defect upper budget. Six scalar Lean declarations accepted first attempt. Graph transfer mathematical, not root.",
   "most_recent_pinned_check": {
-    "source": "ReflectionCentral.lean",
-    "source_commit": "2452367b07b550cf4c2e85cc317f0bea0664a2d2",
-    "run": 49215623213,
-    "job": 151405263737,
-    "blob": "a895a0a10514f0f9f0bfb1821db222f022b8be5f",
-    "sha256": "32d855488d5e9f9eb405393da622b47dae123c69899922e0a87e9894f08ef44c",
-    "declarations": 5,
+    "run": 49221184814,
+    "job": 151422951604,
+    "accepted": 6,
     "exit_code": 0,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g26/reflection-central-receipt.json"
+    "source_sha256": "d1b1cd11f48905a0b2afa3b07a7283b6cb8f8da307c6702311717588844ee898",
+    "historical_revalidated": 10
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
@@ -5731,17 +5746,18 @@
       "original_receipt": 36280,
       "replacement_receipt": 50306,
       "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
+      "blob": "3aca2c41407c418682101be0be1ff638353659c2",
       "credit": "Cameron-Lyons",
-      "canonical_read": "rate-limited; immutable landing metadata reconfirmed"
+      "canonical_match": true
     },
     "descendant_59224": {
       "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
       "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
       "credit": "tharunekam",
-      "canonical_read": "rate-limited; immutable file and landing attribution matched"
+      "canonical_match": true
     },
-    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no competing lease.",
-    "limitations": "Signed submission endpoints inaccessible. No new prize filing. Independent helpers unavailable."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only.",
+    "limitations": "Signed API submission endpoints inaccessible. Independent helpers unavailable. No duplicate filing."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -7324,6 +7340,23 @@
       "repeat_byte_identical": true,
       "archive_blobs_match_local": true,
       "scope": "Exact rational and integer polynomial controls, not graph realizations. Initial audit expected gcd degree four instead of six; corrected to count six matched copies (two unmatched of eight). Both final runs passed."
+    },
+    "g26_reflection_triangles": {
+      "synthetic_multisets": 19624,
+      "path_components": 32516,
+      "bad_path_checks": 31338,
+      "strict_signed": 32509,
+      "integral_graph_spectra": 2058,
+      "labelled_c4_free_graphs": 378,
+      "irregular_graphs": 361,
+      "triangle_ledgers": 378,
+      "fourth_ledgers": 378,
+      "repeat_identical": true,
+      "source_blob": "debae4bfedacbe4ed1f6d82fd7befce620f6ab35",
+      "result_blob": "a37755dcf5d750fed4cb892be5a63ab22e66581b",
+      "source_commit": "39b33cc18d91e9e83fad4c20028bbf6157b6f3e4",
+      "result_commit": "ed69a2a2b52ae0309870d269640671f85627e01f",
+      "scope": "Exact integer-scaled rational path controls; actual integral spectra of disjoint unions of stars and triangles, labelled C4-free graphs of order 2..5 for trace ledgers. Counts overlap repeated reference scales; not near-band realizations. Two identical JS executions in tool runtime; source and output archived."
     }
   },
   "computational_audits": {
