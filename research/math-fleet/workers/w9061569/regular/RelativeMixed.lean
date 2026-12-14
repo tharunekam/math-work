@@ -187,11 +187,17 @@ theorem relative_mixed_cell_cast (Emax k w r0 r1 lo hi : ℚ)
   · right; left
     exact_mod_cast h
   · right; right; left
-    constructor <;> exact_mod_cast (by assumption)
+    constructor
+    · exact_mod_cast h1
+    · exact_mod_cast h2
   · right; right; right; left
-    constructor <;> exact_mod_cast (by assumption)
+    constructor
+    · exact_mod_cast h1
+    · exact_mod_cast h2
   · right; right; right; right
-    constructor <;> exact_mod_cast (by assumption)
+    constructor
+    · exact_mod_cast h1
+    · exact_mod_cast h2
 
 theorem relative_mixed_cover_sound (fuel : ℕ) (Emax k w r0 r1 lo hi : ℚ)
     (r tau E e n s b : ℝ)
@@ -206,7 +212,8 @@ theorem relative_mixed_cover_sound (fuel : ℕ) (Emax k w r0 r1 lo hi : ℚ)
     · exact relative_mixed_real_cell_sound _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
         (by exact_mod_cast hR0) (by exact_mod_cast hR1) hr0 hr1 ht0 ht1
         (relative_mixed_cell_cast _ _ _ _ _ _ _ hcell)
-    · simp [relativeMixedCover,hcell] at hc
+    · rw [relativeMixedCover, if_neg hcell] at hc
+      contradiction
   | succ f ih =>
     by_cases hcell : relativeMixedCell Emax k w r0 r1 lo hi = true
     · exact relative_mixed_real_cell_sound _ _ _ _ _ _ _ _ _ _ _ _ _ _ h
@@ -218,7 +225,8 @@ theorem relative_mixed_cover_sound (fuel : ℕ) (Emax k w r0 r1 lo hi : ℚ)
           relativeMixedCover f Emax k w r0 rm tm hi = true) ∧
           (relativeMixedCover f Emax k w rm r1 lo tm = true ∧
           relativeMixedCover f Emax k w rm r1 tm hi = true) := by
-        simpa [relativeMixedCover,hcell,rm,tm,Bool.and_eq_true] using hc
+        rw [relativeMixedCover, if_neg hcell] at hc
+        simpa only [rm,tm,Bool.and_eq_true] using hc
       have hrr : r0 ≤ r1 := by exact_mod_cast hr0.trans hr1
       have hm0 : 0 ≤ rm := by dsimp [rm]; linarith
       have hm1 : rm ≤ 1/2 := by dsimp [rm]; linarith
