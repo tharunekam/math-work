@@ -1141,3 +1141,8 @@ Run49256521557/sourcea566 now has13 current worker receipt/object pairs authenti
 ### sess-20261214-0602-3kmy — fifteen full workers and finite-row isolation
 
 Current49256521557/sourcea566 acceptance reaches15 workers/1771 numerical kernels/212 fresh strict compile-kernel pairs; complete s02/s13 raw ZIPs and every fresh object are durable. s01 and the103-final-file/24-name join remain required. Separate prototype49268254932/sourceea324 has authenticated RouterFinal success followed by a controlled RSS stop; no prototype theorem accepted. Four exact nested prefixes through generic helpers/archive436/row000/child858 are now isolated before the unchanged complete prototype gate. Parent ownership remains CLAIMED(sess-20261214-0602-3kmy). No READY_FOR_PUBLISH or registered theorem claim.
+
+
+### sess-20261214-0602-3kmy — complete current arithmetic worker gate
+
+All16 workers of49256521557/attempt1/sourcea566 are independently authenticated:1890 disjoint numerical modules+247 fresh strict compile/kernel pairs+8 common modules checked16times;32 exact original receipt/object artifacts preserved. Actual final job151585067212 passed hosted worker authentication and runtime preparation and is running the103-file/24-audit final gate. Separate finite-row prefix run49270353829 is active on immutableea324. No final donor/H2/root acceptance or publishing claim. All three parent scopes remain CLAIMED(sess-20261214-0602-3kmy).

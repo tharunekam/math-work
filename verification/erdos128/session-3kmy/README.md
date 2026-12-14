@@ -85,3 +85,10 @@ Current full run49256521557/sourcea566 has15 authenticated workers:1,771 disjoin
 The complete finite-row failure evidence from49268254932 is authenticated and retained. RouterFinal passed strict compilation/kernel. The prototype crossed9,393,143,808bytes after74.249133seconds at a sampled peak9,393,147,904; clean termination/reaping and1,374 positive samples were verified. Its streams are empty and no prototype object, kernel or named audit was accepted.
 
 Four separate exact prefixes are now checked before the unchanged original prototype gate: through the generic helpers(3,150bytes), archived436_eq(3,356), row000_members(3,747), and child858_linked(8,038). These can localize resource behavior but cannot replace the complete prototype, HeavyMesh, donor,59-support theorem or registered result. Original58geometry sources and all full verification gates remain unchanged.
+
+
+## Complete arithmetic worker coverage; final assembly running
+
+All16 actual workers of49256521557/attempt1/sourcea566 have now been authenticated against the same frozen request, runtime and imported basis. s01 adds35 fresh Proper629/Fine136/159/529/662-family compile/kernel pairs and119 numerical kernels. The exact union covers1,890 numerical modules,247 fresh deferred modules and8 immutable common modules:2,145 unique worker modules and2,265 current kernel calls, including128 common replays. All32 exact original receipt/object artifacts are retained.
+
+The final job151585067212 has passed its own same-run worker authentication and pinned-runtime preparation and is now checking the103-file donor/support assembly and24named axiom audits. No final acceptance is inferred from completed workers. The independent finite-row isolation is run49270353829/job151586728804 on control1f17cb44 and immutable prototypeea324cca.
