@@ -1,0 +1,156 @@
+{
+  "schema_version": 2,
+  "session_id": "sess-20261214-0603-7a76",
+  "row": 649,
+  "claim_commit": "084e604b6df703548e387a6c533425f8db8548c4",
+  "status": "PREPARED_CONTROLS_NO_EXECUTION_VERDICT",
+  "control_directory": "verification/erdos1052/session-7a76/row649/hosted/control",
+  "workflow_path": ".github/workflows/e1052-row649-hosted-7a76.yml",
+  "publication_directory": "verification/erdos1052/session-7a76/row649/hosted/runs/run-${GITHUB_RUN_ID}-attempt-${GITHUB_RUN_ATTEMPT}",
+  "files": [
+    {
+      "file": "run.py",
+      "git_blob": "222ee9ef509af76e863a8d46e92ee71816a436ce",
+      "sha256": "d51838ad0544bfcbe5ebfe1e7741bec50efb47182d80e7a4dc2b6097092ea5a8"
+    },
+    {
+      "file": "reconstruct.py",
+      "git_blob": "b411563f7e461fb1cf99e259a4641c5f7c0badb1",
+      "sha256": "3055f989ff636cc38d85349654a35bbba10c86143d3df5e78d445761576c4852"
+    },
+    {
+      "file": "publish.py",
+      "git_blob": "8fb1c2d1bbdf0745d710bdd862060dc48a74c0af",
+      "sha256": "87a607d081b6413df233dff1a687e383c7b51418c3689470fbeca4eaba389c12"
+    },
+    {
+      "file": "runtime_bootstrap.py",
+      "git_blob": "37c79cd5f97eb1cbe8c78ce2701f7e64eaa4cbbb",
+      "sha256": "fd857fbeaa40e37bc6b0c49f944a0dde7146748cea9bf1dc55aa69c27b883c66"
+    },
+    {
+      "file": "workflow.yml",
+      "git_blob": "6b87e26f4e06d6fc98eecc29718a5babb86f2a2a",
+      "sha256": "54dde782b30f6572f01d860716c9d60693d9eefbf9139ba6c5b11cb48b1e59f1"
+    },
+    {
+      "file": "request.json",
+      "git_blob": "bcd582c1331ffad058db33972d16c237ed0529aa",
+      "sha256": "2db4a54b04d42716661fd9313b2ba360f96e59c41be344ba0d29127a7c144322"
+    },
+    {
+      "file": "source-origins.json",
+      "git_blob": "5cb7107c2cd88565a4b422707cedc93d3b368695",
+      "sha256": "7a139219fa8fe33c5226070a81a9a7c7a341831f63f9191b543b340ded6acca6"
+    },
+    {
+      "file": "Row649Contract.lean",
+      "git_blob": "27baaff4bd7b070eed4ee3980c80eb7374ec7500",
+      "sha256": "a1d483bbdf7909971ebf833919ca9ceba11745ee255ef6ad836d75f6ab7a9177"
+    },
+    {
+      "file": "prior-failure-summary.json",
+      "git_blob": "9b5538f803b062eb8bfaf061467058d3df62de77",
+      "sha256": "bd8c9050b9fa8166a4edc3bd2808e08bb01be57693e62934f8532682f9149e33"
+    }
+  ],
+  "execution": {
+    "entry_point": "run.py",
+    "preflight": "python3 -I -m py_compile \"$CONTROL/run.py\" \"$CONTROL/reconstruct.py\" \"$CONTROL/runtime_bootstrap.py\" \"$CONTROL/publish.py\"",
+    "invocation": "python3 -I -u \"$CONTROL/run.py\"",
+    "required_environment": [
+      "GITHUB_WORKSPACE",
+      "GITHUB_SHA",
+      "GITHUB_RUN_ID",
+      "GITHUB_RUN_ATTEMPT",
+      "GITHUB_REPOSITORY",
+      "GITHUB_REF",
+      "GITHUB_TOKEN"
+    ],
+    "token_boundary": "Job contents:write token is used by immutable GitHub source retrieval and the separately invoked owned receipt publisher. No GitHub credentials enter any Lean or canonical verifier environment.",
+    "immutable_runtime_checkout": {
+      "path": "bootstrap-inputs",
+      "ref": "2720d3065a95c307b12881611da3eccd16d95012",
+      "sparse_checkout": "verification/erdos1052/session-7a76/row607",
+      "persist_credentials": false
+    },
+    "job_concurrency": "Dedicated e1052-row649-hosted-7a76 group; cancel-in-progress:false; no alteration of rows643/646.",
+    "native_limits": {
+      "lean_threads": 1,
+      "lean_heap_mib": 3500,
+      "process_group_rss_mib": 3500,
+      "compile_seconds": 300,
+      "kernel_seconds": 300
+    },
+    "outer_row_seconds": 7200,
+    "outer_canonical_seconds": 7200,
+    "timeout_semantics": "Any timeout or cancellation unconditionally fails; complete descendant cleanup handles separately sessioned Lean children. Per-command budgets are never increased.",
+    "canonical_gate": {
+      "modules": 29,
+      "axiom_reports": 45,
+      "commands": 61,
+      "axiom_allowlist": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "native_replay": "Every custom module independently replayed with normal leanchecker --verbose; not --fresh.",
+      "source_snapshot": "Fresh project copied from pinned generated source bytes; generation oleans are not reused."
+    }
+  },
+  "runtime": {
+    "source_archive_commit": "2720d3065a95c307b12881611da3eccd16d95012",
+    "source_archive_path": "verification/erdos1052/session-7a76/row607/row607-run001-complete.tar.gz",
+    "source_archive_sha256": "5a249ede818ef2a1c4feb7f78a6ba1dfab5ca094635aa3c8439c6f5d2701327f",
+    "runtime_manifest_member": "evidence/run-001/runtime-manifest.json",
+    "runtime_manifest_sha256": "58c5e235efa0908e5a04b8d14a8cbdfc308ad8fb8f4ef733ac08eee0b91be99a",
+    "runner_member": "evidence/run-001/verify.py",
+    "runner_sha256": "d682b25a76b18663b2508a4cb075140beb35c8e5d0fb87ce702e6252a02ed044",
+    "release_url": "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst",
+    "release_sha256": "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235",
+    "installer": "Exact reviewed shared bootstrap prepare_runtime(); wrapper does not create another installer.",
+    "bootstrap_blob": "37c79cd5f97eb1cbe8c78ce2701f7e64eaa4cbbb",
+    "bootstrap_sha256": "fd857fbeaa40e37bc6b0c49f944a0dde7146748cea9bf1dc55aa69c27b883c66"
+  },
+  "reconstruction": {
+    "run_kind": "NEW_HOSTED_RECONSTRUCTION",
+    "prior_archive_recovered": false,
+    "recorded_original_generated_manifest_sha256": "1541c3936f26267955d9c41107322f49a5fe14b04474cddaf412aad6c57cd2cb",
+    "recorded_failed_segment09_sha256": "eaed0bc34828392f9f5d25b6e5f6ef3af94c1c6ef81c2e7afc8fa540da5bf1f8",
+    "changed_transition": 9,
+    "split_actions": [
+      16,
+      16
+    ],
+    "action_prefixes": [
+      288,
+      304,
+      320
+    ],
+    "original_cursors_preserved": 21,
+    "other_segments_preserved": 19,
+    "real_actions": 637,
+    "final_segment_real_actions": 29,
+    "final_segment_unused_fuel": 3
+  },
+  "publication": {
+    "baseline_publisher_blob": "07c610bf789c1d6b4154bf2b9e047f4ee75c9e84",
+    "baseline_differences": [
+      "Owned directory prefix",
+      "Commit message row wording"
+    ],
+    "cadence": "Every push is immediately preceded by git pull --rebase; no force; immediate remote ancestor and owned-tree readback.",
+    "collision_policy": "Unique run ID/attempt path must not preexist; only that path may be staged.",
+    "trigger_isolation": "Workflow watches only its own workflow/control paths; publishing under hosted/runs does not trigger another run.",
+    "complete_bundle": "complete-evidence.tar.gz retains controls, both newly generated source snapshots, source/object files, generation and canonical raw logs, manifests, bindings and receipts.",
+    "readable_sources": "Every generated .lean under ci-work/row649 is copied to publication/readable-lean/ and indexed independently; raw receipt paths also remain readable.",
+    "index": "Complete publication SHA256SUMS, including nested evidence indexes; only the root index itself is excluded.",
+    "failed_attempts": "Failed attempts are published as failed with partial evidence, without overwriting any earlier run."
+  },
+  "acceptance_scope": "Only original ordinary row649, base21997, table734, exact position/accepted/closed triple. No registered H3/root, stock verdict, PR, merge, or old-native-archive recovery.",
+  "limitations": [
+    "No native executor is available while preparing these controls.",
+    "No hosted Python/Lean result is inferred from static review.",
+    "Known native Segment09 signal9 remains cause unknown; no old raw archive recovery is asserted."
+  ]
+}
