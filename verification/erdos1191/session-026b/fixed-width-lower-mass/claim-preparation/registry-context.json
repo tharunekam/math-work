@@ -1,0 +1,105 @@
+{
+  "schema": "e1191-read-only-registry-context-v1",
+  "operations_commit": "312d66f53759790bddbe1447fde5bc20418f32cb",
+  "operations_revision": 6918,
+  "operations_path": "research/agent-operations/CONTROL.json",
+  "e1191_records": {
+    "cleanup:reconcile-erdos1191-pr-226118-fork-head": {
+      "checkpoint": {
+        "commit": "39541b0d3953049057715072c3ed5e3b3a0c2581",
+        "path": "research/math-fleet/workers/w9061606/publication/pending.json"
+      },
+      "destination": "https://github.com/lefttosolve2/open-math-agents/pull/226118",
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-08T14:17:57.723378Z",
+      "phase": "complete",
+      "run_id": "endpoint-publish-reconcile-20261208t1417z"
+    },
+    "cleanup:repair-erdos1191-weighted-endpoint-transport-h1": {
+      "checkpoint": {
+        "commit": "4c445898d23183d2b7fef274abdd6c957334db9c",
+        "path": "research/math-fleet/workers/w9061606/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1.H1.lean"
+      },
+      "expires_at": "2026-12-08T10:15:30.200000Z",
+      "generation": 1,
+      "opened_at": "2026-12-08T04:02:13.943000Z",
+      "phase": "work",
+      "run_id": "w9061606-erdos1191-transport"
+    },
+    "cleanup:support-32ce4c75ea100cefc6c0388987bbfffecd54de7562700cdd5f288e2ae1899374": {
+      "checkpoint": {
+        "commit": "b1eead19a9a29bd24e525e892d4f7ac4c83b6bf5",
+        "path": "research/math-fleet/workers/w9061602/SUBMISSION.json"
+      },
+      "destination": "https://github.com/lefttosolve2/open-math-agents/pull/226118",
+      "expires_at": null,
+      "generation": 2,
+      "opened_at": "2026-12-05T19:07:32Z",
+      "phase": "complete",
+      "run_id": "w9061602-erdos1191-endpoint",
+      "support": {
+        "deliverable": "Prove and verify the exact canonical reduction Erdos1191.erdos_1191.parts.i.R2.H1.R3.H1.R1 for the bounded-normalization compactness obstruction using the weighted integer endpoint statistic. Coordinate with the existing W96 owner. Preserve its signed parent and pending H1. Stage the new reduction only after checking eligibility, statement fidelity and the official verifier.",
+        "input": {
+          "commit": "2294e8447f09ed968ae7aa61fc046f9b162974b2",
+          "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff/WEIGHTED-ENDPOINT-CRITERION.md"
+        },
+        "parent": "lefttosolve:Erdos1191.erdos_1191.parts.i",
+        "scope": "erdos1191-parts-i-r2-h1-r3-h1-r1"
+      }
+    },
+    "cleanup:support-63eb97653635334b2bb83b4bf848fc7e38294bab79df920cf96bae7e66994fc2": {
+      "checkpoint": {
+        "commit": "f473a422d071b8ca93c861d27d0ed8e506c651ae",
+        "path": "research/math-fleet/workers/w9061606/clean-fork/inputs.json"
+      },
+      "expires_at": null,
+      "generation": 0,
+      "opened_at": "2026-12-08T06:23:27.006000Z",
+      "phase": "work",
+      "run_id": null,
+      "support": {
+        "deliverable": "Use an already-provisioned local Linux Lean 4.33.1 and exact Mathlib/formal-conjectures environment to check the clean, Git-fetchable fork commit c4408679f027f149a538b19532e0d8e19407f366. Verify the two-file delta and exact blobs listed in the immutable inputs. Run the unmodified tools/check.sh on the reduction, then the warning-free child proof, in the same clean checkout. Return exit codes, commands, complete verdicts, raw stdout/stderr, toolchain and pins to this worker by immutable link. This is an independent Linux check. Do not dispatch a hosted job, file a proof, update a PR or alter the checked files. If the parent worker has already obtained both clean stock verdicts, reconcile the existing receipts instead.",
+        "input": {
+          "commit": "f473a422d071b8ca93c861d27d0ed8e506c651ae",
+          "path": "research/math-fleet/workers/w9061606/clean-fork/inputs.json"
+        },
+        "parent": "cleanup:repair-erdos1191-weighted-endpoint-transport-h1",
+        "scope": "warm-linux-endpoint-fork-verification"
+      }
+    },
+    "cleanup:w96-erdos1191i-endpoint-transport-h1": {
+      "checkpoint": {
+        "commit": "a24ecc58dedf32127a31b2795cd0c3f56bd0c88b",
+        "path": "research/math-fleet/workers/w9061607/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 1,
+      "opened_at": "2026-12-08T04:11:52.955680Z",
+      "phase": "blocked",
+      "reason": "Duplicate of earlier owner W9061606, cleanup:repair-erdos1191-weighted-endpoint-transport-h1, for the identical Erdős 1191(i) H1. Source, lint, existing native-run link and the single parent PR #226118 are in the immutable handoff. Do not dispatch again.",
+      "run_id": "w9061607-w96-endpoint-h1"
+    },
+    "lefttosolve:Erdos1191.erdos_1191.parts.i": {
+      "checkpoint": {
+        "commit": "dc6b17da25e76f1012ce619be682cf54efaf3685",
+        "path": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w9061565/Results.md"
+      },
+      "expires_at": "2026-12-07T03:45:44Z",
+      "generation": 5,
+      "opened_at": "2026-12-05T02:28:15Z",
+      "phase": "work",
+      "reason": "Exact prize-track assignment after checking the worker claims, pending root submissions and the live problem index. The earlier ready handoff mo-259626 is held behind existing filings.",
+      "run_id": "w9061565-erdos1191i-sidon",
+      "worker": "w69",
+      "worker_branch": "research/math-fleet/w69"
+    }
+  },
+  "legacy_commit": "1d608f91f784e14a1c7eed4090067c745a44a67c",
+  "legacy_revision": 1792,
+  "legacy_path": "research/math-fleet/CONTROL.json",
+  "legacy_full_json_has_1191_string": false,
+  "main_commit": "575eea48b476754d95b7f7c53b25b317ae876598",
+  "interpretation": "No exact fixed-width lower-mass scope appears. Preserve broader historical root/H1 assignments and the existing warm-Linux verification offer; this proposal acquires none of those scopes.",
+  "no_registry_mutation": true
+}

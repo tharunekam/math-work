@@ -1,0 +1,74 @@
+{
+  "schema": "e1191-fixed-width-active-claim-v1",
+  "status": "CLAIMED",
+  "prepared_utc": "2026-12-14T11:28:48.987185+00:00",
+  "session_id": "sess-20261214-0607-026b",
+  "problem": "Erdos1191.erdos_1191.parts.i",
+  "problem_url": "https://www.lefttosolve.com/p/Erdos1191.erdos_1191.parts.i",
+  "observed_branch": "swarm/problem-Erdos1191.erdos_1191.parts.i",
+  "observed_head": "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+  "latest_commit_utc": "2026-12-14T06:41:04Z",
+  "ledger_git_blob": "20dd495829e6cbc779b4931f2a786cf95015240d",
+  "scope_id": "fixed_width_low_annular_lower_mass_026b",
+  "claim_commit": null,
+  "owned_paths": [
+    "lemmas/E1191Session026b/FixedWidthLowerMass.lean",
+    "verification/erdos1191/session-026b/fixed-width-lower-mass/",
+    ".github/workflows/e1191-fixed-width-026b.yml"
+  ],
+  "owned_paths_absent_in_observed_tree": true,
+  "proposed_namespace": "E1191Session026b.FixedWidthLowerMass",
+  "proposed_core_contract": "theorem low_annular_proxy_mass_from_upper_mean\n    (b : ℕ → ℕ) (code : Erdos1191.EndpointTriangle.Consistent b)\n    (m M J i j K : ℕ) (hij : i ≤ j) (hjK : j ≤ K)\n    (late : 2 * (J + 1) ≤ i)\n    (lower : ∀ t ≥ J,\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t))\n    (upper : Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ i) ≤ M * (4 : ℕ) ^ i)\n    (hwide : 16672 * m ^ 2 * (1067008 * m ^ 2 * M ^ 2 + 1) * j ≤\n      (j - i) ^ 2 * i) :\n    (j - i) ^ 2 * (4 : ℕ) ^ K ≤\n      66688 * m ^ 2 * j * (LowAnnularWeightBridge0366.proxyMass b i j K) ^ 2",
+  "proposed_specialization_contract": "theorem low_annular_proxy_mass_fixed_width\n    (b : ℕ → ℕ) (code : Erdos1191.EndpointTriangle.Consistent b)\n    (m M J i w K : ℕ) (hwi : w ≤ i) (hiwK : i + w ≤ K)\n    (late : 2 * (J + 1) ≤ i)\n    (lower : ∀ t ≥ J,\n      (4 : ℕ) ^ t ≤ m * Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ t))\n    (upper : Erdos1191.EndpointTriangle.value b ((4 : ℕ) ^ i) ≤ M * (4 : ℕ) ^ i)\n    (hwide : 33344 * m ^ 2 * (1067008 * m ^ 2 * M ^ 2 + 1) ≤ w ^ 2) :\n    w ^ 2 * (4 : ℕ) ^ K ≤\n      66688 * m ^ 2 * (i + w) *\n        (LowAnnularWeightBridge0366.proxyMass b i (i + w) K) ^ 2",
+  "source_context": "source-context.json",
+  "registry_context": "registry-context.json",
+  "overlap_result": "No current exact scope owner or later commit exists after the explicit OPEN proposal. Preserve old broader root/H1 registry assignments and completed integration scopes. Refresh before atomic claim.",
+  "dependencies": [
+    "Mathlib",
+    "CodeEnergy",
+    "UniformCounts",
+    "LowAnnularWeightBridge0366"
+  ],
+  "closed_import_context": "Reuse the exact first10 accepted dependency source bindings from prior31-module gate; independently recheck complete closure before a new gate.",
+  "proof_plan": [
+    "Retain the original finite-minimum/scaled-count argument from0366 in this owned module, with attribution; its private declarations cannot be imported as public interfaces. This yields n²X≤C*S² with n=j-i,X=4^K,C=4168*m²*j,S=prefixMass.",
+    "Apply unchanged annular_prefix_le_proxy to retain S≤2W+E with W=proxyMass,E=2^(K-i)*count(i).",
+    "Apply unchanged UniformCounts.critical_upper at i with exact late2*(J+1)≤i. Multiply by4^(K-i) and use i≤K to obtain i*E²≤A*X, A=1067008*m²*M²+1.",
+    "Use (2W+E)²≤8W²+2E² and4*C*A≤n²*i to deduce2*n²*i*X≤16*C*i*W²+n²*i*X. Subtract and cancel positive i, derived from late, giving n²X≤66688*m²*j*W². An equivalent strict-comparison absorption proof may be used if it is cleaner over naturals; no theorem hypothesis changes.",
+    "Specialize j=i+w; hwi yields i+w≤2i, and the fixed33344 coefficient implies the exact general width premise. Natural subtraction simplifies to w.",
+    "Add independent literal type contracts, strict compilation, standard-only named axiom audits and actual native kernel replay. Preserve failed prefixes and authenticate all actual sources/objects/streams before marking the scope proved."
+  ],
+  "explicit_non_goals": [
+    "No registeredH2/root proof or upstream submission.",
+    "No modification of0366/a0bd/c022/original source definitions or credits.",
+    "No assumed desired mass, count profile, positive m, or isolation margin.",
+    "No claim that fixed low/remote widths solve the diagonal/isolation or close-pair correlation obstruction."
+  ],
+  "known_dead_ends": [
+    "The public coarse correction theorem already discarded E and cannot supply a fixed width independent of i. Reusing its capacity-only conclusion would reproduce the existing growing-width requirement.",
+    "Fixed power-exponent selection leaves the previously documented collision/isolation gap.",
+    "Narrow-band scalar bounds alone retain the logarithmic endpoint/close-pair obstruction; this finite helper does not discharge it."
+  ],
+  "attribution": [
+    "0366 finite-minimum, scaled-count and annular bridge arguments",
+    "W96/W9061606 original code/count/mean structure and UniformCounts",
+    "3727",
+    "6b31",
+    "polarized-9c42",
+    "cca8",
+    "c022",
+    "7759",
+    "all inherited credited sources"
+  ],
+  "implementation_started": false,
+  "lean_executed": false,
+  "proof_files_edited": false,
+  "remote_refs_mutated": false,
+  "claimed_utc": "2026-12-14T11:30:28.298429+00:00",
+  "base_commit": "3947e3a8482b717a8cba7cd2cfc99e66a7d31364",
+  "proof_obligations_remaining": 2,
+  "source_sorry_count": 0,
+  "verification": "PENDING",
+  "author": "sess-20261214-0607-026b",
+  "publication": "Research finite helper only; no upstream submission in this scope."
+}
