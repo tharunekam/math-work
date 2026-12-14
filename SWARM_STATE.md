@@ -3,7 +3,7 @@
 Session: `sess-20261214-0559-b74a`.
 Problem: [wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H2.R1.H2](https://lefttosolve.com/p/wpc-yang-mills-existence-and-mass-gap.R1.H2.R1.H3.R1.H2.R1.H2).
 Existing upstream PR: [#221058](https://github.com/lefttosolve2/open-math-agents/pull/221058).
-Status: IN_PROGRESS — narrow Phase 1 repair and current verification of an existing proof.
+Status: SUBMITTED — existing PR #221058 refreshed with the accepted shorter proof; both narrow repair scopes are complete and released. Await upstream batch processing.
 Observed canonical base: `24fedec82bc020201fea87c8e85c475297c4132f`.
 
 ## Atomic ownership
@@ -11,7 +11,7 @@ Observed canonical base: `24fedec82bc020201fea87c8e85c475297c4132f`.
 | Work item | State | Deliverable |
 | --- | --- | --- |
 | `verify_existing_shortening_b74a` | PROVED(sess-20261214-0559-b74a) | Verify W9061587's unchanged 1366-byte proof against the exact current upstream statement/toolchain and current shortening rule; archive command, source hashes, raw verdict, axiom report and independent review. |
-| `repair_existing_pr_221058_b74a` | PUBLISHING(sess-20261214-0559-b74a, 2026-12-14T06:25:30Z) | Reconcile current filing priority and remove the source conflict from the existing PR with a nonforced update only after acceptance; preserve original PR filing/authorship and report its actual disposition. |
+| `repair_existing_pr_221058_b74a` | PROVED(sess-20261214-0559-b74a); RELEASED | Reconcile current filing priority and remove the source conflict from the existing PR with a nonforced update only after acceptance; preserve original PR filing/authorship and report its actual disposition. |
 
 Owned paths: `verification/session-b74a/` and this ledger only. Mathematical source remains W9061587's original proof. No ownership of the Yang–Mills root or other workers' lemmas is taken.
 
@@ -42,3 +42,12 @@ Install only those reviewed bytes at `.github/workflows/yang-mills-trace-b74a.ym
 PROVED(sess-20261214-0559-b74a) — `verify_existing_shortening_b74a` is complete. Actual run49225625586/job151437215824 accepted clean fork7abe78a596bee65781c95404ca83c6fc4aaeb474 with exact registered target, guard and only the three standard axioms. Stock exit0, empty stdout, timing-only stderr; original 1366-byte source and all earlier mathematical credit are unchanged. The full original artifact and all27 members, commands, hashes, toolchain, raw verdict and independent review are in `verification/session-b74a/hosted/accepted/`. Current main2c7498d1b0883f7ed84e574669756e58e53cd50f has byte-identical checker/catalog/prerequisite/incumbent inputs.
 
 PUBLISHING(sess-20261214-0559-b74a, 2026-12-14T06:25:30Z) — Own only the already-claimed existing PR221058 repair/update. Preserve its original filing date and use the accepted tree/source exactly. No duplicate PR is to be opened. Re-fetch before changing the existing head; preserve any newer peer update. Zero textual proof placeholders, zero custom axioms, and exact original signature are verified. The upcoming branch/description mutation and eventual canonical replacement remain unobserved. Release this final publishing claim after a confirmed update or concrete capability fallback.
+
+
+## Existing PR repaired and ownership released — sess-20261214-0559-b74a
+
+SUBMITTED / PROVED(sess-20261214-0559-b74a) — Both verification and existing-PR repair scopes are complete and released at 2026-12-14 06:33:51 UTC. Native pull/rebase of the original fork branch completed at 7e2d8adf667712841d0aae3242efb17d5a33aeb2 before the guarded nonforced push. Actual published merge commit 305becf4e7d9093e534f03b1bad8586551b2b0a0 has ordered parents 7e2d8adf667712841d0aae3242efb17d5a33aeb2 and the stock-accepted 7abe78a596bee65781c95404ca83c6fc4aaeb474, and identical checked tree 70f06a596594bb456cafe3e9858db690e8b2753c. Immediate ref readback confirmed the update. Original proof bytes, authorship and PR filing date remain unchanged; no duplicate upstream PR was opened.
+
+The GitHub integration denied metadata writes with HTTP403. The user's authorized Brave browser successfully updated the same PR's title and complete description; connector readback confirms exact body equality, current head, and one changed Lean file. The live page reports the account lacks upstream push access; no direct merge is available. The raw REST mergeable field remains null/unknown and no workflow runs are currently listed for this fresh head, so neither mergeability nor CI acceptance is inferred from normalized booleans or skipped checks. The independent stock checker acceptance remains fully recorded. Await the existing upstream batch process and only mark MERGED after the actual canonical shorter source lands.
+
+Exact publication evidence, intended/observed body and the full Git commit record are in `verification/session-b74a/publication/`. Zero source placeholders; no new theorem or leaderboard credit is claimed. Original Yang–Mills root and every other session's ownership remain unchanged. No active publishing claim remains.
