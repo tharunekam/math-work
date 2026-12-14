@@ -1,0 +1,464 @@
+Updating f1df785..ea008e8
+Fast-forward
+ .../erdos128-fin10-front-probe-session-3kmy.yml    |  119 +
+ SWARM_STATE.md                                     |    7 +
+ .../erdos128/session-3kmy/CURRENT_HANDOFF.json     |   31 +-
+ .../diagnostics/component-to-front.patch           |  170 ++
+ .../diagnostics/front-probe-exact-derivation.json  |   71 +
+ .../front-probe-independent-review.json            |   89 +
+ .../diagnostics/front-probe-review.json            |  110 +
+ .../geometry-probe-49236903793/annotations.json    |    1 +
+ .../geometry-probe-49236903793/artifacts.json      |    1 +
+ .../geometry-probe-49236903793/check.json          |    1 +
+ .../failure-summary.json                           |   42 +
+ .../job-log-retrieval-error.json                   |    7 +
+ .../geometry-probe-49236903793/jobs.json           |    1 +
+ .../retrieval-index.json                           |   47 +
+ .../run-log-recovery.json                          |    4 +
+ .../geometry-probe-49236903793/run.json            |    1 +
+ .../diagnostics/owned-cache-cleanup.json           |  104 +
+ .../session-3kmy/diagnostics/probe_fin10_front.py  |  531 ++++
+ .../diagnostics/workflow-to-front.patch            |  122 +
+ .../run-49246882411/0000-genuine-lake-path.stderr  |    0
+ .../run-49246882411/0000-genuine-lake-path.stdout  |    1 +
+ .../run-49246882411/0001-compiler-version.stderr   |    0
+ .../run-49246882411/0001-compiler-version.stdout   |    1 +
+ .../run-49246882411/0002-source-commit.stderr      |    0
+ .../run-49246882411/0002-source-commit.stdout      |    1 +
+ .../checks/run-49246882411/0003-source-tree.stderr |    0
+ .../checks/run-49246882411/0003-source-tree.stdout |    1 +
+ .../run-49246882411/0004-harness-commit.stderr     |    0
+ .../run-49246882411/0004-harness-commit.stdout     |    1 +
+ .../run-49246882411/0005-before-formal-head.stderr |    0
+ .../run-49246882411/0005-before-formal-head.stdout |    1 +
+ .../0006-before-formal-clean.stderr                |    0
+ .../0006-before-formal-clean.stdout                |    0
+ .../run-49246882411/0007-before-Cli-head.stderr    |    0
+ .../run-49246882411/0007-before-Cli-head.stdout    |    1 +
+ .../run-49246882411/0008-before-Cli-clean.stderr   |    0
+ .../run-49246882411/0008-before-Cli-clean.stdout   |    0
+ .../0009-before-LeanSearchClient-head.stderr       |    0
+ .../0009-before-LeanSearchClient-head.stdout       |    1 +
+ .../0010-before-LeanSearchClient-clean.stderr      |    0
+ .../0010-before-LeanSearchClient-clean.stdout      |    0
+ .../run-49246882411/0011-before-Qq-head.stderr     |    0
+ .../run-49246882411/0011-before-Qq-head.stdout     |    1 +
+ .../run-49246882411/0012-before-Qq-clean.stderr    |    0
+ .../run-49246882411/0012-before-Qq-clean.stdout    |    0
+ .../run-49246882411/0013-before-aesop-head.stderr  |    0
+ .../run-49246882411/0013-before-aesop-head.stdout  |    1 +
+ .../run-49246882411/0014-before-aesop-clean.stderr |    0
+ .../run-49246882411/0014-before-aesop-clean.stdout |    0
+ .../0015-before-batteries-head.stderr              |    0
+ .../0015-before-batteries-head.stdout              |    1 +
+ .../0016-before-batteries-clean.stderr             |    0
+ .../0016-before-batteries-clean.stdout             |    0
+ .../0017-before-importGraph-head.stderr            |    0
+ .../0017-before-importGraph-head.stdout            |    1 +
+ .../0018-before-importGraph-clean.stderr           |    0
+ .../0018-before-importGraph-clean.stdout           |    0
+ .../0019-before-mathlib-head.stderr                |    0
+ .../0019-before-mathlib-head.stdout                |    1 +
+ .../0020-before-mathlib-clean.stderr               |    0
+ .../0020-before-mathlib-clean.stdout               |    0
+ .../0021-before-plausible-head.stderr              |    0
+ .../0021-before-plausible-head.stdout              |    1 +
+ .../0022-before-plausible-clean.stderr             |    0
+ .../0022-before-plausible-clean.stdout             |    0
+ .../0023-before-proofwidgets-head.stderr           |    0
+ .../0023-before-proofwidgets-head.stdout           |    1 +
+ .../0024-before-proofwidgets-clean.stderr          |    0
+ .../0024-before-proofwidgets-clean.stdout          |    0
+ .../checks/run-49246882411/0025-source-0000.stderr |    0
+ .../checks/run-49246882411/0025-source-0000.stdout |  109 +
+ .../checks/run-49246882411/0026-source-0001.stderr |    0
+ .../checks/run-49246882411/0026-source-0001.stdout |  360 +++
+ .../checks/run-49246882411/0027-source-0002.stderr |    0
+ .../checks/run-49246882411/0027-source-0002.stdout |  107 +
+ .../checks/run-49246882411/0028-source-0003.stderr |    0
+ .../checks/run-49246882411/0028-source-0003.stdout |  257 ++
+ .../checks/run-49246882411/0029-source-0004.stderr |    0
+ .../checks/run-49246882411/0029-source-0004.stdout |   40 +
+ .../checks/run-49246882411/0030-source-0005.stderr |    0
+ .../checks/run-49246882411/0030-source-0005.stdout |  178 ++
+ .../checks/run-49246882411/0031-source-0006.stderr |    0
+ .../checks/run-49246882411/0031-source-0006.stdout |  119 +
+ .../checks/run-49246882411/0032-source-0007.stderr |    0
+ .../checks/run-49246882411/0032-source-0007.stdout |  210 ++
+ .../checks/run-49246882411/0033-source-0008.stderr |    0
+ .../checks/run-49246882411/0033-source-0008.stdout |  133 +
+ .../checks/run-49246882411/0034-source-0009.stderr |    0
+ .../checks/run-49246882411/0034-source-0009.stdout |   93 +
+ .../checks/run-49246882411/0035-source-0010.stderr |    0
+ .../checks/run-49246882411/0035-source-0010.stdout |  153 ++
+ .../checks/run-49246882411/0036-source-0011.stderr |    0
+ .../checks/run-49246882411/0036-source-0011.stdout |  183 ++
+ .../checks/run-49246882411/0037-source-0012.stderr |    0
+ .../checks/run-49246882411/0037-source-0012.stdout |   54 +
+ .../checks/run-49246882411/0038-source-0013.stderr |    0
+ .../checks/run-49246882411/0038-source-0013.stdout |   27 +
+ .../checks/run-49246882411/0039-source-0014.stderr |    0
+ .../checks/run-49246882411/0039-source-0014.stdout |  127 +
+ .../checks/run-49246882411/0040-source-0015.stderr |    0
+ .../checks/run-49246882411/0040-source-0015.stdout |  113 +
+ .../checks/run-49246882411/0041-source-0016.stderr |    0
+ .../checks/run-49246882411/0041-source-0016.stdout |   87 +
+ .../checks/run-49246882411/0042-source-0017.stderr |    0
+ .../checks/run-49246882411/0042-source-0017.stdout |   48 +
+ .../0043-compile-Interpolation.stderr              |    0
+ .../0043-compile-Interpolation.stdout              |    0
+ .../0044-kernel-Interpolation.stderr               |    0
+ .../0044-kernel-Interpolation.stdout               |    1 +
+ .../run-49246882411/0045-compile-W160Mask.stderr   |    0
+ .../run-49246882411/0045-compile-W160Mask.stdout   |    0
+ .../run-49246882411/0046-kernel-W160Mask.stderr    |    0
+ .../run-49246882411/0046-kernel-W160Mask.stdout    |    1 +
+ .../0047-compile-SupportLift.stderr                |    0
+ .../0047-compile-SupportLift.stdout                |    0
+ .../run-49246882411/0048-kernel-SupportLift.stderr |    0
+ .../run-49246882411/0048-kernel-SupportLift.stdout |    1 +
+ .../run-49246882411/0049-compile-VegaDonors.stderr |    0
+ .../run-49246882411/0049-compile-VegaDonors.stdout |    5 +
+ .../run-49246882411/0050-kernel-VegaDonors.stderr  |    0
+ .../run-49246882411/0050-kernel-VegaDonors.stdout  |    1 +
+ ...compile-E128Session1a4f.CompactSelection.stderr |    0
+ ...compile-E128Session1a4f.CompactSelection.stdout |    0
+ ...-kernel-E128Session1a4f.CompactSelection.stderr |    0
+ ...-kernel-E128Session1a4f.CompactSelection.stdout |    1 +
+ ...-compile-E128Session1a4f.Compact.Algebra.stderr |    0
+ ...-compile-E128Session1a4f.Compact.Algebra.stdout |    0
+ ...4-kernel-E128Session1a4f.Compact.Algebra.stderr |    0
+ ...4-kernel-E128Session1a4f.Compact.Algebra.stdout |    1 +
+ ...compile-E128Session1a4f.Compact.Capacity.stderr |    0
+ ...compile-E128Session1a4f.Compact.Capacity.stdout |    0
+ ...-kernel-E128Session1a4f.Compact.Capacity.stderr |    0
+ ...-kernel-E128Session1a4f.Compact.Capacity.stdout |    1 +
+ ...057-compile-E128Session1a4f.Compact.Half.stderr |    0
+ ...057-compile-E128Session1a4f.Compact.Half.stdout |    0
+ ...0058-kernel-E128Session1a4f.Compact.Half.stderr |    0
+ ...0058-kernel-E128Session1a4f.Compact.Half.stdout |    1 +
+ ...pile-E128Session1a4f.Compact.Certificate.stderr |    0
+ ...pile-E128Session1a4f.Compact.Certificate.stdout |    0
+ ...rnel-E128Session1a4f.Compact.Certificate.stderr |    0
+ ...rnel-E128Session1a4f.Compact.Certificate.stdout |    1 +
+ ...061-compile-E128Session1a4f.Compact.Tree.stderr |    0
+ ...061-compile-E128Session1a4f.Compact.Tree.stdout |    0
+ ...0062-kernel-E128Session1a4f.Compact.Tree.stderr |    0
+ ...0062-kernel-E128Session1a4f.Compact.Tree.stdout |    1 +
+ .../0063-compile-E128Session46fb.Reflection.stderr |    0
+ .../0063-compile-E128Session46fb.Reflection.stdout |    0
+ .../0064-kernel-E128Session46fb.Reflection.stderr  |    0
+ .../0064-kernel-E128Session46fb.Reflection.stdout  |    1 +
+ .../0065-compile-E128Session46fb.D2Domain.stderr   |    0
+ .../0065-compile-E128Session46fb.D2Domain.stdout   |    0
+ .../0066-kernel-E128Session46fb.D2Domain.stderr    |    0
+ .../0066-kernel-E128Session46fb.D2Domain.stdout    |    1 +
+ .../0067-compile-E128Session46fb.D2Assemble.stderr |    0
+ .../0067-compile-E128Session46fb.D2Assemble.stdout |    0
+ .../0068-kernel-E128Session46fb.D2Assemble.stderr  |    0
+ .../0068-kernel-E128Session46fb.D2Assemble.stdout  |    1 +
+ ...69-compile-E128Session46fb.D2Node5Common.stderr |    0
+ ...69-compile-E128Session46fb.D2Node5Common.stdout |    0
+ ...070-kernel-E128Session46fb.D2Node5Common.stderr |    0
+ ...070-kernel-E128Session46fb.D2Node5Common.stdout |    1 +
+ ...-compile-E128Session46fb.D2Node5Leaf0000.stderr |    0
+ ...-compile-E128Session46fb.D2Node5Leaf0000.stdout |    0
+ ...2-kernel-E128Session46fb.D2Node5Leaf0000.stderr |    0
+ ...2-kernel-E128Session46fb.D2Node5Leaf0000.stdout |    1 +
+ ...-compile-E128Session46fb.D2Node5Leaf0001.stderr |    0
+ ...-compile-E128Session46fb.D2Node5Leaf0001.stdout |    0
+ ...4-kernel-E128Session46fb.D2Node5Leaf0001.stderr |    0
+ ...4-kernel-E128Session46fb.D2Node5Leaf0001.stdout |    1 +
+ .../0075-compile-E128Expected46fb.stderr           |    0
+ .../0075-compile-E128Expected46fb.stdout           |    0
+ .../0076-kernel-E128Expected46fb.stderr            |    0
+ .../0076-kernel-E128Expected46fb.stdout            |    1 +
+ .../run-49246882411/0077-named-axioms.stderr       |    0
+ .../run-49246882411/0077-named-axioms.stdout       |   47 +
+ .../run-49246882411/0078-after-formal-head.stderr  |    0
+ .../run-49246882411/0078-after-formal-head.stdout  |    1 +
+ .../run-49246882411/0079-after-formal-clean.stderr |    0
+ .../run-49246882411/0079-after-formal-clean.stdout |    0
+ .../run-49246882411/0080-after-Cli-head.stderr     |    0
+ .../run-49246882411/0080-after-Cli-head.stdout     |    1 +
+ .../run-49246882411/0081-after-Cli-clean.stderr    |    0
+ .../run-49246882411/0081-after-Cli-clean.stdout    |    0
+ .../0082-after-LeanSearchClient-head.stderr        |    0
+ .../0082-after-LeanSearchClient-head.stdout        |    1 +
+ .../0083-after-LeanSearchClient-clean.stderr       |    0
+ .../0083-after-LeanSearchClient-clean.stdout       |    0
+ .../run-49246882411/0084-after-Qq-head.stderr      |    0
+ .../run-49246882411/0084-after-Qq-head.stdout      |    1 +
+ .../run-49246882411/0085-after-Qq-clean.stderr     |    0
+ .../run-49246882411/0085-after-Qq-clean.stdout     |    0
+ .../run-49246882411/0086-after-aesop-head.stderr   |    0
+ .../run-49246882411/0086-after-aesop-head.stdout   |    1 +
+ .../run-49246882411/0087-after-aesop-clean.stderr  |    0
+ .../run-49246882411/0087-after-aesop-clean.stdout  |    0
+ .../0088-after-batteries-head.stderr               |    0
+ .../0088-after-batteries-head.stdout               |    1 +
+ .../0089-after-batteries-clean.stderr              |    0
+ .../0089-after-batteries-clean.stdout              |    0
+ .../0090-after-importGraph-head.stderr             |    0
+ .../0090-after-importGraph-head.stdout             |    1 +
+ .../0091-after-importGraph-clean.stderr            |    0
+ .../0091-after-importGraph-clean.stdout            |    0
+ .../run-49246882411/0092-after-mathlib-head.stderr |    0
+ .../run-49246882411/0092-after-mathlib-head.stdout |    1 +
+ .../0093-after-mathlib-clean.stderr                |    0
+ .../0093-after-mathlib-clean.stdout                |    0
+ .../0094-after-plausible-head.stderr               |    0
+ .../0094-after-plausible-head.stdout               |    1 +
+ .../0095-after-plausible-clean.stderr              |    0
+ .../0095-after-plausible-clean.stdout              |    0
+ .../0096-after-proofwidgets-head.stderr            |    0
+ .../0096-after-proofwidgets-head.stdout            |    1 +
+ .../0097-after-proofwidgets-clean.stderr           |    0
+ .../0097-after-proofwidgets-clean.stdout           |    0
+ .../session-46fb/checks/run-49246882411/SHA256SUMS |  244 ++
+ .../checks/run-49246882411/artifact.zip            |  Bin 0 -> 2336551 bytes
+ .../checks/run-49246882411/commands.json           | 2641 ++++++++++++++++++++
+ .../checks/run-49246882411/compact14.json          |   69 +
+ .../run-49246882411/controlled-environment.json    |   11 +
+ .../checks/run-49246882411/originals.json          |   41 +
+ .../session-46fb/checks/run-49246882411/pins.json  |   32 +
+ .../checks/run-49246882411/progress.json           |  486 ++++
+ .../checks/run-49246882411/request.json            |  323 +++
+ .../checks/run-49246882411/runtime-after.json      |   36 +
+ .../checks/run-49246882411/runtime-before.json     |   36 +
+ .../checks/run-49246882411/runtime.json            |   64 +
+ .../checks/run-49246882411/verdict.json            |  694 +++++
+ .../erdos128/session-46fb/harness/active.json      |   13 +-
+ .../shards/full-d2/source/commit-payload.txt       |    6 +
+ .../shards/full-d2/source/derivation.json          |   27 +
+ .../shards/full-d2/source/request.json             |   43 +
+ 232 files changed, 8707 insertions(+), 10 deletions(-)
+ create mode 100644 .github/workflows/erdos128-fin10-front-probe-session-3kmy.yml
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/component-to-front.patch
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/front-probe-exact-derivation.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/front-probe-independent-review.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/front-probe-review.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/annotations.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/artifacts.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/check.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/failure-summary.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/job-log-retrieval-error.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/jobs.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/retrieval-index.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/run-log-recovery.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/geometry-probe-49236903793/run.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/owned-cache-cleanup.json
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/probe_fin10_front.py
+ create mode 100644 verification/erdos128/session-3kmy/diagnostics/workflow-to-front.patch
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0000-genuine-lake-path.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0000-genuine-lake-path.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0001-compiler-version.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0001-compiler-version.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0002-source-commit.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0002-source-commit.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0003-source-tree.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0003-source-tree.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0004-harness-commit.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0004-harness-commit.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0005-before-formal-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0005-before-formal-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0006-before-formal-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0006-before-formal-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0007-before-Cli-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0007-before-Cli-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0008-before-Cli-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0008-before-Cli-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0009-before-LeanSearchClient-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0009-before-LeanSearchClient-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0010-before-LeanSearchClient-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0010-before-LeanSearchClient-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0011-before-Qq-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0011-before-Qq-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0012-before-Qq-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0012-before-Qq-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0013-before-aesop-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0013-before-aesop-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0014-before-aesop-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0014-before-aesop-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0015-before-batteries-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0015-before-batteries-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0016-before-batteries-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0016-before-batteries-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0017-before-importGraph-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0017-before-importGraph-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0018-before-importGraph-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0018-before-importGraph-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0019-before-mathlib-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0019-before-mathlib-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0020-before-mathlib-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0020-before-mathlib-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0021-before-plausible-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0021-before-plausible-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0022-before-plausible-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0022-before-plausible-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0023-before-proofwidgets-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0023-before-proofwidgets-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0024-before-proofwidgets-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0024-before-proofwidgets-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0025-source-0000.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0025-source-0000.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0026-source-0001.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0026-source-0001.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0027-source-0002.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0027-source-0002.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0028-source-0003.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0028-source-0003.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0029-source-0004.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0029-source-0004.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0030-source-0005.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0030-source-0005.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0031-source-0006.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0031-source-0006.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0032-source-0007.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0032-source-0007.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0033-source-0008.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0033-source-0008.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0034-source-0009.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0034-source-0009.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0035-source-0010.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0035-source-0010.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0036-source-0011.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0036-source-0011.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0037-source-0012.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0037-source-0012.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0038-source-0013.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0038-source-0013.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0039-source-0014.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0039-source-0014.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0040-source-0015.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0040-source-0015.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0041-source-0016.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0041-source-0016.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0042-source-0017.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0042-source-0017.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0043-compile-Interpolation.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0043-compile-Interpolation.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0044-kernel-Interpolation.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0044-kernel-Interpolation.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0045-compile-W160Mask.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0045-compile-W160Mask.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0046-kernel-W160Mask.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0046-kernel-W160Mask.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0047-compile-SupportLift.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0047-compile-SupportLift.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0048-kernel-SupportLift.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0048-kernel-SupportLift.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0049-compile-VegaDonors.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0049-compile-VegaDonors.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0050-kernel-VegaDonors.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0050-kernel-VegaDonors.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0051-compile-E128Session1a4f.CompactSelection.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0051-compile-E128Session1a4f.CompactSelection.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0052-kernel-E128Session1a4f.CompactSelection.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0052-kernel-E128Session1a4f.CompactSelection.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0053-compile-E128Session1a4f.Compact.Algebra.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0053-compile-E128Session1a4f.Compact.Algebra.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0054-kernel-E128Session1a4f.Compact.Algebra.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0054-kernel-E128Session1a4f.Compact.Algebra.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0055-compile-E128Session1a4f.Compact.Capacity.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0055-compile-E128Session1a4f.Compact.Capacity.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0056-kernel-E128Session1a4f.Compact.Capacity.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0056-kernel-E128Session1a4f.Compact.Capacity.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0057-compile-E128Session1a4f.Compact.Half.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0057-compile-E128Session1a4f.Compact.Half.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0058-kernel-E128Session1a4f.Compact.Half.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0058-kernel-E128Session1a4f.Compact.Half.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0059-compile-E128Session1a4f.Compact.Certificate.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0059-compile-E128Session1a4f.Compact.Certificate.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0060-kernel-E128Session1a4f.Compact.Certificate.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0060-kernel-E128Session1a4f.Compact.Certificate.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0061-compile-E128Session1a4f.Compact.Tree.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0061-compile-E128Session1a4f.Compact.Tree.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0062-kernel-E128Session1a4f.Compact.Tree.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0062-kernel-E128Session1a4f.Compact.Tree.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0063-compile-E128Session46fb.Reflection.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0063-compile-E128Session46fb.Reflection.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0064-kernel-E128Session46fb.Reflection.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0064-kernel-E128Session46fb.Reflection.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0065-compile-E128Session46fb.D2Domain.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0065-compile-E128Session46fb.D2Domain.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0066-kernel-E128Session46fb.D2Domain.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0066-kernel-E128Session46fb.D2Domain.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0067-compile-E128Session46fb.D2Assemble.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0067-compile-E128Session46fb.D2Assemble.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0068-kernel-E128Session46fb.D2Assemble.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0068-kernel-E128Session46fb.D2Assemble.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0069-compile-E128Session46fb.D2Node5Common.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0069-compile-E128Session46fb.D2Node5Common.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0070-kernel-E128Session46fb.D2Node5Common.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0070-kernel-E128Session46fb.D2Node5Common.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0071-compile-E128Session46fb.D2Node5Leaf0000.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0071-compile-E128Session46fb.D2Node5Leaf0000.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0072-kernel-E128Session46fb.D2Node5Leaf0000.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0072-kernel-E128Session46fb.D2Node5Leaf0000.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0073-compile-E128Session46fb.D2Node5Leaf0001.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0073-compile-E128Session46fb.D2Node5Leaf0001.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0074-kernel-E128Session46fb.D2Node5Leaf0001.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0074-kernel-E128Session46fb.D2Node5Leaf0001.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0075-compile-E128Expected46fb.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0075-compile-E128Expected46fb.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0076-kernel-E128Expected46fb.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0076-kernel-E128Expected46fb.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0077-named-axioms.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0077-named-axioms.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0078-after-formal-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0078-after-formal-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0079-after-formal-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0079-after-formal-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0080-after-Cli-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0080-after-Cli-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0081-after-Cli-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0081-after-Cli-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0082-after-LeanSearchClient-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0082-after-LeanSearchClient-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0083-after-LeanSearchClient-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0083-after-LeanSearchClient-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0084-after-Qq-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0084-after-Qq-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0085-after-Qq-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0085-after-Qq-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0086-after-aesop-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0086-after-aesop-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0087-after-aesop-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0087-after-aesop-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0088-after-batteries-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0088-after-batteries-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0089-after-batteries-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0089-after-batteries-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0090-after-importGraph-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0090-after-importGraph-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0091-after-importGraph-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0091-after-importGraph-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0092-after-mathlib-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0092-after-mathlib-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0093-after-mathlib-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0093-after-mathlib-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0094-after-plausible-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0094-after-plausible-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0095-after-plausible-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0095-after-plausible-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0096-after-proofwidgets-head.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0096-after-proofwidgets-head.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0097-after-proofwidgets-clean.stderr
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/0097-after-proofwidgets-clean.stdout
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/SHA256SUMS
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/artifact.zip
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/commands.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/compact14.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/controlled-environment.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/originals.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/pins.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/progress.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/request.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/runtime-after.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/runtime-before.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/runtime.json
+ create mode 100644 verification/erdos128/session-46fb/checks/run-49246882411/verdict.json
+ create mode 100644 verification/erdos128/session-46fb/shards/full-d2/source/commit-payload.txt
+ create mode 100644 verification/erdos128/session-46fb/shards/full-d2/source/derivation.json
+ create mode 100644 verification/erdos128/session-46fb/shards/full-d2/source/request.json
