@@ -1,0 +1,43 @@
+{
+  "status": "UNVERIFIED_OPTIMIZATION",
+  "source_commit": "7f41e24f16efcaab2c5d990bd3edb5cb1c37b3dc",
+  "source_blob": "7f5c8ffd514a3615cd470900501eec541d54409b",
+  "prior_sha256": "a884b9e105722acc39bf6cd2ff9fd41185620fe041c569730f91af44435c2659",
+  "sha256": "49fb24c99e4e83ed6ab8898d30b8ec583b0c05a71f1b14d1094a9e20450ae111",
+  "bytes": 357362,
+  "canonical_base": "64eeefc69e4afd73a9d56aa26f72e54bbb370e52",
+  "lean": "4.33.1",
+  "kernel": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "prior_run": 49362739000,
+  "prior_job": 151914025599,
+  "prior_verdict": "rejected: timeout with two cardinality errors",
+  "unchanged_packet_and_final_statement": true,
+  "comparison": "compare-fast-upper.json",
+  "replacements": [
+    {
+      "old": "    simpa only [Finset.card_univ, Finset.card_map, Fintype.card_fin] using size",
+      "new": "    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]\n    exact size",
+      "count": 3
+    },
+    {
+      "old": "end W402.LongestPath.Fixed.LocalCertificate.Capacity\n\nnamespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire",
+      "new": "\n/- The same admissible-row bound, with a single pruned endpoint sweep.\n   Only inclusion of the old row is needed by the soundness argument. -/\ndef upperPrecheck (b : PackedBoard) (u : Fin b.size) (v : Nat) : Bool :=\n  if h : v < b.size then\n    decide (u.val ≠ v ∧ blocked b.diagram b.diagram.markSet ⟨v,h⟩ = false)\n  else false\n\ndef upperKeep (b : PackedBoard) (u : Fin b.size) : Nat :=\n  W402.EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size u.val\n    (b.diagram.namedMask (upperPrecheck b u))\n\ndef fastUpperRow (b : PackedBoard) (u : Fin b.size) : Finset (Fin b.size) :=\n  let keep := upperKeep b u\n  Finset.univ.filter fun v => b.diagram.edge u.val v.val = true ∨\n    b.diagram.edge v.val u.val = true ∨ keep.testBit v.val = true\n\ntheorem upperRow_subset_fast (b : PackedBoard) (u : Fin b.size) :\n    upperRow b.diagram b.diagram.markSet u ⊆ fastUpperRow b u := by\n  intro v mem\n  have old := (Finset.mem_filter.mp mem).2\n  apply Finset.mem_filter.mpr\n  refine ⟨Finset.mem_univ _, ?_⟩\n  rcases old with direct | reverse | ⟨unequal, clear, notForbidden⟩\n  · exact Or.inl direct\n  · exact Or.inr (Or.inl reverse)\n  · refine Or.inr (Or.inr ?_)\n    have ne : u.val ≠ v.val := fun h => unequal (Fin.ext h)\n    have good : upperPrecheck b u v.val = true := by\n      simp [upperPrecheck, v.isLt, ne, clear]\n    have present := b.diagram.namedMask_bit (upperPrecheck b u) v good\n    change (upperKeep b u).testBit v.val = true\n    unfold upperKeep\n    have rowEq (i j : Nat) :\n        (b.rowBits i).testBit j = true ↔ j ∈ b.diagram.cachedNeighbors i := by\n      rw [b.diagram.cachedNeighbors_eq]\n      exact b.rowBits_mem i j\n    rw [W402.EndpointMasks.sweepRowsAll_eq _ _ rowEq, b.diagram.cachedNeighbors_eq]\n    cases gone : (W402.EndpointMasks.sweepAll b.diagram.neighbors b.size u.val\n        (b.diagram.namedMask (upperPrecheck b u))).testBit v.val with\n    | true => rfl\n    | false =>\n      have hit := W402.EndpointMasks.sweepAll_hit _ _ _ _ _ present gone\n      have bad : (W402.EndpointMasks.forbiddenEndpoints b.diagram.neighbors u.val).testBit v.val = true := by\n        simp only [W402.EndpointMasks.forbiddenEndpoints, Nat.testBit_or, Bool.or_eq_true_iff]\n        rcases hit with h3 | h7 | h15\n        · exact Or.inl (Or.inl h3)\n        · exact Or.inl (Or.inr h7)\n        · exact Or.inr h15\n      have impossible : false = true := notForbidden.symm.trans bad\n      cases impossible\n\ntheorem fast_edge_step (order : Nat) (board : PackedBoard) (span : board.size = 21)\n    (u v : Fin board.size) (tight : (fastUpperRow board u).card ≤ minimum board.diagram u)\n    (possible : v ∈ fastUpperRow board u)\n    (next : Excluded order (board.addOld u v)) : Excluded order board := by\n  intro V _ G _ a b rules maximal placed\n  obtain ⟨real⟩ := placed\n  have incl := upperRow_subset_fast board u\n  have lower := (minimum_le real rules u).trans\n    (degree_le_upper real rules _ (marks_two real) u (spanning_covers real rules span u))\n  have same : upperRow board.diagram board.diagram.markSet u = fastUpperRow board u :=\n    Finset.eq_of_subset_of_card_le incl (tight.trans lower)\n  have oldPossible : v ∈ upperRow board.diagram board.diagram.markSet u := by\n    rw [same]\n    exact possible\n  have edge := mandatory_edge real rules u v (spanning_covers real rules span u)\n    ((Finset.card_le_card incl).trans tight) oldPossible\n  obtain ⟨extended⟩ := Diagram.real_addOld real u v edge (fun h => h.symm)\n  exact next G rules maximal (board.real_old span.le u v extended)\n\nend W402.LongestPath.Fixed.LocalCertificate.Capacity\n\nnamespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire",
+      "count": 1
+    },
+    {
+      "old": "if enough : (upperRow b.diagram b.diagram.markSet v).card ≤ 2 then\n          some (single (mark_step n b span v enough))",
+      "new": "if enough : (fastUpperRow b v).card ≤ 2 then\n          some (single (mark_step n b span v ((Finset.card_le_card (upperRow_subset_fast b v)).trans enough)))",
+      "count": 1
+    },
+    {
+      "old": "let available := upperRow b.diagram b.diagram.markSet a\n        if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then\n          some (single (edge_step n b span a c ok.1 ok.2))",
+      "new": "let available := fastUpperRow b a\n        if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then\n          some (single (fast_edge_step n b span a c ok.1 ok.2))",
+      "count": 1
+    },
+    {
+      "old": "if low : (upperRow b.diagram b.diagram.markSet a).card < minimum b.diagram a then\n          some (finish (short_row n b span a low))",
+      "new": "if low : (fastUpperRow b a).card < minimum b.diagram a then\n          some (finish (short_row n b span a ((Finset.card_le_card (upperRow_subset_fast b a)).trans_lt low)))",
+      "count": 1
+    }
+  ]
+}

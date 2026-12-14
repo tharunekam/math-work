@@ -3268,7 +3268,8 @@ theorem spanning_excluded (order : Nat) (board : PackedBoard) (spans : 21 ≤ bo
   have size : Fintype.card V ≤ board.size := rules.cap.trans spans
   have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by
     apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    simpa only [Finset.card_univ, Finset.card_map, Fintype.card_fin] using size
+    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
+    exact size
   refine contradiction_of_dead real rules Finset.univ ?_ k dead
   intro _ _ w _
   have mem : w ∈ (Finset.univ : Finset (Fin board.size)).map real.name := by
@@ -3286,7 +3287,8 @@ theorem spanning_named_excluded (order : Nat) (board : PackedBoard) (spans : 21 
   have size : Fintype.card V ≤ board.size := rules.cap.trans spans
   have full : (Finset.univ : Finset (Fin board.size)).map real.name = Finset.univ := by
     apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    simpa only [Finset.card_univ, Finset.card_map, Fintype.card_fin] using size
+    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
+    exact size
   have covers : ∀ u ∈ (Finset.univ : Finset (Fin board.size)), ∀ w, G.Adj (real.name u) w → ∃ j, real.name j = w := by
     intro _ _ w _
     have mem : w ∈ (Finset.univ : Finset (Fin board.size)).map real.name := by
@@ -3349,7 +3351,8 @@ theorem spanning_covers (span : d.size = 21) (u : Fin d.size) :
     exact rules.cap
   have full : (Finset.univ : Finset (Fin d.size)).map real.name = Finset.univ := by
     apply Finset.eq_of_subset_of_card_le (Finset.subset_univ _)
-    simpa only [Finset.card_univ, Finset.card_map, Fintype.card_fin] using size
+    rw [Finset.card_map, Finset.card_univ, Fintype.card_fin]
+    exact size
   have member : w ∈ (Finset.univ : Finset (Fin d.size)).map real.name := by
     rw [full]
     exact Finset.mem_univ w
@@ -3402,6 +3405,77 @@ theorem short_row (order : Nat) (board : PackedBoard) (span : board.size = 21) (
   have upper := degree_le_upper real rules _ (marks_two real) u (spanning_covers real rules span u)
   exact (Nat.not_lt_of_ge (minimum_le real rules u)) (upper.trans_lt short)
 
+
+/- The same admissible-row bound, with a single pruned endpoint sweep.
+   Only inclusion of the old row is needed by the soundness argument. -/
+def upperPrecheck (b : PackedBoard) (u : Fin b.size) (v : Nat) : Bool :=
+  if h : v < b.size then
+    decide (u.val ≠ v ∧ blocked b.diagram b.diagram.markSet ⟨v,h⟩ = false)
+  else false
+
+def upperKeep (b : PackedBoard) (u : Fin b.size) : Nat :=
+  W402.EndpointMasks.sweepRowsAll b.diagram.cachedNeighbors b.rowBits b.size u.val
+    (b.diagram.namedMask (upperPrecheck b u))
+
+def fastUpperRow (b : PackedBoard) (u : Fin b.size) : Finset (Fin b.size) :=
+  let keep := upperKeep b u
+  Finset.univ.filter fun v => b.diagram.edge u.val v.val = true ∨
+    b.diagram.edge v.val u.val = true ∨ keep.testBit v.val = true
+
+theorem upperRow_subset_fast (b : PackedBoard) (u : Fin b.size) :
+    upperRow b.diagram b.diagram.markSet u ⊆ fastUpperRow b u := by
+  intro v mem
+  have old := (Finset.mem_filter.mp mem).2
+  apply Finset.mem_filter.mpr
+  refine ⟨Finset.mem_univ _, ?_⟩
+  rcases old with direct | reverse | ⟨unequal, clear, notForbidden⟩
+  · exact Or.inl direct
+  · exact Or.inr (Or.inl reverse)
+  · refine Or.inr (Or.inr ?_)
+    have ne : u.val ≠ v.val := fun h => unequal (Fin.ext h)
+    have good : upperPrecheck b u v.val = true := by
+      simp [upperPrecheck, v.isLt, ne, clear]
+    have present := b.diagram.namedMask_bit (upperPrecheck b u) v good
+    change (upperKeep b u).testBit v.val = true
+    unfold upperKeep
+    have rowEq (i j : Nat) :
+        (b.rowBits i).testBit j = true ↔ j ∈ b.diagram.cachedNeighbors i := by
+      rw [b.diagram.cachedNeighbors_eq]
+      exact b.rowBits_mem i j
+    rw [W402.EndpointMasks.sweepRowsAll_eq _ _ rowEq, b.diagram.cachedNeighbors_eq]
+    cases gone : (W402.EndpointMasks.sweepAll b.diagram.neighbors b.size u.val
+        (b.diagram.namedMask (upperPrecheck b u))).testBit v.val with
+    | true => rfl
+    | false =>
+      have hit := W402.EndpointMasks.sweepAll_hit _ _ _ _ _ present gone
+      have bad : (W402.EndpointMasks.forbiddenEndpoints b.diagram.neighbors u.val).testBit v.val = true := by
+        simp only [W402.EndpointMasks.forbiddenEndpoints, Nat.testBit_or, Bool.or_eq_true_iff]
+        rcases hit with h3 | h7 | h15
+        · exact Or.inl (Or.inl h3)
+        · exact Or.inl (Or.inr h7)
+        · exact Or.inr h15
+      have impossible : false = true := notForbidden.symm.trans bad
+      cases impossible
+
+theorem fast_edge_step (order : Nat) (board : PackedBoard) (span : board.size = 21)
+    (u v : Fin board.size) (tight : (fastUpperRow board u).card ≤ minimum board.diagram u)
+    (possible : v ∈ fastUpperRow board u)
+    (next : Excluded order (board.addOld u v)) : Excluded order board := by
+  intro V _ G _ a b rules maximal placed
+  obtain ⟨real⟩ := placed
+  have incl := upperRow_subset_fast board u
+  have lower := (minimum_le real rules u).trans
+    (degree_le_upper real rules _ (marks_two real) u (spanning_covers real rules span u))
+  have same : upperRow board.diagram board.diagram.markSet u = fastUpperRow board u :=
+    Finset.eq_of_subset_of_card_le incl (tight.trans lower)
+  have oldPossible : v ∈ upperRow board.diagram board.diagram.markSet u := by
+    rw [same]
+    exact possible
+  have edge := mandatory_edge real rules u v (spanning_covers real rules span u)
+    ((Finset.card_le_card incl).trans tight) oldPossible
+  obtain ⟨extended⟩ := Diagram.real_addOld real u v edge (fun h => h.symm)
+  exact next G rules maximal (board.real_old span.le u v extended)
+
 end W402.LongestPath.Fixed.LocalCertificate.Capacity
 
 namespace W402.LongestPath.Fixed.LocalCertificate.ForcedWire
@@ -3437,8 +3511,8 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
   | .mark u => if span : b.size = 21 then
       if h : u < b.size then
         let v : Fin b.size := ⟨u,h⟩
-        if enough : (upperRow b.diagram b.diagram.markSet v).card ≤ 2 then
-          some (single (mark_step n b span v enough))
+        if enough : (fastUpperRow b v).card ≤ 2 then
+          some (single (mark_step n b span v ((Finset.card_le_card (upperRow_subset_fast b v)).trans enough)))
         else none
       else none
     else none
@@ -3446,17 +3520,17 @@ def certify (n : Nat) (b : PackedBoard) : Command → Option (Checked n b)
       if uv : u < b.size ∧ v < b.size then
         let a : Fin b.diagram.size := ⟨u,uv.1⟩
         let c : Fin b.diagram.size := ⟨v,uv.2⟩
-        let available := upperRow b.diagram b.diagram.markSet a
+        let available := fastUpperRow b a
         if ok : available.card ≤ minimum b.diagram a ∧ c ∈ available then
-          some (single (edge_step n b span a c ok.1 ok.2))
+          some (single (fast_edge_step n b span a c ok.1 ok.2))
         else none
       else none
     else none
   | .short u => if span : b.size = 21 then
       if h : u < b.size then
         let a : Fin b.size := ⟨u,h⟩
-        if low : (upperRow b.diagram b.diagram.markSet a).card < minimum b.diagram a then
-          some (finish (short_row n b span a low))
+        if low : (fastUpperRow b a).card < minimum b.diagram a then
+          some (finish (short_row n b span a ((Finset.card_le_card (upperRow_subset_fast b a)).trans_lt low)))
         else none
       else none
     else none
