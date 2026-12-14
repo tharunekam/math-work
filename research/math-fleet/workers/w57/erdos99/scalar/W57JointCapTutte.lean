@@ -568,3 +568,37 @@ theorem balanced_excess {eta D B k : ℝ}
   nlinarith only [h1, h2, h3, h4]
 
 end W57.ConvexBoundaryExcess
+
+
+/-! Arithmetic interfaces for SHAPE-DEFICIT-PERIODIC-CORE-ISLANDS.md.
+The Brunn-Minkowski, periodic counting and geometric hypotheses are
+not proved in these scalar declarations. -/
+namespace W57.ShapeDeficit
+
+/-- The area deficit after erosion retains the indicated fraction,
+in denominator-cleared form. R and a are the comparison radii. -/
+theorem erosion_deficit_cross {R a t : ℝ}
+    (ha : 0 ≤ a) (ht : 0 ≤ t) (haR : a ≤ R) :
+    (R-2*t)*(R^2-a^2) ≤ R*((R-t)^2-(a-t)^2) := by
+  have h := mul_nonneg (mul_nonneg ht ha) (sub_nonneg.mpr haR)
+  nlinarith only [h]
+
+/-- Retaining part of the actual area bound while spending the
+remaining part on the cubic boundary correction. -/
+theorem area_sensitive_mix {A C M delta theta : ℝ}
+    (ht : 0 ≤ theta) (ht' : theta ≤ 1)
+    (hA : A ≤ C) (hM : A ≤ M-delta) :
+    A ≤ (1-theta)*C+theta*M-theta*delta := by
+  have h1 := mul_le_mul_of_nonneg_left hA (sub_nonneg.mpr ht')
+  have h2 := mul_le_mul_of_nonneg_left hM ht
+  nlinarith only [h1,h2]
+
+/-- The reference-density deficit remains a saving even when defect
+islands contain arbitrary populations at the universal density. -/
+theorem density_island_deficit {rho rhoStar V M : ℝ}
+    (hr : rho ≤ rhoStar) (hV : V ≤ M) :
+    rho*M+(rhoStar-rho)*V ≤ rhoStar*M := by
+  have h := mul_nonneg (sub_nonneg.mpr hr) (sub_nonneg.mpr hV)
+  nlinarith only [h]
+
+end W57.ShapeDeficit
