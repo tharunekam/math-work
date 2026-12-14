@@ -25,12 +25,12 @@ theorem balanced_transport_min_product (u v : ℝ)
   rcases le_total u v with h | h
   · rw [min_eq_left h]
     have h₁ : 0 ≤ u*(1-v) := mul_nonneg hu (sub_nonneg.mpr hv')
-    have h₂ : v*(1-u) ≤ 1 := by nlinarith [mul_nonneg u v]
+    have h₂ : v*(1-u) ≤ 1 := by nlinarith [mul_nonneg hu hv]
     have h₃ := mul_nonneg h₁ (sub_nonneg.mpr h₂)
     nlinarith only [h₃]
   · rw [min_eq_right h]
     have h₁ : 0 ≤ v*(1-u) := mul_nonneg hv (sub_nonneg.mpr hu')
-    have h₂ : u*(1-v) ≤ 1 := by nlinarith [mul_nonneg u v]
+    have h₂ : u*(1-v) ≤ 1 := by nlinarith [mul_nonneg hu hv]
     have h₃ := mul_nonneg h₁ (sub_nonneg.mpr h₂)
     nlinarith only [h₃]
 
