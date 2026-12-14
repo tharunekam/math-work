@@ -1,0 +1,33 @@
+{
+  "session_id": "sess-20261214-0606-b3e8",
+  "workflow_run": 49229323219,
+  "job_id": 151449262319,
+  "harness_commit": "cb049349d3672c834c1153ad9d80248ae9e8bc04",
+  "status": "FAILED_MEMORY_LIMIT_IN_SEMANTIC_STAGE",
+  "passed_modules": [
+    "PureNumericDefault",
+    "IndexedRowsB3e8",
+    "SemanticRowsTypeGuardB3e8"
+  ],
+  "passed_gate": "strict compiler and independent kernel replay for each listed module",
+  "failed_command": {
+    "name": "compile-H3SemanticTailB3e8",
+    "exit_code": 134,
+    "elapsed_seconds": 13.786902154000018,
+    "heap_limit_mib": 3500,
+    "stdout_bytes": 0,
+    "stderr_sha256": "c2c5a44558136bba8335d9d931e10095079498f818ec2e32a2375040db1015c7",
+    "diagnostic": "libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)\ntimeout: the monitored command dumped core"
+  },
+  "canonical_source_build_passed": true,
+  "canonical_no_build_passed": true,
+  "full_H3_proved": false,
+  "stock_verdict": null,
+  "raw_archive": {
+    "artifact_id": 16723933900,
+    "bytes": 16285047,
+    "sha256": "7531fbe4ee71052db1fe86263311b74f288b76647480703fd000ccdbc2a49cfc",
+    "downloaded_by_root": false
+  },
+  "planned_repair": "Match documented prior full-prefix Mathlib memory behavior (no -M) for semantic modules; preserve 3500 for Init-only modules. Independent prior baseline authentication remains separately recorded."
+}
