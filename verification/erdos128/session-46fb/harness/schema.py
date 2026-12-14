@@ -92,6 +92,26 @@ def originals():
     return rows
 
 
+COMPACT14_PROFILE = "compact14_1a4f_054d3f13"
+COMPACT14_SHA256 = "2750addac7103ad171bfd0e92d3a8071122b17e216fc1be6037cf0ac1cbb4618"
+
+
+def borrowed_dependencies(spec):
+    """Only the reviewed immutable six-module Compact14 closure is borrowable."""
+    profile = spec.get("dependency_profile")
+    if profile is None:
+        if "dependency_profile" in spec:
+            raise ValueError("Explicit dependency profile must be recognized")
+        return [], []
+    if profile != COMPACT14_PROFILE:
+        raise ValueError("Unknown dependency profile")
+    raw = (HERE / "compact14.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != COMPACT14_SHA256:
+        raise ValueError("Reviewed Compact14 dependency allowlist changed")
+    pinned = json.loads(raw)
+    return pinned["modules"], pinned["theorems"]
+
+
 def build_contract(spec, support_content=None):
     mode = spec["mode"]
     imports = spec.get("contract_imports") or [spec["modules"][-1]["module"]]
@@ -125,16 +145,27 @@ def validate_request(request):
         raise ValueError("Original source bindings differ from the reviewed harness")
     spec = request["spec"]
     modules = request["modules"]
-    fixed = originals()
-    if not 4 < len(modules) <= 4096 or modules[:4] != fixed:
-        raise ValueError("Missing original modules or invalid source count")
-    if [(m["module"], m["path"]) for m in modules[4:]] != [(m["module"], m["path"]) for m in spec["modules"]]:
+    borrowed, borrowed_theorems = borrowed_dependencies(spec)
+    if borrowed:
+        if request.get("dependency_profile") != spec["dependency_profile"]:
+            raise ValueError("Frozen dependency profile differs from specification")
+        if request.get("borrowed_theorems") != borrowed_theorems:
+            raise ValueError("Borrowed theorem audit coverage changed")
+        if request.get("compact14_inputs") != binding(HERE / "compact14.json"):
+            raise ValueError("Compact14 allowlist binding differs from reviewed harness")
+    elif any(k in request for k in ("dependency_profile", "borrowed_theorems", "compact14_inputs")):
+        raise ValueError("Borrowed dependency fields require the exact reviewed profile")
+    fixed = originals() + borrowed
+    count = len(fixed)
+    if not count < len(modules) <= 4096 or modules[:count] != fixed:
+        raise ValueError("Missing immutable dependencies or invalid source count")
+    if [(m["module"], m["path"]) for m in modules[count:]] != [(m["module"], m["path"]) for m in spec["modules"]]:
         raise ValueError("Frozen module list differs from the committed specification")
     names = [m["module"] for m in modules]
     paths = [m["path"] for m in modules]
     if len(names) != len(set(names)) or len(paths) != len(set(paths)):
         raise ValueError("Duplicate source module or path")
-    for entry in modules[4:]:
+    for entry in modules[count:]:
         if not NAME.fullmatch(entry["module"]) or not entry["module"].startswith("E128Session46fb."):
             raise ValueError("Generated modules must be in the owned namespace")
         if safe_path(entry["path"]) != "lemmas/" + entry["module"].replace(".", "/") + ".lean":

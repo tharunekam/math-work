@@ -8,7 +8,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import binding, write_json
-from schema import HERE, OWNED, HEX40, byte_binding, build_contract, originals, safe_path, source_gate, validate_request
+from schema import HERE, OWNED, HEX40, byte_binding, build_contract, borrowed_dependencies, originals, safe_path, source_gate, validate_request
 
 
 def git(repo, *args):
@@ -40,14 +40,17 @@ def main():
     if spec.get("schema_version") != 1 or not spec.get("modules"):
         raise ValueError("Invalid source specification")
     fixed = originals()
+    borrowed, borrowed_theorems = borrowed_dependencies(spec)
     modules, available = [], set()
-    for entry in fixed + spec["modules"]:
+    for entry in fixed + borrowed + spec["modules"]:
         path, module = safe_path(entry["path"]), entry["module"]
         data = git(repo, "show", args.source_commit + ":" + path)
         actual = byte_binding(data)
-        if entry in fixed:
+        if entry in fixed or entry in borrowed:
             if any(actual[k] != entry[k] for k in actual):
-                raise ValueError("Original cab699 source bytes changed: " + path)
+                raise ValueError("Pinned immutable source bytes changed: " + path)
+            if entry in borrowed:
+                source_gate(data, available, path)
             row = entry
         else:
             source_gate(data, available, path)
@@ -80,13 +83,17 @@ def main():
         "total_timeout_seconds": spec.get("total_timeout_seconds", 10800),
         "registered_stock_verdict": None,
     }
+    if borrowed:
+        request.update(dependency_profile=spec["dependency_profile"],
+                       borrowed_theorems=borrowed_theorems,
+                       compact14_inputs=binding(HERE / "compact14.json"))
     validate_request(request)
     out.parent.mkdir(parents=True, exist_ok=True)
     write_json(out, request)
     out.with_suffix(".expected.lean").write_text(request["contract"]["content"])
     print(json.dumps({"request": str(out), **binding(out), "source_commit": args.source_commit,
                       "mode": spec["mode"], "modules": len(modules),
-                      "named_targets": len(request["theorems"]) + len(request["contract"]["theorems"]),
+                      "named_targets": len(request["theorems"]) + len(request["contract"]["theorems"]) + len(request.get("borrowed_theorems", [])),
                       "Lean_acceptance": False}, indent=2))
 
 

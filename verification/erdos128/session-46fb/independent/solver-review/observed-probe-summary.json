@@ -1,0 +1,74 @@
+{
+  "session_id": "sess-20261214-0605-46fb",
+  "status": "OBSERVATIONS_TRANSCRIBED_AFTER_EXECUTOR_OFFLINE",
+  "new_execution": false,
+  "new_Lean_acceptance": false,
+  "complete_D2_proof": false,
+  "scope": "Preserves observed pre-outage bounded tests. Full q-packet bytes and complete signed seed paths were not available for reconstruction.",
+  "probes": [
+    {
+      "seed_node": 184,
+      "seed_relative_depth": 14,
+      "rounds": 25,
+      "searched_squares": 150,
+      "extended": true,
+      "bound_after24": 0.04000403251568225,
+      "final_numerical_bound": 0.04000000000000013,
+      "observed_exact_Fraction_replay": true,
+      "packet_sha256": "def3425b990a41d89cd88c109ce66d8b838adc95c6b9d425649a6841a8465a8a",
+      "leaf_terms": {
+        "products": 65,
+        "squares": 16,
+        "halves": 12,
+        "positive_residuals": 2
+      },
+      "within_seed_coverage": true,
+      "seed_and_orientation_remain_premises": true
+    },
+    {
+      "seed_node": 178,
+      "seed_relative_depth": 12,
+      "rounds": 24,
+      "searched_squares": 144,
+      "extended": false,
+      "bound_after24": 0.04161843348580173,
+      "final_numerical_bound": 0.04161843348580173,
+      "observed_exact_Fraction_replay": false,
+      "status": "open_conditional_probe"
+    }
+  ],
+  "cache_tests": [
+    {
+      "test": "same signed seed and cache resume",
+      "seed_node": 184,
+      "observed_exact_Fraction_replay": true,
+      "packet_sha256": "0df84622d4bb6cab1a46356217a55d3b8b88e7743acddd7cf24926490668ca05"
+    },
+    {
+      "test": "node184 cache supplied for node178 seed",
+      "exit_code": 1,
+      "error": "conditional cache binding mismatch"
+    }
+  ],
+  "recovered_sources": [
+    {
+      "path": "adaptive_frontier.py",
+      "sha256": "92af8e14914b4bdfe42567ef3deb3dae3e0ccfbf07cae4183f843570cb2faf6b",
+      "git_blob": "35c13d4eb18598aa3f5fb6356b95252e1ad15557",
+      "pre_outage_digest_matched": true
+    },
+    {
+      "path": "adaptive_squares.py",
+      "sha256": "e53e70706670ed925f2e11ad2f718c40e92a2d2c33ad375dab1ef2d398039cbd",
+      "git_blob": "d7d419897e0c1fbf5ea4d8e23ffefd69c0b2a7ee",
+      "pre_outage_digest_matched": true
+    },
+    {
+      "path": "verify_frontier.py",
+      "sha256": "f3ec73bfbf2d88eed53cbb5aa68806dc53eaaa12f66db4b3609be44fe8a35ab8",
+      "git_blob": "684d971cf569c414fc445cdc8ca7dd4c61529c5c",
+      "pre_outage_digest_matched": null,
+      "reconstruction": "Verbatim original creation-tool source retained in conversation; original digest not printed before outage."
+    }
+  ]
+}

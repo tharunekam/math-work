@@ -84,6 +84,11 @@ def main():
                       original_inputs=binding(HERE / "originals.json"))
         (rec.root / "pins.json").write_bytes((HERE / "pins.json").read_bytes())
         (rec.root / "originals.json").write_bytes((HERE / "originals.json").read_bytes())
+        if "dependency_profile" in request:
+            result.update(dependency_profile=request["dependency_profile"],
+                          compact14_inputs=request["compact14_inputs"],
+                          borrowed_theorems=request["borrowed_theorems"])
+            (rec.root / "compact14.json").write_bytes((HERE / "compact14.json").read_bytes())
         if runtime.get("status") != "prepared" or runtime["pins"] != request["pins"]:
             raise ValueError("Runtime does not match the reviewed request")
         if runtime["package_revisions"] != pins["packages"]:
@@ -189,7 +194,7 @@ def main():
             result["stages"].append({"kind": "fresh_kernel", "module": module,
                                       "command_index": len(rec.commands) - 1, "exit": 0})
             write_json(rec.root / "progress.json", result)
-        audit_names = request["theorems"] + contract["theorems"]
+        audit_names = request.get("borrowed_theorems", []) + request["theorems"] + contract["theorems"]
         audit_lines = ["import " + module for module in all_modules] + [""]
         expected_lines = {}
         for name in audit_names:
