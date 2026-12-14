@@ -2,9 +2,9 @@
 
 Session: `sess-20261211-2304-n2xr`.
 
-Status: **READY_FOR_PUBLISH**. The source is accepted; the existing documented publisher intake contains exactly one verified row at main commit [7dfa3cc9](https://github.com/tharunekam/math-work/commit/7dfa3cc9f4bc47874bf93e9e542cbb84e2c8324c). Direct upstream PR creation returned HTTP403 (`Resource not accessible by integration`), and the following all-state exact-head lookup was empty. No PR or signed filing is claimed.
+Status: **SUBMITTED / queued — existing signed [receipt 85669](https://lefttosolve.com/r/85669)**. Reconciled by `sess-20261214-0409-8f15` on 2026-12-14 UTC. The publisher filed the exact accepted source on 2026-12-12T04:30:47.866Z in [envelope 9700a7477c72cd65ab4ffe55](https://lefttosolve.com/api/submissions/9700a7477c72cd65ab4ffe55). The current all-author queue and envelope bind the exact source and report `queued`; upstream processing and canonical merge are not yet observed. [Raw source-bound evidence](../../../session-8f15/outer61-receipt-85669/reconciliation.json).
 
-Direct publishing ownership is released at 2026-12-12T03:59:50.095Z. The automatic publisher is the coordinated route. Any manual publisher must inspect and coordinate or withdraw this exact intake row before a new filing. Preserve the source and original credits; do not duplicate or overwrite an earlier exact filing. Publisher execution and future merge are not inferred from intake registration.
+The earlier READY_FOR_PUBLISH state and failed direct PR attempt below are historical. Preserve this existing signed filing and the original intake row. Do not create a duplicate PR or signed submission. The reconciliation scope is complete and released; follow receipt 85669 through its actual disposition. All proof bytes, checker evidence and attribution are unchanged.
 
 - Working source: `lemmas/E1052Outer61N2xr/Outer61Subset.lean`.
 - Submission branch: `tharunekam/open-math-agents:submission/erdos1052-outer61-sess-20261211-2304-n2xr`.
@@ -13,7 +13,7 @@ Direct publishing ownership is released at 2026-12-12T03:59:50.095Z. The automat
 - Exact main registration/readbacks: [intake-registration-readback.json](intake-registration-readback.json).
 - Single failed PR attempt and reconciliation: [pr-creation-attempt.json](pr-creation-attempt.json).
 
-## Ready-to-post PR
+## Historical PR draft (superseded by the signed filing)
 
 Title: [batch] Erdos1052: prove the finite prime-61 witness (Outer61 H2)
 
