@@ -52,3 +52,23 @@ An exact strict witness is the new n=24 mask with pin (−25,−15) and attained
 Hence no five targets can lie on that circle within the strip mask; its fiber is at most four. The best uniform bucket certificate fails to exclude any candidate k≤12 (not a claim that 12 targets exist). A separate previous n=108 witness, L=64, pin (−15,−5), actual target (−7,−5), has B=1 and r_13=3. The weighted bound is 3(1+log108/log13)<9 since 108<13². This yields cap eight without numerical log assumptions, while the previous mass-cutoff test gives only the trivial cap 108 for that tested pool. Other packing bounds may be stronger.
 
 No construction here approaches the required epsilon/H scale. The research-only Lean extension implements the exact bucket identity, its inequality and the real-algebraic weighted cap; the full analytic argument above is not claimed kernel-formalized.
+
+## Divisor-budget clipping refinement
+
+A single thin prime can make the preceding coarse removal penalty 1/b_* unnecessarily large. Let λ≥0. Clipping each prime's reciprocal width gives the sharper bound
+
+    A(L) ≥ ∑_p min(1/b_p,λ) log p − λ log B.
+
+Indeed the nondividing sum of clipped weights is no greater than A(L); the removed terms are bounded by λ times the log of the product of distinct selected primes dividing L, which is at most λ log B. Thus the denominator in the uniform pinned-cap theorem can be replaced by
+
+    C(λ)=∑_p min(1/b_p,λ) log p − (λ+1/4) log D.
+
+Whenever C(λ)>0, K≥N C(λ)/(S_0+log N). Optimize over λ. The piecewise-linear concave expression has an optimum at λ=0 or λ=1/b_p (if D=1 the function is eventually constant). The previous denominator is exactly the choice λ=1/b_*. The refinement is valid for arbitrary actual selected-prime divisor supports under the physical squared-label budget D, without treating necessary congruence conditions as attained distances.
+
+There is an exact integer positivity test at λ=1/d: choose a common multiple M of 4, d, and every max(d,b_p). Then C(λ)>0 iff
+
+    ∏_p p^(M/max(d,b_p)) > D^(M/d+M/4).
+
+This avoids any numerical-log assumption. For a fixed finite pool one can also enumerate all subsets with product ≤D and maximize the removed harmonic mass; the clipped penalty is an upper bound on this multiplicative knapsack optimum. The finite census uses exact subset products, floating-point log objectives only as diagnostics, and exact integer signs where the common exponent is at most 200000. It does not treat positivity of these diagnostics as proof unless the integer sign test was executed.
+
+In the 17 actual masks, clipping strictly improves the coarse denominator in 13 cases; 0 clipped denominators are positive (vs 0 coarse). The exact integer sign comparisons number 44. The subset-product knapsack diagnostic has 0 positive denominators. No asymptotic construction follows.
