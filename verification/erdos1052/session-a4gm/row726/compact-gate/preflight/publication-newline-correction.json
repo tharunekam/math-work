@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "session_id": "sess-20261214-0603-a4gm",
+  "original_review_commit": "7921ed06b4ed1436fd126f65c15f9b20959e9b24",
+  "observed_readbacks": {
+    "passed": 32,
+    "failed": 1
+  },
+  "path": "verification/erdos1052/session-a4gm/row726/compact-gate/preflight/native-pull-01.stderr",
+  "original_raw_binding": {
+    "bytes": 315,
+    "sha256": "0f8fa1962c71b21d779b3106c784d167b913092474aceb1bb46816740a9d720a",
+    "git_blob": "6a91142260aedca3115261050aac6d6ee22a324a"
+  },
+  "first_publication_blob": "2b2065a2be8698e1fa1727676cbb6a6d069e98da",
+  "cause": "Publication capture used pathlib.read_text(), which normalized a carriage return in the Git rebase stderr stream. Proof/control contents were unchanged; only this raw Git stream failed exact Git-object readback.",
+  "correction": "Preserve original raw bytes through read_bytes().decode(); retain this failure and its original commit. No runtime/proof/control/source or gate change.",
+  "proof_executed": false
+}
