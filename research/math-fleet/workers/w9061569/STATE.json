@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 live at operations revision 6805, same designated run_id, prior checkpoint 93d303da092a782f6ec964f8b587391f322648ab, expiry 2026-12-14T01:21:08.973856Z; worker base d581826cf233cd4217c99ba52d9d38bfd8c2dc68. Guarded integration and stock planner renewal.",
+  "coordination": "G26 same designated run_id, live in agent-operations revision 6812, checkpoint 7a0d51b58dc08d081f3fdd1e55c1ada9355013e3, expiry 2026-12-14T01:27:34.113992Z; worker base c6cc3500907a0598063645c5a267310af3543343. Guarded integration and stock planner renewal required.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4524,6 +4524,22 @@
         "repeat_byte_identical": true,
         "archive_blob_match": true
       }
+    },
+    "g26_tilted_hinge": {
+      "proof": "55a3e427987470fe6836e9c38b023f62715b1735",
+      "proof_path": "research/math-fleet/workers/w9061569/tilted_projection_hinge.md",
+      "lean_source": "82eab1aaf4be6722d904dcb100959f88df585403",
+      "checker_commit": "0a186e667d98ab5351a57b1ff096e5b0ee871096",
+      "checker_run": 49186699175,
+      "checker_job": 151311948383,
+      "source_blob": "d9a8626ca78b90cc818d758983c280a06cb316b1",
+      "source_sha256": "fa721bf884257691f2c4f9e190b2c8ed02c2a516c0b987eeea6a435c28fbe67d",
+      "accepted_declarations": 7,
+      "receipts_commit": "1b7de83234569cebd9147e0a0199475d6183aafd",
+      "receipts_path": "research/math-fleet/workers/w9061569/verification/g26/tilted-hinge-and-g16-receipts.json",
+      "scope": "Universal at each fixed offset, regular and irregular: E_1 >=207/1000, E_(143/100)>=1/400; affine interpolation via common polynomial certificates. Nearest-band count r_1/d>=23/250, r_(143/100)/d>=1/900. New one-parameter two-contact quartic majorants and generalized projection coefficient; actual induced graph fourth moment. Previous scalar profile E_1=41/200 excluded. Root open; full asymptotic proof not end-to-end formalized.",
+      "audit_source_commit": "2a1085aed4f34008eb95186858564a30aa0cf587",
+      "audit_result_commit": "95b6edb8c2b0c3654846c2c189e15bd787e792fb"
     }
   },
   "results": [
@@ -5089,7 +5105,7 @@
       "original_ten_revalidated": true
     }
   },
-  "next_action": "Exploit higher within-class and mixed moments, particularly projection principal-angle structure near optimal p=x~0.38-0.4 and algebraic conjugacy; seek full unrestricted forbidden-order proof. Current scalar bounds allow p=x=2/5, b=1/25, t=99/200, energy 41/200; not a graph realization. Do not repeat historical G16 or already verified G26 lemmas. Use stock ownership planner and pinned checks.",
+  "next_action": "Use mixed projection moments and original-graph leave incidence to constrain remaining scalar profiles, including x=p=2/5 with E_1=21/100. Consider independent exact obstruction for large exceptional sectors. Avoid repeating historical G16 results or previously verified scalar milestones. Seek the full R2 H2 forbidden-order theorem for every fixed offset.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5399,62 +5415,49 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Universal clipped-energy strengthened to 51/250 at gamma=1 via actual induced high-class fourth moments and exact two-projection hinge. General threshold positive up to (19-sqrt177)/4. No factor assumption; full Ramsey root remains open.",
+  "current_scope": "Unrestricted minimum-degree witness: improve actual-graph clipped energy and seek further original-incidence constraints, not only algebraic spectral families. Latest new bound 207/1000 at threshold 1 and 1/400 at threshold 143/100. Root open.",
   "most_recent_pinned_check": {
-    "run": 49181454965,
-    "job": 151295079496,
-    "source": "regular/InvolutionFourth.lean",
+    "run": 49186699175,
+    "job": 151311948383,
+    "module": "TiltedHinge.lean",
+    "source_sha256": "fa721bf884257691f2c4f9e190b2c8ed02c2a516c0b987eeea6a435c28fbe67d",
+    "source_blob": "d9a8626ca78b90cc818d758983c280a06cb316b1",
     "exit_code": 0,
-    "declarations": 5,
-    "receipt": "verification/g26/involution-fourth-compiler-receipt.json",
-    "other_new_declarations": 11,
-    "historical_G16_revalidated": 10
+    "declarations": 7,
+    "pins": "Lean 4.33.1; formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53; mathlib 0df444a360eaa60ab8c11dca51a86af692955474",
+    "historical": "Revalidated ten public G16 declarations across four modules against actual receipts and immutable/current blobs.",
+    "archive": "research/math-fleet/workers/w9061569/verification/g26/tilted-hinge-and-g16-receipts.json"
   },
   "publication_reconciliation_latest": {
-    "root": "Fresh Left to Solve exact public statement open (0 site agents), canonical root proof path HTTP 404.",
-    "w103": {
-      "pr": 328,
+    "checked_on": "2026-12-14 UTC",
+    "root": "Public page open; canonical proofs/Erdos552.erdos_552.parts.ii.lean returns 404.",
+    "w103_pr328": {
       "merged": true,
-      "merged_at": "2026-12-05T13:38:37Z",
-      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a",
-      "receipt": 36648,
-      "parent_reduction_landing": "13dcb1256cb0b57b465ad61cf237dff9c29cf9e9",
-      "descendant_receipt_observed": {
-        "receipt": 59224,
-        "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
-        "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
-        "credit": "tharunekam",
-        "sha256_from_landing": "ca079907f2ed2d54ebbbc414b89d121cd55799f731f2acb5c349c1cdeaefe1ae",
-        "scope": "Fresh current and immutable landing blobs match; recorded receipt 59224 and attribution preserved. No duplicate filing.",
-        "canonical_blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1"
-      }
+      "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
     },
     "h2_1052": {
       "receipt": 36646,
+      "landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
       "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
-      "immutable_landing": "1d177c38be4fa5b9260a2c0238a9cff87f56b130",
-      "canonical_blob_match": true,
-      "recorded_credit": "tharunekam",
-      "immutable_landing_reconfirmed": true
+      "credit": "tharunekam",
+      "canonical_match": true
     },
     "h3_1052": {
       "original_receipt": 36280,
       "replacement_receipt": 50306,
+      "landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
       "blob": "3aca2c41407c418682101be0be1ff638353659c2",
-      "immutable_landing": "5a671ca33ddf1ed1d6a055f77a0678ceb81c2ff2",
-      "canonical_blob_match": true,
-      "recorded_credit": "Cameron-Lyons",
-      "immutable_landing_reconfirmed": true
+      "credit": "Cameron-Lyons",
+      "canonical_match": true
     },
-    "w121": {
-      "owner_run": 47718911940,
-      "compile": "failure",
-      "archive": "success",
-      "independent_run": 47718378237,
-      "independent_compile": "success",
-      "scope": "read-only"
+    "descendant_59224": {
+      "landing": "9ab00f36a5a9083dcf53a505b45093fd5eaa9e3e",
+      "blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
+      "credit": "tharunekam",
+      "canonical_match": true
     },
-    "limitation": "Fresh H2/H3/descendant immutable landing and current canonical proof blobs match. W103 PR328 merged. Signed API endpoints inaccessible; no duplicate filing. W121 owner compile failure/archive success, independent compile success read-only. External novelty not certified; no independent helper-agent tool."
+    "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only, no lease claim or patch reintegration.",
+    "limitations": "Signed submission API unavailable; no duplicate submission. Independent helper tools unavailable. No prize filing for this partial theorem."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -6805,6 +6808,27 @@
       "passed": true,
       "repeat_byte_identical": true,
       "current_immutable_archive_matches": true
+    },
+    "g26_tilted_hinge": {
+      "graphs": 90,
+      "irregular": 85,
+      "induced_fourth": 8746,
+      "hinge_checks": 12001,
+      "hinge_contacts": 3,
+      "parametric_hinge_checks": 7260,
+      "projection_ledgers": 4092,
+      "large_projection_ledgers": 1472,
+      "derivative_checks": 602,
+      "endpoint_checks": 602,
+      "scalar_checks": 60802,
+      "interpolation_checks": 6321,
+      "passed": true,
+      "repeat_byte_identical": true,
+      "source_blob": "a6f4fb3d50f9f694a15a02673d96df7e6ea13df3",
+      "result_blob": "3d5b3894062f0dd95e00bea390d80a597053007d",
+      "source_sha256": "8c67187837a67a6ad1dd12d8fb2f4867af45123646b69097b626f0ee116b00ef",
+      "result_sha256": "070998506d5e083b0224d864982005cd70bf05ecde85a621bac707cb85b4e429",
+      "scope": "Graph atlas genuine C4-free connected graph controls; repeated subsets, exact integer fourth moments; rational spectral projection and scalar controls are not graph realizations. Archive blobs independently match local."
     }
   },
   "computational_audits": {
