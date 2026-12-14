@@ -1,0 +1,32 @@
+{
+  "schema": "e107-source-clean-activation-preparation-v1",
+  "session": "sess-20261214-0558-5a57",
+  "observed_utc": "2026-12-14T06:26:45Z",
+  "prepared_commit": "102aba982287a4d9731deb773df3ee8b5dee5967",
+  "source_commit": "98dc8cfe302d3d23618fafee1f238fce143ad6f7",
+  "driver_blob": "3ae94e2d4dfcbd976280a2aeef385fbf62d95ca0",
+  "changes": {
+    "quadrant4": {
+      "disabled_request": "11249757d83bcc3af6e1c7ff4ae5fb4ba4f4d248",
+      "enabled_request": "350880400198055743c12262ce1170d8ca9c87cb",
+      "workflow_blob": "82f41a8dc4371f9d673f2a1db2404479dc739db7"
+    },
+    "quadrant3": {
+      "disabled_request": "1dcc9b763f5177bcdecb8bd151f56e4a00481c85",
+      "enabled_request": "0f6ba014a9a81c6513f3a9e3b8f5f76fa1fae944",
+      "workflow_blob": "668d034ab39de30e1a934d7a44ee5844ffe85dfa"
+    }
+  },
+  "source_changes": false,
+  "driver_changes": false,
+  "request_delta": "enabled Boolean only; parsed JSON checked for equality after setting it false",
+  "workflow_delta": "install byte-identical reviewed templates at their active paths",
+  "native_sync": {
+    "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-sync-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\n",
+    "exit_code": 0,
+    "combined_stdout_stderr": "Cloning into '/workspace/scratch/4a9587a81800/native-sync-5a57'...\nAlready on 'swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'\nYour branch is up to date with 'origin/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2'.\nFrom https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2 -> FETCH_HEAD\nAlready up to date.\n102aba982287a4d9731deb773df3ee8b5dee5967\n01a80e2d5f17dd78aee961c9de9bb1eba2057088\n",
+    "head": "102aba982287a4d9731deb773df3ee8b5dee5967",
+    "ledger_blob": "01a80e2d5f17dd78aee961c9de9bb1eba2057088"
+  },
+  "verification_status": "Activation is not proof acceptance; actual IDs and original terminal artifacts must be authenticated."
+}

@@ -1,0 +1,139 @@
+name: E107 quadrant 3 exact source-clean integration 5a57
+on:
+  push:
+    branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+    paths:
+      - 'verification/e107-reduced-9538/session-5a57/source-clean/check.py'
+      - 'verification/e107-reduced-9538/session-5a57/source-clean/quadrant3.request.json'
+      - '.github/workflows/e107-quadrant3-5a57.yml'
+permissions:
+  contents: read
+concurrency:
+  group: e107-quadrant3-source-clean-5a57
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    name: quadrant3-source-clean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    env:
+      DRIVER: verification/e107-reduced-9538/session-5a57/source-clean
+      LEAN_NUM_THREADS: '1'
+      MALLOC_ARENA_MAX: '1'
+    steps:
+      - name: Reserve disposable hosted runner resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+          mkdir -p "$RUNNER_TEMP/result/setup"
+          test ! -e "$RUNNER_TEMP/e107-quadrant3-5a57.swap"
+          sudo fallocate -l 16G "$RUNNER_TEMP/e107-quadrant3-5a57.swap"
+          sudo chmod 600 "$RUNNER_TEMP/e107-quadrant3-5a57.swap"
+          sudo mkswap "$RUNNER_TEMP/e107-quadrant3-5a57.swap"
+          sudo swapon "$RUNNER_TEMP/e107-quadrant3-5a57.swap"
+          free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+          df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+      - name: Check out actual integration controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: driver
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/session-5a57/source-clean/
+            /.github/workflows/e107-quadrant3-5a57.yml
+      - name: Preserve exact active workflow
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp driver/.github/workflows/e107-quadrant3-5a57.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+          python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["enabled"] is True and r["mode"]=="SOURCE_CLEAN"' "driver/$DRIVER/quadrant3.request.json"
+      - name: Check out immutable complete source graph
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 98dc8cfe302d3d23618fafee1f238fce143ad6f7
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E107Session8f15/Root.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Quadrant.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Intermediate.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf19.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf20.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf21.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Validation/Leaf22.lean
+            /lemmas/E107Session8738/PacketGroups/Group512/Validation/CloseGroup.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Intermediate.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf23.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf24.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf25.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Validation/Leaf26.lean
+            /lemmas/E107SessionDf99/PacketGroups/Group657/Validation/CloseGroup.lean
+            /lemmas/E107Session8f15/PacketGroups/Group716/Intermediate.lean
+            /lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf27.lean
+            /lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf28.lean
+            /lemmas/E107Session8f15/PacketGroups/Group716/Validation/Leaf29.lean
+            /lemmas/E107Session8f15/PacketGroups/Group716/Validation/CloseGroup.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant3/CloseQuadrant.lean
+            /lemmas/E107Session5a57/Assemblies/Quadrant3/ExactTypes.lean
+      - name: Check out canonical six ancestors and runtime selector
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c73ac2880df97f53198524ada47b44565d33a98e
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install exact official Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o lean-e107.tar.zst https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo '890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean-e107.tar.zst' | sha256sum -c -
+          tar --zstd -xf lean-e107.tar.zst
+          rm lean-e107.tar.zst
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore genuine pinned Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum -c -
+          lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+          lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+      - name: Compile exact quadrant 3 graph and independently replay each candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "driver/$DRIVER/check.py" "driver/$DRIVER/quadrant3.request.json" \
+            --source source --upstream upstream --formal formal --output "$RUNNER_TEMP/result"
+      - name: Preserve source graph runtime commands objects and complete receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-quadrant3-source-clean-5a57-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/result/
+          retention-days: 30
+          if-no-files-found: error
