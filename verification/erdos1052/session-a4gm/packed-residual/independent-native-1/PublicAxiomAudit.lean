@@ -1,0 +1,30 @@
+import ExpectedTypes
+
+#print axioms E1052SessionA4gm.digit
+#print axioms E1052SessionA4gm.tail
+#print axioms E1052SessionA4gm.expand_zero
+#print axioms E1052SessionA4gm.expand_step
+#print axioms E1052SessionA4gm.digit_lt_nine
+#print axioms E1052SessionA4gm.expand_mod_nine
+#print axioms E1052SessionA4gm.expand_div_nine
+#print axioms E1052SessionA4gm.expandCursor
+#print axioms E1052SessionA4gm.packedAdvance
+#print axioms E1052SessionA4gm.packedAdvance_exact
+#print axioms E1052SessionA4gm.packedAdvance_sound
+#print axioms E1052SessionA4gm.packedAdvance_preserves_residual
+#print axioms E1052SessionA4gm.compose_packed_segments
+#print axioms E1052SessionA4gm.packed_decode_of_advance
+#print axioms E1052SessionA4gm.cachedPackedAdvance
+#print axioms E1052SessionA4gm.cachedPackedAdvance_eq
+#print axioms E1052SessionA4gm.cachedPackedAdvance_exact
+#print axioms E1052SessionA4gm.checkPackedSegment
+#print axioms E1052SessionA4gm.checkPackedSegment_sound
+#print axioms E1052SessionA4gm.checkPackedSegment_preserves_residual
+#print axioms E1052SessionA4gm.packed_test_of_advance
+#print axioms E1052SessionA4gm.ExpectedTypes.packed_advance_commutes
+#print axioms E1052SessionA4gm.ExpectedTypes.packed_decoder_completion
+#print axioms E1052SessionA4gm.ExpectedTypes.cached_packed_advance_commutes
+#print axioms E1052SessionA4gm.ExpectedTypes.checked_segment_sound
+#print axioms E1052SessionA4gm.ExpectedTypes.checked_segment_residual
+#print axioms E1052SessionA4gm.ExpectedTypes.two_segments_compose
+#print axioms E1052SessionA4gm.ExpectedTypes.literal_original_test

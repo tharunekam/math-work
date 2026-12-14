@@ -1,0 +1,542 @@
+{
+  "session_id": "sess-20261214-0603-a4gm",
+  "scope": "packed_advance_exact_a4gm",
+  "started_utc": "2026-12-14T06:24:19.189407+00:00",
+  "status": "accepted_scoped_helper",
+  "official_stock_checked": false,
+  "registered_H3_proved": false,
+  "new_literal_rows_proved": 0,
+  "new_native_commands_run": 0,
+  "preserved_receipt": "verification/erdos1052/session-a4gm/packed-residual/independent-native-2/receipt.json",
+  "preserved_receipt_sha256": "c3ad9df8add4f68b229b56e31254ea15cad9dc9493ca9a797726cfcffcfe25b2",
+  "verifier_sha256": "c57482154e63f50e038f433fb6d2fbce5eba93301cac274e3fed11d8c43de734",
+  "reconciliation_driver_sha256": "2c87f3f764c758c2f98fe8e2707d812c68fe487fa8d36c44ba6ebc8dcf0c2867",
+  "original_evidence_validator_error": "Fresh replay did not report required module: PureNumericDefault",
+  "executables": {
+    "lean": {
+      "path": "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+      "sha256": "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550"
+    },
+    "leanchecker": {
+      "path": "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+      "sha256": "84bc3e7cd6efa5bfecd1e7c37571fed9428fb2b3e16da0ddf62f2163573486d0"
+    }
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "native_commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.23788053400016906,
+      "stdout_file": "streams/lean-version.stdout",
+      "stderr_file": "streams/lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-lemmas_E1052SessionA4gm_Expand",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M2800",
+        "-o",
+        "lemmas/E1052SessionA4gm/Expand.olean",
+        "lemmas/E1052SessionA4gm/Expand.lean"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 3.645885792999934,
+      "stdout_file": "streams/compile-lemmas_E1052SessionA4gm_Expand.stdout",
+      "stderr_file": "streams/compile-lemmas_E1052SessionA4gm_Expand.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-lemmas_E1052SessionA4gm_PackedAdvance",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M2800",
+        "-o",
+        "lemmas/E1052SessionA4gm/PackedAdvance.olean",
+        "lemmas/E1052SessionA4gm/PackedAdvance.lean"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.7217202249998991,
+      "stdout_file": "streams/compile-lemmas_E1052SessionA4gm_PackedAdvance.stdout",
+      "stderr_file": "streams/compile-lemmas_E1052SessionA4gm_PackedAdvance.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-ExpectedTypes",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M2800",
+        "-o",
+        "ExpectedTypes.olean",
+        "ExpectedTypes.lean"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.4198830400000588,
+      "stdout_file": "streams/compile-ExpectedTypes.stdout",
+      "stderr_file": "streams/compile-ExpectedTypes.stderr",
+      "stdout_sha256": "35e72dd2c411bde12d6e66c2d843bd0ada76ce283c6d92602c5cdaad15455e5f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-PublicAxiomAudit",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M2800",
+        "-o",
+        "PublicAxiomAudit.olean",
+        "PublicAxiomAudit.lean"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 0.6918291760000557,
+      "stdout_file": "streams/compile-PublicAxiomAudit.stdout",
+      "stderr_file": "streams/compile-PublicAxiomAudit.stderr",
+      "stdout_sha256": "4cf8f65f1da0e0cfc737cd5fcab4cb635ba5fe4720537bbd941f4ee69a446812",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "fresh-kernel-closure",
+      "argv": [
+        "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/bin/leanchecker",
+        "--fresh",
+        "--verbose",
+        "PublicAxiomAudit"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "timeout_seconds": 300,
+      "exit_code": 0,
+      "wall_seconds": 96.38634078199993,
+      "stdout_file": "streams/fresh-kernel-closure.stdout",
+      "stderr_file": "streams/fresh-kernel-closure.stderr",
+      "stdout_sha256": "754e806f7ef1b059be9dc6f59cb079d486c5f9255c3efe2f93e3db842635424f",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "baseline_receipt_sha256": "d75d3b25e4793b12928a2a8aedb6342eaf967b449c35ba55de901507ccd3866c",
+  "baseline_source_commit": "5fe3714575bd89b3fd9ca3b05c16079da542b4f9",
+  "baseline_objects": [
+    {
+      "module": "PureNumericDefault",
+      "source_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PureNumericDefault.lean",
+      "source_sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+      "object_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PureNumericDefault.olean",
+      "object_sha256": "17d6165e17493bfb30a5eff642ed152c886213d6f3b9c8b9f805c6779833f9b9"
+    },
+    {
+      "module": "lemmas.H3ResidualF2f3.Composition",
+      "source_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/H3ResidualF2f3/Composition.lean",
+      "source_sha256": "ce3b02f31ab334518261f09366ea86b3ce5b3bce84240d26e186d4603868739b",
+      "object_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/H3ResidualF2f3/Composition.olean",
+      "object_sha256": "04d553a7f732b0d85696d6f7f7082b6d95dba6d1014188b75a96109f12169cce"
+    },
+    {
+      "module": "lemmas.H3SegmentedF2f3.Adapter",
+      "source_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/H3SegmentedF2f3/Adapter.lean",
+      "source_sha256": "3b7b42499731c54f0c8129218c6cae99e75accc320ec052b31f1465f3d4cad4f",
+      "object_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/H3SegmentedF2f3/Adapter.olean",
+      "object_sha256": "9613b608d2e169108b78620519821d62c00edee5b2a93bd8481352a5dbc82ad1"
+    },
+    {
+      "module": "PackedWorklist",
+      "source_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PackedWorklist.lean",
+      "source_sha256": "bc833e45c4d77163ad927082ac995bc84d38f501e1e8c8af7e314eef5ab16a65",
+      "object_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PackedWorklist.olean",
+      "object_sha256": "264bb41f71277c888c2c3dc0a4f8b18db1ddefc05ac108b129a8dfdf20819683"
+    }
+  ],
+  "sources": [
+    {
+      "repository_path": "lemmas/E1052SessionA4gm/Expand.lean",
+      "runtime_path": "lemmas/E1052SessionA4gm/Expand.lean",
+      "bytes": 3900,
+      "sha256": "a5e83ef53e0e061cb1374f1a25753f7111c927b81fd9dad6b13ed77f1326ac7f"
+    },
+    {
+      "repository_path": "lemmas/E1052SessionA4gm/PackedAdvance.lean",
+      "runtime_path": "lemmas/E1052SessionA4gm/PackedAdvance.lean",
+      "bytes": 9619,
+      "sha256": "0201d59d4118e1b6d33e8d78e66115650718dab768304709070c15eee0e6d056"
+    },
+    {
+      "repository_path": "verification/erdos1052/session-a4gm/packed-residual/ExpectedTypes.lean",
+      "runtime_path": "ExpectedTypes.lean",
+      "bytes": 6197,
+      "sha256": "90b70f7414761cb5cac2073002f9163c577ca16b03cb8266c48f5f725ed8ea40"
+    },
+    {
+      "module": "lemmas.E1052SessionA4gm.Expand",
+      "object_sha256": "83b136a8ba59f9d1478053a919104553c247a05e9e1c428b2d68457106c6781e"
+    },
+    {
+      "module": "lemmas.E1052SessionA4gm.PackedAdvance",
+      "object_sha256": "c2a86d1b0ed7f7c33793a38cd17dd440ac0b45f6bad330fae70cef2a3ee76b9f"
+    },
+    {
+      "module": "ExpectedTypes",
+      "object_sha256": "2994f94d7f91808a80510b40e9e4350bd39ca354245dfb4402b383e38a501faa"
+    },
+    {
+      "module": "PublicAxiomAudit",
+      "object_sha256": "8d26883a7cc30edd9e70b142de9fbb52dc618fd9606622ee33b82cf735fd21af"
+    }
+  ],
+  "axioms": {
+    "E1052SessionA4gm.digit": [
+      "propext"
+    ],
+    "E1052SessionA4gm.tail": [
+      "propext"
+    ],
+    "E1052SessionA4gm.expand_zero": [
+      "propext"
+    ],
+    "E1052SessionA4gm.expand_step": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.digit_lt_nine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.expand_mod_nine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.expand_div_nine": [
+      "propext",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.expandCursor": [
+      "propext"
+    ],
+    "E1052SessionA4gm.packedAdvance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.packedAdvance_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.packedAdvance_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.packedAdvance_preserves_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.compose_packed_segments": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.packed_decode_of_advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.cachedPackedAdvance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.cachedPackedAdvance_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.cachedPackedAdvance_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.checkPackedSegment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.checkPackedSegment_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.checkPackedSegment_preserves_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.packed_test_of_advance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.packed_advance_commutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.packed_decoder_completion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.cached_packed_advance_commutes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.checked_segment_sound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.checked_segment_residual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.two_segments_compose": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "E1052SessionA4gm.ExpectedTypes.literal_original_test": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "full_fresh_kernel_import_closure": true,
+  "fresh_closure_target": "PublicAxiomAudit",
+  "fresh_closure_includes_scan_bridge": false,
+  "native_checker_source": {
+    "path": "/home/agent/.codex/skills/remote-skills/.math-runtime-sess-20261214-0603-a4gm/elan/toolchains/leanprover--lean4---v4.33.1/src/lean/LeanChecker.lean",
+    "sha256": "eb5dee411837629f09c5c18d63cc833d30335a46048bc586642742e90aa65d5f",
+    "semantics": "replayFromFresh imports the target then replays all imported and defined constants into an empty environment; verbose output names only the target"
+  },
+  "scan_bridge_supplement": {
+    "receipt_path": "/workspace/scratch/423311be99f4/tools-runtime/h3/scanbridge-a4gm-verification/receipt.json",
+    "receipt_sha256": "153f5482d8d471dc108d5189a554d96f056c86a43b2ffe6b81dee95189e5e66b",
+    "commands": [
+      {
+        "name": "version",
+        "command": [
+          "lean",
+          "--version"
+        ],
+        "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+        "exit_code": 0,
+        "elapsed_seconds": 0.09737867400008327,
+        "stdout": {
+          "path": "version.stdout",
+          "bytes": 106,
+          "sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9"
+        },
+        "stderr": {
+          "path": "version.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "compile",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-M2800",
+          "-o",
+          "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/E1052SessionA4gm/ScanBridge.olean",
+          "/workspace/scratch/423311be99f4/math-work/lemmas/E1052SessionA4gm/ScanBridge.lean"
+        ],
+        "cwd": "/workspace/scratch/423311be99f4/math-work",
+        "exit_code": 0,
+        "elapsed_seconds": 1.607457654999962,
+        "stdout": {
+          "path": "compile.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "lean",
+          "-j1",
+          "-DElab.async=false",
+          "-DwarningAsError=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-M2800",
+          "-o",
+          "/workspace/scratch/423311be99f4/tools-runtime/h3/ScanBridgeContractsA4gm.olean",
+          "/workspace/scratch/423311be99f4/tools-runtime/h3/ScanBridgeContractsA4gm.lean"
+        ],
+        "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+        "exit_code": 0,
+        "elapsed_seconds": 0.41494410399991466,
+        "stdout": {
+          "path": "contracts.stdout",
+          "bytes": 217,
+          "sha256": "49ce663ccd55ce7db05625f4ac68ed005b1cdb3131b6065f93feef181e6dda5b"
+        },
+        "stderr": {
+          "path": "contracts.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "kernel",
+        "command": [
+          "leanchecker",
+          "-v",
+          "lemmas.E1052SessionA4gm.ScanBridge"
+        ],
+        "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+        "exit_code": 0,
+        "elapsed_seconds": 0.7898951340000622,
+        "stdout": {
+          "path": "kernel.stdout",
+          "bytes": 45,
+          "sha256": "cf989c48cb02aeb2f9f2680fb95e4803d18f3fe4b08758b1ee6a04cf43bc0b78"
+        },
+        "stderr": {
+          "path": "kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "contracts-kernel",
+        "command": [
+          "leanchecker",
+          "-v",
+          "ScanBridgeContractsA4gm"
+        ],
+        "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+        "exit_code": 0,
+        "elapsed_seconds": 0.48086761099989417,
+        "stdout": {
+          "path": "contracts-kernel.stdout",
+          "bytes": 34,
+          "sha256": "a54b3b947b2833e4b96e610c6763133dc0d946ed82760ae8fabb0553bb11ec31"
+        },
+        "stderr": {
+          "path": "contracts-kernel.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "files": [
+      {
+        "path": "/workspace/scratch/423311be99f4/math-work/lemmas/E1052SessionA4gm/ScanBridge.lean",
+        "bytes": 3718,
+        "sha256": "f35e1e331eb6d97b2a22dc6a219017585c7d39078d7c565a3fad61203c504ec5"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/E1052SessionA4gm/ScanBridge.olean",
+        "bytes": 236216,
+        "sha256": "246b71f1eac530d0ea88540de90419f7bb7be504cd95be94afa64eb93f3d67ec"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/ScanBridgeContractsA4gm.lean",
+        "bytes": 827,
+        "sha256": "162f08b0d7e2fc8b5656542123d8c0e20c8932b9d26c273884dcb7d6e906b346"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/ScanBridgeContractsA4gm.olean",
+        "bytes": 2264,
+        "sha256": "042531913d615954047cf432411407aa940569a629f4914ecff7f41e3c753258"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PackedWorklist.lean",
+        "bytes": 5668,
+        "sha256": "bc833e45c4d77163ad927082ac995bc84d38f501e1e8c8af7e314eef5ab16a65"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/PackedWorklist.olean",
+        "bytes": 245328,
+        "sha256": "264bb41f71277c888c2c3dc0a4f8b18db1ddefc05ac108b129a8dfdf20819683"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/math-work/lemmas/E1052SessionA4gm/Expand.lean",
+        "bytes": 3900,
+        "sha256": "a5e83ef53e0e061cb1374f1a25753f7111c927b81fd9dad6b13ed77f1326ac7f"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/E1052SessionA4gm/Expand.olean",
+        "bytes": 191760,
+        "sha256": "83b136a8ba59f9d1478053a919104553c247a05e9e1c428b2d68457106c6781e"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/math-work/lemmas/E1052SessionA4gm/PackedAdvance.lean",
+        "bytes": 9619,
+        "sha256": "0201d59d4118e1b6d33e8d78e66115650718dab768304709070c15eee0e6d056"
+      },
+      {
+        "path": "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/E1052SessionA4gm/PackedAdvance.olean",
+        "bytes": 285736,
+        "sha256": "c2a86d1b0ed7f7c33793a38cd17dd440ac0b45f6bad330fae70cef2a3ee76b9f"
+      }
+    ],
+    "axioms": {
+      "E1052SessionA4gm.scan_iff_packedAdvance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "E1052SessionA4gm.original_test_of_packed_worklist_test": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "native_replay_mode": "target declarations against checked imported environment",
+    "full_fresh_closure_claimed": false
+  },
+  "exit_code": 0,
+  "finished_utc": "2026-12-14T06:24:19.320394+00:00"
+}
