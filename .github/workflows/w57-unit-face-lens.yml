@@ -105,7 +105,7 @@ jobs:
                             ``W57.UnitFaceLens.radial_angle_exclusion,
                             ``W57.UnitFaceLens.lens_union_budget,
                             ``W57.UnitFaceLens.aggregate_face_credit] do
-            unless (env.find? name).isSome do throwError "missing named theorem {name}"
+              unless (env.find? name).isSome do throwError "missing named theorem {name}"
           LEAN
           cp Audit.lean "$out/"
           set +e
