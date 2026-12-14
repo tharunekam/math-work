@@ -9,7 +9,7 @@ on:
       - .github/workflows/check-opposed-integer-support.yml
 
 permissions:
-  consevents: read
+  contents: read
 
 concurrency:
   group: w9061569-opposed-integer-support-${{ github.ref }}
@@ -142,4 +142,4 @@ jobs:
           name: opposed-integer-support-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
-          resevention-days: 30
+          retention-days: 30
