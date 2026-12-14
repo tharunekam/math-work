@@ -1,0 +1,32 @@
+--- verification/erdos1052/session-3beb/rows737-739-740/foundation/audit_construction.py
++++ verification/erdos1052/session-3beb/rows755-756-757/foundation/audit_construction.py
+@@ -12,11 +12,11 @@
+ import re
+ 
+ ROOT = Path(__file__).resolve().parents[5]
+-PREFIX = Path('verification/erdos1052/session-3beb/rows737-739-740')
++PREFIX = Path('verification/erdos1052/session-3beb/rows755-756-757')
+ PINNED = {
+-    737: (10597, 274, '117d51960f3032d62fde90884f4efa0715c824fe', 'a7a45f41bf09e4de6bfd69a107f94bfe2fb50a90ce8d48f138f24fc8ce98f84c'),
+-    739: (23893, 807, '4996900761081831c64079d87c8583fabe74e5a7', 'e3027c6ca97cf381423dc96efe28c387b6d74f4d3f06926b6f314412faf81f8a'),
+-    740: (6637, 130, '76c74862a0e7dcb05c416ff29f678c22f3440406', 'fd5fd13e281034e4a405b2912bb705d094286ca06a904021feb20dc915c56b7b'),
++    755: (4337, 52, '6a2ced7a3299c272e741c930dd20225b7e40aecb', '5f525b74ba3ea4de26ab72e805930248128fa7caa68d991e11fc181ba7e319a4'),
++    756: (14537, 433, 'af129ab18fdac76dc3642bea9b77075d54d61a2a', '7e6f7865e4c4070cc92927acbcaa2d325c10c52ffd7965b7c350609d1ffb21fd'),
++    757: (8609, 200, 'b219f3049d0271ce36cee84df9f6b7532f1075f1', '0b3616cafce0693a1b741d24965ad009bb6637619da9b719ad77be4c21f061c6'),
+ }
+ FOUNDATION = {
+     'lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean': 'a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c',
+@@ -176,11 +176,11 @@
+                      'initial_state_matches_original_literal': True, 'final_cursor_empty_and_zero': True,
+                      'forbidden_lexemes': forbidden, 'generated_files': generated,
+                      'explicit_guard': binding(guard_path)})
+-    result = {'session_id': 'sess-20261214-0600-3beb', 'reviewer': '/root',
++    result = {'session_id': 'sess-20261214-0600-3beb', 'reviewer': '/root/audit_prs',
+               'reviewed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+               'status': 'CONSTRUCTION_REVIEW_PASSED; FINAL_LEAN_GATES_PENDING',
+               'historical_selection_commit': selection['source_commit'],
+-              'source_ref_claim_commit': '324f646d32f5d9dfe3d9f27de49d01371ef1cf60',
++              'source_ref_claim_commit': 'a2965fcf1fac8a271500fde3549b81d2886e158c',
+               'row_selection_sha256': sha(selection_path.read_bytes()),
+               'audit_script': binding(Path(__file__).resolve()),
+               'foundation_sources': dependencies, 'rows': rows,

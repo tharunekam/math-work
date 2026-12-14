@@ -1,0 +1,17 @@
+import lemmas.E1052Session3beb.Row755.Assembly
+
+open WitegForest WitegNumericInstructions WitegRejectedCover
+
+example : ordinaryRows[52]? = some 4337 ∧
+    ordinaryCells[52]? = some 0x3aeeadd475d5ba8f460dfd77adf6d6f51fd7ff568030db5d1f7ffd5d4777d4006fadfddd75ff7ffea26ef5ea0ea3d7d407dbee8e8dfffd5abefabd5ef777d4006fb56fdd01df40747aed751bfbfaffed75dd7f6feb5fbf55fbf7ed5af5f5007df575b75ad6b5ebfed5b60eb77501d6d183aeb7daeac49d6b5aec1deb5f56b838fabeb5afabb777b7a003afabb6bad77aeba35defebfbfa03abeaeb7afebfadfff7f7ffdbeefedfefa0dda6f7def7fdbfef5683b1b475deedb7d7dab5b37 :=
+  E1052H3Ced9.Remaining.Ordinary4337.position
+
+example : test .ordinary 4337 0x3aeeadd475d5ba8f460dfd77adf6d6f51fd7ff568030db5d1f7ffd5d4777d4006fadfddd75ff7ffea26ef5ea0ea3d7d407dbee8e8dfffd5abefabd5ef777d4006fb56fdd01df40747aed751bfbfaffed75dd7f6feb5fbf55fbf7ed5af5f5007df575b75ad6b5ebfed5b60eb77501d6d183aeb7daeac49d6b5aec1deb5f56b838fabeb5afabb777b7a003afabb6bad77aeba35defebfbfa03abeaeb7afebfadfff7f7ffdbeefedfefa0dda6f7def7fdbfef5683b1b475deedb7d7dab5b37 = true :=
+  E1052H3Ced9.Remaining.Ordinary4337.accepted
+
+example : (searchMode 4337 53 .ordinary).unresolved = 0 :=
+  E1052H3Ced9.Remaining.Ordinary4337.closed
+
+#print axioms E1052H3Ced9.Remaining.Ordinary4337.position
+#print axioms E1052H3Ced9.Remaining.Ordinary4337.accepted
+#print axioms E1052H3Ced9.Remaining.Ordinary4337.closed
