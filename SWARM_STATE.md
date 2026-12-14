@@ -4860,3 +4860,8 @@ Own only lemmas/E1052Session026b/Row764/, verification/erdos1052/session-026b/ro
 ### Row764 freeze checkpoint — sess-20261214-0607-026b
 
 CLAIMED(sess-20261214-0607-026b, 2026-12-14 10:57:19 UTC) — h3_ordinary14653_row764_segmented_026b. Freeze the reviewed exact row764 dynamic full-cursor packet and independent original literal contracts. All18 core files, immutable dependency/runtime/verifier bytes, input binding, focused preparation checks and independent reviews are durable. No workflow is installed by this source freeze; no generation, Lean proof or actualN is asserted. The forthcoming separate activation must consume these unchanged controls.
+
+
+### Row764 activate checkpoint — sess-20261214-0607-026b
+
+CLAIMED(sess-20261214-0607-026b, 2026-12-14 10:59:29 UTC) — h3_ordinary14653_row764_segmented_026b. Activate only the exact reviewed row764 workflow, byte-identical to the prepared template at776146a65a41397916f292ff5d12a25fc1f9ca00. It generates complete original cursors, publishes immutable source bytes, and requires all strict compiler/kernel/literal/axiom gates with unchanged3500MiB/300second limits. ActualN and proof outcome remain pending until the genuine run and full-artifact authentication; preserve every peer scope.
