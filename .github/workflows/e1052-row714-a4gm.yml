@@ -1,0 +1,131 @@
+name: Verify exact E1052 row714 packed segments a4gm
+
+on:
+  push:
+    branches: [swarm/problem-Erdos1052.erdos_1052]
+    paths:
+      - '.github/workflows/e1052-row714-a4gm.yml'
+      - 'verification/erdos1052/session-a4gm/row714/ci/launch.json'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e1052-row714-a4gm
+  cancel-in-progress: false
+
+jobs:
+  exact-row:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Preserve a failure receipt before any checkout or bootstrap
+        shell: bash
+        run: |
+          mkdir -p result
+          python3 -I - <<'PY'
+          import json, os
+          from pathlib import Path
+          Path("result/receipt.json").write_text(json.dumps({
+              "schema_version": 1, "session_id": "sess-20261214-0603-a4gm",
+              "scope": "Exact original packet row714 only",
+              "status": "not_completed", "accepted_original_row": False,
+              "official_stock_checked": False, "registered_H3_proved": False,
+              "root_theorem_proved": False,
+              "error": "Verification has not completed",
+              "workflow": {key: os.environ.get(key) for key in
+                  ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_WORKFLOW_REF")}
+          }, indent=2) + "\n")
+          PY
+
+      - name: Read this event's exact verification controls
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: control
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/e1052-row714-a4gm.yml
+            /verification/erdos1052/session-a4gm/row714/ci/
+
+      - name: Read the pinned candidate and proof support
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 635bfe5005fb22dc6d78a3058f899c1cf52f2279
+          path: candidate
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052SessionA4gm/
+            /lemmas/H3ResidualF2f3/
+            /lemmas/H3SegmentedF2f3/
+            /verification/erdos1052/session-ced9/strategy/PackedWorklist/PackedWorklist.lean
+            /verification/erdos1052/session-a4gm/row714/generation/attempt1/checkpoints.json
+            /verification/erdos1052/session-a4gm/row714/generation/proof-source-manifest.json
+            /verification/erdos1052/session-a4gm/row696/attempt-packed-1/check_modules.py
+
+      - name: Read the unchanged original verifier and certificate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 61fa3e91347285df3e135ed9ecc204f34b9a0f56
+          path: original
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean
+            /lemmas/E1052H3Ced9/remaining/CellOrdinary9277.lean
+
+      - name: Bind all sources, install authenticated Lean and require every proof gate
+        shell: bash
+        run: >-
+          python3 -I -u control/verification/erdos1052/session-a4gm/row714/ci/verify.py
+          --control control --candidate candidate --original original --out result
+
+      - name: Export actual receipts and full command streams even on failure
+        if: always()
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          out = Path("result")
+          out.mkdir(exist_ok=True)
+          receipt = out / "receipt.json"
+          if not receipt.exists():
+              receipt.write_text(json.dumps({"status": "failed",
+                  "accepted_original_row": False, "error": "Missing verification receipt"}) + "\n")
+          files = [p for p in sorted(out.rglob("*")) if p.is_file()
+                   and not p.name.endswith(".tmp") and p.name != "export-manifest.json"]
+          manifest = [{"path": str(p.relative_to(out)), "bytes": p.stat().st_size,
+                       "sha256": hashlib.sha256(p.read_bytes()).hexdigest()} for p in files]
+          index = out / "export-manifest.json"
+          index.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
+          selected = [index] + [p for p in files
+              if p.name in {"receipt.json", "toolchain.json", "failure.traceback", "manifest.json"}
+              or p.suffix in {".stdout", ".stderr"}]
+          for p in selected:
+              raw = p.read_bytes()
+              chunks = [raw[i:i + 36000] for i in range(0, len(raw), 36000)] or [b""]
+              for i, part in enumerate(chunks):
+                  print("ROW714_A4GM_EXPORT " + json.dumps({
+                      "path": str(p.relative_to(out)), "bytes": len(raw),
+                      "sha256": hashlib.sha256(raw).hexdigest(), "part": i + 1,
+                      "parts": len(chunks), "base64": base64.b64encode(part).decode()}), flush=True)
+          PY
+
+      - name: Preserve source snapshots, native objects, RSS samples and every outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-row714-a4gm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6

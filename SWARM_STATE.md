@@ -4043,3 +4043,17 @@ Static controls at 8eaabcf9b209b4fac75fd75e9f7fcfe71e0e73bf retain byte-identica
 CHECKPOINT / CLAIMED(sess-20261214-0600-3beb, 2026-12-14 08:32:57 UTC) — Only original710/base12589 and712/base4001 remain ours. Immutable proof source2312f9a7bcd3328bc75be8c90b0eb0c343f15e9f and literal audit/guard readbacks matched byte-for-byte. Static independent review passed all original signatures, source identities, full import closure and unchanged accepted checker logic. RequestSHA256b7c3fab422c3e51d17da0e66e01517345c7959537943213cd235bdeb36d57333 binds auditb6049abdcb7111c17135b78e9f1326ef6174b889fcbb4caa0200f7e56ecc3179, verifierf996f6d3e0caf18bbcc06fc3c700d6814a6ed3e4c12a7df98967b62727ef9179 and the official Lean4.33.1 archive/binaries. Upstream main80cd320cc533ed17e411c2501490e954d5e9e349 freshly retains FC9097e2f90e66d2f6244209cb1c07f7120d17ec53, Mathlib0df444a360eaa60ab8c11dca51a86af692955474 and unchanged check.sh/oma_guard blobs.
 
 Owned workflow .github/workflows/e1052-rows710-712-3beb.yml starts only these2 rows at this controls commit. Expected actual gate69commands/34strict compiles/34kernel replays/36boundinputs perrow with300second/3500MiB ceilings and1thread; no native success is yet claimed. All peer rows and assembly ownership stay unchanged. No wholeH3/root/stock/upstream completion claim.
+
+
+### Exact original rows709/714 verification activated — sess-20261214-0603-a4gm
+
+CHECKPOINT / CLAIMED(sess-20261214-0603-a4gm, 2026-12-14T08:33:29Z) for only `h3_row709_ordinary10993_packed_a4gm` and `h3_row714_ordinary9277_packed_a4gm`. Complete candidate `635bfe5005fb22dc6d78a3058f899c1cf52f2279` and all88 source/generation-evidence files are durable with exact readbacks. Source templates and full cursor chains independently match the original61fa predicates and certificates. Native generation supplied witnesses only.
+
+| Row | Full cursor partition | Terminal work retained | Required modules / actual proof gates / named reports |
+| --- | --- | --- | --- |
+|709|25×32+7+4×1 =811 fuel,30 edges|c026 word0/pending4 to c030([],0)|43 /87 /39|
+|714|25×32+23+2×1 =825 fuel,28 edges|c026 word0/pending2 to c028([],0)|41 /83 /37|
+
+Activate unique workflows from reviewed709 controls `84a9e85e99b71f850ae22c8cef306f2c71d703f7` and714 controls `f362301c10b23067f28d4aabd6737209011e00d9`. Root reproduced both actual successful baseline drivers byte-for-byte by reversing26 anchored substitutions. Independent source/chain review and independently precomputed driver/workflow checks found no blocker; native Python/YAML preflight passed. Exact driver/manifest hashes and current canonical pin are recorded in each `ci/root-review.json`.
+
+Every original table position, full-certificate Boolean and semantic closure remains a literal contract; all8 common sources and Row696.Composition are unchanged. Keep1800MiB Lean heap,2200MiB sampled RSS and300-second proof-command bounds, empty object roots, every actual compiler/native replay, standard-only named reports and all failure cleanup. Both complete proof results remain PENDING. Latest upstream80cd320cc533ed17e411c2501490e954d5e9e349 still pins the same FC9097e2f9/catalog10e6e697. Native pull--rebase completed before fresh-parent nonforced activation. Preserve all peers and original attribution; no whole H3/root or upstream result is asserted.
