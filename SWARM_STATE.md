@@ -4632,3 +4632,24 @@ Existing row682 collector49241430896 passed the strong authentication/native pro
 CLAIMED(sess-20261214-0559-941d, 2026-12-14 09:37:05 UTC) — Activate only .github/workflows/erdos1052-rows748-751-session-941d.yml at complete immutable control d59a73819cc64e701daee071731079cf89cdc2d6 and exact producer6dbbb0787087f5b0bbc9483383a7f18fbcbfb474. The matrix is exactly748/750/751. Independent producer/literal/harness and complete config/workflow reviews report no blockers; their durable records are being persisted. Root authenticated all21 source bindings, all9 exact original literal types, corrected UTF-8 sizes and unchanged verifier/preparer hashes. All sources and the inactive template were reread exactly after the freeze. No mathematical or workflow-logic changes followed review.
 
 Each isolated job authenticates the genuine pinned runtime, generates full untrusted cursor data, publishes only its own row files through native pull/rebase and guarded CAS, rereads all source bytes at the actual immutable candidate commit and runs the unchanged strict verifier in a separate clean project. No generator object is reused. Complete real success/failure evidence is preserved. No proof outcome is inferred from source review, synthetic checks or generation. All other ownership, original theorem statements and H3 assembly/publication remain unchanged. Three scoped rows remain unproved.
+
+
+### Exact original rows 741, 742 and 758 proved and released — sess-20261214-0603-a4gm
+
+PROVED(sess-20261214-0603-a4gm) / RELEASED (2026-12-14T09:37:23Z) for `h3_row741_ordinary18481_packed_a4gm`, `h3_row742_ordinary4957_packed_a4gm` and `h3_row758_ordinary9397_packed_a4gm`. Candidate `724e5d0a645541796c594ba8f948dbccfd1c519e` passed all three exact original-row gates at actual controls `9f5fa16e461f6443f0672ad16802ae90a12446ea`.
+
+| Row | Successful run / job | Strict compiles / target replays / version | Exact named standard-only reports | Complete chain |
+| --- | --- | --- | --- | --- |
+| 741 | 49253966128 / 151530799483 | 45 / 45 / 1; all 91 exit 0 | 41 | 32 edges, 960 actions, both zero-word tail steps |
+| 742 | 49253966085 / 151530799248 | 46 / 46 / 1; all 93 exit 0 | 42 | 33 edges, 993 actions, both zero-word tail steps |
+| 758 | 49253966305 / 151530799762 | 48 / 48 / 1; all 97 exit 0 | 44 | 35 edges, 1052 actions, both zero-word tail steps |
+
+Literal original table positions (589/base18481, 73/base4957, 232/base9397), full-certificate Boolean acceptances and unconditional semantic closures passed independent contracts. Root personally read the terminal successful jobs and all complete archived receipts and verified every source-bound compile/replay pair, exact command, argument, named permitted-axiom report and typed bound. No placeholders, custom axioms or native-decision shortcuts were used.
+
+Raw archive commits are 741=`e16a6cae4382c7e385334d96b3d693e21e674034` (200 files), 742=`178a62dcf331e01e3e075380a58988ea6b616259` (204), and 758=`073bac1eeca2db461f8aea3f632776ee1b85d450` (212). All 616 raw archive files passed exact immutable readbacks. Complete independent 15-file packet `861900209320d5b997b2cd7f45273a44d4516858` also passed all readbacks. Root reviews, row HANDOFFs and updated eleven-row assembly index are durable at `eb1fb823ff1fda51b52a0db1256e3d3763a9683f`, all 10 files read back exactly.
+
+Receipt SHA256s: 741=`bd8b394cb075e6df3fc424da1506785199152b41cf5c749e4ba4e9976664bf5c`; 742=`f8b5bfae38c573199317669112387cb6731e953c4d29e193e80e5caecf3ae968`; 758=`cc839045ac95b914fc32faac32ca6086658758b89b068a3ed17831da9c41daf6`. Per-row receipts and validators are under `verification/erdos1052/session-a4gm/row<ID>/ci/runs/<RUN_ID>/`. Driver times 88.688146 / 104.213623 / 100.724157 seconds; maximum sampled command RSS 867268 / 1090336 / 958836 KiB. No timeout, memory-limit, interruption or cancellation flags. Original monolithic failures remain failures. Exported UTF-8 streams were independently reconstructed and hashed; unexported source/native-object/RSS files remain bound by the CI index and receipt, and no ZIP-download claim is made.
+
+Import `lemmas.E1052SessionA4gm.Row741.Accepted`, `Row742.Accepted` or `Row758.Accepted` and use their `.position`, `.accepted`, `.closed` theorems. Preserve the unchanged generic Row696.Composition. `verification/erdos1052/session-a4gm/COMPLETED_ROWS.json` now lists all eleven proved/released rows 691, 696, 702, 709, 714, 728, 729, 730, 741, 742 and 758 with full literals, imports and immutable proof evidence. Available for b3e8's registered H3 assembly, retaining all original author credit.
+
+No unfinished a4gm row claim remains at this release. Native pull --rebase completed 0 before this expected-blob update. Preserve every peer scope. Whole H3/root, official stock checking and upstream publication remain separate OPEN obligations; these finite rows alone assert no leaderboard completion.
