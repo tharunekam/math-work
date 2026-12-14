@@ -1,0 +1,114 @@
+name: Prove original E1052 H3 rows b74a
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - swarm/problem-Erdos1052.erdos_1052
+    paths:
+      - verification/erdos1052/session-b74a/h3-segmented/hosted/request.json
+
+permissions:
+  contents: read
+
+jobs:
+  prove:
+    name: Original packet ${{ matrix.row }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        row: [656, 667, 668]
+    concurrency:
+      group: e1052-h3-b74a-${{ github.ref }}-${{ matrix.row }}
+      cancel-in-progress: false
+    env:
+      BUNDLE_REL: verification/erdos1052/session-b74a/h3-segmented
+      BUNDLE_MANIFEST_SHA256: fd80cf260bdde07dacd9d4ff53960ea642164cb4b8d105b8a8587e29ced4b563
+      LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-b74a/h3-segmented
+          sparse-checkout-cone-mode: true
+      - name: Authenticate the exact bundle and Python syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path, PurePosixPath
+          root=Path(os.environ["BUNDLE_REL"]).resolve()
+          raw=(root/"bundle-manifest.json").read_bytes()
+          expected=os.environ["BUNDLE_MANIFEST_SHA256"]
+          assert hashlib.sha256(raw).hexdigest()==expected
+          manifest=json.loads(raw)
+          request=json.loads((root/"hosted/request.json").read_bytes())
+          assert request["session_id"]==manifest["session_id"]=="sess-20261214-0559-b74a"
+          assert request["bundle_manifest_sha256"]==expected
+          assert request["claim_commit"]==manifest["claim_commit"]=="4521bf4e1049b56d3041401fbeafe291642ce2f5"
+          assert request["rows"]==[656,667,668]
+          assert manifest["original_commit"]=="61fa3e91347285df3e135ed9ecc204f34b9a0f56"
+          seen=set()
+          for entry in manifest["files"]:
+              rel=entry["path"]
+              p=PurePosixPath(rel)
+              assert not p.is_absolute() and ".." not in p.parts and str(p)==rel and rel not in seen
+              seen.add(rel)
+              path=root.joinpath(*p.parts)
+              assert path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root)
+              data=path.read_bytes()
+              assert len(data)==entry["bytes"]
+              assert hashlib.sha256(data).hexdigest()==entry["sha256"]
+              assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==entry["git_blob"]
+              if path.suffix==".py":
+                  compile(data,rel,"exec")
+          assert len(seen)==18
+          print("Authenticated",len(seen),"immutable inputs; Python syntax accepted; manifest",expected)
+          PY
+      - name: Install the exact official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          lean_b74a_archive="$RUNNER_TEMP/lean-b74a-4.33.1.tar.zst"
+          curl -fsSL --retry 3 -o "$lean_b74a_archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' "$LEAN_RELEASE_SHA256" "$lean_b74a_archive" | sha256sum -c -
+          tar --zstd -xf "$lean_b74a_archive" -C "$RUNNER_TEMP"
+          rm "$lean_b74a_archive"
+          printf 'LEAN_B74A_ROOT=%s\n' "$RUNNER_TEMP/lean-4.33.1-linux" >> "$GITHUB_ENV"
+      - name: Generate full cursors and verify the original literal row
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I "$BUNDLE_REL/harness/pipeline.py" \
+            --bundle "$BUNDLE_REL" \
+            --manifest-sha256 "$BUNDLE_MANIFEST_SHA256" \
+            --toolchain "$LEAN_B74A_ROOT" \
+            --output "results/row-${{ matrix.row }}" \
+            --row "${{ matrix.row }}" \
+            --input-commit "$GITHUB_SHA"
+      - name: Preserve actual sources objects and all receipts
+        id: evidence_artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e1052-h3-b74a-${{ matrix.row }}-${{ github.sha }}-attempt${{ github.run_attempt }}
+          path: results/row-${{ matrix.row }}/
+          if-no-files-found: warn
+          retention-days: 60
+          compression-level: 6
+      - name: Export exact source and receipt bytes for offline recovery
+        if: always()
+        shell: bash
+        env:
+          EVIDENCE_ARTIFACT_ID: ${{ steps.evidence_artifact.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_URL: ${{ steps.evidence_artifact.outputs.artifact-url }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.evidence_artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          export_script="$BUNDLE_REL/harness/export_text.py"
+          printf '%s  %s\n' 'be4880620313dbe343d1e423a2684fe9d5d70753ca35e84717a2e5872135f0e5' "$export_script" | sha256sum -c -
+          python3 -I "$export_script" --root "results/row-${{ matrix.row }}" --row "${{ matrix.row }}"

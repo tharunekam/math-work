@@ -25,12 +25,14 @@ jobs:
       cancel-in-progress: false
     env:
       BUNDLE_REL: verification/erdos1052/session-b74a/h3-segmented
-      BUNDLE_MANIFEST_SHA256: 7840854ce3ca0777d46cf77f7ee9cec6f55752a7544c3abd9528ac5c0f3705cf
+      BUNDLE_MANIFEST_SHA256: fd80cf260bdde07dacd9d4ff53960ea642164cb4b8d105b8a8587e29ced4b563
       LEAN_RELEASE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          sparse-checkout: verification/erdos1052/session-b74a/h3-segmented
+          sparse-checkout-cone-mode: true
       - name: Authenticate the exact bundle and Python syntax
         shell: bash
         run: |
@@ -64,7 +66,7 @@ jobs:
               assert hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()==entry["git_blob"]
               if path.suffix==".py":
                   compile(data,rel,"exec")
-          assert len(seen)==17
+          assert len(seen)==18
           print("Authenticated",len(seen),"immutable inputs; Python syntax accepted; manifest",expected)
           PY
       - name: Install the exact official Lean release
@@ -89,6 +91,7 @@ jobs:
             --row "${{ matrix.row }}" \
             --input-commit "$GITHUB_SHA"
       - name: Preserve actual sources objects and all receipts
+        id: evidence_artifact
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -97,3 +100,15 @@ jobs:
           if-no-files-found: warn
           retention-days: 60
           compression-level: 6
+      - name: Export exact source and receipt bytes for offline recovery
+        if: always()
+        shell: bash
+        env:
+          EVIDENCE_ARTIFACT_ID: ${{ steps.evidence_artifact.outputs.artifact-id }}
+          EVIDENCE_ARTIFACT_URL: ${{ steps.evidence_artifact.outputs.artifact-url }}
+          EVIDENCE_ARTIFACT_DIGEST: ${{ steps.evidence_artifact.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          export_script="$BUNDLE_REL/harness/export_text.py"
+          printf '%s  %s\n' 'be4880620313dbe343d1e423a2684fe9d5d70753ca35e84717a2e5872135f0e5' "$export_script" | sha256sum -c -
+          python3 -I "$export_script" --root "results/row-${{ matrix.row }}" --row "${{ matrix.row }}"

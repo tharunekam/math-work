@@ -38,7 +38,7 @@ and search-closure types. No monolithic original cell decision is retried.
 
 ## Verification
 
-The 17-file bundle manifest authenticates the original inputs, independently
+The 18-file bundle manifest authenticates the original inputs, independently
 written literal contracts, generators, corrected emitters, pipeline, and
 byte-for-byte unchanged accepted row607 verifier. The workflow authenticates
 all bytes and checks Python syntax before installing the official Lean4.33.1
@@ -60,7 +60,12 @@ proof files are not falsely described as already present in the input commit.
 
 All raw sources, objects, generation data, exact commands, logs, resource
 samples, manifests, and failed or accepted receipts are uploaded even when a
-row fails. A failed segment must be split into smaller bounded transitions
+row fails. A separately pinned final exporter also emits exact UTF-8 files as
+indexed OMA_ARTIFACT_V1 base64 log chunks, each below 24 KiB, with per-file
+SHA256 and Git blob identities. Native objects remain in the artifact and are
+indexed in the export manifest. Huge cursor integers remain opaque bytes.
+The exporter records actual artifact availability and the actual pipeline
+status; an export completion marker is never a proof verdict. A failed segment must be split into smaller bounded transitions
 or receive a new exact method; increasing limits or retrying a monolithic
 cell is outside this bundle.
 
