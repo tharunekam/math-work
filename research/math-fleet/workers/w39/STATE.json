@@ -4,7 +4,7 @@
   "worker_branch": "research/math-fleet/w39",
   "run_id": "w39-recovery-20261214t1106z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-14T11:15:00Z",
+  "updated_at": "2026-12-14T11:17:30Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
@@ -24,12 +24,12 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "G90 exact selected-class census at 76-bit scale: 3981 targets, min 12. Continue full conjecture and independent certificate of minimizers. Next contiguous untested 50025600983041.",
+  "next_action": "Continue full conjecture. G90 exact 76-bit selected-class sample (3981 targets min 12); all three minima independently certified by Lucas/divisor/Fermat integer certificates. Next contiguous untested 50025600983041.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
   "helper_kernel_status": "kernel_checked",
-  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation90-76bit-exact-classes/RECEIPT.json",
+  "research_checkpoint": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation90-76bit-exact-classes/CERTIFICATE.json",
   "helper_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47417556347",
   "computational_candidates": [
     {
@@ -12941,6 +12941,47 @@
     ],
     "root_proved": false,
     "lean_checked": false,
-    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation90-76bit-exact-classes/RECEIPT.json"
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation90-76bit-exact-classes/RECEIPT.json",
+    "minimizer_certificate": {
+      "parent": "ff55878e8880ebdfc42b7377139ef996fcb1c481",
+      "scope": "Three sample minimizers only. Exact full registered indexed count at each target; independent of bounded Miller–Rabin completeness.",
+      "targets": [
+        "74348496086585435488423",
+        "78943399586405130820693",
+        "80392401852077328847483"
+      ],
+      "counts": [
+        12,
+        12,
+        12
+      ],
+      "eligible_indexed_pairs": 13851,
+      "distinct_residuals": 13824,
+      "even": 8640,
+      "proper_divisor": 4878,
+      "fermat_composite": 270,
+      "prime": 36,
+      "lucas_nodes": 337,
+      "base_two_included": true,
+      "method": "Full recursive Lucas certificates for every winning residual, integer divisor or Fermat witness search for every other eligible residual. Factorization generation uses SymPy 1.14.0; standalone verifier uses only Python standard library and exact integer arithmetic.",
+      "reproduce": "gzip -dc lucas.tsv.gz > lucas.tsv; python -I certify_minima.py verify minima.tsv lucas.tsv; compare verify.log. No network required.",
+      "sha256": {
+        "source": "4dd321ce60339b40e1a0a5b747da8b204dd3176c8f27fa29fa960e65a6e2005e",
+        "compressed": "c8125ad6af64cf0a2dcbdb6cad03602a0efa2b324119cb1e4b15f332d55757ec",
+        "uncompressed": "2237d804c9807d62d7bd5ed51840216ba97ec93c7e9b01bd5ecebd7f0908e249",
+        "log": "d6441a7f885a35d5bdc38988d14b510cd091123a2d346d938e3579b9dbc37279",
+        "minima": "e1934eccfb45e0b2a258e02a81bd92ca4aafd9244158f3102f97d2bbeca5445f"
+      },
+      "blobs": {
+        "source": "da33ed53ed7d1dbdd3246dd8a237500055e52b0b",
+        "compressed": "494507bf7982a06359eaa4168856b7047e40eb9b",
+        "log": "e8d7fe47ec7947d81590969c022c7ec0327b04ca",
+        "minima": "06bbd62911773896c39b17569fa263ba4f299b87"
+      },
+      "exit_status": 0,
+      "root_proved": false,
+      "lean_checked": false,
+      "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/search/generation90-76bit-exact-classes/CERTIFICATE.json"
+    }
   }
 }
