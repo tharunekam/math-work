@@ -1,6 +1,8 @@
-# Current gate revision: strict tactic-sequencing repair
+# Current gate revision: two diagnosed tactic cleanups
 
-Session sess-20261214-0559-qx4d. Actual run49231097411 failed solely on the unnecessarySeqFocus linter at core line120; its complete log and byte-authenticated receipt are archived under ../runs/49231097411/. The repaired core is frozen at3f8f30ce1c45692f23838ac714c541a374668d80. Current source/hash changes are enumerated in retry-pin-review.json. The initial static-preflight.json and root-and-independent-review.json describe immutable packetdc03e1558058e6e2b6192576b5b63a47ca34625c; they are retained as historical review, not new execution results. Gate acceptance logic, resource limits, type/axiom checks and theorems are unchanged. Actual new Lean acceptance remains pending.
+Session sess-20261214-0559-qx4d. Actual runs49231097411 and49231965647 failed on separate strict lint diagnostics in the core. The first repair replaces unnecessary tactic focus; the second removes only redundant norm_num after push_cast. Complete failed logs/receipts are archived under ../runs/. The current core is frozen at720d41473dfb3e4cb1957a5063a2225afa1d1a35. Current source/hash changes are in retry2-pin-review.json. Earlier review/preflight JSON files describe their explicitly pinned historical packets. The gate, signatures, axiom rules, kernel targets, resource limits and warnings-as-errors policy are unchanged. Actual third-run Lean acceptance remains pending.
+
+## Original design notes (historical initial packet)
 
 # Inert verification packet: second three-donor slice
 
