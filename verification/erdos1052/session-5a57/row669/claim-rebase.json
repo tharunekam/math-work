@@ -1,0 +1,53 @@
+{
+  "schema": "e1052-row669-native-rebase-v1",
+  "session": "sess-20261214-0558-5a57",
+  "parent": "cb049349d3672c834c1153ad9d80248ae9e8bc04",
+  "ledger_sha": "8f60af4ecbbdb42ea0ca5a1941d5abb0e713e8c3",
+  "command": "set -euo pipefail\nmkdir -p /workspace/scratch/4a9587a81800\nsync_dir=/workspace/scratch/4a9587a81800/native-row669-claim-rebase-5a57\nGIT_TERMINAL_PROMPT=0 timeout 60s git clone --depth 1 --filter=blob:none --no-checkout --single-branch --no-tags --branch 'swarm/problem-Erdos1052.erdos_1052' https://github.com/tharunekam/math-work.git \"$sync_dir\"\ngit -C \"$sync_dir\" sparse-checkout init --no-cone\ngit -C \"$sync_dir\" sparse-checkout set --no-cone /SWARM_STATE.md\ngit -C \"$sync_dir\" checkout 'swarm/problem-Erdos1052.erdos_1052'\ntimeout 60s git -C \"$sync_dir\" pull --rebase origin 'swarm/problem-Erdos1052.erdos_1052'\ngit -C \"$sync_dir\" rev-parse HEAD\ngit -C \"$sync_dir\" rev-parse HEAD:SWARM_STATE.md\ngit -C \"$sync_dir\" status --porcelain\n",
+  "outputs": [
+    {
+      "chunk_id": "fa5cf0",
+      "wall_time_seconds": 1.00117487,
+      "session_id": 39077,
+      "original_token_count": 21,
+      "output": "Cloning into '/workspace/scratch/4a9587a81800/native-row669-claim-rebase-5a57'...\n"
+    },
+    {
+      "chunk_id": "4bdb73",
+      "wall_time_seconds": 5.000782658,
+      "session_id": 39077,
+      "original_token_count": 0,
+      "output": ""
+    },
+    {
+      "chunk_id": "8a805f",
+      "wall_time_seconds": 5.001160893,
+      "session_id": 39077,
+      "original_token_count": 31,
+      "output": "Already on 'swarm/problem-Erdos1052.erdos_1052'\nYour branch is up to date with 'origin/swarm/problem-Erdos1052.erdos_1052'.\n"
+    },
+    {
+      "chunk_id": "1f02db",
+      "wall_time_seconds": 1.831276133,
+      "exit_code": 0,
+      "original_token_count": 55,
+      "output": "From https://github.com/tharunekam/math-work\n * branch            swarm/problem-Erdos1052.erdos_1052 -> FETCH_HEAD\nAlready up to date.\ncb049349d3672c834c1153ad9d80248ae9e8bc04\n8f60af4ecbbdb42ea0ca5a1941d5abb0e713e8c3\n"
+    }
+  ],
+  "initial_rejected_commit": "1e8e1969bcabb1667127c3d01e92c13830f633d4",
+  "initial_rejection": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action failed"
+      }
+    ],
+    "structuredContent": {
+      "error": "Action failed",
+      "error_code": "UNKNOWN"
+    },
+    "isError": true
+  },
+  "initial_claim_record": "945567b7c1bf3d553affe5334c4668bb91a939f9",
+  "note": "No competing row669 owner found in full fresh ledger after native pull/rebase."
+}
