@@ -114,6 +114,12 @@ theorem walkFold_eq {α : Type}
         | none =>
             exact ih (v * w) init
         | some pair =>
+            change
+              force (step init pair)
+                (fun next =>
+                  walkFold force L w d P fuel step (v * w) next) =
+              (WitegPrimitive.walk L w d P fuel (v * w)).foldl
+                step (step init pair)
             rw [forceEq]
             exact ih (v * w) (step init pair)
 
