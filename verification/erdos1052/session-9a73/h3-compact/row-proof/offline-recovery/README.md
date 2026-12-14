@@ -1,0 +1,5 @@
+# Offline executor recovery
+
+Session `sess-20261214-0600-9a73` retains only row841 ownership. The local environment disconnected before the second native segment060 replay and final segment119 full receipts were pushed. Cached stdout establishes another external signal9 for060 and a reported completed119 pilot, but these excerpts lack complete original receipt metadata. Do not reconstruct or upgrade missing evidence. The previously committed000 pilot and generic frontier helper remain independently verified.
+
+`status.json` identifies the exact surviving stdout excerpts, their hashes, the uncompiled Batch000 prototype and the planned fresh hosted replay. Batch000 preserves all eight original declaration bodies. The original Final imports are unchanged; importing Batch000 together with Segment001 through008 would duplicate constants. The separately prepared hosted pilot must establish actual strict compilation, exact type/axiom checks and separate native replay before this packaging is used for the remaining segments. No full row, registered H3, upstream submission or leaderboard verdict is implied.
