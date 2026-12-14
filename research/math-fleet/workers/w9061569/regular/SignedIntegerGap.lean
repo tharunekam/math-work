@@ -46,7 +46,15 @@ theorem signed_integer_narrow_counts (t z e i : ℝ)
     98/1000 ≤ (1-t+z)/2-16*e := by
   have hz1 := (abs_le.mp hz).1
   have hz2 := (abs_le.mp hz).2
-  repeat' constructor <;> linarith
+  constructor
+  · linarith
+  constructor
+  · linarith
+  constructor
+  · linarith
+  constructor
+  · linarith
+  constructor <;> linarith
 
 theorem signed_integer_wide_stability (x : ℝ)
     (h : (9/5)*(x-2/5-1/1350)^2 ≤ 34/12500) :
