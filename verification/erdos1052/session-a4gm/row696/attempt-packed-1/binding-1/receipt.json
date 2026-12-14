@@ -1,0 +1,88 @@
+{
+  "session_id": "sess-20261214-0603-a4gm",
+  "claim_commit": "d1df1c88b5df39b1ef771448a775e10c177f76c4",
+  "scope": "Bounded components for the exact original row696 proof",
+  "official_stock_checked": false,
+  "registered_H3_proved": false,
+  "started_utc": "2026-12-14T06:30:48.322237+00:00",
+  "status": "in_progress",
+  "runner_sha256": "996777401e88eb0b466d44fe5e6a834af01897929e0b43d5f3337df08423dc13",
+  "lean_heap_mib": 1800,
+  "rss_limit_mib": 2200,
+  "timeout_seconds": 300,
+  "rss_poll_seconds": 0.05,
+  "commands": [
+    {
+      "label": "lean-version",
+      "argv": [
+        "lean",
+        "--version"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/math-work",
+      "started_utc": "2026-12-14T06:30:48.322301+00:00",
+      "peak_sampled_rss_kib": 82940,
+      "timed_out": false,
+      "memory_limit_hit": false,
+      "exit_code": 0,
+      "wall_seconds": 0.20756269599996813,
+      "stdout_file": "lean-version.stdout",
+      "stderr_file": "lean-version.stderr",
+      "stdout_sha256": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "compile-Binding",
+      "argv": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "-M1800",
+        "-o",
+        "/workspace/scratch/423311be99f4/tools-runtime/h3/lemmas/E1052SessionA4gm/Row696/Binding.olean",
+        "lemmas/E1052SessionA4gm/Row696/Binding.lean"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/math-work",
+      "started_utc": "2026-12-14T06:30:48.533501+00:00",
+      "peak_sampled_rss_kib": 421932,
+      "timed_out": false,
+      "memory_limit_hit": false,
+      "exit_code": 0,
+      "wall_seconds": 4.874961583999948,
+      "stdout_file": "compile-Binding.stdout",
+      "stderr_file": "compile-Binding.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "kernel-Binding",
+      "argv": [
+        "leanchecker",
+        "--fresh",
+        "--verbose",
+        "lemmas.E1052SessionA4gm.Row696.Binding"
+      ],
+      "cwd": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+      "started_utc": "2026-12-14T06:30:53.409755+00:00",
+      "peak_sampled_rss_kib": 0,
+      "timed_out": false,
+      "memory_limit_hit": false
+    }
+  ],
+  "sources": [
+    {
+      "path": "lemmas/E1052SessionA4gm/Row696/Binding.lean",
+      "sha256": "0dbc1298c7c30f75fe1df725f94a823999be9d5fcf8642d0df7f68997861f28f",
+      "bytes": 780,
+      "module": "lemmas.E1052SessionA4gm.Row696.Binding",
+      "snapshot": "Binding.lean",
+      "object_sha256": "cc0e398721989e2be02449441847f65f5ca7a75c80ccc4809efb827adc485e0c"
+    }
+  ],
+  "environment": {
+    "LEAN_PATH": "/workspace/scratch/423311be99f4/tools-runtime/h3",
+    "LEAN_NUM_THREADS": "1",
+    "ELAN_TOOLCHAIN": "leanprover/lean4:v4.33.1"
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}
