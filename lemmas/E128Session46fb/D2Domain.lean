@@ -75,7 +75,7 @@ theorem lin_boolIndicator (a : X → Bool) (w : X → ℝ) :
   unfold lin boolIndicator
   apply Finset.sum_congr rfl
   intro i _
-  cases h : a i <;> simp [h]
+  cases a i <;> simp
 
 /-- Each independent-set inequality is -sum(mask) >= -2/5, with beta=-16. -/
 def independentSystem : LinearSystem 21 where
@@ -134,6 +134,28 @@ theorem baseSystem_holds (w : X → ℝ) (hn : (∑ i, w i) = 1)
   · rw [lin_affine40, orientationRow_lin, hm]
     norm_num
     linarith only [horder]
+
+/-- A semantic core proof for the exact base system gives the original oriented
+donor theorem. This interface supports assembly from separately checked leaves. -/
+theorem sparse_oriented_of_core
+    (hcore : ∀ w : X → ℝ, (∀ i, 0 ≤ w i) → baseSystem.Holds w → Good graph w) :
+    SparseOn true (fun w => ImageRegion (2 : Fin 4) w ∧ w 5 ≤ w 0) := by
+  intro w hw hn hind hregion
+  have hm : mass w = 1 := hn
+  have hs : baseSystem.Holds w := baseSystem_holds w hn hind hregion.1 hregion.2
+  obtain ⟨t, ht, hmass, henergy⟩ := hcore w hw hs
+  refine ⟨t, ht, ?_, ?_⟩
+  · change mass t = (1 : ℝ) / 2
+    simpa only [hm] using hmass
+  · rw [energy_eq_original] at henergy
+    simpa only [hm, one_pow] using henergy
+
+/-- Reflection removes the orientation from a semantic base-system core.
+The universal core premise is explicit; no unconditional core is supplied. -/
+theorem sparse_of_core
+    (hcore : ∀ w : X → ℝ, (∀ i, 0 ≤ w i) → baseSystem.Holds w → Good graph w) :
+    SparseOn true (ImageRegion (2 : Fin 4)) :=
+  E128Session46fb.Reflection.sparse_of_oriented (sparse_oriented_of_core hcore)
 
 /-- A complete checked tree yields the exact original oriented donor theorem.
 The certificate-check premise is deliberately explicit and remains open. -/

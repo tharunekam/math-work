@@ -121,6 +121,12 @@ class Recorder:
         write_json(self.root / "commands.json", self.commands)
         print(f"{label}: exit={record['exit_code']} seconds={record['seconds']}", flush=True)
         if required and (record["exit_code"] != 0 or record.get("timed_out") or error):
+            for name, path in (("stdout", out), ("stderr", err)):
+                raw = path.read_bytes()
+                if raw:
+                    print(f"FAILED_COMMAND_DIAGNOSTICS {label} {name}", flush=True)
+                    for line in raw[:100000].decode("utf-8", errors="replace").splitlines():
+                        print("DIAGNOSTIC: " + line, flush=True)
             raise RuntimeError(f"{label} failed; see original byte streams")
         return record, out.read_bytes(), err.read_bytes()
 

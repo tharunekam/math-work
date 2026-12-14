@@ -74,4 +74,45 @@ theorem d2_checked_tree_literal_endpoint
         W160Interpolation.edge (W9061604VegaDonors.donorRel true) t t ≤ 1 / 25 :=
   E128Session46fb.D2Domain.sparse_of_checked_tree tree hcheck
 
+/-- A semantic core over the independently spelled-out integer rows implies
+the full original endpoint. All signed row and energy semantics are explicit. -/
+theorem d2_core_literal_endpoint
+    (hcore : ∀ w : Fin 14 → ℝ,
+      (∀ i, 0 ≤ w i) →
+      (∀ r : Fin 23, 0 ≤ ∑ i : Fin 14,
+        (((40 * literalD2Row r i - literalD2Beta r : ℤ) : ℝ) * w i)) →
+      ∃ t : Fin 14 → ℝ,
+        (∀ i, 0 ≤ t i ∧ t i ≤ w i) ∧
+        (∑ i, t i) = (∑ i, w i) / 2 ∧
+        W160Interpolation.edge (W9061604VegaDonors.donorRel true) t t ≤
+          (∑ i, w i)^2 / 25) :
+    ∀ w : Fin 14 → ℝ,
+      (∀ i, 0 ≤ w i) →
+      (∑ i, w i) = 1 →
+      (∀ a : Fin 14 → Bool,
+        (∀ i j, a i = true → a j = true →
+          ¬ W9061604VegaDonors.donorRel true i j) →
+        (∑ i, if a i then w i else 0) ≤ 2 / 5) →
+      ((1 : ℝ) / 2 <
+          ∑ i, if W9061604VegaDonors.selected (2 : Fin 4) i then w i else 0) ∧
+        (∀ i, W9061604VegaDonors.occupied (2 : Fin 4) i = false → w i = 0) →
+      ∃ t : Fin 14 → ℝ,
+        (∀ i, 0 ≤ t i ∧ t i ≤ w i) ∧
+        (∑ i, t i) = 1 / 2 ∧
+        W160Interpolation.edge (W9061604VegaDonors.donorRel true) t t ≤ 1 / 25 := by
+  apply E128Session46fb.D2Domain.sparse_of_core
+  intro w hw hs
+  have hs' : ∀ r : Fin 23, 0 ≤ ∑ i : Fin 14,
+      (((40 * literalD2Row r i - literalD2Beta r : ℤ) : ℝ) * w i) := by
+    intro r
+    have h := hs r
+    change 0 ≤ ∑ i : Fin 14,
+      (((40 * E128Session46fb.D2Domain.baseSystem.row r i -
+        E128Session46fb.D2Domain.baseSystem.beta r : ℤ) : ℝ) * w i) at h
+    simpa only [d2_rows_literal, d2_beta_literal] using h
+  obtain ⟨t, ht, hm, he⟩ := hcore w hw hs'
+  refine ⟨t, ht, hm, ?_⟩
+  rw [E128Session46fb.D2Domain.energy_eq_original]
+  exact he
+
 end E128Expected46fb
