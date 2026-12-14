@@ -1,0 +1,1752 @@
+﻿2026-12-14T09:49:28.8139678Z Current runner version: '2.338.2'
+2026-12-14T09:49:28.8169798Z ##[group]Runner Image Provisioner
+2026-12-14T09:49:28.8171026Z Hosted Compute Agent
+2026-12-14T09:49:28.8171781Z Version: 20261111.635
+2026-12-14T09:49:28.8172944Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T09:49:28.8173924Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T09:49:28.8174712Z Worker ID: {76d01d80-722e-4b62-b849-4ed74f875154}
+2026-12-14T09:49:28.8175447Z Region: southcentralus
+2026-12-14T09:49:28.8176081Z Cloud: Azure
+2026-12-14T09:49:28.8176631Z ##[endgroup]
+2026-12-14T09:49:28.8178327Z ##[group]Operating System
+2026-12-14T09:49:28.8178994Z Ubuntu
+2026-12-14T09:49:28.8179506Z 26.04.1
+2026-12-14T09:49:28.8180106Z LTS
+2026-12-14T09:49:28.8180644Z ##[endgroup]
+2026-12-14T09:49:28.8181213Z ##[group]Runner Image
+2026-12-14T09:49:28.8181883Z Image: ubuntu-26.04
+2026-12-14T09:49:28.8182816Z Version: 20261129.15.1
+2026-12-14T09:49:28.8184238Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T09:49:28.8185974Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T09:49:28.8187032Z ##[endgroup]
+2026-12-14T09:49:28.8188370Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T09:49:28.8191076Z Actions: read
+2026-12-14T09:49:28.8191668Z Contents: read
+2026-12-14T09:49:28.8192535Z Metadata: read
+2026-12-14T09:49:28.8193282Z ##[endgroup]
+2026-12-14T09:49:28.8195560Z Secret source: Actions
+2026-12-14T09:49:28.8196473Z Cache mode: write
+2026-12-14T09:49:28.8197524Z Prepare workflow directory
+2026-12-14T09:49:28.8550361Z Prepare all required actions
+2026-12-14T09:49:28.8624713Z Getting action download info
+2026-12-14T09:49:29.2286826Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T09:49:29.3216163Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-14T09:49:29.5317805Z Complete job name: assembly
+2026-12-14T09:49:29.6267671Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-14T09:49:29.6268866Z with:
+2026-12-14T09:49:29.6269519Z   path: control
+2026-12-14T09:49:29.6270154Z   persist-credentials: false
+2026-12-14T09:49:29.6270857Z   fetch-depth: 1
+2026-12-14T09:49:29.6271526Z   filter: blob:none
+2026-12-14T09:49:29.6272437Z   sparse-checkout-cone-mode: false
+2026-12-14T09:49:29.6273861Z   sparse-checkout: /verification/erdos128/session-46fb/harness/
+/verification/erdos128/session-46fb/shards/full-d2/
+2026-12-14T09:49:29.6275226Z   repository: tharunekam/math-work
+2026-12-14T09:49:29.6280721Z   token: ***
+2026-12-14T09:49:29.6281422Z   ssh-strict: true
+2026-12-14T09:49:29.6281995Z   ssh-user: git
+2026-12-14T09:49:29.6282784Z   clean: true
+2026-12-14T09:49:29.6283356Z   fetch-tags: false
+2026-12-14T09:49:29.6283968Z   show-progress: true
+2026-12-14T09:49:29.6284616Z   lfs: false
+2026-12-14T09:49:29.6285221Z   submodules: false
+2026-12-14T09:49:29.6285961Z   set-safe-directory: true
+2026-12-14T09:49:29.6286656Z   allow-unsafe-pr-checkout: false
+2026-12-14T09:49:29.6287635Z ##[endgroup]
+2026-12-14T09:49:29.9375214Z Syncing repository: tharunekam/math-work
+2026-12-14T09:49:29.9377916Z ##[group]Getting Git version info
+2026-12-14T09:49:29.9379294Z Working directory is '/home/runner/work/math-work/math-work/control'
+2026-12-14T09:49:29.9380749Z [command]/usr/bin/git version
+2026-12-14T09:49:29.9386186Z git version 2.56.1
+2026-12-14T09:49:29.9404698Z ##[endgroup]
+2026-12-14T09:49:29.9418383Z Temporarily overriding HOME='/home/runner/work/_temp/00fba841-78fd-4855-8d4c-508320634d07' before making global git config changes
+2026-12-14T09:49:29.9420259Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T09:49:29.9422647Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T09:49:29.9496518Z ##[group]Initializing the repository
+2026-12-14T09:49:29.9501872Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/control
+2026-12-14T09:49:29.9616981Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T09:49:29.9618390Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T09:49:29.9619617Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T09:49:29.9620741Z hint: call:
+2026-12-14T09:49:29.9621301Z hint:
+2026-12-14T09:49:29.9622263Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T09:49:29.9623249Z hint:
+2026-12-14T09:49:29.9624054Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T09:49:29.9625360Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T09:49:29.9626531Z hint:
+2026-12-14T09:49:29.9627295Z hint: 	git branch -m <name>
+2026-12-14T09:49:29.9627959Z hint:
+2026-12-14T09:49:29.9628790Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T09:49:29.9631218Z Initialized empty Git repository in /home/runner/work/math-work/math-work/control/.git/
+2026-12-14T09:49:29.9641189Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-14T09:49:29.9732726Z ##[endgroup]
+2026-12-14T09:49:29.9734213Z ##[group]Disabling automatic garbage collection
+2026-12-14T09:49:29.9736077Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T09:49:29.9819401Z ##[endgroup]
+2026-12-14T09:49:29.9820616Z ##[group]Setting up auth
+2026-12-14T09:49:29.9826721Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:49:29.9860246Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:49:30.0338677Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:49:30.0374759Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:49:30.0639177Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:49:30.0675430Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:49:30.0931020Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T09:49:30.0994487Z ##[endgroup]
+2026-12-14T09:49:30.0995753Z ##[group]Fetching the repository
+2026-12-14T09:49:30.1003770Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +557df7a130380f9fa441082580f8239fcf2c6bf9:refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T09:49:30.5798873Z From https://github.com/tharunekam/math-work
+2026-12-14T09:49:30.5802675Z  * [new ref]         557df7a130380f9fa441082580f8239fcf2c6bf9 -> origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T09:49:30.5807415Z ##[endgroup]
+2026-12-14T09:49:30.5809539Z ##[group]Determining the checkout info
+2026-12-14T09:49:30.5811999Z ##[endgroup]
+2026-12-14T09:49:30.5814355Z ##[group]Setting up sparse checkout
+2026-12-14T09:49:30.5816442Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-14T09:49:30.5851177Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-14T09:49:30.5875590Z .git/info/sparse-checkout
+2026-12-14T09:49:30.5883084Z ##[endgroup]
+2026-12-14T09:49:30.5884862Z ##[group]Checking out the ref
+2026-12-14T09:49:30.5897583Z [command]/usr/bin/git checkout --progress --force -B swarm/problem-Erdos128.erdos_128 refs/remotes/origin/swarm/problem-Erdos128.erdos_128
+2026-12-14T09:49:31.6537712Z Updating files:  97% (221/227)
+2026-12-14T09:49:31.6703912Z Updating files:  98% (223/227)
+2026-12-14T09:49:31.6802646Z Updating files:  99% (225/227)
+2026-12-14T09:49:31.6804723Z Updating files: 100% (227/227)
+2026-12-14T09:49:31.6806180Z Updating files: 100% (227/227), done.
+2026-12-14T09:49:31.6956200Z Switched to a new branch 'swarm/problem-Erdos128.erdos_128'
+2026-12-14T09:49:31.6963439Z branch 'swarm/problem-Erdos128.erdos_128' set up to track 'origin/swarm/problem-Erdos128.erdos_128'.
+2026-12-14T09:49:31.6980447Z ##[endgroup]
+2026-12-14T09:49:31.7029416Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T09:49:31.7056138Z 557df7a130380f9fa441082580f8239fcf2c6bf9
+2026-12-14T09:49:31.7067205Z ##[group]Removing auth
+2026-12-14T09:49:31.7071946Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T09:49:31.7105647Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T09:49:31.7386353Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T09:49:31.7410632Z http.https://github.com/.extraheader
+2026-12-14T09:49:31.7418127Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T09:49:31.7488168Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T09:49:31.7758057Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T09:49:31.7789205Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T09:49:31.8063166Z ##[endgroup]
+2026-12-14T09:49:31.8375986Z ##[group]Run python3 -I - <<'PY'
+2026-12-14T09:49:31.8377512Z [36;1mpython3 -I - <<'PY'[0m
+2026-12-14T09:49:31.8378960Z [36;1mimport json,os[0m
+2026-12-14T09:49:31.8380184Z [36;1mfrom pathlib import Path[0m
+2026-12-14T09:49:31.8383684Z [36;1mr={'shards_result':os.environ['SHARD_RESULT'],'run':os.environ['GITHUB_RUN_ID'],'attempt':os.environ['GITHUB_RUN_ATTEMPT'],'control_commit':os.environ['GITHUB_SHA']}[0m
+2026-12-14T09:49:31.8387309Z [36;1mPath('prerequisites.json').write_text(json.dumps(r,indent=2)+'\n')[0m
+2026-12-14T09:49:31.8390258Z [36;1mif r['shards_result']!='success':raise SystemExit('Final assembly rejected: a shard did not complete successfully')[0m
+2026-12-14T09:49:31.8392935Z [36;1mPY[0m
+2026-12-14T09:49:31.8424015Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:31.8425286Z env:
+2026-12-14T09:49:31.8426442Z   SHARD_RESULT: success
+2026-12-14T09:49:31.8427547Z ##[endgroup]
+2026-12-14T09:49:31.8857220Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/control.py --repository control --role assembly
+2026-12-14T09:49:31.8861339Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/control.py --repository control --role assembly[0m
+2026-12-14T09:49:31.8889709Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:31.8890911Z ##[endgroup]
+2026-12-14T09:49:31.9830368Z {"base": "f1df7857205cbd7326bfcd2f5c56e11cb6ba00b4", "identity": {"control_commit": "557df7a130380f9fa441082580f8239fcf2c6bf9", "run_attempt": "1", "run_id": "49250059132", "workspace": "/home/runner/work/math-work/math-work"}, "plan": "verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json", "request": "verification/erdos128/session-46fb/shards/full-d2/requests/assembly.json", "role": "assembly", "source": "f51b76cd5094565d00a3b5bfe40149cb6cbe7d4c"}
+2026-12-14T09:49:32.0064274Z ##[group]Run git -C control fetch --filter=blob:none --depth=1 --no-tags origin 'f1df7857205cbd7326bfcd2f5c56e11cb6ba00b4'
+2026-12-14T09:49:32.0067774Z [36;1mgit -C control fetch --filter=blob:none --depth=1 --no-tags origin 'f1df7857205cbd7326bfcd2f5c56e11cb6ba00b4'[0m
+2026-12-14T09:49:32.0096274Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:32.0097478Z ##[endgroup]
+2026-12-14T09:49:32.3176722Z From https://github.com/tharunekam/math-work
+2026-12-14T09:49:32.3177688Z  * branch            f1df7857205cbd7326bfcd2f5c56e11cb6ba00b4 -> FETCH_HEAD
+2026-12-14T09:49:32.3237490Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/source.py --repository control --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --output "$GITHUB_WORKSPACE/e128-full-d2-source"
+2026-12-14T09:49:32.3239347Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/source.py --repository control --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --output "$GITHUB_WORKSPACE/e128-full-d2-source"[0m
+2026-12-14T09:49:32.3266813Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:32.3267246Z ##[endgroup]
+2026-12-14T09:49:36.2213285Z materialize-exact-source: exit=0 seconds=3.822409
+2026-12-14T09:49:36.2226832Z {"Lean_acceptance": false, "identity": {"control_commit": "557df7a130380f9fa441082580f8239fcf2c6bf9", "run_attempt": "1", "run_id": "49250059132", "workspace": "/home/runner/work/math-work/math-work"}, "materialization": {"bytes": 2583, "git_blob": "e779e17d017f312d244074197821927a1adc3a8f", "sha256": "16c8298647d9a6095540b9ff341357bbe7a95e074fdf0a72959e7306f94871d5"}, "plan": {"bytes": 155601, "git_blob": "4d1334cabcf5a0a03205007ad3201ff4691a59c1", "sha256": "ba1646ba52be9932e228d96f3fbf904af268d1d9c1cb90b33037f8cb4a9d38d4"}, "status": "materialized"}
+2026-12-14T09:49:36.2364331Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/artifact_index.py --output artifact-index.json
+2026-12-14T09:49:36.2365378Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/artifact_index.py --output artifact-index.json[0m
+2026-12-14T09:49:36.2387410Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:36.2387812Z env:
+2026-12-14T09:49:36.2390875Z   GH_TOKEN: ***
+2026-12-14T09:49:36.2391252Z ##[endgroup]
+2026-12-14T09:49:36.9482888Z {"objects-s00": {"digest": "sha256:f345ecf60ace39e0481852394254f8f183b885c7ae82811231759976d3b9ccb8", "id": 16736407858, "name": "e12846fulld2-objects-s00-49250059132-1", "size_in_bytes": 18638294}, "objects-s01": {"digest": "sha256:878737c3746c64f6ae19999428622658fdb23d4694f83bff830fb54cdc880ad6", "id": 16736935132, "name": "e12846fulld2-objects-s01-49250059132-1", "size_in_bytes": 18651336}, "objects-s02": {"digest": "sha256:8b4f554cdf273db0592a38b69d336a4513f37fca638653a94f6285f6108961ca", "id": 16735517703, "name": "e12846fulld2-objects-s02-49250059132-1", "size_in_bytes": 18540804}, "objects-s03": {"digest": "sha256:ca159277ab46216786f64d528b6626ca4a3d30ab99e5c7437571e0b4688061ed", "id": 16735347071, "name": "e12846fulld2-objects-s03-49250059132-1", "size_in_bytes": 18888773}, "objects-s04": {"digest": "sha256:d1592f8e16d5caf637eff85d58e3469c0b8c1b614a20c5c273956d90fdc62fe9", "id": 16737255848, "name": "e12846fulld2-objects-s04-49250059132-1", "size_in_bytes": 18746617}, "objects-s05": {"digest": "sha256:0c7678c382ff6cf0850a99bac33048cf55c2d50ee9127425f1106226f8c4e4a8", "id": 16735597352, "name": "e12846fulld2-objects-s05-49250059132-1", "size_in_bytes": 19104624}, "objects-s06": {"digest": "sha256:4ab4a781a07c95e3ae676a4c5343ce922df3e8b14cca49b08a14be2326111408", "id": 16734329847, "name": "e12846fulld2-objects-s06-49250059132-1", "size_in_bytes": 18705102}, "objects-s07": {"digest": "sha256:696c94a7108ce93742ebb852eaac8973dcde8f4de69f80aa2f3cd347aa337e06", "id": 16736188130, "name": "e12846fulld2-objects-s07-49250059132-1", "size_in_bytes": 18704267}, "objects-s08": {"digest": "sha256:02bd816439660083e09835f574f8012dd4bbd2f38520400f6fd37784e7f7d8a3", "id": 16735788748, "name": "e12846fulld2-objects-s08-49250059132-1", "size_in_bytes": 19413025}, "objects-s09": {"digest": "sha256:ee3fcd57eb8910f2dc48b3334e776c6c8585284e5a22fa93144f0fa213d562a3", "id": 16735896335, "name": "e12846fulld2-objects-s09-49250059132-1", "size_in_bytes": 19125367}, "objects-s10": {"digest": "sha256:4efe767448ae42afea19a835daeac1eba719940e1017e9c9bd6afeaadf2321af", "id": 16737780001, "name": "e12846fulld2-objects-s10-49250059132-1", "size_in_bytes": 18868919}, "objects-s11": {"digest": "sha256:b2232973439c9674bfbb97329c8d0d6724f4fe6411e33a24ab8dd83fe1a35521", "id": 16734979991, "name": "e12846fulld2-objects-s11-49250059132-1", "size_in_bytes": 18632791}, "objects-s12": {"digest": "sha256:264e8ceffefc1468c7b575dfb2f9c38b1f849d5d786c97b4ac48811312fc0b82", "id": 16735586476, "name": "e12846fulld2-objects-s12-49250059132-1", "size_in_bytes": 19206671}, "objects-s13": {"digest": "sha256:b37b8efb58808a5c170e25a6936fdeed0c91a6f614ec9631aabac85dedd19ddc", "id": 16736261993, "name": "e12846fulld2-objects-s13-49250059132-1", "size_in_bytes": 18905584}, "objects-s14": {"digest": "sha256:bbd3d940a4d8fce44d39d7c0ead337a8af5924af583db19869ae7124baf3e804", "id": 16735178547, "name": "e12846fulld2-objects-s14-49250059132-1", "size_in_bytes": 18769965}, "objects-s15": {"digest": "sha256:6234ad505dc5bda3142b65f2b7a8058beffd8114d3589966ed3eb37da734d6ee", "id": 16733994784, "name": "e12846fulld2-objects-s15-49250059132-1", "size_in_bytes": 18986737}, "objects-s16": {"digest": "sha256:ee9a9c93a6363703238b0f30e29f615a02238de03af7bd1d61f4638025d8fd3e", "id": 16735572115, "name": "e12846fulld2-objects-s16-49250059132-1", "size_in_bytes": 18985260}, "objects-s17": {"digest": "sha256:63f4ebb4b91f2206311c0b0ee7aaf551e8d6fddaf122f0485578557514d9988c", "id": 16736530187, "name": "e12846fulld2-objects-s17-49250059132-1", "size_in_bytes": 18870703}, "objects-s18": {"digest": "sha256:07d0d51749b02be5c2d2fe2e71a0a4f66a4becdd21417d24c2982415d2181115", "id": 16735382813, "name": "e12846fulld2-objects-s18-49250059132-1", "size_in_bytes": 18589573}, "objects-s19": {"digest": "sha256:9ce4c72a573ef2f8e6166a5994e331f7d80d0d79b0ed431073d7ba86b59192ae", "id": 16733889937, "name": "e12846fulld2-objects-s19-49250059132-1", "size_in_bytes": 18769334}, "objects-s20": {"digest": "sha256:0c2d55798141e4337df643ff77c0ec0ec3b339e1fd6245e6b95ed1ef828ee80b", "id": 16735468939, "name": "e12846fulld2-objects-s20-49250059132-1", "size_in_bytes": 18987556}, "objects-s21": {"digest": "sha256:f2e4610204161f87f3e51b9eaa3ac67c7e779c27694d7f9ec25bb7c7b71636de", "id": 16735878574, "name": "e12846fulld2-objects-s21-49250059132-1", "size_in_bytes": 18647356}, "objects-s22": {"digest": "sha256:df8f7b2d309abd5781a207446184b45a13f355a1f682c28f65ad377ae29a8e1b", "id": 16736876413, "name": "e12846fulld2-objects-s22-49250059132-1", "size_in_bytes": 18784809}, "objects-s23": {"digest": "sha256:c7abb9c1555f8b1ec797f972ff5d54f1a0dab2f297628d080317fb1e4d42501b", "id": 16737510471, "name": "e12846fulld2-objects-s23-49250059132-1", "size_in_bytes": 18867240}, "receipt-s00": {"digest": "sha256:c20f3186e044055159dd1e5f0472f60027a0b06f252720f183217a7b64d013ac", "id": 16737620300, "name": "e12846fulld2-receipt-s00-49250059132-1", "size_in_bytes": 9160577}, "receipt-s01": {"digest": "sha256:12154a5291afc038b06eba03e7ba77e472c544d5de8981cf11e7c138899ed145", "id": 16736790353, "name": "e12846fulld2-receipt-s01-49250059132-1", "size_in_bytes": 9201603}, "receipt-s02": {"digest": "sha256:1fb327b3181c287f71a047379367fc70c072d398b0555beddb84e6723453ce91", "id": 16735910703, "name": "e12846fulld2-receipt-s02-49250059132-1", "size_in_bytes": 9151388}, "receipt-s03": {"digest": "sha256:b76b08fa7b04cfcf2b0cd84c3e1344392e7c2d1a117d45c8865551e2b7f78234", "id": 16735531650, "name": "e12846fulld2-receipt-s03-49250059132-1", "size_in_bytes": 9238733}, "receipt-s04": {"digest": "sha256:d58ec5f9a1a02eee4bc69a58d9e0f026da6c8017eefcf6022bb863feef91f871", "id": 16736921934, "name": "e12846fulld2-receipt-s04-49250059132-1", "size_in_bytes": 9265590}, "receipt-s05": {"digest": "sha256:848091f376b9ce558b80c1737fa98d0ec6337df83289ffb6cb0c5fee211f72df", "id": 16736285167, "name": "e12846fulld2-receipt-s05-49250059132-1", "size_in_bytes": 9266495}, "receipt-s06": {"digest": "sha256:4d2353ddbf5689e4f002263d6535f5b0a8c290a662f58209f302b8240cf9412d", "id": 16736315706, "name": "e12846fulld2-receipt-s06-49250059132-1", "size_in_bytes": 9232127}, "receipt-s07": {"digest": "sha256:570f90bf8281928484126cd8a5ddb520d0e3bfa3fd7a1bb8eb98d893118c4413", "id": 16736432828, "name": "e12846fulld2-receipt-s07-49250059132-1", "size_in_bytes": 9066555}, "receipt-s08": {"digest": "sha256:a79a7fbe10a976612d2b366af50d0a9027bcede6f8244249ff250a5698cc83da", "id": 16736580904, "name": "e12846fulld2-receipt-s08-49250059132-1", "size_in_bytes": 9249175}, "receipt-s09": {"digest": "sha256:d5276efad02a5a8f66cc45b46f307588d67e169f74a85d03b5802b21281f696c", "id": 16735871584, "name": "e12846fulld2-receipt-s09-49250059132-1", "size_in_bytes": 9189630}, "receipt-s10": {"digest": "sha256:5f23a9f22e82ea4b7ebd2ce10ccec80457d6aacf4c7c3777a9d56fd08d83d623", "id": 16737490958, "name": "e12846fulld2-receipt-s10-49250059132-1", "size_in_bytes": 9148861}, "receipt-s11": {"digest": "sha256:aac2dca10577677c379d60b2bf358aa01e29a8e0ebe29fae5f50f193c2092e0f", "id": 16735373443, "name": "e12846fulld2-receipt-s11-49250059132-1", "size_in_bytes": 9212228}, "receipt-s12": {"digest": "sha256:89deca21226eb4b2edb74d0f56cfe7df2a4ccc71742feefa04121cca61e8755b", "id": 16736645826, "name": "e12846fulld2-receipt-s12-49250059132-1", "size_in_bytes": 9217271}, "receipt-s13": {"digest": "sha256:49e4e6311f974aa671b0b70238abf2e98a1af7fb11a354f4a1862bff9609f613", "id": 16737035656, "name": "e12846fulld2-receipt-s13-49250059132-1", "size_in_bytes": 9053087}, "receipt-s14": {"digest": "sha256:d3159702edc4415f40b3eaf7b3500fd29e9112bbd798caed79853d3b87c73a38", "id": 16735749221, "name": "e12846fulld2-receipt-s14-49250059132-1", "size_in_bytes": 9126639}, "receipt-s15": {"digest": "sha256:e030f633eae69eda4e06c978d075abeaae0f6293381216e8f210b6e40781019c", "id": 16735561531, "name": "e12846fulld2-receipt-s15-49250059132-1", "size_in_bytes": 9164687}, "receipt-s16": {"digest": "sha256:76f89396b178d83c8b9f2d69cf3d3be22b3e3d90ebea376f562c6ebcd8ec7c3c", "id": 16734469674, "name": "e12846fulld2-receipt-s16-49250059132-1", "size_in_bytes": 9275459}, "receipt-s17": {"digest": "sha256:3b1b1faf4990f890db646d0406fe19e8685a2065017cefe393782442b420e520", "id": 16735712314, "name": "e12846fulld2-receipt-s17-49250059132-1", "size_in_bytes": 9178789}, "receipt-s18": {"digest": "sha256:ae2f2d4ea1984ff09b510ba2608886e996f2dd1a020dec1c69f6a6761e100e42", "id": 16735961689, "name": "e12846fulld2-receipt-s18-49250059132-1", "size_in_bytes": 9180630}, "receipt-s19": {"digest": "sha256:161722a6903120a890901a64d66e3780a141affa5f1ff2cf17bcac8643cb8c0e", "id": 16736270433, "name": "e12846fulld2-receipt-s19-49250059132-1", "size_in_bytes": 9004812}, "receipt-s20": {"digest": "sha256:c33670cd24daa21997f9640fce168eb2b6929dfe297d9221e28abe2335f49e94", "id": 16736840175, "name": "e12846fulld2-receipt-s20-49250059132-1", "size_in_bytes": 9134244}, "receipt-s21": {"digest": "sha256:1e49dce10ee3d5932ed0fa8b9cbdf7e03af01428eea7bcb837f845f9ef10349d", "id": 16734994542, "name": "e12846fulld2-receipt-s21-49250059132-1", "size_in_bytes": 9142675}, "receipt-s22": {"digest": "sha256:0d9e64c189f9f1ffc93d6bef9ce30f100fe55dc4fe9f708e6e3b8ab07b077a53", "id": 16735948177, "name": "e12846fulld2-receipt-s22-49250059132-1", "size_in_bytes": 9256015}, "receipt-s23": {"digest": "sha256:dc60ae869de88edc642c4156201362d9f03692b08a159a11a5aaab88b4309e3f", "id": 16737215820, "name": "e12846fulld2-receipt-s23-49250059132-1", "size_in_bytes": 9145018}}
+2026-12-14T09:49:36.9647569Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/download_bundles.py --index artifact-index.json --destination bundles --report download-report.json
+2026-12-14T09:49:36.9648874Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/download_bundles.py --index artifact-index.json --destination bundles --report download-report.json[0m
+2026-12-14T09:49:36.9670469Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:49:36.9670960Z env:
+2026-12-14T09:49:36.9674211Z   GH_TOKEN: ***
+2026-12-14T09:49:36.9674541Z ##[endgroup]
+2026-12-14T09:51:47.5652507Z {"downloaded_artifacts": 48, "all_original_digests_matched": true}
+2026-12-14T09:51:47.5881853Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-full-d2-toolchain" --formal-dir "$RUNNER_TEMP/e128-full-d2-formal" --output "$GITHUB_WORKSPACE/e128-full-d2-environment"
+2026-12-14T09:51:47.5885080Z [36;1mpython3 -I control/verification/erdos128/session-46fb/harness/prepare.py --bootstrap --toolchain-dir "$RUNNER_TEMP/e128-full-d2-toolchain" --formal-dir "$RUNNER_TEMP/e128-full-d2-formal" --output "$GITHUB_WORKSPACE/e128-full-d2-environment"[0m
+2026-12-14T09:51:47.5917096Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:51:47.5917798Z ##[endgroup]
+2026-12-14T09:51:49.4666088Z download-lean: exit=0 seconds=1.819297
+2026-12-14T09:52:01.0611560Z extract-lean: exit=0 seconds=10.643504
+2026-12-14T09:52:01.2404079Z formal-init: exit=0 seconds=0.06428
+2026-12-14T09:52:01.2803391Z formal-remote: exit=0 seconds=0.032139
+2026-12-14T09:52:02.3278610Z formal-fetch: exit=0 seconds=1.016553
+2026-12-14T09:52:02.4677675Z formal-checkout: exit=0 seconds=0.114331
+2026-12-14T09:52:02.5380519Z compiler-version: exit=0 seconds=0.064105
+2026-12-14T09:52:02.6281288Z formal-commit: exit=0 seconds=0.001722
+2026-12-14T09:52:02.7968810Z formal-clean: exit=0 seconds=0.164346
+2026-12-14T09:53:45.9715106Z mathlib-cache: exit=0 seconds=103.112974
+2026-12-14T09:53:45.9815310Z package-mathlib: exit=0 seconds=0.003853
+2026-12-14T09:53:46.1215957Z package-clean-mathlib: exit=0 seconds=0.116566
+2026-12-14T09:53:46.1309223Z package-plausible: exit=0 seconds=0.001727
+2026-12-14T09:53:46.1616685Z package-clean-plausible: exit=0 seconds=0.016045
+2026-12-14T09:53:46.1710548Z package-LeanSearchClient: exit=0 seconds=0.003727
+2026-12-14T09:53:46.1909937Z package-clean-LeanSearchClient: exit=0 seconds=0.015949
+2026-12-14T09:53:46.2009188Z package-importGraph: exit=0 seconds=0.001782
+2026-12-14T09:53:46.2517424Z package-clean-importGraph: exit=0 seconds=0.032072
+2026-12-14T09:53:46.2604862Z package-proofwidgets: exit=0 seconds=0.003761
+2026-12-14T09:53:46.3110107Z package-clean-proofwidgets: exit=0 seconds=0.032208
+2026-12-14T09:53:46.3208951Z package-aesop: exit=0 seconds=0.003826
+2026-12-14T09:53:46.3410607Z package-clean-aesop: exit=0 seconds=0.015943
+2026-12-14T09:53:46.3703826Z package-Qq: exit=0 seconds=0.001717
+2026-12-14T09:53:46.3909928Z package-clean-Qq: exit=0 seconds=0.016626
+2026-12-14T09:53:46.4506464Z package-batteries: exit=0 seconds=0.003822
+2026-12-14T09:53:46.4716025Z package-clean-batteries: exit=0 seconds=0.016132
+2026-12-14T09:53:46.5006327Z package-Cli: exit=0 seconds=0.003971
+2026-12-14T09:53:46.5301481Z package-clean-Cli: exit=0 seconds=0.015953
+2026-12-14T09:53:47.1490253Z lake-path: exit=0 seconds=0.615612
+2026-12-14T09:53:47.1693516Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/assemble.py --repository control --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --request 'control/verification/erdos128/session-46fb/shards/full-d2/requests/assembly.json' --runtime e128-full-d2-environment/runtime.json --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output "$GITHUB_WORKSPACE/e128-full-d2-final-proof"
+2026-12-14T09:53:47.1697908Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/assemble.py --repository control --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --request 'control/verification/erdos128/session-46fb/shards/full-d2/requests/assembly.json' --runtime e128-full-d2-environment/runtime.json --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output "$GITHUB_WORKSPACE/e128-full-d2-final-proof"[0m
+2026-12-14T09:53:47.2004210Z shell: /usr/bin/bash -e {0}
+2026-12-14T09:53:47.2004657Z ##[endgroup]
+2026-12-14T09:53:47.9352976Z genuine-lake-path: exit=0 seconds=0.565304
+2026-12-14T09:53:48.0237151Z compiler-version: exit=0 seconds=0.064085
+2026-12-14T09:53:48.0758782Z source-commit: exit=0 seconds=0.032267
+2026-12-14T09:53:48.0964991Z source-tree: exit=0 seconds=0.007892
+2026-12-14T09:53:48.1233507Z harness-commit: exit=0 seconds=0.003853
+2026-12-14T09:53:48.1436986Z activation-plan: exit=0 seconds=0.016002
+2026-12-14T09:53:48.1834010Z activation-request: exit=0 seconds=0.032187
+2026-12-14T09:53:48.2032439Z before-formal-head: exit=0 seconds=0.003801
+2026-12-14T09:53:48.3731129Z before-formal-clean: exit=0 seconds=0.164452
+2026-12-14T09:53:48.3923761Z before-Cli-head: exit=0 seconds=0.001715
+2026-12-14T09:53:48.4220275Z before-Cli-clean: exit=0 seconds=0.003842
+2026-12-14T09:53:48.4349795Z before-LeanSearchClient-head: exit=0 seconds=0.001744
+2026-12-14T09:53:48.4649271Z before-LeanSearchClient-clean: exit=0 seconds=0.003759
+2026-12-14T09:53:48.4921214Z before-Qq-head: exit=0 seconds=0.00374
+2026-12-14T09:53:48.5017065Z before-Qq-clean: exit=0 seconds=0.003726
+2026-12-14T09:53:48.5347772Z before-aesop-head: exit=0 seconds=0.001596
+2026-12-14T09:53:48.5416602Z before-aesop-clean: exit=0 seconds=0.003839
+2026-12-14T09:53:48.5618133Z before-batteries-head: exit=0 seconds=0.003775
+2026-12-14T09:53:48.5720622Z before-batteries-clean: exit=0 seconds=0.003847
+2026-12-14T09:53:48.5816341Z before-importGraph-head: exit=0 seconds=0.001658
+2026-12-14T09:53:48.5917185Z before-importGraph-clean: exit=0 seconds=0.00379
+2026-12-14T09:53:48.6251281Z before-mathlib-head: exit=0 seconds=0.001729
+2026-12-14T09:53:48.6445390Z before-mathlib-clean: exit=0 seconds=0.016086
+2026-12-14T09:53:48.6547295Z before-plausible-head: exit=0 seconds=0.003784
+2026-12-14T09:53:48.6915295Z before-plausible-clean: exit=0 seconds=0.003658
+2026-12-14T09:53:48.7241468Z before-proofwidgets-head: exit=0 seconds=0.003824
+2026-12-14T09:53:48.7344137Z before-proofwidgets-clean: exit=0 seconds=0.003751
+2026-12-14T09:54:32.3080720Z source-0000: exit=0 seconds=0.314841
+2026-12-14T09:54:32.5744571Z source-0001: exit=0 seconds=0.264988
+2026-12-14T09:54:32.8407310Z source-0002: exit=0 seconds=0.264794
+2026-12-14T09:54:33.0568429Z source-0003: exit=0 seconds=0.214648
+2026-12-14T09:54:33.2729068Z source-0004: exit=0 seconds=0.214654
+2026-12-14T09:54:33.5396573Z source-0005: exit=0 seconds=0.264911
+2026-12-14T09:54:33.8070772Z source-0006: exit=0 seconds=0.264784
+2026-12-14T09:54:34.0239256Z source-0007: exit=0 seconds=0.214548
+2026-12-14T09:54:34.2417438Z source-0008: exit=0 seconds=0.214673
+2026-12-14T09:54:34.5098883Z source-0009: exit=0 seconds=0.264892
+2026-12-14T09:54:34.7260829Z source-0010: exit=0 seconds=0.214613
+2026-12-14T09:54:34.9435030Z source-0011: exit=0 seconds=0.214676
+2026-12-14T09:54:35.1606555Z source-0012: exit=0 seconds=0.214492
+2026-12-14T09:54:35.1665296Z source-0013: exit=0 seconds=0.003751
+2026-12-14T09:54:35.1717091Z source-0014: exit=0 seconds=0.003713
+2026-12-14T09:54:35.1785771Z source-0015: exit=0 seconds=0.003653
+2026-12-14T09:54:35.1862459Z source-0016: exit=0 seconds=0.003669
+2026-12-14T09:54:35.1981390Z source-0017: exit=0 seconds=0.003722
+2026-12-14T09:54:35.2045516Z source-0018: exit=0 seconds=0.003731
+2026-12-14T09:54:35.2124307Z source-0019: exit=0 seconds=0.003624
+2026-12-14T09:54:35.2207485Z source-0020: exit=0 seconds=0.003801
+2026-12-14T09:54:35.2270089Z source-0021: exit=0 seconds=0.003639
+2026-12-14T09:54:35.2328277Z source-0022: exit=0 seconds=0.003665
+2026-12-14T09:54:35.2410477Z source-0023: exit=0 seconds=0.003747
+2026-12-14T09:54:35.2530568Z source-0024: exit=0 seconds=0.003681
+2026-12-14T09:54:35.2648932Z source-0025: exit=0 seconds=0.003854
+2026-12-14T09:54:35.2763052Z source-0026: exit=0 seconds=0.003733
+2026-12-14T09:54:35.2877692Z source-0027: exit=0 seconds=0.003755
+2026-12-14T09:54:35.2962525Z source-0028: exit=0 seconds=0.003696
+2026-12-14T09:54:35.3076054Z source-0029: exit=0 seconds=0.003725
+2026-12-14T09:54:35.3158215Z source-0030: exit=0 seconds=0.003735
+2026-12-14T09:54:35.3254818Z source-0031: exit=0 seconds=0.004564
+2026-12-14T09:54:35.3386554Z source-0032: exit=0 seconds=0.003757
+2026-12-14T09:54:35.3457764Z source-0033: exit=0 seconds=0.003727
+2026-12-14T09:54:35.3540093Z source-0034: exit=0 seconds=0.003726
+2026-12-14T09:54:35.3608791Z source-0035: exit=0 seconds=0.003749
+2026-12-14T09:54:35.3733237Z source-0036: exit=0 seconds=0.003787
+2026-12-14T09:54:35.3853658Z source-0037: exit=0 seconds=0.003679
+2026-12-14T09:54:35.3979648Z source-0038: exit=0 seconds=0.003749
+2026-12-14T09:54:35.4096166Z source-0039: exit=0 seconds=0.003755
+2026-12-14T09:54:35.4175540Z source-0040: exit=0 seconds=0.003754
+2026-12-14T09:54:35.4263233Z source-0041: exit=0 seconds=0.003682
+2026-12-14T09:54:35.4382830Z source-0042: exit=0 seconds=0.003709
+2026-12-14T09:54:35.4466772Z source-0043: exit=0 seconds=0.003703
+2026-12-14T09:54:35.4535890Z source-0044: exit=0 seconds=0.00367
+2026-12-14T09:54:35.4627413Z source-0045: exit=0 seconds=0.003703
+2026-12-14T09:54:35.4753275Z source-0046: exit=0 seconds=0.003736
+2026-12-14T09:54:35.4836456Z source-0047: exit=0 seconds=0.003628
+2026-12-14T09:54:35.4960932Z source-0048: exit=0 seconds=0.00375
+2026-12-14T09:54:35.5045959Z source-0049: exit=0 seconds=0.003671
+2026-12-14T09:54:35.5172042Z source-0050: exit=0 seconds=0.00376
+2026-12-14T09:54:35.5301554Z source-0051: exit=0 seconds=0.003748
+2026-12-14T09:54:35.5415995Z source-0052: exit=0 seconds=0.003755
+2026-12-14T09:54:35.5486844Z source-0053: exit=0 seconds=0.003672
+2026-12-14T09:54:35.5611370Z source-0054: exit=0 seconds=0.003781
+2026-12-14T09:54:35.5706662Z source-0055: exit=0 seconds=0.003711
+2026-12-14T09:54:35.5779068Z source-0056: exit=0 seconds=0.003679
+2026-12-14T09:54:35.5865194Z source-0057: exit=0 seconds=0.003703
+2026-12-14T09:54:35.5933821Z source-0058: exit=0 seconds=0.00366
+2026-12-14T09:54:35.6006185Z source-0059: exit=0 seconds=0.003685
+2026-12-14T09:54:35.6076714Z source-0060: exit=0 seconds=0.003723
+2026-12-14T09:54:35.6195915Z source-0061: exit=0 seconds=0.003659
+2026-12-14T09:54:35.6316584Z source-0062: exit=0 seconds=0.00372
+2026-12-14T09:54:35.6432246Z source-0063: exit=0 seconds=0.003737
+2026-12-14T09:54:35.6554636Z source-0064: exit=0 seconds=0.003719
+2026-12-14T09:54:35.6681256Z source-0065: exit=0 seconds=0.003738
+2026-12-14T09:54:35.6809527Z source-0066: exit=0 seconds=0.003739
+2026-12-14T09:54:35.6932761Z source-0067: exit=0 seconds=0.003741
+2026-12-14T09:54:35.7100074Z source-0068: exit=0 seconds=0.003725
+2026-12-14T09:54:35.7184107Z source-0069: exit=0 seconds=0.003689
+2026-12-14T09:54:35.7308516Z source-0070: exit=0 seconds=0.003735
+2026-12-14T09:54:35.7401512Z source-0071: exit=0 seconds=0.003695
+2026-12-14T09:54:35.7519814Z source-0072: exit=0 seconds=0.003738
+2026-12-14T09:54:35.7645428Z source-0073: exit=0 seconds=0.003725
+2026-12-14T09:54:35.7803112Z source-0074: exit=0 seconds=0.003758
+2026-12-14T09:54:35.7928682Z source-0075: exit=0 seconds=0.00373
+2026-12-14T09:54:35.8006442Z source-0076: exit=0 seconds=0.003667
+2026-12-14T09:54:35.8131157Z source-0077: exit=0 seconds=0.003705
+2026-12-14T09:54:35.8253083Z source-0078: exit=0 seconds=0.003778
+2026-12-14T09:54:35.8376858Z source-0079: exit=0 seconds=0.003708
+2026-12-14T09:54:35.8499774Z source-0080: exit=0 seconds=0.003719
+2026-12-14T09:54:35.8620985Z source-0081: exit=0 seconds=0.003772
+2026-12-14T09:54:35.8709517Z source-0082: exit=0 seconds=0.003718
+2026-12-14T09:54:35.8831905Z source-0083: exit=0 seconds=0.003737
+2026-12-14T09:54:35.8960593Z source-0084: exit=0 seconds=0.003741
+2026-12-14T09:54:35.9075867Z source-0085: exit=0 seconds=0.003712
+2026-12-14T09:54:35.9152445Z source-0086: exit=0 seconds=0.003737
+2026-12-14T09:54:35.9245097Z source-0087: exit=0 seconds=0.003693
+2026-12-14T09:54:35.9338912Z source-0088: exit=0 seconds=0.003728
+2026-12-14T09:54:35.9473124Z source-0089: exit=0 seconds=0.003746
+2026-12-14T09:54:35.9639884Z source-0090: exit=0 seconds=0.003747
+2026-12-14T09:54:35.9713538Z source-0091: exit=0 seconds=0.00368
+2026-12-14T09:54:35.9838328Z source-0092: exit=0 seconds=0.003695
+2026-12-14T09:54:35.9916324Z source-0093: exit=0 seconds=0.003693
+2026-12-14T09:54:36.0050336Z source-0094: exit=0 seconds=0.003801
+2026-12-14T09:54:36.0179307Z source-0095: exit=0 seconds=0.003759
+2026-12-14T09:54:36.0305632Z source-0096: exit=0 seconds=0.003712
+2026-12-14T09:54:36.0432987Z source-0097: exit=0 seconds=0.003723
+2026-12-14T09:54:36.0561860Z source-0098: exit=0 seconds=0.003738
+2026-12-14T09:54:36.0694141Z source-0099: exit=0 seconds=0.003733
+2026-12-14T09:54:36.0780464Z source-0100: exit=0 seconds=0.003714
+2026-12-14T09:54:36.0942459Z source-0101: exit=0 seconds=0.003778
+2026-12-14T09:54:36.1022819Z source-0102: exit=0 seconds=0.003703
+2026-12-14T09:54:36.1102266Z source-0103: exit=0 seconds=0.003692
+2026-12-14T09:54:36.1178206Z source-0104: exit=0 seconds=0.003699
+2026-12-14T09:54:36.1307114Z source-0105: exit=0 seconds=0.003738
+2026-12-14T09:54:36.1435508Z source-0106: exit=0 seconds=0.003772
+2026-12-14T09:54:36.1525404Z source-0107: exit=0 seconds=0.003712
+2026-12-14T09:54:36.1656962Z source-0108: exit=0 seconds=0.003732
+2026-12-14T09:54:36.1792712Z source-0109: exit=0 seconds=0.003738
+2026-12-14T09:54:36.1874870Z source-0110: exit=0 seconds=0.003787
+2026-12-14T09:54:36.2006281Z source-0111: exit=0 seconds=0.003755
+2026-12-14T09:54:36.2135667Z source-0112: exit=0 seconds=0.00376
+2026-12-14T09:54:36.2228983Z source-0113: exit=0 seconds=0.003687
+2026-12-14T09:54:36.2307424Z source-0114: exit=0 seconds=0.003688
+2026-12-14T09:54:36.2392558Z source-0115: exit=0 seconds=0.003712
+2026-12-14T09:54:36.2476835Z source-0116: exit=0 seconds=0.003708
+2026-12-14T09:54:36.2552369Z source-0117: exit=0 seconds=0.003734
+2026-12-14T09:54:36.2634385Z source-0118: exit=0 seconds=0.003696
+2026-12-14T09:54:36.2712306Z source-0119: exit=0 seconds=0.003678
+2026-12-14T09:54:36.2794539Z source-0120: exit=0 seconds=0.003722
+2026-12-14T09:54:36.2875789Z source-0121: exit=0 seconds=0.003683
+2026-12-14T09:54:36.3010802Z source-0122: exit=0 seconds=0.003758
+2026-12-14T09:54:36.3085845Z source-0123: exit=0 seconds=0.003637
+2026-12-14T09:54:36.3172785Z source-0124: exit=0 seconds=0.003684
+2026-12-14T09:54:36.3253036Z source-0125: exit=0 seconds=0.003725
+2026-12-14T09:54:36.3334742Z source-0126: exit=0 seconds=0.003679
+2026-12-14T09:54:36.3440174Z source-0127: exit=0 seconds=0.003687
+2026-12-14T09:54:36.3516068Z source-0128: exit=0 seconds=0.00369
+2026-12-14T09:54:36.3633399Z source-0129: exit=0 seconds=0.003817
+2026-12-14T09:54:36.3729655Z source-0130: exit=0 seconds=0.003707
+2026-12-14T09:54:36.3814712Z source-0131: exit=0 seconds=0.003691
+2026-12-14T09:54:36.3942637Z source-0132: exit=0 seconds=0.003724
+2026-12-14T09:54:36.4077198Z source-0133: exit=0 seconds=0.003728
+2026-12-14T09:54:36.4159619Z source-0134: exit=0 seconds=0.003747
+2026-12-14T09:54:36.4246206Z source-0135: exit=0 seconds=0.004364
+2026-12-14T09:54:36.4407120Z source-0136: exit=0 seconds=0.003754
+2026-12-14T09:54:36.4538618Z source-0137: exit=0 seconds=0.003758
+2026-12-14T09:54:36.4667850Z source-0138: exit=0 seconds=0.003724
+2026-12-14T09:54:36.4798017Z source-0139: exit=0 seconds=0.003749
+2026-12-14T09:54:36.4877079Z source-0140: exit=0 seconds=0.003726
+2026-12-14T09:54:36.4951145Z source-0141: exit=0 seconds=0.003702
+2026-12-14T09:54:36.5029183Z source-0142: exit=0 seconds=0.003673
+2026-12-14T09:54:36.5100326Z source-0143: exit=0 seconds=0.003654
+2026-12-14T09:54:36.5178773Z source-0144: exit=0 seconds=0.00369
+2026-12-14T09:54:36.5252476Z source-0145: exit=0 seconds=0.003717
+2026-12-14T09:54:36.5325512Z source-0146: exit=0 seconds=0.003674
+2026-12-14T09:54:36.5402647Z source-0147: exit=0 seconds=0.00377
+2026-12-14T09:54:36.5541279Z source-0148: exit=0 seconds=0.003777
+2026-12-14T09:54:36.5640903Z source-0149: exit=0 seconds=0.003749
+2026-12-14T09:54:36.5772606Z source-0150: exit=0 seconds=0.003756
+2026-12-14T09:54:36.5951614Z source-0151: exit=0 seconds=0.003791
+2026-12-14T09:54:36.6052240Z source-0152: exit=0 seconds=0.003761
+2026-12-14T09:54:36.6177261Z source-0153: exit=0 seconds=0.00375
+2026-12-14T09:54:36.6256284Z source-0154: exit=0 seconds=0.003761
+2026-12-14T09:54:36.6430829Z source-0155: exit=0 seconds=0.00374
+2026-12-14T09:54:36.6565179Z source-0156: exit=0 seconds=0.003734
+2026-12-14T09:54:36.6726915Z source-0157: exit=0 seconds=0.00375
+2026-12-14T09:54:36.6804602Z source-0158: exit=0 seconds=0.003703
+2026-12-14T09:54:36.6880899Z source-0159: exit=0 seconds=0.003671
+2026-12-14T09:54:36.6955951Z source-0160: exit=0 seconds=0.003726
+2026-12-14T09:54:36.7044227Z source-0161: exit=0 seconds=0.003702
+2026-12-14T09:54:36.7119565Z source-0162: exit=0 seconds=0.003706
+2026-12-14T09:54:36.7196424Z source-0163: exit=0 seconds=0.003684
+2026-12-14T09:54:36.7272514Z source-0164: exit=0 seconds=0.003688
+2026-12-14T09:54:36.7352592Z source-0165: exit=0 seconds=0.003748
+2026-12-14T09:54:36.7434477Z source-0166: exit=0 seconds=0.003692
+2026-12-14T09:54:36.7544773Z source-0167: exit=0 seconds=0.003713
+2026-12-14T09:54:36.7671429Z source-0168: exit=0 seconds=0.003758
+2026-12-14T09:54:36.7750854Z source-0169: exit=0 seconds=0.003653
+2026-12-14T09:54:36.7839016Z source-0170: exit=0 seconds=0.003672
+2026-12-14T09:54:36.7920185Z source-0171: exit=0 seconds=0.003685
+2026-12-14T09:54:36.8017326Z source-0172: exit=0 seconds=0.003734
+2026-12-14T09:54:36.8094972Z source-0173: exit=0 seconds=0.00369
+2026-12-14T09:54:36.8171277Z source-0174: exit=0 seconds=0.00366
+2026-12-14T09:54:36.8248911Z source-0175: exit=0 seconds=0.003823
+2026-12-14T09:54:36.8325049Z source-0176: exit=0 seconds=0.003651
+2026-12-14T09:54:36.8426808Z source-0177: exit=0 seconds=0.003695
+2026-12-14T09:54:36.8505451Z source-0178: exit=0 seconds=0.003667
+2026-12-14T09:54:36.8592188Z source-0179: exit=0 seconds=0.003647
+2026-12-14T09:54:36.8683162Z source-0180: exit=0 seconds=0.003902
+2026-12-14T09:54:36.8759621Z source-0181: exit=0 seconds=0.003671
+2026-12-14T09:54:36.8866602Z source-0182: exit=0 seconds=0.003706
+2026-12-14T09:54:36.8953933Z source-0183: exit=0 seconds=0.003786
+2026-12-14T09:54:36.9038857Z source-0184: exit=0 seconds=0.00371
+2026-12-14T09:54:36.9120234Z source-0185: exit=0 seconds=0.003664
+2026-12-14T09:54:36.9199048Z source-0186: exit=0 seconds=0.003686
+2026-12-14T09:54:36.9276644Z source-0187: exit=0 seconds=0.003682
+2026-12-14T09:54:36.9357620Z source-0188: exit=0 seconds=0.003742
+2026-12-14T09:54:36.9432621Z source-0189: exit=0 seconds=0.003633
+2026-12-14T09:54:36.9510572Z source-0190: exit=0 seconds=0.003685
+2026-12-14T09:54:36.9600515Z source-0191: exit=0 seconds=0.003754
+2026-12-14T09:54:36.9679443Z source-0192: exit=0 seconds=0.003718
+2026-12-14T09:54:36.9809267Z source-0193: exit=0 seconds=0.003762
+2026-12-14T09:54:36.9902663Z source-0194: exit=0 seconds=0.003644
+2026-12-14T09:54:36.9992256Z source-0195: exit=0 seconds=0.003673
+2026-12-14T09:54:37.0127052Z source-0196: exit=0 seconds=0.003733
+2026-12-14T09:54:37.0265234Z source-0197: exit=0 seconds=0.003709
+2026-12-14T09:54:37.0367957Z source-0198: exit=0 seconds=0.003711
+2026-12-14T09:54:37.0507145Z source-0199: exit=0 seconds=0.003775
+2026-12-14T09:54:37.0665299Z source-0200: exit=0 seconds=0.003878
+2026-12-14T09:54:37.0766201Z source-0201: exit=0 seconds=0.003823
+2026-12-14T09:54:37.0902959Z source-0202: exit=0 seconds=0.003739
+2026-12-14T09:54:37.1056604Z source-0203: exit=0 seconds=0.003749
+2026-12-14T09:54:37.1190586Z source-0204: exit=0 seconds=0.003912
+2026-12-14T09:54:37.1351378Z source-0205: exit=0 seconds=0.003726
+2026-12-14T09:54:37.1487758Z source-0206: exit=0 seconds=0.003729
+2026-12-14T09:54:37.1853789Z source-0207: exit=0 seconds=0.003739
+2026-12-14T09:54:37.2288888Z source-0208: exit=0 seconds=0.015949
+2026-12-14T09:54:37.2748162Z source-0209: exit=0 seconds=0.015869
+2026-12-14T09:54:37.3146167Z source-0210: exit=0 seconds=0.00779
+2026-12-14T09:54:37.3641809Z source-0211: exit=0 seconds=0.015905
+2026-12-14T09:54:37.4037657Z source-0212: exit=0 seconds=0.007814
+2026-12-14T09:54:37.4543833Z source-0213: exit=0 seconds=0.031974
+2026-12-14T09:54:37.5245164Z source-0214: exit=0 seconds=0.064221
+2026-12-14T09:54:37.5939950Z source-0215: exit=0 seconds=0.06402
+2026-12-14T09:54:37.6237258Z source-0216: exit=0 seconds=0.015952
+2026-12-14T09:54:37.6734146Z source-0217: exit=0 seconds=0.031939
+2026-12-14T09:54:37.7179073Z source-0218: exit=0 seconds=0.032013
+2026-12-14T09:54:37.7635193Z source-0219: exit=0 seconds=0.01595
+2026-12-14T09:54:37.8080289Z source-0220: exit=0 seconds=0.032036
+2026-12-14T09:54:37.8275870Z source-0221: exit=0 seconds=0.003757
+2026-12-14T09:54:37.8572268Z source-0222: exit=0 seconds=0.015892
+2026-12-14T09:54:37.9029064Z source-0223: exit=0 seconds=0.003706
+2026-12-14T09:54:37.9426196Z source-0224: exit=0 seconds=0.007806
+2026-12-14T09:54:37.9571028Z source-0225: exit=0 seconds=0.007828
+2026-12-14T09:54:38.0023180Z source-0226: exit=0 seconds=0.031999
+2026-12-14T09:54:38.0520690Z source-0227: exit=0 seconds=0.031999
+2026-12-14T09:54:38.0967229Z source-0228: exit=0 seconds=0.007828
+2026-12-14T09:54:38.1720284Z source-0229: exit=0 seconds=0.064115
+2026-12-14T09:54:38.2016486Z source-0230: exit=0 seconds=0.007839
+2026-12-14T09:54:38.2320541Z source-0231: exit=0 seconds=0.00784
+2026-12-14T09:54:38.2823325Z source-0232: exit=0 seconds=0.007904
+2026-12-14T09:54:38.3166855Z source-0233: exit=0 seconds=0.007756
+2026-12-14T09:54:38.3662260Z source-0234: exit=0 seconds=0.015898
+2026-12-14T09:54:38.4016561Z source-0235: exit=0 seconds=0.007777
+2026-12-14T09:54:38.4412758Z source-0236: exit=0 seconds=0.032126
+2026-12-14T09:54:38.5315880Z source-0237: exit=0 seconds=0.03198
+2026-12-14T09:54:38.6113047Z source-0238: exit=0 seconds=0.032004
+2026-12-14T09:54:38.6510974Z source-0239: exit=0 seconds=0.007811
+2026-12-14T09:54:38.6709516Z source-0240: exit=0 seconds=0.007966
+2026-12-14T09:54:38.7106451Z source-0241: exit=0 seconds=0.016175
+2026-12-14T09:54:38.7608590Z source-0242: exit=0 seconds=0.032078
+2026-12-14T09:54:38.8019510Z source-0243: exit=0 seconds=0.007845
+2026-12-14T09:54:38.8316530Z source-0244: exit=0 seconds=0.007858
+2026-12-14T09:54:38.8950946Z source-0245: exit=0 seconds=0.03234
+2026-12-14T09:54:38.9809756Z source-0246: exit=0 seconds=0.064285
+2026-12-14T09:54:39.0499237Z source-0247: exit=0 seconds=0.064083
+2026-12-14T09:54:39.0903708Z source-0248: exit=0 seconds=0.003749
+2026-12-14T09:54:39.1445332Z source-0249: exit=0 seconds=0.032005
+2026-12-14T09:54:39.1895046Z source-0250: exit=0 seconds=0.008003
+2026-12-14T09:54:39.2705760Z source-0251: exit=0 seconds=0.064097
+2026-12-14T09:54:39.3190771Z source-0252: exit=0 seconds=0.015898
+2026-12-14T09:54:39.3688548Z source-0253: exit=0 seconds=0.032025
+2026-12-14T09:54:39.4257288Z source-0254: exit=0 seconds=0.007818
+2026-12-14T09:54:39.5085555Z source-0255: exit=0 seconds=0.064092
+2026-12-14T09:54:39.5839621Z source-0256: exit=0 seconds=0.064161
+2026-12-14T09:54:39.6237248Z source-0257: exit=0 seconds=0.015978
+2026-12-14T09:54:39.6732956Z source-0258: exit=0 seconds=0.016036
+2026-12-14T09:54:39.7281251Z source-0259: exit=0 seconds=0.015945
+2026-12-14T09:54:39.7587240Z source-0260: exit=0 seconds=0.015969
+2026-12-14T09:54:39.7927066Z source-0261: exit=0 seconds=0.007782
+2026-12-14T09:54:39.8729271Z source-0262: exit=0 seconds=0.064102
+2026-12-14T09:54:39.9124611Z source-0263: exit=0 seconds=0.032063
+2026-12-14T09:54:40.0221240Z source-0264: exit=0 seconds=0.064227
+2026-12-14T09:54:40.1031590Z source-0265: exit=0 seconds=0.064084
+2026-12-14T09:54:40.1819116Z source-0266: exit=0 seconds=0.06413
+2026-12-14T09:54:40.2320784Z source-0267: exit=0 seconds=0.031961
+2026-12-14T09:54:40.2816068Z source-0268: exit=0 seconds=0.032048
+2026-12-14T09:54:40.3170274Z source-0269: exit=0 seconds=0.003726
+2026-12-14T09:54:40.3913502Z source-0270: exit=0 seconds=0.007841
+2026-12-14T09:54:40.4417783Z source-0271: exit=0 seconds=0.031984
+2026-12-14T09:54:40.5019422Z source-0272: exit=0 seconds=0.015981
+2026-12-14T09:54:40.5806005Z source-0273: exit=0 seconds=0.064243
+2026-12-14T09:54:40.7159819Z source-0274: exit=0 seconds=0.064159
+2026-12-14T09:54:40.7652251Z source-0275: exit=0 seconds=0.003701
+2026-12-14T09:54:40.8556995Z source-0276: exit=0 seconds=0.015882
+2026-12-14T09:54:40.9449043Z source-0277: exit=0 seconds=0.0078
+2026-12-14T09:54:41.0453782Z source-0278: exit=0 seconds=0.064113
+2026-12-14T09:54:41.1295799Z source-0279: exit=0 seconds=0.064097
+2026-12-14T09:54:41.1900748Z source-0280: exit=0 seconds=0.015894
+2026-12-14T09:54:41.2944030Z source-0281: exit=0 seconds=0.064152
+2026-12-14T09:54:41.3585740Z source-0282: exit=0 seconds=0.03192
+2026-12-14T09:54:41.4344436Z source-0283: exit=0 seconds=0.064122
+2026-12-14T09:54:41.5083046Z source-0284: exit=0 seconds=0.064109
+2026-12-14T09:54:41.5840972Z source-0285: exit=0 seconds=0.015896
+2026-12-14T09:54:41.6384987Z source-0286: exit=0 seconds=0.007839
+2026-12-14T09:54:41.6892628Z source-0287: exit=0 seconds=0.031989
+2026-12-14T09:54:41.7731367Z source-0288: exit=0 seconds=0.031966
+2026-12-14T09:54:41.8176855Z source-0289: exit=0 seconds=0.032019
+2026-12-14T09:54:41.8575744Z source-0290: exit=0 seconds=0.007814
+2026-12-14T09:54:41.9275035Z source-0291: exit=0 seconds=0.015963
+2026-12-14T09:54:42.0030847Z source-0292: exit=0 seconds=0.007884
+2026-12-14T09:54:42.0623507Z source-0293: exit=0 seconds=0.00779
+2026-12-14T09:54:42.1067106Z source-0294: exit=0 seconds=0.015898
+2026-12-14T09:54:42.1674658Z source-0295: exit=0 seconds=0.03207
+2026-12-14T09:54:42.2315487Z source-0296: exit=0 seconds=0.031994
+2026-12-14T09:54:42.2766197Z source-0297: exit=0 seconds=0.015894
+2026-12-14T09:54:42.3364647Z source-0298: exit=0 seconds=0.015972
+2026-12-14T09:54:42.3817948Z source-0299: exit=0 seconds=0.00777
+2026-12-14T09:54:42.4621404Z source-0300: exit=0 seconds=0.031991
+2026-12-14T09:54:42.5356673Z source-0301: exit=0 seconds=0.031985
+2026-12-14T09:54:42.6654233Z source-0302: exit=0 seconds=0.06405
+2026-12-14T09:54:42.7950162Z source-0303: exit=0 seconds=0.06403
+2026-12-14T09:54:42.8850352Z source-0304: exit=0 seconds=0.031953
+2026-12-14T09:54:42.9148215Z source-0305: exit=0 seconds=0.007816
+2026-12-14T09:54:42.9703440Z source-0306: exit=0 seconds=0.015908
+2026-12-14T09:54:42.9950531Z source-0307: exit=0 seconds=0.015844
+2026-12-14T09:54:43.0446567Z source-0308: exit=0 seconds=0.015858
+2026-12-14T09:54:43.1154212Z source-0309: exit=0 seconds=0.064138
+2026-12-14T09:54:43.1900308Z source-0310: exit=0 seconds=0.064118
+2026-12-14T09:54:43.2640837Z source-0311: exit=0 seconds=0.015854
+2026-12-14T09:54:43.3337960Z source-0312: exit=0 seconds=0.064018
+2026-12-14T09:54:43.3937454Z source-0313: exit=0 seconds=0.031992
+2026-12-14T09:54:43.4334720Z source-0314: exit=0 seconds=0.007838
+2026-12-14T09:54:43.4837531Z source-0315: exit=0 seconds=0.031969
+2026-12-14T09:54:43.5836682Z source-0316: exit=0 seconds=0.015855
+2026-12-14T09:54:43.7040062Z source-0317: exit=0 seconds=0.064096
+2026-12-14T09:54:43.7632022Z source-0318: exit=0 seconds=0.031975
+2026-12-14T09:54:43.8125973Z source-0319: exit=0 seconds=0.007832
+2026-12-14T09:54:43.8936495Z source-0320: exit=0 seconds=0.015864
+2026-12-14T09:54:43.9630888Z source-0321: exit=0 seconds=0.064137
+2026-12-14T09:54:43.9766333Z source-0322: exit=0 seconds=0.003817
+2026-12-14T09:54:43.9850014Z source-0323: exit=0 seconds=0.003654
+2026-12-14T09:54:43.9936120Z source-0324: exit=0 seconds=0.003708
+2026-12-14T09:54:44.0019363Z source-0325: exit=0 seconds=0.003669
+2026-12-14T09:54:44.0105380Z source-0326: exit=0 seconds=0.003704
+2026-12-14T09:54:44.0245139Z source-0327: exit=0 seconds=0.003729
+2026-12-14T09:54:44.0333164Z source-0328: exit=0 seconds=0.003687
+2026-12-14T09:54:44.0419397Z source-0329: exit=0 seconds=0.003703
+2026-12-14T09:54:44.0557635Z source-0330: exit=0 seconds=0.003718
+2026-12-14T09:54:44.0648093Z source-0331: exit=0 seconds=0.003711
+2026-12-14T09:54:44.0732865Z source-0332: exit=0 seconds=0.003683
+2026-12-14T09:54:44.0869634Z source-0333: exit=0 seconds=0.003714
+2026-12-14T09:54:44.1011893Z source-0334: exit=0 seconds=0.003688
+2026-12-14T09:54:44.1151517Z source-0335: exit=0 seconds=0.003737
+2026-12-14T09:54:44.1283234Z source-0336: exit=0 seconds=0.003732
+2026-12-14T09:54:44.1372297Z source-0337: exit=0 seconds=0.003698
+2026-12-14T09:54:44.1455584Z source-0338: exit=0 seconds=0.003691
+2026-12-14T09:54:44.1539724Z source-0339: exit=0 seconds=0.003673
+2026-12-14T09:54:44.1625226Z source-0340: exit=0 seconds=0.003688
+2026-12-14T09:54:44.1762277Z source-0341: exit=0 seconds=0.00376
+2026-12-14T09:54:44.1870251Z source-0342: exit=0 seconds=0.003719
+2026-12-14T09:54:44.2012355Z source-0343: exit=0 seconds=0.003758
+2026-12-14T09:54:44.2100643Z source-0344: exit=0 seconds=0.003667
+2026-12-14T09:54:44.2185621Z source-0345: exit=0 seconds=0.00373
+2026-12-14T09:54:44.2271217Z source-0346: exit=0 seconds=0.003691
+2026-12-14T09:54:44.2356390Z source-0347: exit=0 seconds=0.003682
+2026-12-14T09:54:44.2440746Z source-0348: exit=0 seconds=0.003642
+2026-12-14T09:54:44.2549711Z source-0349: exit=0 seconds=0.003713
+2026-12-14T09:54:44.2641282Z source-0350: exit=0 seconds=0.003671
+2026-12-14T09:54:44.2727082Z source-0351: exit=0 seconds=0.003732
+2026-12-14T09:54:44.2862875Z source-0352: exit=0 seconds=0.003786
+2026-12-14T09:54:44.2999870Z source-0353: exit=0 seconds=0.00372
+2026-12-14T09:54:44.3086804Z source-0354: exit=0 seconds=0.003651
+2026-12-14T09:54:44.3194842Z source-0355: exit=0 seconds=0.003717
+2026-12-14T09:54:44.3370251Z source-0356: exit=0 seconds=0.003747
+2026-12-14T09:54:44.3459661Z source-0357: exit=0 seconds=0.003755
+2026-12-14T09:54:44.3545452Z source-0358: exit=0 seconds=0.003705
+2026-12-14T09:54:44.3637271Z source-0359: exit=0 seconds=0.00374
+2026-12-14T09:54:44.3720774Z source-0360: exit=0 seconds=0.003672
+2026-12-14T09:54:44.3814674Z source-0361: exit=0 seconds=0.003703
+2026-12-14T09:54:44.3903697Z source-0362: exit=0 seconds=0.003676
+2026-12-14T09:54:44.3996061Z source-0363: exit=0 seconds=0.003695
+2026-12-14T09:54:44.4087076Z source-0364: exit=0 seconds=0.003679
+2026-12-14T09:54:44.4220813Z source-0365: exit=0 seconds=0.003709
+2026-12-14T09:54:44.4327376Z source-0366: exit=0 seconds=0.003781
+2026-12-14T09:54:44.4437943Z source-0367: exit=0 seconds=0.003722
+2026-12-14T09:54:44.4524216Z source-0368: exit=0 seconds=0.003682
+2026-12-14T09:54:44.4613530Z source-0369: exit=0 seconds=0.00364
+2026-12-14T09:54:44.4759461Z source-0370: exit=0 seconds=0.003712
+2026-12-14T09:54:44.4853977Z source-0371: exit=0 seconds=0.003686
+2026-12-14T09:54:44.4937560Z source-0372: exit=0 seconds=0.003712
+2026-12-14T09:54:44.5113200Z source-0373: exit=0 seconds=0.00378
+2026-12-14T09:54:44.5203875Z source-0374: exit=0 seconds=0.003701
+2026-12-14T09:54:44.5293833Z source-0375: exit=0 seconds=0.003709
+2026-12-14T09:54:44.5389557Z source-0376: exit=0 seconds=0.00369
+2026-12-14T09:54:44.5492200Z source-0377: exit=0 seconds=0.003681
+2026-12-14T09:54:44.5595228Z source-0378: exit=0 seconds=0.003713
+2026-12-14T09:54:44.5684374Z source-0379: exit=0 seconds=0.003668
+2026-12-14T09:54:44.5776118Z source-0380: exit=0 seconds=0.003673
+2026-12-14T09:54:44.5871772Z source-0381: exit=0 seconds=0.003645
+2026-12-14T09:54:44.6019464Z source-0382: exit=0 seconds=0.003759
+2026-12-14T09:54:44.6165968Z source-0383: exit=0 seconds=0.003743
+2026-12-14T09:54:44.6309369Z source-0384: exit=0 seconds=0.00374
+2026-12-14T09:54:44.6401096Z source-0385: exit=0 seconds=0.0037
+2026-12-14T09:54:44.6545977Z source-0386: exit=0 seconds=0.003737
+2026-12-14T09:54:44.6638127Z source-0387: exit=0 seconds=0.003719
+2026-12-14T09:54:44.6777661Z source-0388: exit=0 seconds=0.003693
+2026-12-14T09:54:44.6922980Z source-0389: exit=0 seconds=0.003762
+2026-12-14T09:54:44.7034822Z source-0390: exit=0 seconds=0.003693
+2026-12-14T09:54:44.7183977Z source-0391: exit=0 seconds=0.003753
+2026-12-14T09:54:44.7326835Z source-0392: exit=0 seconds=0.003717
+2026-12-14T09:54:44.7480306Z source-0393: exit=0 seconds=0.003704
+2026-12-14T09:54:44.7587126Z source-0394: exit=0 seconds=0.003724
+2026-12-14T09:54:44.7682396Z source-0395: exit=0 seconds=0.003711
+2026-12-14T09:54:44.7772224Z source-0396: exit=0 seconds=0.0037
+2026-12-14T09:54:44.7919564Z source-0397: exit=0 seconds=0.003766
+2026-12-14T09:54:44.8023536Z source-0398: exit=0 seconds=0.00374
+2026-12-14T09:54:44.8114922Z source-0399: exit=0 seconds=0.003683
+2026-12-14T09:54:44.8204910Z source-0400: exit=0 seconds=0.003701
+2026-12-14T09:54:44.8313101Z source-0401: exit=0 seconds=0.003694
+2026-12-14T09:54:44.8511634Z source-0402: exit=0 seconds=0.00376
+2026-12-14T09:54:44.8620856Z source-0403: exit=0 seconds=0.00372
+2026-12-14T09:54:44.8730029Z source-0404: exit=0 seconds=0.003691
+2026-12-14T09:54:44.8818562Z source-0405: exit=0 seconds=0.003719
+2026-12-14T09:54:44.8901337Z source-0406: exit=0 seconds=0.00369
+2026-12-14T09:54:44.9011396Z source-0407: exit=0 seconds=0.003702
+2026-12-14T09:54:44.9149435Z source-0408: exit=0 seconds=0.003752
+2026-12-14T09:54:44.9292047Z source-0409: exit=0 seconds=0.00378
+2026-12-14T09:54:44.9429065Z source-0410: exit=0 seconds=0.003723
+2026-12-14T09:54:44.9537917Z source-0411: exit=0 seconds=0.003755
+2026-12-14T09:54:44.9628057Z source-0412: exit=0 seconds=0.003675
+2026-12-14T09:54:44.9721090Z source-0413: exit=0 seconds=0.00373
+2026-12-14T09:54:44.9826158Z source-0414: exit=0 seconds=0.003744
+2026-12-14T09:54:44.9919479Z source-0415: exit=0 seconds=0.003717
+2026-12-14T09:54:45.0010489Z source-0416: exit=0 seconds=0.003676
+2026-12-14T09:54:45.0099488Z source-0417: exit=0 seconds=0.003688
+2026-12-14T09:54:45.0192299Z source-0418: exit=0 seconds=0.003684
+2026-12-14T09:54:45.0326386Z source-0419: exit=0 seconds=0.007797
+2026-12-14T09:54:45.0419130Z source-0420: exit=0 seconds=0.003714
+2026-12-14T09:54:45.0512024Z source-0421: exit=0 seconds=0.003713
+2026-12-14T09:54:45.0603284Z source-0422: exit=0 seconds=0.00372
+2026-12-14T09:54:45.0730182Z source-0423: exit=0 seconds=0.003718
+2026-12-14T09:54:45.0825555Z source-0424: exit=0 seconds=0.003661
+2026-12-14T09:54:45.0933176Z source-0425: exit=0 seconds=0.003711
+2026-12-14T09:54:45.1093626Z source-0426: exit=0 seconds=0.003738
+2026-12-14T09:54:45.1204369Z source-0427: exit=0 seconds=0.003687
+2026-12-14T09:54:45.1298524Z source-0428: exit=0 seconds=0.003721
+2026-12-14T09:54:45.1387354Z source-0429: exit=0 seconds=0.003673
+2026-12-14T09:54:45.1530310Z source-0430: exit=0 seconds=0.003771
+2026-12-14T09:54:45.1622202Z source-0431: exit=0 seconds=0.003692
+2026-12-14T09:54:45.1734972Z source-0432: exit=0 seconds=0.003735
+2026-12-14T09:54:45.1827191Z source-0433: exit=0 seconds=0.003691
+2026-12-14T09:54:45.1929993Z source-0434: exit=0 seconds=0.003696
+2026-12-14T09:54:45.2019636Z source-0435: exit=0 seconds=0.003694
+2026-12-14T09:54:45.2110788Z source-0436: exit=0 seconds=0.003693
+2026-12-14T09:54:45.2200041Z source-0437: exit=0 seconds=0.003726
+2026-12-14T09:54:45.2344264Z source-0438: exit=0 seconds=0.003729
+2026-12-14T09:54:45.2489417Z source-0439: exit=0 seconds=0.003726
+2026-12-14T09:54:45.2635480Z source-0440: exit=0 seconds=0.003756
+2026-12-14T09:54:45.2778866Z source-0441: exit=0 seconds=0.00371
+2026-12-14T09:54:45.2911383Z source-0442: exit=0 seconds=0.003709
+2026-12-14T09:54:45.3011361Z source-0443: exit=0 seconds=0.003685
+2026-12-14T09:54:45.3155939Z source-0444: exit=0 seconds=0.003753
+2026-12-14T09:54:45.3258839Z source-0445: exit=0 seconds=0.003769
+2026-12-14T09:54:45.3350149Z source-0446: exit=0 seconds=0.003678
+2026-12-14T09:54:45.3497307Z source-0447: exit=0 seconds=0.003663
+2026-12-14T09:54:45.3590108Z source-0448: exit=0 seconds=0.003723
+2026-12-14T09:54:45.3685669Z source-0449: exit=0 seconds=0.003674
+2026-12-14T09:54:45.3828837Z source-0450: exit=0 seconds=0.003727
+2026-12-14T09:54:45.3919610Z source-0451: exit=0 seconds=0.003731
+2026-12-14T09:54:45.4012399Z source-0452: exit=0 seconds=0.003671
+2026-12-14T09:54:45.4101178Z source-0453: exit=0 seconds=0.003689
+2026-12-14T09:54:45.4195389Z source-0454: exit=0 seconds=0.003707
+2026-12-14T09:54:45.4346370Z source-0455: exit=0 seconds=0.003734
+2026-12-14T09:54:45.4487437Z source-0456: exit=0 seconds=0.00371
+2026-12-14T09:54:45.4582040Z source-0457: exit=0 seconds=0.003716
+2026-12-14T09:54:45.4676494Z source-0458: exit=0 seconds=0.003678
+2026-12-14T09:54:45.4780013Z source-0459: exit=0 seconds=0.003684
+2026-12-14T09:54:45.4926244Z source-0460: exit=0 seconds=0.003731
+2026-12-14T09:54:45.5021023Z source-0461: exit=0 seconds=0.003643
+2026-12-14T09:54:45.5200526Z source-0462: exit=0 seconds=0.003744
+2026-12-14T09:54:45.5293812Z source-0463: exit=0 seconds=0.00369
+2026-12-14T09:54:45.5404871Z source-0464: exit=0 seconds=0.003711
+2026-12-14T09:54:45.5498226Z source-0465: exit=0 seconds=0.003704
+2026-12-14T09:54:45.5592737Z source-0466: exit=0 seconds=0.003694
+2026-12-14T09:54:45.5729744Z source-0467: exit=0 seconds=0.007783
+2026-12-14T09:54:45.5822437Z source-0468: exit=0 seconds=0.003705
+2026-12-14T09:54:45.5929950Z source-0469: exit=0 seconds=0.003705
+2026-12-14T09:54:45.6020782Z source-0470: exit=0 seconds=0.003672
+2026-12-14T09:54:45.6112661Z source-0471: exit=0 seconds=0.003722
+2026-12-14T09:54:45.6203497Z source-0472: exit=0 seconds=0.003652
+2026-12-14T09:54:45.6296309Z source-0473: exit=0 seconds=0.003677
+2026-12-14T09:54:45.6390204Z source-0474: exit=0 seconds=0.003627
+2026-12-14T09:54:45.6483389Z source-0475: exit=0 seconds=0.00369
+2026-12-14T09:54:45.6583472Z source-0476: exit=0 seconds=0.003768
+2026-12-14T09:54:45.6678461Z source-0477: exit=0 seconds=0.003679
+2026-12-14T09:54:45.6769081Z source-0478: exit=0 seconds=0.003738
+2026-12-14T09:54:45.6857444Z source-0479: exit=0 seconds=0.003651
+2026-12-14T09:54:45.6951768Z source-0480: exit=0 seconds=0.003698
+2026-12-14T09:54:45.7090128Z source-0481: exit=0 seconds=0.007735
+2026-12-14T09:54:45.7226604Z source-0482: exit=0 seconds=0.003727
+2026-12-14T09:54:45.7368514Z source-0483: exit=0 seconds=0.003722
+2026-12-14T09:54:45.7508612Z source-0484: exit=0 seconds=0.003722
+2026-12-14T09:54:45.7655576Z source-0485: exit=0 seconds=0.003723
+2026-12-14T09:54:45.7803090Z source-0486: exit=0 seconds=0.003739
+2026-12-14T09:54:45.7897593Z source-0487: exit=0 seconds=0.003668
+2026-12-14T09:54:45.7993586Z source-0488: exit=0 seconds=0.003713
+2026-12-14T09:54:45.8096152Z source-0489: exit=0 seconds=0.003718
+2026-12-14T09:54:45.8241510Z source-0490: exit=0 seconds=0.003746
+2026-12-14T09:54:45.8335213Z source-0491: exit=0 seconds=0.003666
+2026-12-14T09:54:45.8447795Z source-0492: exit=0 seconds=0.003698
+2026-12-14T09:54:45.8556225Z source-0493: exit=0 seconds=0.003697
+2026-12-14T09:54:45.8702784Z source-0494: exit=0 seconds=0.003731
+2026-12-14T09:54:45.8846925Z source-0495: exit=0 seconds=0.003706
+2026-12-14T09:54:45.8954583Z source-0496: exit=0 seconds=0.003713
+2026-12-14T09:54:45.9137306Z source-0497: exit=0 seconds=0.003749
+2026-12-14T09:54:45.9287634Z source-0498: exit=0 seconds=0.003744
+2026-12-14T09:54:45.9400424Z source-0499: exit=0 seconds=0.003707
+2026-12-14T09:54:45.9570500Z source-0500: exit=0 seconds=0.003693
+2026-12-14T09:54:45.9712603Z source-0501: exit=0 seconds=0.003772
+2026-12-14T09:54:45.9856854Z source-0502: exit=0 seconds=0.003756
+2026-12-14T09:54:45.9953983Z source-0503: exit=0 seconds=0.003707
+2026-12-14T09:54:46.0103123Z source-0504: exit=0 seconds=0.003748
+2026-12-14T09:54:46.0247853Z source-0505: exit=0 seconds=0.003727
+2026-12-14T09:54:46.0361690Z source-0506: exit=0 seconds=0.003701
+2026-12-14T09:54:46.0509057Z source-0507: exit=0 seconds=0.003727
+2026-12-14T09:54:46.0658415Z source-0508: exit=0 seconds=0.003787
+2026-12-14T09:54:46.0757749Z source-0509: exit=0 seconds=0.003703
+2026-12-14T09:54:46.0863331Z source-0510: exit=0 seconds=0.003723
+2026-12-14T09:54:46.0961528Z source-0511: exit=0 seconds=0.003695
+2026-12-14T09:54:46.1122832Z source-0512: exit=0 seconds=0.003754
+2026-12-14T09:54:46.1272450Z source-0513: exit=0 seconds=0.003765
+2026-12-14T09:54:46.1415994Z source-0514: exit=0 seconds=0.003747
+2026-12-14T09:54:46.1565153Z source-0515: exit=0 seconds=0.003749
+2026-12-14T09:54:46.1747748Z source-0516: exit=0 seconds=0.003737
+2026-12-14T09:54:46.1845524Z source-0517: exit=0 seconds=0.003707
+2026-12-14T09:54:46.1990187Z source-0518: exit=0 seconds=0.003689
+2026-12-14T09:54:46.2086685Z source-0519: exit=0 seconds=0.003693
+2026-12-14T09:54:46.2226112Z source-0520: exit=0 seconds=0.003752
+2026-12-14T09:54:46.2365405Z source-0521: exit=0 seconds=0.003747
+2026-12-14T09:54:46.2519159Z source-0522: exit=0 seconds=0.003727
+2026-12-14T09:54:46.2673222Z source-0523: exit=0 seconds=0.003825
+2026-12-14T09:54:46.2822382Z source-0524: exit=0 seconds=0.00373
+2026-12-14T09:54:46.2937515Z source-0525: exit=0 seconds=0.00373
+2026-12-14T09:54:46.3037178Z source-0526: exit=0 seconds=0.003766
+2026-12-14T09:54:46.3187619Z source-0527: exit=0 seconds=0.003759
+2026-12-14T09:54:46.3336209Z source-0528: exit=0 seconds=0.003783
+2026-12-14T09:54:46.3437914Z source-0529: exit=0 seconds=0.003695
+2026-12-14T09:54:46.3546078Z source-0530: exit=0 seconds=0.003714
+2026-12-14T09:54:46.3690459Z source-0531: exit=0 seconds=0.003709
+2026-12-14T09:54:46.3839752Z source-0532: exit=0 seconds=0.003729
+2026-12-14T09:54:46.3982843Z source-0533: exit=0 seconds=0.00374
+2026-12-14T09:54:46.4097223Z source-0534: exit=0 seconds=0.00369
+2026-12-14T09:54:46.4247866Z source-0535: exit=0 seconds=0.003742
+2026-12-14T09:54:46.4399947Z source-0536: exit=0 seconds=0.003726
+2026-12-14T09:54:46.4577534Z source-0537: exit=0 seconds=0.003786
+2026-12-14T09:54:46.4726771Z source-0538: exit=0 seconds=0.00375
+2026-12-14T09:54:46.4877912Z source-0539: exit=0 seconds=0.003794
+2026-12-14T09:54:46.5025419Z source-0540: exit=0 seconds=0.003761
+2026-12-14T09:54:46.5173979Z source-0541: exit=0 seconds=0.003799
+2026-12-14T09:54:46.5323720Z source-0542: exit=0 seconds=0.003721
+2026-12-14T09:54:46.5468050Z source-0543: exit=0 seconds=0.00372
+2026-12-14T09:54:46.5621363Z source-0544: exit=0 seconds=0.003735
+2026-12-14T09:54:46.5765887Z source-0545: exit=0 seconds=0.003844
+2026-12-14T09:54:46.5863347Z source-0546: exit=0 seconds=0.003735
+2026-12-14T09:54:46.6016170Z source-0547: exit=0 seconds=0.003746
+2026-12-14T09:54:46.6208127Z source-0548: exit=0 seconds=0.003764
+2026-12-14T09:54:46.6362240Z source-0549: exit=0 seconds=0.003705
+2026-12-14T09:54:46.6517718Z source-0550: exit=0 seconds=0.003753
+2026-12-14T09:54:46.6668036Z source-0551: exit=0 seconds=0.003746
+2026-12-14T09:54:46.6825101Z source-0552: exit=0 seconds=0.003743
+2026-12-14T09:54:46.6977829Z source-0553: exit=0 seconds=0.003811
+2026-12-14T09:54:46.7131273Z source-0554: exit=0 seconds=0.003712
+2026-12-14T09:54:46.7225851Z source-0555: exit=0 seconds=0.003704
+2026-12-14T09:54:46.7340239Z source-0556: exit=0 seconds=0.003703
+2026-12-14T09:54:46.7453924Z source-0557: exit=0 seconds=0.003711
+2026-12-14T09:54:46.7607722Z source-0558: exit=0 seconds=0.003731
+2026-12-14T09:54:46.7724677Z source-0559: exit=0 seconds=0.003734
+2026-12-14T09:54:46.7843693Z source-0560: exit=0 seconds=0.003723
+2026-12-14T09:54:46.7956421Z source-0561: exit=0 seconds=0.003713
+2026-12-14T09:54:46.8077582Z source-0562: exit=0 seconds=0.00378
+2026-12-14T09:54:46.8191575Z source-0563: exit=0 seconds=0.003684
+2026-12-14T09:54:46.8307231Z source-0564: exit=0 seconds=0.00372
+2026-12-14T09:54:46.8426875Z source-0565: exit=0 seconds=0.003804
+2026-12-14T09:54:46.8544191Z source-0566: exit=0 seconds=0.003713
+2026-12-14T09:54:46.8657994Z source-0567: exit=0 seconds=0.00367
+2026-12-14T09:54:46.8808136Z source-0568: exit=0 seconds=0.003733
+2026-12-14T09:54:46.8908347Z source-0569: exit=0 seconds=0.003694
+2026-12-14T09:54:46.9005092Z source-0570: exit=0 seconds=0.003719
+2026-12-14T09:54:46.9124011Z source-0571: exit=0 seconds=0.003722
+2026-12-14T09:54:46.9220869Z source-0572: exit=0 seconds=0.003686
+2026-12-14T09:54:46.9316843Z source-0573: exit=0 seconds=0.003719
+2026-12-14T09:54:46.9413764Z source-0574: exit=0 seconds=0.003649
+2026-12-14T09:54:46.9517789Z source-0575: exit=0 seconds=0.003713
+2026-12-14T09:54:46.9614752Z source-0576: exit=0 seconds=0.003664
+2026-12-14T09:54:46.9719592Z source-0577: exit=0 seconds=0.003666
+2026-12-14T09:54:46.9820271Z source-0578: exit=0 seconds=0.003707
+2026-12-14T09:54:46.9922463Z source-0579: exit=0 seconds=0.003663
+2026-12-14T09:54:47.0024144Z source-0580: exit=0 seconds=0.003662
+2026-12-14T09:54:47.0176876Z source-0581: exit=0 seconds=0.003771
+2026-12-14T09:54:47.0274403Z source-0582: exit=0 seconds=0.003732
+2026-12-14T09:54:47.0373794Z source-0583: exit=0 seconds=0.003786
+2026-12-14T09:54:47.0483108Z source-0584: exit=0 seconds=0.003717
+2026-12-14T09:54:47.0588787Z source-0585: exit=0 seconds=0.003682
+2026-12-14T09:54:47.0691310Z source-0586: exit=0 seconds=0.003669
+2026-12-14T09:54:47.0793090Z source-0587: exit=0 seconds=0.003676
+2026-12-14T09:54:47.0894747Z source-0588: exit=0 seconds=0.003666
+2026-12-14T09:54:47.1051426Z source-0589: exit=0 seconds=0.003723
+2026-12-14T09:54:47.1150559Z source-0590: exit=0 seconds=0.0037
+2026-12-14T09:54:47.1246599Z source-0591: exit=0 seconds=0.003687
+2026-12-14T09:54:47.1402791Z source-0592: exit=0 seconds=0.00375
+2026-12-14T09:54:47.1501214Z source-0593: exit=0 seconds=0.003683
+2026-12-14T09:54:47.1598787Z source-0594: exit=0 seconds=0.003719
+2026-12-14T09:54:47.1695627Z source-0595: exit=0 seconds=0.003681
+2026-12-14T09:54:47.1793702Z source-0596: exit=0 seconds=0.003703
+2026-12-14T09:54:47.1949688Z source-0597: exit=0 seconds=0.003745
+2026-12-14T09:54:47.2055179Z source-0598: exit=0 seconds=0.003695
+2026-12-14T09:54:47.2157626Z source-0599: exit=0 seconds=0.003719
+2026-12-14T09:54:47.2254856Z source-0600: exit=0 seconds=0.003654
+2026-12-14T09:54:47.2356528Z source-0601: exit=0 seconds=0.003703
+2026-12-14T09:54:47.2453511Z source-0602: exit=0 seconds=0.003667
+2026-12-14T09:54:47.2544242Z source-0603: exit=0 seconds=0.003713
+2026-12-14T09:54:47.2644345Z source-0604: exit=0 seconds=0.003681
+2026-12-14T09:54:47.2763942Z source-0605: exit=0 seconds=0.003699
+2026-12-14T09:54:47.2864760Z source-0606: exit=0 seconds=0.003663
+2026-12-14T09:54:47.2981536Z source-0607: exit=0 seconds=0.003648
+2026-12-14T09:54:47.3078589Z source-0608: exit=0 seconds=0.00371
+2026-12-14T09:54:47.3181077Z source-0609: exit=0 seconds=0.003717
+2026-12-14T09:54:47.3339495Z source-0610: exit=0 seconds=0.003734
+2026-12-14T09:54:47.3444180Z source-0611: exit=0 seconds=0.003725
+2026-12-14T09:54:47.3544250Z source-0612: exit=0 seconds=0.003646
+2026-12-14T09:54:47.3694451Z source-0613: exit=0 seconds=0.003731
+2026-12-14T09:54:47.3850449Z source-0614: exit=0 seconds=0.003744
+2026-12-14T09:54:47.4008578Z source-0615: exit=0 seconds=0.003736
+2026-12-14T09:54:47.4125827Z source-0616: exit=0 seconds=0.003659
+2026-12-14T09:54:47.4230170Z source-0617: exit=0 seconds=0.003752
+2026-12-14T09:54:47.4333688Z source-0618: exit=0 seconds=0.00368
+2026-12-14T09:54:47.4436300Z source-0619: exit=0 seconds=0.003698
+2026-12-14T09:54:47.4554714Z source-0620: exit=0 seconds=0.0037
+2026-12-14T09:54:47.4654596Z source-0621: exit=0 seconds=0.003669
+2026-12-14T09:54:47.4758309Z source-0622: exit=0 seconds=0.003694
+2026-12-14T09:54:47.4875190Z source-0623: exit=0 seconds=0.003741
+2026-12-14T09:54:47.4975703Z source-0624: exit=0 seconds=0.003665
+2026-12-14T09:54:47.5079265Z source-0625: exit=0 seconds=0.003762
+2026-12-14T09:54:47.5235514Z source-0626: exit=0 seconds=0.003707
+2026-12-14T09:54:47.5391807Z source-0627: exit=0 seconds=0.003725
+2026-12-14T09:54:47.5497862Z source-0628: exit=0 seconds=0.003715
+2026-12-14T09:54:47.5599757Z source-0629: exit=0 seconds=0.0037
+2026-12-14T09:54:47.5702585Z source-0630: exit=0 seconds=0.003732
+2026-12-14T09:54:47.5801852Z source-0631: exit=0 seconds=0.003659
+2026-12-14T09:54:47.5905659Z source-0632: exit=0 seconds=0.003668
+2026-12-14T09:54:47.6059953Z source-0633: exit=0 seconds=0.003766
+2026-12-14T09:54:47.6163134Z source-0634: exit=0 seconds=0.003675
+2026-12-14T09:54:47.6266668Z source-0635: exit=0 seconds=0.003692
+2026-12-14T09:54:47.6368204Z source-0636: exit=0 seconds=0.003721
+2026-12-14T09:54:47.6469022Z source-0637: exit=0 seconds=0.003687
+2026-12-14T09:54:47.6589087Z source-0638: exit=0 seconds=0.003691
+2026-12-14T09:54:47.6705517Z source-0639: exit=0 seconds=0.003661
+2026-12-14T09:54:47.6805522Z source-0640: exit=0 seconds=0.003699
+2026-12-14T09:54:47.6963623Z source-0641: exit=0 seconds=0.003728
+2026-12-14T09:54:47.7067316Z source-0642: exit=0 seconds=0.003712
+2026-12-14T09:54:47.7167462Z source-0643: exit=0 seconds=0.003673
+2026-12-14T09:54:47.7324018Z source-0644: exit=0 seconds=0.003741
+2026-12-14T09:54:47.7428120Z source-0645: exit=0 seconds=0.003667
+2026-12-14T09:54:47.7539227Z source-0646: exit=0 seconds=0.003708
+2026-12-14T09:54:47.7641900Z source-0647: exit=0 seconds=0.003672
+2026-12-14T09:54:47.7750266Z source-0648: exit=0 seconds=0.003702
+2026-12-14T09:54:47.7854713Z source-0649: exit=0 seconds=0.0037
+2026-12-14T09:54:47.7956661Z source-0650: exit=0 seconds=0.003663
+2026-12-14T09:54:47.8060944Z source-0651: exit=0 seconds=0.00366
+2026-12-14T09:54:47.8219531Z source-0652: exit=0 seconds=0.003726
+2026-12-14T09:54:47.8377269Z source-0653: exit=0 seconds=0.003719
+2026-12-14T09:54:47.8478131Z source-0654: exit=0 seconds=0.003754
+2026-12-14T09:54:47.8632474Z source-0655: exit=0 seconds=0.003747
+2026-12-14T09:54:47.8735789Z source-0656: exit=0 seconds=0.003681
+2026-12-14T09:54:47.8830775Z source-0657: exit=0 seconds=0.00372
+2026-12-14T09:54:47.9015203Z source-0658: exit=0 seconds=0.003726
+2026-12-14T09:54:47.9127884Z source-0659: exit=0 seconds=0.003665
+2026-12-14T09:54:47.9279397Z source-0660: exit=0 seconds=0.003813
+2026-12-14T09:54:47.9465105Z source-0661: exit=0 seconds=0.003727
+2026-12-14T09:54:47.9627313Z source-0662: exit=0 seconds=0.00374
+2026-12-14T09:54:47.9731015Z source-0663: exit=0 seconds=0.003703
+2026-12-14T09:54:47.9834387Z source-0664: exit=0 seconds=0.003677
+2026-12-14T09:54:47.9946503Z source-0665: exit=0 seconds=0.003729
+2026-12-14T09:54:48.0094776Z source-0666: exit=0 seconds=0.003716
+2026-12-14T09:54:48.0241234Z source-0667: exit=0 seconds=0.003744
+2026-12-14T09:54:48.0360884Z source-0668: exit=0 seconds=0.003764
+2026-12-14T09:54:48.0465120Z source-0669: exit=0 seconds=0.003707
+2026-12-14T09:54:48.0611615Z source-0670: exit=0 seconds=0.003741
+2026-12-14T09:54:48.0714093Z source-0671: exit=0 seconds=0.003711
+2026-12-14T09:54:48.0814052Z source-0672: exit=0 seconds=0.003676
+2026-12-14T09:54:48.0921743Z source-0673: exit=0 seconds=0.003691
+2026-12-14T09:54:48.1029932Z source-0674: exit=0 seconds=0.003687
+2026-12-14T09:54:48.1190901Z source-0675: exit=0 seconds=0.003727
+2026-12-14T09:54:48.1299127Z source-0676: exit=0 seconds=0.003726
+2026-12-14T09:54:48.1456361Z source-0677: exit=0 seconds=0.003755
+2026-12-14T09:54:48.1561894Z source-0678: exit=0 seconds=0.003703
+2026-12-14T09:54:48.1669142Z source-0679: exit=0 seconds=0.003698
+2026-12-14T09:54:48.1772751Z source-0680: exit=0 seconds=0.003685
+2026-12-14T09:54:48.1874280Z source-0681: exit=0 seconds=0.003692
+2026-12-14T09:54:48.2035181Z source-0682: exit=0 seconds=0.003726
+2026-12-14T09:54:48.2141390Z source-0683: exit=0 seconds=0.003694
+2026-12-14T09:54:48.2296279Z source-0684: exit=0 seconds=0.00373
+2026-12-14T09:54:48.2409437Z source-0685: exit=0 seconds=0.00371
+2026-12-14T09:54:48.2522888Z source-0686: exit=0 seconds=0.003688
+2026-12-14T09:54:48.2711584Z source-0687: exit=0 seconds=0.003748
+2026-12-14T09:54:48.2823886Z source-0688: exit=0 seconds=0.003695
+2026-12-14T09:54:48.2981369Z source-0689: exit=0 seconds=0.00376
+2026-12-14T09:54:48.3087628Z source-0690: exit=0 seconds=0.003696
+2026-12-14T09:54:48.3239888Z source-0691: exit=0 seconds=0.003755
+2026-12-14T09:54:48.3347779Z source-0692: exit=0 seconds=0.003647
+2026-12-14T09:54:48.3461317Z source-0693: exit=0 seconds=0.003709
+2026-12-14T09:54:48.3568491Z source-0694: exit=0 seconds=0.003677
+2026-12-14T09:54:48.3676427Z source-0695: exit=0 seconds=0.003702
+2026-12-14T09:54:48.3779299Z source-0696: exit=0 seconds=0.003734
+2026-12-14T09:54:48.3893015Z source-0697: exit=0 seconds=0.003704
+2026-12-14T09:54:48.4003891Z source-0698: exit=0 seconds=0.003703
+2026-12-14T09:54:48.4108274Z source-0699: exit=0 seconds=0.003664
+2026-12-14T09:54:48.4218466Z source-0700: exit=0 seconds=0.003733
+2026-12-14T09:54:48.4320170Z source-0701: exit=0 seconds=0.003689
+2026-12-14T09:54:48.4422901Z source-0702: exit=0 seconds=0.003695
+2026-12-14T09:54:48.4523798Z source-0703: exit=0 seconds=0.003709
+2026-12-14T09:54:48.4632269Z source-0704: exit=0 seconds=0.003743
+2026-12-14T09:54:48.4736506Z source-0705: exit=0 seconds=0.003646
+2026-12-14T09:54:48.4842268Z source-0706: exit=0 seconds=0.003682
+2026-12-14T09:54:48.4947063Z source-0707: exit=0 seconds=0.00366
+2026-12-14T09:54:48.5049353Z source-0708: exit=0 seconds=0.003704
+2026-12-14T09:54:48.5198416Z source-0709: exit=0 seconds=0.003692
+2026-12-14T09:54:48.5297450Z source-0710: exit=0 seconds=0.003649
+2026-12-14T09:54:48.5405585Z source-0711: exit=0 seconds=0.003642
+2026-12-14T09:54:48.5509389Z source-0712: exit=0 seconds=0.003711
+2026-12-14T09:54:48.5614681Z source-0713: exit=0 seconds=0.003664
+2026-12-14T09:54:48.5717835Z source-0714: exit=0 seconds=0.003602
+2026-12-14T09:54:48.5819348Z source-0715: exit=0 seconds=0.003626
+2026-12-14T09:54:48.5921751Z source-0716: exit=0 seconds=0.003643
+2026-12-14T09:54:48.6054578Z source-0717: exit=0 seconds=0.003646
+2026-12-14T09:54:48.6159172Z source-0718: exit=0 seconds=0.003681
+2026-12-14T09:54:48.6269240Z source-0719: exit=0 seconds=0.003686
+2026-12-14T09:54:48.6374126Z source-0720: exit=0 seconds=0.003705
+2026-12-14T09:54:48.6531206Z source-0721: exit=0 seconds=0.003716
+2026-12-14T09:54:48.6638401Z source-0722: exit=0 seconds=0.003653
+2026-12-14T09:54:48.6745331Z source-0723: exit=0 seconds=0.003676
+2026-12-14T09:54:48.6862630Z source-0724: exit=0 seconds=0.003682
+2026-12-14T09:54:48.6967838Z source-0725: exit=0 seconds=0.00367
+2026-12-14T09:54:48.7072273Z source-0726: exit=0 seconds=0.003666
+2026-12-14T09:54:48.7181542Z source-0727: exit=0 seconds=0.003663
+2026-12-14T09:54:48.7307991Z source-0728: exit=0 seconds=0.003726
+2026-12-14T09:54:48.7413153Z source-0729: exit=0 seconds=0.003696
+2026-12-14T09:54:48.7517712Z source-0730: exit=0 seconds=0.00365
+2026-12-14T09:54:48.7639079Z source-0731: exit=0 seconds=0.003686
+2026-12-14T09:54:48.7788098Z source-0732: exit=0 seconds=0.003693
+2026-12-14T09:54:48.7912299Z source-0733: exit=0 seconds=0.003699
+2026-12-14T09:54:48.8068658Z source-0734: exit=0 seconds=0.003718
+2026-12-14T09:54:48.8256386Z source-0735: exit=0 seconds=0.003715
+2026-12-14T09:54:48.8363740Z source-0736: exit=0 seconds=0.003673
+2026-12-14T09:54:48.8485416Z source-0737: exit=0 seconds=0.003741
+2026-12-14T09:54:48.8640350Z source-0738: exit=0 seconds=0.003702
+2026-12-14T09:54:48.8763674Z source-0739: exit=0 seconds=0.003688
+2026-12-14T09:54:48.8920455Z source-0740: exit=0 seconds=0.00374
+2026-12-14T09:54:48.9040331Z source-0741: exit=0 seconds=0.003679
+2026-12-14T09:54:48.9165573Z source-0742: exit=0 seconds=0.003666
+2026-12-14T09:54:48.9292213Z source-0743: exit=0 seconds=0.003652
+2026-12-14T09:54:48.9398088Z source-0744: exit=0 seconds=0.003645
+2026-12-14T09:54:48.9509520Z source-0745: exit=0 seconds=0.003702
+2026-12-14T09:54:48.9616573Z source-0746: exit=0 seconds=0.003682
+2026-12-14T09:54:48.9741119Z source-0747: exit=0 seconds=0.003659
+2026-12-14T09:54:48.9902832Z source-0748: exit=0 seconds=0.003752
+2026-12-14T09:54:49.0016381Z source-0749: exit=0 seconds=0.003708
+2026-12-14T09:54:49.0177073Z source-0750: exit=0 seconds=0.003734
+2026-12-14T09:54:49.0338648Z source-0751: exit=0 seconds=0.003752
+2026-12-14T09:54:49.0477297Z source-0752: exit=0 seconds=0.003704
+2026-12-14T09:54:49.0607035Z source-0753: exit=0 seconds=0.003723
+2026-12-14T09:54:49.0728813Z source-0754: exit=0 seconds=0.003736
+2026-12-14T09:54:49.0854840Z source-0755: exit=0 seconds=0.003719
+2026-12-14T09:54:49.0961250Z source-0756: exit=0 seconds=0.003691
+2026-12-14T09:54:49.1070494Z source-0757: exit=0 seconds=0.003683
+2026-12-14T09:54:49.1183456Z source-0758: exit=0 seconds=0.003733
+2026-12-14T09:54:49.1288973Z source-0759: exit=0 seconds=0.00368
+2026-12-14T09:54:49.1402712Z source-0760: exit=0 seconds=0.003682
+2026-12-14T09:54:49.1508093Z source-0761: exit=0 seconds=0.003667
+2026-12-14T09:54:49.1612600Z source-0762: exit=0 seconds=0.003623
+2026-12-14T09:54:49.1719392Z source-0763: exit=0 seconds=0.003672
+2026-12-14T09:54:49.1833789Z source-0764: exit=0 seconds=0.003664
+2026-12-14T09:54:49.1945870Z source-0765: exit=0 seconds=0.003674
+2026-12-14T09:54:49.2112820Z source-0766: exit=0 seconds=0.003741
+2026-12-14T09:54:49.2221673Z source-0767: exit=0 seconds=0.003614
+2026-12-14T09:54:49.2350827Z source-0768: exit=0 seconds=0.003681
+2026-12-14T09:54:49.2467481Z source-0769: exit=0 seconds=0.003706
+2026-12-14T09:54:49.2600394Z source-0770: exit=0 seconds=0.0037
+2026-12-14T09:54:49.2714507Z source-0771: exit=0 seconds=0.003676
+2026-12-14T09:54:49.2828103Z source-0772: exit=0 seconds=0.003672
+2026-12-14T09:54:49.2996428Z source-0773: exit=0 seconds=0.003695
+2026-12-14T09:54:49.3162823Z source-0774: exit=0 seconds=0.003702
+2026-12-14T09:54:49.3272323Z source-0775: exit=0 seconds=0.003649
+2026-12-14T09:54:49.3379971Z source-0776: exit=0 seconds=0.003667
+2026-12-14T09:54:49.3491579Z source-0777: exit=0 seconds=0.003766
+2026-12-14T09:54:49.3595374Z source-0778: exit=0 seconds=0.003691
+2026-12-14T09:54:49.3709765Z source-0779: exit=0 seconds=0.00366
+2026-12-14T09:54:49.3815557Z source-0780: exit=0 seconds=0.003636
+2026-12-14T09:54:49.3925038Z source-0781: exit=0 seconds=0.003682
+2026-12-14T09:54:49.4036607Z source-0782: exit=0 seconds=0.003659
+2026-12-14T09:54:49.4146400Z source-0783: exit=0 seconds=0.003648
+2026-12-14T09:54:49.4252282Z source-0784: exit=0 seconds=0.003649
+2026-12-14T09:54:49.4363869Z source-0785: exit=0 seconds=0.003647
+2026-12-14T09:54:49.4487928Z source-0786: exit=0 seconds=0.003684
+2026-12-14T09:54:49.4616088Z source-0787: exit=0 seconds=0.003665
+2026-12-14T09:54:49.4749465Z source-0788: exit=0 seconds=0.003631
+2026-12-14T09:54:49.4886885Z source-0789: exit=0 seconds=0.00372
+2026-12-14T09:54:49.4997059Z source-0790: exit=0 seconds=0.003703
+2026-12-14T09:54:49.5111893Z source-0791: exit=0 seconds=0.003732
+2026-12-14T09:54:49.5247378Z source-0792: exit=0 seconds=0.003673
+2026-12-14T09:54:49.5362835Z source-0793: exit=0 seconds=0.003696
+2026-12-14T09:54:49.5477189Z source-0794: exit=0 seconds=0.003673
+2026-12-14T09:54:49.5587196Z source-0795: exit=0 seconds=0.003772
+2026-12-14T09:54:49.5702755Z source-0796: exit=0 seconds=0.003672
+2026-12-14T09:54:49.5818667Z source-0797: exit=0 seconds=0.003693
+2026-12-14T09:54:49.5929646Z source-0798: exit=0 seconds=0.003687
+2026-12-14T09:54:49.6045678Z source-0799: exit=0 seconds=0.003687
+2026-12-14T09:54:49.6158846Z source-0800: exit=0 seconds=0.003676
+2026-12-14T09:54:49.6276562Z source-0801: exit=0 seconds=0.003693
+2026-12-14T09:54:49.6387084Z source-0802: exit=0 seconds=0.003714
+2026-12-14T09:54:49.6496602Z source-0803: exit=0 seconds=0.003655
+2026-12-14T09:54:49.6607754Z source-0804: exit=0 seconds=0.003668
+2026-12-14T09:54:49.6721615Z source-0805: exit=0 seconds=0.003682
+2026-12-14T09:54:49.6849510Z source-0806: exit=0 seconds=0.003688
+2026-12-14T09:54:49.6982237Z source-0807: exit=0 seconds=0.003674
+2026-12-14T09:54:49.7149672Z source-0808: exit=0 seconds=0.00372
+2026-12-14T09:54:49.7261106Z source-0809: exit=0 seconds=0.003671
+2026-12-14T09:54:49.7387857Z source-0810: exit=0 seconds=0.003709
+2026-12-14T09:54:49.7505025Z source-0811: exit=0 seconds=0.003709
+2026-12-14T09:54:49.7625177Z source-0812: exit=0 seconds=0.003799
+2026-12-14T09:54:49.7739599Z source-0813: exit=0 seconds=0.003665
+2026-12-14T09:54:49.7850230Z source-0814: exit=0 seconds=0.003752
+2026-12-14T09:54:49.7967709Z source-0815: exit=0 seconds=0.003698
+2026-12-14T09:54:49.8136541Z source-0816: exit=0 seconds=0.003731
+2026-12-14T09:54:49.8307244Z source-0817: exit=0 seconds=0.003787
+2026-12-14T09:54:49.8469168Z source-0818: exit=0 seconds=0.003764
+2026-12-14T09:54:49.8583121Z source-0819: exit=0 seconds=0.003681
+2026-12-14T09:54:49.8713315Z source-0820: exit=0 seconds=0.003733
+2026-12-14T09:54:49.8827815Z source-0821: exit=0 seconds=0.003692
+2026-12-14T09:54:49.8979800Z source-0822: exit=0 seconds=0.003752
+2026-12-14T09:54:49.9093199Z source-0823: exit=0 seconds=0.003681
+2026-12-14T09:54:49.9281688Z source-0824: exit=0 seconds=0.003731
+2026-12-14T09:54:49.9448213Z source-0825: exit=0 seconds=0.003739
+2026-12-14T09:54:49.9613978Z source-0826: exit=0 seconds=0.003732
+2026-12-14T09:54:49.9779002Z source-0827: exit=0 seconds=0.003744
+2026-12-14T09:54:49.9945013Z source-0828: exit=0 seconds=0.003738
+2026-12-14T09:54:50.0058023Z source-0829: exit=0 seconds=0.003679
+2026-12-14T09:54:50.0183123Z source-0830: exit=0 seconds=0.003698
+2026-12-14T09:54:50.0314464Z source-0831: exit=0 seconds=0.003693
+2026-12-14T09:54:50.0475057Z source-0832: exit=0 seconds=0.003697
+2026-12-14T09:54:50.0673547Z source-0833: exit=0 seconds=0.003756
+2026-12-14T09:54:50.0805987Z source-0834: exit=0 seconds=0.003676
+2026-12-14T09:54:50.0962996Z source-0835: exit=0 seconds=0.007751
+2026-12-14T09:54:50.1096056Z source-0836: exit=0 seconds=0.003715
+2026-12-14T09:54:50.1230088Z source-0837: exit=0 seconds=0.003685
+2026-12-14T09:54:50.1349459Z source-0838: exit=0 seconds=0.003723
+2026-12-14T09:54:50.1518306Z source-0839: exit=0 seconds=0.003709
+2026-12-14T09:54:50.1628786Z source-0840: exit=0 seconds=0.003711
+2026-12-14T09:54:50.1739425Z source-0841: exit=0 seconds=0.003694
+2026-12-14T09:54:50.1853157Z source-0842: exit=0 seconds=0.003731
+2026-12-14T09:54:50.1967076Z source-0843: exit=0 seconds=0.003655
+2026-12-14T09:54:50.2083713Z source-0844: exit=0 seconds=0.003723
+2026-12-14T09:54:50.2193870Z source-0845: exit=0 seconds=0.00372
+2026-12-14T09:54:50.2331064Z source-0846: exit=0 seconds=0.003712
+2026-12-14T09:54:50.2446717Z source-0847: exit=0 seconds=0.003658
+2026-12-14T09:54:50.2555733Z source-0848: exit=0 seconds=0.003649
+2026-12-14T09:54:50.2721127Z source-0849: exit=0 seconds=0.003731
+2026-12-14T09:54:50.2841934Z source-0850: exit=0 seconds=0.003661
+2026-12-14T09:54:50.2957372Z source-0851: exit=0 seconds=0.003652
+2026-12-14T09:54:50.3090789Z source-0852: exit=0 seconds=0.003714
+2026-12-14T09:54:50.3207894Z source-0853: exit=0 seconds=0.003689
+2026-12-14T09:54:50.3375562Z source-0854: exit=0 seconds=0.003736
+2026-12-14T09:54:50.3550243Z source-0855: exit=0 seconds=0.003792
+2026-12-14T09:54:50.3735741Z source-0856: exit=0 seconds=0.00376
+2026-12-14T09:54:50.3855530Z source-0857: exit=0 seconds=0.003696
+2026-12-14T09:54:50.3988720Z source-0858: exit=0 seconds=0.003736
+2026-12-14T09:54:50.4155503Z source-0859: exit=0 seconds=0.003733
+2026-12-14T09:54:50.4274515Z source-0860: exit=0 seconds=0.003676
+2026-12-14T09:54:50.4405943Z source-0861: exit=0 seconds=0.003673
+2026-12-14T09:54:50.4566284Z source-0862: exit=0 seconds=0.003734
+2026-12-14T09:54:50.4682970Z source-0863: exit=0 seconds=0.003635
+2026-12-14T09:54:50.4847922Z source-0864: exit=0 seconds=0.003733
+2026-12-14T09:54:50.5014346Z source-0865: exit=0 seconds=0.00375
+2026-12-14T09:54:50.5187338Z source-0866: exit=0 seconds=0.003764
+2026-12-14T09:54:50.5305457Z source-0867: exit=0 seconds=0.003681
+2026-12-14T09:54:50.5423313Z source-0868: exit=0 seconds=0.003717
+2026-12-14T09:54:50.5595722Z source-0869: exit=0 seconds=0.003781
+2026-12-14T09:54:50.5731349Z source-0870: exit=0 seconds=0.00369
+2026-12-14T09:54:50.5936745Z source-0871: exit=0 seconds=0.003739
+2026-12-14T09:54:50.6113548Z source-0872: exit=0 seconds=0.003717
+2026-12-14T09:54:50.6246957Z source-0873: exit=0 seconds=0.003735
+2026-12-14T09:54:50.6368581Z source-0874: exit=0 seconds=0.003691
+2026-12-14T09:54:50.6540774Z source-0875: exit=0 seconds=0.003725
+2026-12-14T09:54:50.6652778Z source-0876: exit=0 seconds=0.003755
+2026-12-14T09:54:50.6773851Z source-0877: exit=0 seconds=0.003689
+2026-12-14T09:54:50.6889297Z source-0878: exit=0 seconds=0.003751
+2026-12-14T09:54:50.7057690Z source-0879: exit=0 seconds=0.003786
+2026-12-14T09:54:50.7226582Z source-0880: exit=0 seconds=0.003722
+2026-12-14T09:54:50.7400931Z source-0881: exit=0 seconds=0.003741
+2026-12-14T09:54:50.7575218Z source-0882: exit=0 seconds=0.003733
+2026-12-14T09:54:50.7745196Z source-0883: exit=0 seconds=0.003759
+2026-12-14T09:54:50.7919782Z source-0884: exit=0 seconds=0.003723
+2026-12-14T09:54:50.8039959Z source-0885: exit=0 seconds=0.003689
+2026-12-14T09:54:50.8169148Z source-0886: exit=0 seconds=0.003673
+2026-12-14T09:54:50.8285896Z source-0887: exit=0 seconds=0.003697
+2026-12-14T09:54:50.8404938Z source-0888: exit=0 seconds=0.00369
+2026-12-14T09:54:50.8528519Z source-0889: exit=0 seconds=0.003688
+2026-12-14T09:54:50.8703040Z source-0890: exit=0 seconds=0.003733
+2026-12-14T09:54:50.8818796Z source-0891: exit=0 seconds=0.003709
+2026-12-14T09:54:50.8942891Z source-0892: exit=0 seconds=0.003664
+2026-12-14T09:54:50.9057589Z source-0893: exit=0 seconds=0.003704
+2026-12-14T09:54:50.9196199Z source-0894: exit=0 seconds=0.003799
+2026-12-14T09:54:50.9311585Z source-0895: exit=0 seconds=0.003689
+2026-12-14T09:54:50.9432492Z source-0896: exit=0 seconds=0.003679
+2026-12-14T09:54:50.9548946Z source-0897: exit=0 seconds=0.003693
+2026-12-14T09:54:50.9667975Z source-0898: exit=0 seconds=0.003707
+2026-12-14T09:54:50.9788676Z source-0899: exit=0 seconds=0.003675
+2026-12-14T09:54:50.9924045Z source-0900: exit=0 seconds=0.003678
+2026-12-14T09:54:51.0045039Z source-0901: exit=0 seconds=0.003707
+2026-12-14T09:54:51.0215801Z source-0902: exit=0 seconds=0.003741
+2026-12-14T09:54:51.0357586Z source-0903: exit=0 seconds=0.003732
+2026-12-14T09:54:51.0485410Z source-0904: exit=0 seconds=0.003701
+2026-12-14T09:54:51.0601086Z source-0905: exit=0 seconds=0.003706
+2026-12-14T09:54:51.0738183Z source-0906: exit=0 seconds=0.00368
+2026-12-14T09:54:51.0860133Z source-0907: exit=0 seconds=0.003721
+2026-12-14T09:54:51.0982416Z source-0908: exit=0 seconds=0.003696
+2026-12-14T09:54:51.1111488Z source-0909: exit=0 seconds=0.003672
+2026-12-14T09:54:51.1243917Z source-0910: exit=0 seconds=0.00372
+2026-12-14T09:54:51.1362522Z source-0911: exit=0 seconds=0.003726
+2026-12-14T09:54:51.1503317Z source-0912: exit=0 seconds=0.003687
+2026-12-14T09:54:51.1621354Z source-0913: exit=0 seconds=0.003747
+2026-12-14T09:54:51.1760598Z source-0914: exit=0 seconds=0.003731
+2026-12-14T09:54:51.1877957Z source-0915: exit=0 seconds=0.003703
+2026-12-14T09:54:51.2007448Z source-0916: exit=0 seconds=0.003675
+2026-12-14T09:54:51.2126243Z source-0917: exit=0 seconds=0.003672
+2026-12-14T09:54:51.2250290Z source-0918: exit=0 seconds=0.003695
+2026-12-14T09:54:51.2371300Z source-0919: exit=0 seconds=0.0037
+2026-12-14T09:54:51.2496416Z source-0920: exit=0 seconds=0.003769
+2026-12-14T09:54:51.2615211Z source-0921: exit=0 seconds=0.003695
+2026-12-14T09:54:51.2746181Z source-0922: exit=0 seconds=0.0037
+2026-12-14T09:54:51.2861445Z source-0923: exit=0 seconds=0.003674
+2026-12-14T09:54:51.2976297Z source-0924: exit=0 seconds=0.003675
+2026-12-14T09:54:51.3140776Z source-0925: exit=0 seconds=0.00375
+2026-12-14T09:54:51.3283781Z source-0926: exit=0 seconds=0.003749
+2026-12-14T09:54:51.3402434Z source-0927: exit=0 seconds=0.003668
+2026-12-14T09:54:51.3528868Z source-0928: exit=0 seconds=0.00409
+2026-12-14T09:54:51.3702732Z source-0929: exit=0 seconds=0.003764
+2026-12-14T09:54:51.3818605Z source-0930: exit=0 seconds=0.003684
+2026-12-14T09:54:51.3951282Z source-0931: exit=0 seconds=0.003729
+2026-12-14T09:54:51.4072520Z source-0932: exit=0 seconds=0.003683
+2026-12-14T09:54:51.4217670Z source-0933: exit=0 seconds=0.003711
+2026-12-14T09:54:51.4357083Z source-0934: exit=0 seconds=0.003742
+2026-12-14T09:54:51.4478830Z source-0935: exit=0 seconds=0.003716
+2026-12-14T09:54:51.4601567Z source-0936: exit=0 seconds=0.003695
+2026-12-14T09:54:51.4805054Z source-0937: exit=0 seconds=0.003748
+2026-12-14T09:54:51.4931009Z source-0938: exit=0 seconds=0.003726
+2026-12-14T09:54:51.5062942Z source-0939: exit=0 seconds=0.003714
+2026-12-14T09:54:51.5177757Z source-0940: exit=0 seconds=0.003712
+2026-12-14T09:54:51.5325597Z source-0941: exit=0 seconds=0.003776
+2026-12-14T09:54:51.5505033Z source-0942: exit=0 seconds=0.00369
+2026-12-14T09:54:51.5675002Z source-0943: exit=0 seconds=0.003719
+2026-12-14T09:54:51.5797991Z source-0944: exit=0 seconds=0.003716
+2026-12-14T09:54:51.5947234Z source-0945: exit=0 seconds=0.00375
+2026-12-14T09:54:51.6083931Z source-0946: exit=0 seconds=0.003807
+2026-12-14T09:54:51.6209329Z source-0947: exit=0 seconds=0.003694
+2026-12-14T09:54:51.6328185Z source-0948: exit=0 seconds=0.003681
+2026-12-14T09:54:51.6450570Z source-0949: exit=0 seconds=0.003665
+2026-12-14T09:54:51.6584126Z source-0950: exit=0 seconds=0.003738
+2026-12-14T09:54:51.6707993Z source-0951: exit=0 seconds=0.003826
+2026-12-14T09:54:51.6836271Z source-0952: exit=0 seconds=0.0037
+2026-12-14T09:54:51.6956608Z source-0953: exit=0 seconds=0.003734
+2026-12-14T09:54:51.7077959Z source-0954: exit=0 seconds=0.003699
+2026-12-14T09:54:51.7219477Z source-0955: exit=0 seconds=0.003697
+2026-12-14T09:54:51.7340445Z source-0956: exit=0 seconds=0.0037
+2026-12-14T09:54:51.7458502Z source-0957: exit=0 seconds=0.0037
+2026-12-14T09:54:51.7580117Z source-0958: exit=0 seconds=0.003702
+2026-12-14T09:54:51.7708288Z source-0959: exit=0 seconds=0.003691
+2026-12-14T09:54:51.7881815Z source-0960: exit=0 seconds=0.003751
+2026-12-14T09:54:51.8003560Z source-0961: exit=0 seconds=0.003686
+2026-12-14T09:54:51.8124308Z source-0962: exit=0 seconds=0.003665
+2026-12-14T09:54:51.8242348Z source-0963: exit=0 seconds=0.003677
+2026-12-14T09:54:51.8358747Z source-0964: exit=0 seconds=0.003664
+2026-12-14T09:54:51.8479604Z source-0965: exit=0 seconds=0.003712
+2026-12-14T09:54:51.8605692Z source-0966: exit=0 seconds=0.003733
+2026-12-14T09:54:51.8732807Z source-0967: exit=0 seconds=0.003691
+2026-12-14T09:54:51.8855362Z source-0968: exit=0 seconds=0.003686
+2026-12-14T09:54:51.9030032Z source-0969: exit=0 seconds=0.003701
+2026-12-14T09:54:51.9253065Z source-0970: exit=0 seconds=0.003741
+2026-12-14T09:54:51.9424401Z source-0971: exit=0 seconds=0.003733
+2026-12-14T09:54:51.9595860Z source-0972: exit=0 seconds=0.00373
+2026-12-14T09:54:51.9727421Z source-0973: exit=0 seconds=0.003666
+2026-12-14T09:54:51.9900488Z source-0974: exit=0 seconds=0.003741
+2026-12-14T09:54:52.0107339Z source-0975: exit=0 seconds=0.003756
+2026-12-14T09:54:52.0278753Z source-0976: exit=0 seconds=0.003757
+2026-12-14T09:54:52.0412686Z source-0977: exit=0 seconds=0.003662
+2026-12-14T09:54:52.0589091Z source-0978: exit=0 seconds=0.003697
+2026-12-14T09:54:52.0763023Z source-0979: exit=0 seconds=0.00372
+2026-12-14T09:54:52.0927988Z source-0980: exit=0 seconds=0.003754
+2026-12-14T09:54:52.1060027Z source-0981: exit=0 seconds=0.003701
+2026-12-14T09:54:52.1246958Z source-0982: exit=0 seconds=0.003878
+2026-12-14T09:54:52.1445821Z source-0983: exit=0 seconds=0.003732
+2026-12-14T09:54:52.1581111Z source-0984: exit=0 seconds=0.003792
+2026-12-14T09:54:52.1703948Z source-0985: exit=0 seconds=0.003681
+2026-12-14T09:54:52.1827250Z source-0986: exit=0 seconds=0.003686
+2026-12-14T09:54:52.1948589Z source-0987: exit=0 seconds=0.003635
+2026-12-14T09:54:52.2087942Z source-0988: exit=0 seconds=0.003723
+2026-12-14T09:54:52.2206935Z source-0989: exit=0 seconds=0.003684
+2026-12-14T09:54:52.2324510Z source-0990: exit=0 seconds=0.003693
+2026-12-14T09:54:52.2458028Z source-0991: exit=0 seconds=0.003674
+2026-12-14T09:54:52.2578832Z source-0992: exit=0 seconds=0.003686
+2026-12-14T09:54:52.2709479Z source-0993: exit=0 seconds=0.003693
+2026-12-14T09:54:52.2828482Z source-0994: exit=0 seconds=0.003705
+2026-12-14T09:54:52.2952895Z source-0995: exit=0 seconds=0.003696
+2026-12-14T09:54:52.3075156Z source-0996: exit=0 seconds=0.003682
+2026-12-14T09:54:52.3288790Z source-0997: exit=0 seconds=0.003751
+2026-12-14T09:54:52.3418024Z source-0998: exit=0 seconds=0.003703
+2026-12-14T09:54:52.3563351Z source-0999: exit=0 seconds=0.003836
+2026-12-14T09:54:52.3701842Z source-1000: exit=0 seconds=0.003721
+2026-12-14T09:54:52.3828343Z source-1001: exit=0 seconds=0.003688
+2026-12-14T09:54:52.4046993Z source-1002: exit=0 seconds=0.003784
+2026-12-14T09:54:52.4173044Z source-1003: exit=0 seconds=0.003659
+2026-12-14T09:54:52.4347588Z source-1004: exit=0 seconds=0.003719
+2026-12-14T09:54:52.4493927Z source-1005: exit=0 seconds=0.003748
+2026-12-14T09:54:52.4640756Z source-1006: exit=0 seconds=0.003719
+2026-12-14T09:54:52.4768986Z source-1007: exit=0 seconds=0.003709
+2026-12-14T09:54:52.4899888Z source-1008: exit=0 seconds=0.003684
+2026-12-14T09:54:52.5024894Z source-1009: exit=0 seconds=0.00369
+2026-12-14T09:54:52.5150844Z source-1010: exit=0 seconds=0.003701
+2026-12-14T09:54:52.5281715Z source-1011: exit=0 seconds=0.003724
+2026-12-14T09:54:52.5406285Z source-1012: exit=0 seconds=0.003687
+2026-12-14T09:54:52.5531750Z source-1013: exit=0 seconds=0.003678
+2026-12-14T09:54:52.5659336Z source-1014: exit=0 seconds=0.003658
+2026-12-14T09:54:52.5790435Z source-1015: exit=0 seconds=0.003766
+2026-12-14T09:54:52.5915088Z source-1016: exit=0 seconds=0.003698
+2026-12-14T09:54:52.6043828Z source-1017: exit=0 seconds=0.003722
+2026-12-14T09:54:52.6164615Z source-1018: exit=0 seconds=0.003703
+2026-12-14T09:54:52.6283496Z source-1019: exit=0 seconds=0.003691
+2026-12-14T09:54:52.6407689Z source-1020: exit=0 seconds=0.003675
+2026-12-14T09:54:52.6540275Z source-1021: exit=0 seconds=0.003753
+2026-12-14T09:54:52.6672268Z source-1022: exit=0 seconds=0.003686
+2026-12-14T09:54:52.6808416Z source-1023: exit=0 seconds=0.003739
+2026-12-14T09:54:52.6926685Z source-1024: exit=0 seconds=0.003697
+2026-12-14T09:54:52.7058395Z source-1025: exit=0 seconds=0.003718
+2026-12-14T09:54:52.7188861Z source-1026: exit=0 seconds=0.00369
+2026-12-14T09:54:52.7312893Z source-1027: exit=0 seconds=0.003706
+2026-12-14T09:54:52.7440823Z source-1028: exit=0 seconds=0.003673
+2026-12-14T09:54:52.7562688Z source-1029: exit=0 seconds=0.003672
+2026-12-14T09:54:52.7707942Z source-1030: exit=0 seconds=0.003727
+2026-12-14T09:54:52.7891935Z source-1031: exit=0 seconds=0.003772
+2026-12-14T09:54:52.8093450Z source-1032: exit=0 seconds=0.003786
+2026-12-14T09:54:52.8242261Z source-1033: exit=0 seconds=0.003747
+2026-12-14T09:54:52.8372630Z source-1034: exit=0 seconds=0.003682
+2026-12-14T09:54:52.8518676Z source-1035: exit=0 seconds=0.00369
+2026-12-14T09:54:52.8653699Z source-1036: exit=0 seconds=0.003709
+2026-12-14T09:54:52.8788797Z source-1037: exit=0 seconds=0.003711
+2026-12-14T09:54:52.8929986Z source-1038: exit=0 seconds=0.00372
+2026-12-14T09:54:52.9068484Z source-1039: exit=0 seconds=0.003695
+2026-12-14T09:54:52.9198827Z source-1040: exit=0 seconds=0.003692
+2026-12-14T09:54:52.9319068Z source-1041: exit=0 seconds=0.003695
+2026-12-14T09:54:52.9441088Z source-1042: exit=0 seconds=0.003679
+2026-12-14T09:54:52.9562778Z source-1043: exit=0 seconds=0.003671
+2026-12-14T09:54:52.9684716Z source-1044: exit=0 seconds=0.003739
+2026-12-14T09:54:52.9814703Z source-1045: exit=0 seconds=0.003656
+2026-12-14T09:54:52.9941975Z source-1046: exit=0 seconds=0.003632
+2026-12-14T09:54:53.0068610Z source-1047: exit=0 seconds=0.003694
+2026-12-14T09:54:53.0192337Z source-1048: exit=0 seconds=0.003688
+2026-12-14T09:54:53.0324702Z source-1049: exit=0 seconds=0.00367
+2026-12-14T09:54:53.0452688Z source-1050: exit=0 seconds=0.003632
+2026-12-14T09:54:53.0625375Z source-1051: exit=0 seconds=0.007789
+2026-12-14T09:54:53.0756094Z source-1052: exit=0 seconds=0.003743
+2026-12-14T09:54:53.0885327Z source-1053: exit=0 seconds=0.003709
+2026-12-14T09:54:53.1035811Z source-1054: exit=0 seconds=0.003651
+2026-12-14T09:54:53.1158703Z source-1055: exit=0 seconds=0.003692
+2026-12-14T09:54:53.1282837Z source-1056: exit=0 seconds=0.003776
+2026-12-14T09:54:53.1408499Z source-1057: exit=0 seconds=0.003717
+2026-12-14T09:54:53.1539017Z source-1058: exit=0 seconds=0.003681
+2026-12-14T09:54:53.1674642Z source-1059: exit=0 seconds=0.003706
+2026-12-14T09:54:53.1814423Z source-1060: exit=0 seconds=0.003703
+2026-12-14T09:54:53.1945022Z source-1061: exit=0 seconds=0.003706
+2026-12-14T09:54:53.2081064Z source-1062: exit=0 seconds=0.003703
+2026-12-14T09:54:53.2207045Z source-1063: exit=0 seconds=0.003683
+2026-12-14T09:54:53.2333264Z source-1064: exit=0 seconds=0.003751
+2026-12-14T09:54:53.2472700Z source-1065: exit=0 seconds=0.003703
+2026-12-14T09:54:53.2615831Z source-1066: exit=0 seconds=0.0037
+2026-12-14T09:54:53.2765375Z source-1067: exit=0 seconds=0.003718
+2026-12-14T09:54:53.2909019Z source-1068: exit=0 seconds=0.003701
+2026-12-14T09:54:53.3042666Z source-1069: exit=0 seconds=0.003699
+2026-12-14T09:54:53.3179065Z source-1070: exit=0 seconds=0.003721
+2026-12-14T09:54:53.3311327Z source-1071: exit=0 seconds=0.003696
+2026-12-14T09:54:53.3440700Z source-1072: exit=0 seconds=0.003713
+2026-12-14T09:54:53.3568672Z source-1073: exit=0 seconds=0.003725
+2026-12-14T09:54:53.3710654Z source-1074: exit=0 seconds=0.003707
+2026-12-14T09:54:53.3844931Z source-1075: exit=0 seconds=0.003718
+2026-12-14T09:54:53.4131795Z source-1076: exit=0 seconds=0.003715
+2026-12-14T09:54:53.4269886Z source-1077: exit=0 seconds=0.003739
+2026-12-14T09:54:53.4393011Z source-1078: exit=0 seconds=0.003671
+2026-12-14T09:54:53.4535690Z source-1079: exit=0 seconds=0.00371
+2026-12-14T09:54:53.4745493Z source-1080: exit=0 seconds=0.003742
+2026-12-14T09:54:53.4883542Z source-1081: exit=0 seconds=0.00369
+2026-12-14T09:54:53.5015528Z source-1082: exit=0 seconds=0.003703
+2026-12-14T09:54:53.5187894Z source-1083: exit=0 seconds=0.003767
+2026-12-14T09:54:53.5367597Z source-1084: exit=0 seconds=0.003746
+2026-12-14T09:54:53.5549016Z source-1085: exit=0 seconds=0.003765
+2026-12-14T09:54:53.5691298Z source-1086: exit=0 seconds=0.003645
+2026-12-14T09:54:53.5906556Z source-1087: exit=0 seconds=0.00401
+2026-12-14T09:54:53.6088511Z source-1088: exit=0 seconds=0.003757
+2026-12-14T09:54:53.6278880Z source-1089: exit=0 seconds=0.003748
+2026-12-14T09:54:53.6459042Z source-1090: exit=0 seconds=0.003732
+2026-12-14T09:54:53.6908918Z source-1091: exit=0 seconds=0.00377
+2026-12-14T09:54:53.6910306Z source-1092: exit=0 seconds=0.003761
+2026-12-14T09:54:53.7050560Z source-1093: exit=0 seconds=0.003882
+2026-12-14T09:54:53.7226903Z source-1094: exit=0 seconds=0.003752
+2026-12-14T09:54:53.7401977Z source-1095: exit=0 seconds=0.003811
+2026-12-14T09:54:53.7552549Z source-1096: exit=0 seconds=0.003741
+2026-12-14T09:54:53.7729217Z source-1097: exit=0 seconds=0.003748
+2026-12-14T09:54:53.7906080Z source-1098: exit=0 seconds=0.003768
+2026-12-14T09:54:53.8084870Z source-1099: exit=0 seconds=0.003754
+2026-12-14T09:54:53.8270823Z source-1100: exit=0 seconds=0.003746
+2026-12-14T09:54:53.8448750Z source-1101: exit=0 seconds=0.003699
+2026-12-14T09:54:53.8623134Z source-1102: exit=0 seconds=0.00374
+2026-12-14T09:54:53.8805278Z source-1103: exit=0 seconds=0.003802
+2026-12-14T09:54:53.8992973Z source-1104: exit=0 seconds=0.003719
+2026-12-14T09:54:53.9154060Z source-1105: exit=0 seconds=0.003746
+2026-12-14T09:54:53.9295580Z source-1106: exit=0 seconds=0.003737
+2026-12-14T09:54:53.9426771Z source-1107: exit=0 seconds=0.003699
+2026-12-14T09:54:53.9567543Z source-1108: exit=0 seconds=0.003734
+2026-12-14T09:54:53.9712628Z source-1109: exit=0 seconds=0.003697
+2026-12-14T09:54:53.9900395Z source-1110: exit=0 seconds=0.003752
+2026-12-14T09:54:54.0088464Z source-1111: exit=0 seconds=0.003771
+2026-12-14T09:54:54.0272464Z source-1112: exit=0 seconds=0.003747
+2026-12-14T09:54:54.0451765Z source-1113: exit=0 seconds=0.003746
+2026-12-14T09:54:54.0582602Z source-1114: exit=0 seconds=0.003721
+2026-12-14T09:54:54.0713595Z source-1115: exit=0 seconds=0.003669
+2026-12-14T09:54:54.0846840Z source-1116: exit=0 seconds=0.003716
+2026-12-14T09:54:54.0975476Z source-1117: exit=0 seconds=0.00376
+2026-12-14T09:54:54.1159351Z source-1118: exit=0 seconds=0.003734
+2026-12-14T09:54:54.1376583Z source-1119: exit=0 seconds=0.003744
+2026-12-14T09:54:54.1552834Z source-1120: exit=0 seconds=0.003756
+2026-12-14T09:54:54.1738148Z source-1121: exit=0 seconds=0.00374
+2026-12-14T09:54:54.1919452Z source-1122: exit=0 seconds=0.003709
+2026-12-14T09:54:54.2076437Z source-1123: exit=0 seconds=0.003735
+2026-12-14T09:54:54.2229594Z source-1124: exit=0 seconds=0.003749
+2026-12-14T09:54:54.2383489Z source-1125: exit=0 seconds=0.003672
+2026-12-14T09:54:54.2525427Z source-1126: exit=0 seconds=0.003699
+2026-12-14T09:54:54.2654542Z source-1127: exit=0 seconds=0.003671
+2026-12-14T09:54:54.2801474Z source-1128: exit=0 seconds=0.003766
+2026-12-14T09:54:54.2940530Z source-1129: exit=0 seconds=0.003685
+2026-12-14T09:54:54.3128546Z source-1130: exit=0 seconds=0.003765
+2026-12-14T09:54:54.3263476Z source-1131: exit=0 seconds=0.003725
+2026-12-14T09:54:54.3474513Z source-1132: exit=0 seconds=0.00374
+2026-12-14T09:54:54.3599085Z source-1133: exit=0 seconds=0.003755
+2026-12-14T09:54:54.3734460Z source-1134: exit=0 seconds=0.003746
+2026-12-14T09:54:54.3860572Z source-1135: exit=0 seconds=0.003716
+2026-12-14T09:54:54.4004572Z source-1136: exit=0 seconds=0.00373
+2026-12-14T09:54:54.4149596Z source-1137: exit=0 seconds=0.003742
+2026-12-14T09:54:54.4332984Z source-1138: exit=0 seconds=0.00373
+2026-12-14T09:54:54.4511797Z source-1139: exit=0 seconds=0.00372
+2026-12-14T09:54:54.4636212Z source-1140: exit=0 seconds=0.003671
+2026-12-14T09:54:54.4765085Z source-1141: exit=0 seconds=0.003685
+2026-12-14T09:54:54.4890432Z source-1142: exit=0 seconds=0.003678
+2026-12-14T09:54:54.5029805Z source-1143: exit=0 seconds=0.003658
+2026-12-14T09:54:54.5157731Z source-1144: exit=0 seconds=0.003687
+2026-12-14T09:54:54.5295017Z source-1145: exit=0 seconds=0.003665
+2026-12-14T09:54:54.5430796Z source-1146: exit=0 seconds=0.003706
+2026-12-14T09:54:54.5563533Z source-1147: exit=0 seconds=0.003659
+2026-12-14T09:54:54.5689625Z source-1148: exit=0 seconds=0.003663
+2026-12-14T09:54:54.5908620Z source-1149: exit=0 seconds=0.003737
+2026-12-14T09:54:54.6035223Z source-1150: exit=0 seconds=0.003676
+2026-12-14T09:54:54.6175292Z source-1151: exit=0 seconds=0.003682
+2026-12-14T09:54:54.6305348Z source-1152: exit=0 seconds=0.003732
+2026-12-14T09:54:54.6488251Z source-1153: exit=0 seconds=0.003718
+2026-12-14T09:54:54.6625668Z source-1154: exit=0 seconds=0.003676
+2026-12-14T09:54:54.6751996Z source-1155: exit=0 seconds=0.003678
+2026-12-14T09:54:54.6930898Z source-1156: exit=0 seconds=0.003749
+2026-12-14T09:54:54.7068939Z source-1157: exit=0 seconds=0.003671
+2026-12-14T09:54:54.7209979Z source-1158: exit=0 seconds=0.003693
+2026-12-14T09:54:54.7386516Z source-1159: exit=0 seconds=0.003722
+2026-12-14T09:54:54.7565230Z source-1160: exit=0 seconds=0.003708
+2026-12-14T09:54:54.7714626Z source-1161: exit=0 seconds=0.003744
+2026-12-14T09:54:54.7841861Z source-1162: exit=0 seconds=0.003694
+2026-12-14T09:54:54.8046215Z source-1163: exit=0 seconds=0.003708
+2026-12-14T09:54:54.8224181Z source-1164: exit=0 seconds=0.003703
+2026-12-14T09:54:54.8402544Z source-1165: exit=0 seconds=0.00374
+2026-12-14T09:54:54.8529883Z source-1166: exit=0 seconds=0.00362
+2026-12-14T09:54:54.8713422Z source-1167: exit=0 seconds=0.003683
+2026-12-14T09:54:54.8891434Z source-1168: exit=0 seconds=0.003683
+2026-12-14T09:54:54.9039715Z source-1169: exit=0 seconds=0.003721
+2026-12-14T09:54:54.9221585Z source-1170: exit=0 seconds=0.003724
+2026-12-14T09:54:54.9367101Z source-1171: exit=0 seconds=0.003693
+2026-12-14T09:54:54.9547473Z source-1172: exit=0 seconds=0.003697
+2026-12-14T09:54:54.9740869Z source-1173: exit=0 seconds=0.003714
+2026-12-14T09:54:54.9868090Z source-1174: exit=0 seconds=0.003664
+2026-12-14T09:54:55.0051731Z source-1175: exit=0 seconds=0.003712
+2026-12-14T09:54:55.0180280Z source-1176: exit=0 seconds=0.003651
+2026-12-14T09:54:55.0358353Z source-1177: exit=0 seconds=0.003718
+2026-12-14T09:54:55.0503659Z source-1178: exit=0 seconds=0.003705
+2026-12-14T09:54:55.0681912Z source-1179: exit=0 seconds=0.003715
+2026-12-14T09:54:55.0857186Z source-1180: exit=0 seconds=0.003741
+2026-12-14T09:54:55.1041445Z source-1181: exit=0 seconds=0.003724
+2026-12-14T09:54:55.1228301Z source-1182: exit=0 seconds=0.003735
+2026-12-14T09:54:55.1360679Z source-1183: exit=0 seconds=0.003657
+2026-12-14T09:54:55.1514833Z source-1184: exit=0 seconds=0.00378
+2026-12-14T09:54:55.1655264Z source-1185: exit=0 seconds=0.003712
+2026-12-14T09:54:55.1789655Z source-1186: exit=0 seconds=0.003697
+2026-12-14T09:54:55.1920771Z source-1187: exit=0 seconds=0.003728
+2026-12-14T09:54:55.2102915Z source-1188: exit=0 seconds=0.003757
+2026-12-14T09:54:55.2288887Z source-1189: exit=0 seconds=0.003754
+2026-12-14T09:54:55.2451214Z source-1190: exit=0 seconds=0.003708
+2026-12-14T09:54:55.2579642Z source-1191: exit=0 seconds=0.003703
+2026-12-14T09:54:55.2769135Z source-1192: exit=0 seconds=0.003727
+2026-12-14T09:54:55.2905756Z source-1193: exit=0 seconds=0.003688
+2026-12-14T09:54:55.3037301Z source-1194: exit=0 seconds=0.003707
+2026-12-14T09:54:55.3171776Z source-1195: exit=0 seconds=0.003701
+2026-12-14T09:54:55.3299785Z source-1196: exit=0 seconds=0.003683
+2026-12-14T09:54:55.3437995Z source-1197: exit=0 seconds=0.003673
+2026-12-14T09:54:55.3580916Z source-1198: exit=0 seconds=0.003688
+2026-12-14T09:54:55.3711896Z source-1199: exit=0 seconds=0.003663
+2026-12-14T09:54:55.3841722Z source-1200: exit=0 seconds=0.003696
+2026-12-14T09:54:55.4026987Z source-1201: exit=0 seconds=0.003768
+2026-12-14T09:54:55.4173683Z source-1202: exit=0 seconds=0.00372
+2026-12-14T09:54:55.4319754Z source-1203: exit=0 seconds=0.003711
+2026-12-14T09:54:55.4459202Z source-1204: exit=0 seconds=0.003696
+2026-12-14T09:54:55.4690963Z source-1205: exit=0 seconds=0.00373
+2026-12-14T09:54:55.4828305Z source-1206: exit=0 seconds=0.003733
+2026-12-14T09:54:55.4967262Z source-1207: exit=0 seconds=0.003764
+2026-12-14T09:54:55.5100672Z source-1208: exit=0 seconds=0.003693
+2026-12-14T09:54:55.5232680Z source-1209: exit=0 seconds=0.003691
+2026-12-14T09:54:55.5423909Z source-1210: exit=0 seconds=0.003748
+2026-12-14T09:54:55.5564583Z source-1211: exit=0 seconds=0.003726
+2026-12-14T09:54:55.5717166Z source-1212: exit=0 seconds=0.003714
+2026-12-14T09:54:55.5856955Z source-1213: exit=0 seconds=0.003724
+2026-12-14T09:54:55.5991229Z source-1214: exit=0 seconds=0.003667
+2026-12-14T09:54:55.6140242Z source-1215: exit=0 seconds=0.003711
+2026-12-14T09:54:55.6280549Z source-1216: exit=0 seconds=0.003724
+2026-12-14T09:54:55.6419685Z source-1217: exit=0 seconds=0.003693
+2026-12-14T09:54:55.6609962Z source-1218: exit=0 seconds=0.003787
+2026-12-14T09:54:55.6746234Z source-1219: exit=0 seconds=0.003685
+2026-12-14T09:54:55.7042821Z source-1220: exit=0 seconds=0.003659
+2026-12-14T09:54:55.7180330Z source-1221: exit=0 seconds=0.003687
+2026-12-14T09:54:55.7316540Z source-1222: exit=0 seconds=0.003652
+2026-12-14T09:54:55.7530378Z source-1223: exit=0 seconds=0.003774
+2026-12-14T09:54:55.7686206Z source-1224: exit=0 seconds=0.003701
+2026-12-14T09:54:55.7862641Z source-1225: exit=0 seconds=0.003736
+2026-12-14T09:54:55.8007553Z source-1226: exit=0 seconds=0.003722
+2026-12-14T09:54:55.8187751Z source-1227: exit=0 seconds=0.003738
+2026-12-14T09:54:55.8369018Z source-1228: exit=0 seconds=0.003863
+2026-12-14T09:54:55.8508564Z source-1229: exit=0 seconds=0.003747
+2026-12-14T09:54:55.8699532Z source-1230: exit=0 seconds=0.003769
+2026-12-14T09:54:55.8837386Z source-1231: exit=0 seconds=0.003671
+2026-12-14T09:54:55.9019858Z source-1232: exit=0 seconds=0.003714
+2026-12-14T09:54:55.9208387Z source-1233: exit=0 seconds=0.003776
+2026-12-14T09:54:55.9346918Z source-1234: exit=0 seconds=0.003694
+2026-12-14T09:54:55.9529530Z source-1235: exit=0 seconds=0.003735
+2026-12-14T09:54:55.9710324Z source-1236: exit=0 seconds=0.003827
+2026-12-14T09:54:55.9852910Z source-1237: exit=0 seconds=0.00369
+2026-12-14T09:54:55.9983507Z source-1238: exit=0 seconds=0.003686
+2026-12-14T09:54:56.0119099Z source-1239: exit=0 seconds=0.003696
+2026-12-14T09:54:56.0267773Z source-1240: exit=0 seconds=0.003704
+2026-12-14T09:54:56.0458952Z source-1241: exit=0 seconds=0.003734
+2026-12-14T09:54:56.0587803Z source-1242: exit=0 seconds=0.003695
+2026-12-14T09:54:56.0719070Z source-1243: exit=0 seconds=0.003664
+2026-12-14T09:54:56.0855774Z source-1244: exit=0 seconds=0.003729
+2026-12-14T09:54:56.0983842Z source-1245: exit=0 seconds=0.003717
+2026-12-14T09:54:56.1172863Z source-1246: exit=0 seconds=0.003742
+2026-12-14T09:54:56.1327774Z source-1247: exit=0 seconds=0.00383
+2026-12-14T09:54:56.1479412Z source-1248: exit=0 seconds=0.003721
+2026-12-14T09:54:56.1617284Z source-1249: exit=0 seconds=0.003767
+2026-12-14T09:54:56.1809784Z source-1250: exit=0 seconds=0.003766
+2026-12-14T09:54:56.1997895Z source-1251: exit=0 seconds=0.003802
+2026-12-14T09:54:56.2172523Z source-1252: exit=0 seconds=0.003771
+2026-12-14T09:54:56.2308968Z source-1253: exit=0 seconds=0.00375
+2026-12-14T09:54:56.2451012Z source-1254: exit=0 seconds=0.003764
+2026-12-14T09:54:56.2581521Z source-1255: exit=0 seconds=0.003727
+2026-12-14T09:54:56.2721731Z source-1256: exit=0 seconds=0.003751
+2026-12-14T09:54:56.2855670Z source-1257: exit=0 seconds=0.003748
+2026-12-14T09:54:56.3080426Z source-1258: exit=0 seconds=0.007868
+2026-12-14T09:54:56.3263262Z source-1259: exit=0 seconds=0.007908
+2026-12-14T09:54:56.3402764Z source-1260: exit=0 seconds=0.003712
+2026-12-14T09:54:56.3535914Z source-1261: exit=0 seconds=0.003696
+2026-12-14T09:54:56.3746056Z source-1262: exit=0 seconds=0.003838
+2026-12-14T09:54:56.3939078Z source-1263: exit=0 seconds=0.003734
+2026-12-14T09:54:56.4129589Z source-1264: exit=0 seconds=0.003723
+2026-12-14T09:54:56.4319623Z source-1265: exit=0 seconds=0.003783
+2026-12-14T09:54:56.4458316Z source-1266: exit=0 seconds=0.003678
+2026-12-14T09:54:56.4677983Z source-1267: exit=0 seconds=0.003745
+2026-12-14T09:54:56.4811869Z source-1268: exit=0 seconds=0.003777
+2026-12-14T09:54:56.4947234Z source-1269: exit=0 seconds=0.003717
+2026-12-14T09:54:56.5087242Z source-1270: exit=0 seconds=0.003713
+2026-12-14T09:54:56.5226127Z source-1271: exit=0 seconds=0.003685
+2026-12-14T09:54:56.5360335Z source-1272: exit=0 seconds=0.003675
+2026-12-14T09:54:56.5512894Z source-1273: exit=0 seconds=0.003676
+2026-12-14T09:54:56.5642908Z source-1274: exit=0 seconds=0.003678
+2026-12-14T09:54:56.5829125Z source-1275: exit=0 seconds=0.003768
+2026-12-14T09:54:56.6016742Z source-1276: exit=0 seconds=0.003782
+2026-12-14T09:54:56.6168555Z source-1277: exit=0 seconds=0.003693
+2026-12-14T09:54:56.6304171Z source-1278: exit=0 seconds=0.003723
+2026-12-14T09:54:56.6438909Z source-1279: exit=0 seconds=0.003697
+2026-12-14T09:54:56.6631863Z source-1280: exit=0 seconds=0.003788
+2026-12-14T09:54:56.6797320Z source-1281: exit=0 seconds=0.003755
+2026-12-14T09:54:56.6943226Z source-1282: exit=0 seconds=0.003733
+2026-12-14T09:54:56.7084350Z source-1283: exit=0 seconds=0.003718
+2026-12-14T09:54:56.7227717Z source-1284: exit=0 seconds=0.003706
+2026-12-14T09:54:56.7372848Z source-1285: exit=0 seconds=0.00373
+2026-12-14T09:54:56.7510607Z source-1286: exit=0 seconds=0.003856
+2026-12-14T09:54:56.7739264Z source-1287: exit=0 seconds=0.003749
+2026-12-14T09:54:56.7971537Z source-1288: exit=0 seconds=0.003906
+2026-12-14T09:54:56.8199809Z source-1289: exit=0 seconds=0.003742
+2026-12-14T09:54:56.8453473Z source-1290: exit=0 seconds=0.003755
+2026-12-14T09:54:56.8688848Z source-1291: exit=0 seconds=0.003763
+2026-12-14T09:54:56.8910191Z source-1292: exit=0 seconds=0.003871
+2026-12-14T09:54:56.9169882Z source-1293: exit=0 seconds=0.003793
+2026-12-14T09:54:56.9408780Z source-1294: exit=0 seconds=0.003817
+2026-12-14T09:54:56.9659997Z source-1295: exit=0 seconds=0.003799
+2026-12-14T09:54:56.9871125Z source-1296: exit=0 seconds=0.003753
+2026-12-14T09:54:57.0101575Z source-1297: exit=0 seconds=0.003796
+2026-12-14T09:54:57.0327132Z source-1298: exit=0 seconds=0.003765
+2026-12-14T09:54:57.0563097Z source-1299: exit=0 seconds=0.003744
+2026-12-14T09:54:57.0795595Z source-1300: exit=0 seconds=0.003791
+2026-12-14T09:54:57.1012686Z source-1301: exit=0 seconds=0.003747
+2026-12-14T09:54:57.1224773Z source-1302: exit=0 seconds=0.003786
+2026-12-14T09:54:57.1438944Z source-1303: exit=0 seconds=0.003737
+2026-12-14T09:54:57.1659807Z source-1304: exit=0 seconds=0.003767
+2026-12-14T09:54:57.1895003Z source-1305: exit=0 seconds=0.003814
+2026-12-14T09:54:57.2120269Z source-1306: exit=0 seconds=0.003814
+2026-12-14T09:54:57.2347260Z source-1307: exit=0 seconds=0.003742
+2026-12-14T09:54:57.2574393Z source-1308: exit=0 seconds=0.003805
+2026-12-14T09:54:57.2801727Z source-1309: exit=0 seconds=0.003863
+2026-12-14T09:54:57.3063164Z source-1310: exit=0 seconds=0.003802
+2026-12-14T09:54:57.3308443Z source-1311: exit=0 seconds=0.003769
+2026-12-14T09:54:57.3568787Z source-1312: exit=0 seconds=0.003734
+2026-12-14T09:54:57.3894870Z source-1313: exit=0 seconds=0.007868
+2026-12-14T09:54:57.4165231Z source-1314: exit=0 seconds=0.003807
+2026-12-14T09:54:57.4430181Z source-1315: exit=0 seconds=0.003794
+2026-12-14T09:54:57.4668565Z source-1316: exit=0 seconds=0.003757
+2026-12-14T09:54:57.4918937Z source-1317: exit=0 seconds=0.003823
+2026-12-14T09:54:57.5184001Z source-1318: exit=0 seconds=0.003866
+2026-12-14T09:54:57.5444470Z source-1319: exit=0 seconds=0.003774
+2026-12-14T09:54:57.5681862Z source-1320: exit=0 seconds=0.003812
+2026-12-14T09:54:57.5990569Z source-1321: exit=0 seconds=0.010049
+2026-12-14T09:54:57.6232432Z source-1322: exit=0 seconds=0.003794
+2026-12-14T09:54:57.6480941Z source-1323: exit=0 seconds=0.003765
+2026-12-14T09:54:57.6807399Z source-1324: exit=0 seconds=0.003898
+2026-12-14T09:54:57.7039807Z source-1325: exit=0 seconds=0.003758
+2026-12-14T09:54:57.7217075Z source-1326: exit=0 seconds=0.003775
+2026-12-14T09:54:57.9964179Z source-1327: exit=0 seconds=0.264882
+2026-12-14T09:54:58.0093903Z source-1328: exit=0 seconds=0.003762
+2026-12-14T09:54:58.0265728Z source-1329: exit=0 seconds=0.007901
+2026-12-14T09:54:58.0412608Z source-1330: exit=0 seconds=0.003717
+2026-12-14T09:54:58.1309523Z source-1331: exit=0 seconds=0.064017
+2026-12-14T09:54:58.2135744Z source-1332: exit=0 seconds=0.007987
+2026-12-14T09:54:58.2463341Z source-1333: exit=0 seconds=0.015941
+2026-12-14T09:54:58.2733839Z source-1334: exit=0 seconds=0.003827
+2026-12-14T09:54:58.2882413Z source-1335: exit=0 seconds=0.003788
+2026-12-14T09:55:16.9699680Z compile-E128Session46fb.D2FullGroup0000: exit=0 seconds=13.349871
+2026-12-14T09:55:21.8561129Z kernel-E128Session46fb.D2FullGroup0000: exit=0 seconds=4.877329
+2026-12-14T09:55:31.9788653Z compile-E128Session46fb.D2FullGroup0001: exit=0 seconds=10.09097
+2026-12-14T09:55:36.6654573Z kernel-E128Session46fb.D2FullGroup0001: exit=0 seconds=4.67675
+2026-12-14T09:55:46.8205612Z compile-E128Session46fb.D2FullGroup0002: exit=0 seconds=10.140905
+2026-12-14T09:55:51.5545244Z kernel-E128Session46fb.D2FullGroup0002: exit=0 seconds=4.725868
+2026-12-14T09:56:02.8138241Z compile-E128Session46fb.D2FullGroup0003: exit=0 seconds=11.244589
+2026-12-14T09:56:07.6490518Z kernel-E128Session46fb.D2FullGroup0003: exit=0 seconds=4.826685
+2026-12-14T09:56:17.7041572Z compile-E128Session46fb.D2FullGroup0004: exit=0 seconds=10.039726
+2026-12-14T09:56:22.4392962Z kernel-E128Session46fb.D2FullGroup0004: exit=0 seconds=4.726603
+2026-12-14T09:56:31.7917716Z compile-E128Session46fb.D2FullGroup0005: exit=0 seconds=9.337335
+2026-12-14T09:56:36.5260482Z kernel-E128Session46fb.D2FullGroup0005: exit=0 seconds=4.725006
+2026-12-14T09:56:47.6840625Z compile-E128Session46fb.D2FullGroup0006: exit=0 seconds=11.142953
+2026-12-14T09:56:52.4692653Z kernel-E128Session46fb.D2FullGroup0006: exit=0 seconds=4.77643
+2026-12-14T09:57:02.9789974Z compile-E128Session46fb.D2FullGroup0007: exit=0 seconds=10.494666
+2026-12-14T09:57:07.7641500Z kernel-E128Session46fb.D2FullGroup0007: exit=0 seconds=4.776445
+2026-12-14T09:57:18.9724305Z compile-E128Session46fb.D2FullGroup0008: exit=0 seconds=11.193431
+2026-12-14T09:57:23.7564144Z kernel-E128Session46fb.D2FullGroup0008: exit=0 seconds=4.775357
+2026-12-14T09:57:32.6088290Z compile-E128Session46fb.D2FullGroup0009: exit=0 seconds=8.836899
+2026-12-14T09:57:37.5451735Z kernel-E128Session46fb.D2FullGroup0009: exit=0 seconds=4.92712
+2026-12-14T09:57:46.2036931Z compile-E128Session46fb.D2FullGroup0010: exit=0 seconds=8.638029
+2026-12-14T09:57:50.9888680Z kernel-E128Session46fb.D2FullGroup0010: exit=0 seconds=4.776921
+2026-12-14T09:58:00.6949714Z compile-E128Session46fb.D2FullGroup0011: exit=0 seconds=9.691214
+2026-12-14T09:58:05.4811709Z kernel-E128Session46fb.D2FullGroup0011: exit=0 seconds=4.776515
+2026-12-14T09:58:15.5879065Z compile-E128Session46fb.D2FullGroup0012: exit=0 seconds=10.091571
+2026-12-14T09:58:20.3704183Z kernel-E128Session46fb.D2FullGroup0012: exit=0 seconds=4.774371
+2026-12-14T09:58:30.2278942Z compile-E128Session46fb.D2FullGroup0013: exit=0 seconds=9.842137
+2026-12-14T09:58:35.0629942Z kernel-E128Session46fb.D2FullGroup0013: exit=0 seconds=4.826468
+2026-12-14T09:58:44.3683812Z compile-E128Session46fb.D2FullGroup0014: exit=0 seconds=9.289134
+2026-12-14T09:58:49.1520073Z kernel-E128Session46fb.D2FullGroup0014: exit=0 seconds=4.774862
+2026-12-14T09:58:58.0539562Z compile-E128Session46fb.D2FullGroup0015: exit=0 seconds=8.886962
+2026-12-14T09:59:02.8878816Z kernel-E128Session46fb.D2FullGroup0015: exit=0 seconds=4.825747
+2026-12-14T09:59:11.8901419Z compile-E128Session46fb.D2FullGroup0016: exit=0 seconds=8.987978
+2026-12-14T09:59:16.7264468Z kernel-E128Session46fb.D2FullGroup0016: exit=0 seconds=4.827436
+2026-12-14T09:59:25.8306341Z compile-E128Session46fb.D2FullGroup0017: exit=0 seconds=9.089192
+2026-12-14T09:59:30.6655588Z kernel-E128Session46fb.D2FullGroup0017: exit=0 seconds=4.825707
+2026-12-14T09:59:40.8237070Z compile-E128Session46fb.D2FullGroup0018: exit=0 seconds=10.142609
+2026-12-14T09:59:45.6592844Z kernel-E128Session46fb.D2FullGroup0018: exit=0 seconds=4.826761
+2026-12-14T09:59:55.0649919Z compile-E128Session46fb.D2FullGroup0019: exit=0 seconds=9.390663
+2026-12-14T10:00:00.1006507Z kernel-E128Session46fb.D2FullGroup0019: exit=0 seconds=5.027151
+2026-12-14T10:00:07.9066497Z compile-E128Session46fb.D2FullGroup0020: exit=0 seconds=7.787446
+2026-12-14T10:00:12.7929213Z kernel-E128Session46fb.D2FullGroup0020: exit=0 seconds=4.877714
+2026-12-14T10:00:22.6020239Z compile-E128Session46fb.D2FullGroup0021: exit=0 seconds=9.791085
+2026-12-14T10:00:27.5366175Z kernel-E128Session46fb.D2FullGroup0021: exit=0 seconds=4.925788
+2026-12-14T10:00:37.2441965Z compile-E128Session46fb.D2FullGroup0022: exit=0 seconds=9.692227
+2026-12-14T10:00:42.1294345Z kernel-E128Session46fb.D2FullGroup0022: exit=0 seconds=4.876409
+2026-12-14T10:00:54.0419756Z compile-E128Session46fb.D2FullGroup0023: exit=0 seconds=11.896519
+2026-12-14T10:00:59.0275290Z kernel-E128Session46fb.D2FullGroup0023: exit=0 seconds=4.976251
+2026-12-14T10:01:09.7353707Z compile-E128Session46fb.D2FullGroup0024: exit=0 seconds=10.692647
+2026-12-14T10:01:14.7221687Z kernel-E128Session46fb.D2FullGroup0024: exit=0 seconds=4.977789
+2026-12-14T10:01:26.3366600Z compile-E128Session46fb.D2FullGroup0025: exit=0 seconds=11.596708
+2026-12-14T10:01:31.3220915Z kernel-E128Session46fb.D2FullGroup0025: exit=0 seconds=4.976027
+2026-12-14T10:01:44.5380613Z compile-E128Session46fb.D2FullGroup0026: exit=0 seconds=13.199402
+2026-12-14T10:01:49.6250149Z kernel-E128Session46fb.D2FullGroup0026: exit=0 seconds=5.078406
+2026-12-14T10:02:02.0902724Z compile-E128Session46fb.D2FullGroup0027: exit=0 seconds=12.449455
+2026-12-14T10:02:07.0756157Z kernel-E128Session46fb.D2FullGroup0027: exit=0 seconds=4.97646
+2026-12-14T10:02:19.4364546Z compile-E128Session46fb.D2FullGroup0028: exit=0 seconds=12.345845
+2026-12-14T10:02:24.4208623Z kernel-E128Session46fb.D2FullGroup0028: exit=0 seconds=4.975893
+2026-12-14T10:02:35.2790742Z compile-E128Session46fb.D2FullGroup0029: exit=0 seconds=10.843436
+2026-12-14T10:02:40.3148837Z kernel-E128Session46fb.D2FullGroup0029: exit=0 seconds=5.026985
+2026-12-14T10:02:51.8257881Z compile-E128Session46fb.D2FullGroup0030: exit=0 seconds=11.495962
+2026-12-14T10:02:56.8605767Z kernel-E128Session46fb.D2FullGroup0030: exit=0 seconds=5.025649
+2026-12-14T10:03:09.1226870Z compile-E128Session46fb.D2FullGroup0031: exit=0 seconds=12.246409
+2026-12-14T10:03:14.1588844Z kernel-E128Session46fb.D2FullGroup0031: exit=0 seconds=5.027306
+2026-12-14T10:03:26.4207806Z compile-E128Session46fb.D2FullGroup0032: exit=0 seconds=12.247216
+2026-12-14T10:03:31.5057271Z kernel-E128Session46fb.D2FullGroup0032: exit=0 seconds=5.075976
+2026-12-14T10:03:41.8640293Z compile-E128Session46fb.D2FullGroup0033: exit=0 seconds=10.342005
+2026-12-14T10:03:46.9006993Z kernel-E128Session46fb.D2FullGroup0033: exit=0 seconds=5.027613
+2026-12-14T10:03:57.7110061Z compile-E128Session46fb.D2FullGroup0034: exit=0 seconds=10.794574
+2026-12-14T10:04:02.7968469Z kernel-E128Session46fb.D2FullGroup0034: exit=0 seconds=5.076813
+2026-12-14T10:04:13.2051100Z compile-E128Session46fb.D2FullGroup0035: exit=0 seconds=10.39326
+2026-12-14T10:04:18.2889349Z kernel-E128Session46fb.D2FullGroup0035: exit=0 seconds=5.075251
+2026-12-14T10:04:29.2472652Z compile-E128Session46fb.D2FullGroup0036: exit=0 seconds=10.943512
+2026-12-14T10:04:34.3835398Z kernel-E128Session46fb.D2FullGroup0036: exit=0 seconds=5.127446
+2026-12-14T10:04:44.9424045Z compile-E128Session46fb.D2FullGroup0037: exit=0 seconds=10.542849
+2026-12-14T10:04:50.0289415Z kernel-E128Session46fb.D2FullGroup0037: exit=0 seconds=5.077586
+2026-12-14T10:04:59.9445591Z compile-E128Session46fb.D2FullGroup0038: exit=0 seconds=9.891065
+2026-12-14T10:05:05.0304045Z kernel-E128Session46fb.D2FullGroup0038: exit=0 seconds=5.076814
+2026-12-14T10:05:11.7770170Z compile-E128Session46fb.D2FullGroup0039: exit=0 seconds=6.730537
+2026-12-14T10:05:16.8617381Z kernel-E128Session46fb.D2FullGroup0039: exit=0 seconds=5.075847
+2026-12-14T10:05:21.1012485Z compile-E128Session46fb.D2FullRoot: exit=0 seconds=4.223968
+2026-12-14T10:05:26.0860598Z kernel-E128Session46fb.D2FullRoot: exit=0 seconds=4.975322
+2026-12-14T10:05:30.0751321Z compile-E128Session46fb.TwoRows: exit=0 seconds=3.974081
+2026-12-14T10:05:34.6599722Z kernel-E128Session46fb.TwoRows: exit=0 seconds=4.575701
+2026-12-14T10:05:38.9035937Z compile-E128Session46fb.D2FullResult: exit=0 seconds=4.224299
+2026-12-14T10:05:43.8880739Z kernel-E128Session46fb.D2FullResult: exit=0 seconds=4.975518
+2026-12-14T10:05:48.2285198Z compile-E128Expected46fb: exit=0 seconds=4.32567
+2026-12-14T10:05:53.2658901Z kernel-E128Expected46fb: exit=0 seconds=5.028506
+2026-12-14T10:05:58.8130087Z named-axioms: exit=0 seconds=5.527076
+2026-12-14T10:06:04.3070788Z after-formal-head: exit=0 seconds=0.003991
+2026-12-14T10:06:04.3193536Z after-formal-clean: exit=0 seconds=0.003869
+2026-12-14T10:06:04.3317329Z after-Cli-head: exit=0 seconds=0.004049
+2026-12-14T10:06:04.3475924Z after-Cli-clean: exit=0 seconds=0.003818
+2026-12-14T10:06:04.3598402Z after-LeanSearchClient-head: exit=0 seconds=0.001758
+2026-12-14T10:06:04.3727494Z after-LeanSearchClient-clean: exit=0 seconds=0.003802
+2026-12-14T10:06:04.3842974Z after-Qq-head: exit=0 seconds=0.001762
+2026-12-14T10:06:04.3967472Z after-Qq-clean: exit=0 seconds=0.003793
+2026-12-14T10:06:04.4081893Z after-aesop-head: exit=0 seconds=0.00174
+2026-12-14T10:06:04.4202945Z after-aesop-clean: exit=0 seconds=0.003795
+2026-12-14T10:06:04.4316719Z after-batteries-head: exit=0 seconds=0.001677
+2026-12-14T10:06:04.4450899Z after-batteries-clean: exit=0 seconds=0.003835
+2026-12-14T10:06:04.4566910Z after-importGraph-head: exit=0 seconds=0.00178
+2026-12-14T10:06:04.4693781Z after-importGraph-clean: exit=0 seconds=0.0038
+2026-12-14T10:06:04.4794432Z after-mathlib-head: exit=0 seconds=0.001779
+2026-12-14T10:06:04.4973458Z after-mathlib-clean: exit=0 seconds=0.008774
+2026-12-14T10:06:04.5102463Z after-plausible-head: exit=0 seconds=0.003881
+2026-12-14T10:06:04.5233376Z after-plausible-clean: exit=0 seconds=0.003817
+2026-12-14T10:06:04.5338144Z after-proofwidgets-head: exit=0 seconds=0.001728
+2026-12-14T10:06:04.5481112Z after-proofwidgets-clean: exit=0 seconds=0.003808
+2026-12-14T10:06:06.2539930Z E128_D2_FULL_ORIGINAL_DONOR_VERIFIED
+2026-12-14T10:06:06.2772860Z ##[group]Run python3 -I control/verification/erdos128/session-46fb/shards/full-d2/final_receipt.py --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --proof e128-full-d2-final-proof --environment e128-full-d2-environment --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output final-receipt --objects-output final-objects
+2026-12-14T10:06:06.2775714Z [36;1mpython3 -I control/verification/erdos128/session-46fb/shards/full-d2/final_receipt.py --plan 'control/verification/erdos128/session-46fb/shards/full-d2/plans/full-d2.json' --proof e128-full-d2-final-proof --environment e128-full-d2-environment --materialization e128-full-d2-source --bundles bundles --artifact-index artifact-index.json --download-report download-report.json --output final-receipt --objects-output final-objects[0m
+2026-12-14T10:06:06.2823793Z shell: /usr/bin/bash -e {0}
+2026-12-14T10:06:06.2824150Z ##[endgroup]
+2026-12-14T10:06:47.7117032Z {"status": "AUTHENTICATED_ORIGINAL_D2_RECEIPT_PACKAGED", "new_objects": 44, "raw_receipt_files": 4416, "registered_stock_verdict": null}
+2026-12-14T10:06:47.7333395Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T10:06:47.7333824Z with:
+2026-12-14T10:06:47.7334106Z   name: e12846fulld2-final-receipt-49250059132-1
+2026-12-14T10:06:47.7334474Z   path: final-receipt
+2026-12-14T10:06:47.7334735Z   if-no-files-found: error
+2026-12-14T10:06:47.7335029Z   retention-days: 90
+2026-12-14T10:06:47.7335308Z   compression-level: 6
+2026-12-14T10:06:47.7335591Z   overwrite: false
+2026-12-14T10:06:47.7335881Z   include-hidden-files: false
+2026-12-14T10:06:47.7336151Z ##[endgroup]
+2026-12-14T10:06:47.9281338Z (node:6921) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T10:06:47.9282803Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T10:06:48.2799765Z With the provided path, there will be 4417 files uploaded
+2026-12-14T10:06:48.2805050Z Artifact name is valid!
+2026-12-14T10:06:48.2805559Z Root directory input is valid!
+2026-12-14T10:06:48.6201140Z Beginning upload of artifact content to blob storage
+2026-12-14T10:06:49.8195283Z (node:6921) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T10:06:50.3907879Z Uploaded bytes 8388608
+2026-12-14T10:06:50.9662447Z Uploaded bytes 16777216
+2026-12-14T10:06:51.8523523Z Uploaded bytes 25165824
+2026-12-14T10:06:52.7731560Z Uploaded bytes 33554432
+2026-12-14T10:06:52.8540139Z Uploaded bytes 33865440
+2026-12-14T10:06:52.9064928Z Finished uploading artifact content to blob storage!
+2026-12-14T10:06:52.9068007Z SHA256 digest of uploaded artifact zip is 6335a4020a490f364bd71f1db0a2b1354d14c4d915c5ec1b53c4c09c6028d970
+2026-12-14T10:06:52.9069900Z Finalizing artifact upload
+2026-12-14T10:06:53.2878777Z Artifact e12846fulld2-final-receipt-49250059132-1.zip successfully finalized. Artifact ID 16738407374
+2026-12-14T10:06:53.2880167Z Artifact e12846fulld2-final-receipt-49250059132-1 has been successfully uploaded! Final size is 33865440 bytes. Artifact ID is 16738407374
+2026-12-14T10:06:53.2887711Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49250059132/artifacts/16738407374
+2026-12-14T10:06:53.3277249Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-14T10:06:53.3277688Z with:
+2026-12-14T10:06:53.3277972Z   name: e12846fulld2-final-objects-49250059132-1
+2026-12-14T10:06:53.3278308Z   path: final-objects
+2026-12-14T10:06:53.3278593Z   if-no-files-found: error
+2026-12-14T10:06:53.3278872Z   retention-days: 90
+2026-12-14T10:06:53.3279122Z   compression-level: 6
+2026-12-14T10:06:53.3279367Z   overwrite: false
+2026-12-14T10:06:53.3279615Z   include-hidden-files: false
+2026-12-14T10:06:53.3279899Z ##[endgroup]
+2026-12-14T10:06:53.4977002Z (node:6936) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-14T10:06:53.4977791Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-14T10:06:53.5153608Z With the provided path, there will be 45 files uploaded
+2026-12-14T10:06:53.5155143Z Artifact name is valid!
+2026-12-14T10:06:53.5155849Z Root directory input is valid!
+2026-12-14T10:06:53.7976869Z Beginning upload of artifact content to blob storage
+2026-12-14T10:06:53.9419442Z (node:6936) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-14T10:06:54.2971152Z Uploaded bytes 827443
+2026-12-14T10:06:54.3476547Z Finished uploading artifact content to blob storage!
+2026-12-14T10:06:54.3477374Z SHA256 digest of uploaded artifact zip is 230f4f8467ac54c7933413d5de4687b42228d07299a569cb52313b75df0b88e5
+2026-12-14T10:06:54.3478486Z Finalizing artifact upload
+2026-12-14T10:06:54.6994606Z Artifact e12846fulld2-final-objects-49250059132-1.zip successfully finalized. Artifact ID 16737829343
+2026-12-14T10:06:54.6995723Z Artifact e12846fulld2-final-objects-49250059132-1 has been successfully uploaded! Final size is 827443 bytes. Artifact ID is 16737829343
+2026-12-14T10:06:54.7001437Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/49250059132/artifacts/16737829343
+2026-12-14T10:06:54.7208173Z Post job cleanup.
+2026-12-14T10:06:54.8148405Z [command]/usr/bin/git version
+2026-12-14T10:06:54.8218794Z git version 2.56.1
+2026-12-14T10:06:54.8254230Z Temporarily overriding HOME='/home/runner/work/_temp/de2da2dc-2201-45ed-b9b2-a5cc42110df8' before making global git config changes
+2026-12-14T10:06:54.8255388Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T10:06:54.8259413Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/control
+2026-12-14T10:06:54.8300415Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T10:06:54.8334764Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T10:06:54.8619581Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T10:06:54.8653623Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T10:06:54.8924410Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T10:06:54.8957785Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T10:06:54.9400845Z Cleaning up orphan processes
+2026-12-14T10:06:54.9870543Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
