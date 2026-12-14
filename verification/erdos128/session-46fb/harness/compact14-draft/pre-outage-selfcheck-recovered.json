@@ -1,0 +1,38 @@
+{
+  "status": "PRE_OUTAGE_16_CHECK_RESULT_RECOVERED_FROM_RAW_TOOL_OUTPUT",
+  "session_id": "sess-20261214-0605-46fb",
+  "checks": [
+    "legacy active request validates unchanged",
+    "exact six-module profile and five audits validate structurally",
+    "rejected: borrowed source hash changed",
+    "rejected: borrowed source path changed",
+    "rejected: borrowed namespace changed",
+    "rejected: one borrowed module removed",
+    "rejected: borrowed module order changed",
+    "rejected: generic axiom audit omitted",
+    "rejected: allowlist binding changed",
+    "rejected: unknown dependency profile",
+    "rejected: foreign generated namespace",
+    "rejected: undeclared borrowed metadata",
+    "rejected: legacy request cannot append peer module",
+    "rejected: reviewed allowlist bytes changed",
+    "all six actual archive bytes, imports, and source gates pass",
+    "active harness files and frozen request remain byte-identical"
+  ],
+  "check_count": 16,
+  "tested_candidate_sha256": {
+    "schema.py": "076fe61a6c79314f7aa393200c1772e941ce24bf2e1950138e9caf717da4e175",
+    "freeze.py": "54e44d25359645d3735cc030c9188cc28361b47d852755612ee4a33ba61d5f91",
+    "run.py": "3ecbc004b2ab8a13eb07a18e16bc7cbe1b42cecd63cae51c1c3cf0316d63195e",
+    "compact14.json": "2750addac7103ad171bfd0e92d3a8071122b17e216fc1be6037cf0ac1cbb4618"
+  },
+  "recovery_sha256_comparison": "all four candidate files exactly matched pre-outage tested bytes",
+  "new_Lean_execution": false,
+  "new_Python_execution_after_outage": false,
+  "independent_review": {
+    "reviewer": "/root/audit_prs",
+    "result": "No blocking issue found",
+    "scope": "Exact six-module immutable allowlist, strict legacy path, freeze source binding/gates, five generic named audits, original module staging, preserved real split semantics.",
+    "separate_native_replay_not_fresh_all_imports": true
+  }
+}
