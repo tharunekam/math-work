@@ -16,7 +16,7 @@ Lean4.33.1 is downloaded from its official release URL and its complete archive 
 
 ## Evidence and independent authentication
 
-The complete artifact retains exact controls, runtime inventory, cursors, emitted source manifests,29 fresh proof sources plus audit, all native objects, every command/argument/environment/exit code, raw stdout/stderr and resource samples. The official archive itself is removed after digest verification and extraction to keep runner disk use bounded. Its byte count, expected digest and actual commands are retained.
+The complete artifact retains exact controls, runtime inventory, cursors, emitted source manifests,29 fresh proof sources plus audit, all native objects, every command/argument/environment/exit code, raw stdout/stderr and resource samples. On failure, any existing cursor JSON, emitter manifest and partially emitted Lean source is preserved under generation-unverified/ and exported with explicit unverified identities; no proof status is upgraded. The official archive itself is removed after digest verification and extraction to keep runner disk use bounded. Its byte count, expected digest and actual commands are retained.
 
 Lines beginning `E1052_EXPORT_JSON ` export all new Lean sources, the independent contract and audit, generated cursor/manifest JSON, both result files, every command receipt and every raw command stdout/stderr. File records give UTF-8 byte count, SHA256 and Git blob identity. Reassemble ordered chunk text without adding newlines; require a complete record and verify every identity. This permits source/result recovery through workflow job logs while the local executor is offline. Full runtime inventory, native object bytes and fine-grained resource samples remain in the full artifact.
 

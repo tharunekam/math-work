@@ -359,6 +359,24 @@ def main():
     except BaseException as error:
         result["failure"] = {"type": type(error).__name__, "message": str(error)}
     finally:
+        if result["status"] != "passed":
+            generation_root = work / "generation-project"
+            partial = [generation_root / (f"row{args.row}" + suffix)
+                       for suffix in ("-cursors.json", "-generated-manifest.json")]
+            proof_root = generation_root / "lemmas" / "E1052Session1754" / f"Row{args.row}"
+            if proof_root.is_dir() and not proof_root.is_symlink():
+                partial += sorted(proof_root.rglob("*.lean"))
+            result["unverified_failure_outputs"] = []
+            for source_file in partial:
+                if (source_file.is_file() and not source_file.is_symlink()
+                        and source_file.resolve().is_relative_to(generation_root)):
+                    relative = source_file.relative_to(generation_root)
+                    destination = evidence / "generation-unverified" / relative
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    data = source_file.read_bytes()
+                    destination.write_bytes(data)
+                    exports.append(destination)
+                    result["unverified_failure_outputs"].append({"path": str(relative), **identity(data)})
         result["finished_utc"] = datetime.now(timezone.utc).isoformat()
         save(evidence / "hosted-result.json", result)
         exports += [evidence / "hosted-result.json", evidence / "source-manifest.json",
