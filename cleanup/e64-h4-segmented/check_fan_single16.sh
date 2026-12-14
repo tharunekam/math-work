@@ -111,6 +111,7 @@ python3 -I "$root/harness/cleanup/e64-h4-segmented/stage_split.py" "$root" | tee
 item="proofs/Erdos64.erdos_64.R3.H1.R2.H2.R1.H2.R1.H1.R1.H1.R2.H4.R1.H2.lean"
 python3 -I "$root/harness/cleanup/e64-h4-segmented/materialize_single16.py" "$receipt" "$root/harness/cleanup/e64-h4-segmented" "$canonical/$item" | tee "$receipt/single16-source-pin.txt"
 python3 -I "$root/harness/cleanup/e64-h4-segmented/optimize_direct16.py" "$canonical/$item" | tee "$receipt/single16-optimized-source-pin.txt"
+python3 -I "$root/harness/cleanup/e64-h4-segmented/materialize_focused16.py" "$canonical/$item" | tee "$receipt/single16-focused-source-pin.txt"
 mkdir -p "$receipt/proofs"
 cp "$canonical/$item" "$receipt/$item"
 cd "$canonical"
