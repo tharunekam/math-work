@@ -1,4 +1,4 @@
-name: E128 bounded HeavyMesh diagnostic (3kmy)
+name: E128 bounded HeavyMesh RSS diagnostic (3kmy)
 
 on:
   push:
@@ -53,14 +53,14 @@ jobs:
             --formal-dir "$RUNNER_TEMP/e128-3kmy-heavy/formal-conjectures" \
             --output e128-3kmy-heavy-environment
 
-      - name: Report physical and cgroup memory budgets outside the proof limit
+      - name: Report physical and cgroup resident-memory budgets
         shell: bash
         run: |
           set -euo pipefail
           python3 -I control/verification/erdos128/session-3kmy/diagnostics/probe_heavy_mesh.py \
             --report-resources --resource-report e128-3kmy-heavy-resource.json
 
-      - name: Bound child address space and check RouterFinal and HeavyMesh
+      - name: Monitor process-group RSS and check RouterFinal and HeavyMesh
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -91,11 +91,11 @@ jobs:
           path = root / "commands.json"
           if path.is_file():
               for row in json.loads(path.read_bytes()):
-                  if row.get("exit_code") == 0 and not row.get("timed_out") and not row.get("launch_error"):
+                  if row.get("exit_code") == 0 and not row.get("timed_out") and not row.get("launch_error") and not row.get("resource_gate_failed"):
                       continue
                   if not row.get("label", "").startswith(("compile-", "kernel-", "named-axioms")):
                       continue
-                  print(json.dumps({key: row.get(key) for key in ("label", "exit_code", "seconds")}), flush=True)
+                  print(json.dumps({key: row.get(key) for key in ("label", "exit_code", "seconds", "resource_gate_failed", "rss_monitor")}), flush=True)
                   for channel in ("stdout", "stderr"):
                       name = row.get(channel, {}).get("path", "")
                       if not name or Path(name).name != name:

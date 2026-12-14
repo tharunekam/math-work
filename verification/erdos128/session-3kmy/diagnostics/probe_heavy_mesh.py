@@ -6,6 +6,10 @@ Compile and independently kernel-check RouterFinal and HeavyMesh in a bounded ch
 The production geometry and full donor verifiers are unchanged.
 """
 import argparse
+import hashlib
+import signal
+import subprocess
+import time
 import io
 import json
 import os
@@ -19,7 +23,7 @@ HERE = Path(__file__).resolve().parent
 HARNESS = HERE.parent / "harness"
 sys.path.insert(0, str(HARNESS))
 sys.path.insert(0, str(HERE))
-from common import Recorder, binding, require_binding, utc, write_json
+from common import Recorder as BaseRecorder, binding, require_binding, utc, write_json
 from validate import source_tokens
 import recover_geometry as prior
 
@@ -49,6 +53,352 @@ KERNEL_BAD = re.compile(rb"\berror:|sorryAx|declaration uses .sorry.")
 SUFFIXES = (".olean", ".olean.private", ".olean.server", ".ilean", ".ir")
 
 
+class Recorder(BaseRecorder):
+    """Original process receipts plus sampled RSS enforcement for Lean processes only."""
+    poll_seconds = 0.05
+    grace_seconds = 10.0
+
+    def __init__(self, directory):
+        super().__init__(directory)
+        self.rss_budget_bytes = None
+
+    @staticmethod
+    def process_info(pid):
+        text = Path("/proc") / str(pid) / "stat"
+        raw = text.read_text()
+        end = raw.rfind(")")
+        if end < 0:
+            raise ValueError("Malformed process stat command field")
+        fields = raw[end + 1:].split()
+        if len(fields) < 22 or int(raw[:raw.find("(")].strip()) != pid:
+            raise ValueError("Incomplete process stat identity")
+        rss_pages = int(fields[21])
+        if rss_pages < 0:
+            raise ValueError("Negative process resident memory")
+        return {"pid": pid, "state": fields[0], "ppid": int(fields[1]),
+                "pgrp": int(fields[2]), "session": int(fields[3]),
+                "starttime_ticks": int(fields[19]),
+                "rss_bytes": rss_pages * os.sysconf("SC_PAGE_SIZE")}
+
+    @classmethod
+    def group_snapshot(cls, group, leader_start):
+        rows = []
+        for path in Path("/proc").iterdir():
+            if not path.name.isdigit():
+                continue
+            pid = int(path.name)
+            try:
+                row = cls.process_info(pid)
+            except (FileNotFoundError, ProcessLookupError):
+                continue
+            except Exception:
+                # Read/parse failures are not silently treated as zero memory.
+                # Distinguish a demonstrably vanished process from an unknown observation.
+                try:
+                    os.kill(pid, 0)
+                except ProcessLookupError:
+                    continue
+                raise
+            if row["pgrp"] != group:
+                continue
+            if row["session"] != group or row["starttime_ticks"] < leader_start:
+                raise ValueError("Process group/session identity changed")
+            if pid == group and row["starttime_ticks"] != leader_start:
+                raise ValueError("Leader PID was recycled")
+            rows.append(row)
+        return rows
+
+    @staticmethod
+    def signal_owned_group(proc, group, leader_start, sig):
+        if proc is None or proc.returncode is not None or group != proc.pid:
+            raise ValueError("Owned group leader is absent or already reaped")
+        if group <= 1 or group in {os.getpgrp(), os.getsid(0)}:
+            raise ValueError("Refuse to signal the monitor or an unsafe process group")
+        if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+            raise ValueError("Child-reaping signal handler changed")
+        # This single-threaded recorder never poll()/wait()s before group cleanup.
+        # WNOWAIT proves the exact child is still ours without releasing its PID.
+        value = os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        if value is not None and value.si_pid != proc.pid:
+            raise ValueError("Unexpected owned-child wait identity")
+        try:
+            os.killpg(group, sig)
+            gone = False
+        except ProcessLookupError:
+            gone = True
+        return {"signal": int(sig), "group": group, "already_gone": gone,
+                "anchor": "owned unreaped start_new_session child verified with waitid WNOWAIT",
+                "anchor_pid": proc.pid, "anchor_starttime_ticks": leader_start,
+                "initial_proc_identity_observed": leader_start is not None}
+
+    def run(self, label, command, *, cwd, env=None, timeout=1800, required=True):
+        version_query = (label == "compiler-version" and len(command) == 2
+                         and Path(str(command[0])).name == "lean" and str(command[1]) == "--version")
+        if Path(str(command[0])).name not in {"lean", "leanchecker"} or version_query:
+            # An exact read-only version query is not proof execution and can finish
+            # before an RSS sample. Every actual Lean proof/checker command is monitored.
+            return super().run(label, command, cwd=cwd, env=env, timeout=timeout, required=required)
+        return self.run_monitored(label, command, cwd=cwd, env=env,
+                                  timeout=timeout, required=required)
+
+    def run_monitored(self, label, command, *, cwd, env=None, timeout=1800, required=True):
+        if not re.fullmatch(r"[A-Za-z0-9_.-]+", label):
+            raise ValueError("Unsafe log label")
+        budget = self.rss_budget_bytes
+        if type(budget) is not int or budget <= 0:
+            raise ValueError("No usable resident-memory budget; refuse to launch process")
+        if not all(hasattr(os, name) for name in ("waitid", "P_PID", "WEXITED", "WNOHANG", "WNOWAIT")):
+            raise ValueError("Nonreaping owned-child observations are unavailable; refuse to launch process")
+        if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+            raise ValueError("Nondefault child-reaping handler; refuse to launch process")
+        stem = f"{len(self.commands):04d}-{label}"
+        out, err = self.root / (stem + ".stdout"), self.root / (stem + ".stderr")
+        samples_path = self.root / (stem + ".rss.jsonl")
+        monitor_path = self.root / (stem + ".rss-monitor.json")
+        record = {"label": label, "command": [str(x) for x in command],
+                  "cwd": str(Path(cwd).resolve()), "started_at_utc": utc(), "timeout_seconds": timeout}
+        monitor = {
+            "schema_version": 1, "kind": "SAMPLED_PROCESS_GROUP_RSS_MONITOR",
+            "budget_bytes": budget, "poll_seconds": self.poll_seconds,
+            "scope": "Only the new compiler/checker process group; the monitor and uploader are outside it.",
+            "interpretation": "Sampled sum of process-level RSS. Threads are not counted separately; shared "
+                              "pages may be counted repeatedly. This is not an instantaneous hard memory bound.",
+            "peak_sampled_group_rss_bytes": 0, "sample_count": 0,
+            "positive_live_sample_count": 0,
+            "threshold_breached": False, "monitor_failure": None,
+            "orphaned_live_members": False, "termination_signals": [],
+        }
+        start = time.monotonic()
+        proc = None
+        leader_start = None
+        group = None
+        known = {}
+        pidfd = None
+        launch_error = None
+        leader_reaped = False
+
+        def remember(rows):
+            for row in rows:
+                old = known.get(row["pid"])
+                if old is not None and old != row["starttime_ticks"]:
+                    raise ValueError("Observed process PID changed its start identity")
+                known[row["pid"]] = row["starttime_ticks"]
+
+        def observe_exit_without_reaping():
+            if leader_reaped or proc is None or proc.returncode is not None:
+                raise ValueError("Owned leader is no longer held unreaped")
+            if signal.getsignal(signal.SIGCHLD) != signal.SIG_DFL:
+                raise ValueError("Child-reaping signal handler changed")
+            value = os.waitid(os.P_PID, proc.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT)
+            if value is not None:
+                if value.si_pid != proc.pid:
+                    raise ValueError("Unexpected owned-child wait identity")
+                monitor["leader_exit_observation"] = {
+                    "pid": value.si_pid, "code": value.si_code, "status": value.si_status,
+                    "method": "waitid WEXITED|WNOHANG|WNOWAIT; child remains unreaped",
+                }
+            return value
+
+        def signal_group(sig):
+            try:
+                if leader_reaped:
+                    raise ValueError("Owned leader is no longer held unreaped")
+                # The original isolated group cannot be recycled while its owned
+                # leader remains waitable, including when /proc becomes unreadable.
+                item = self.signal_owned_group(proc, group, leader_start, sig)
+                monitor["termination_signals"].append({**item, "at_utc": utc()})
+                return True
+            except Exception as exc:
+                monitor.setdefault("signal_errors", []).append(type(exc).__name__ + ": " + str(exc))
+                return False
+
+        def stop_owned_processes():
+            nonlocal leader_reaped
+            # Keep the leader unreaped until group termination is complete, including when
+            # /proc observations fail. Only this fresh isolated group can receive signals.
+            sent = bool(group is not None and signal_group(signal.SIGTERM))
+            if not sent and proc is not None and not leader_reaped:
+                # Popen still owns an unreaped child. A pidfd, when available, avoids numeric-PID reuse.
+                try:
+                    if pidfd is not None and hasattr(signal, "pidfd_send_signal"):
+                        signal.pidfd_send_signal(pidfd, signal.SIGTERM)
+                        how = "leader_pidfd"
+                        monitor["termination_signals"].append({"signal": int(signal.SIGTERM),
+                                                              "fallback": how, "at_utc": utc()})
+                    else:
+                        monitor["cleanup_failure"] = "No safe group anchor or leader pidfd is available"
+                except ProcessLookupError:
+                    pass
+            deadline = time.monotonic() + self.grace_seconds
+            live = None
+            while time.monotonic() < deadline:
+                try:
+                    exited = observe_exit_without_reaping() is not None
+                except Exception as exc:
+                    monitor.setdefault("cleanup_observation_errors", []).append(
+                        type(exc).__name__ + ": " + str(exc))
+                    exited = False
+                if group is not None and leader_start is not None:
+                    try:
+                        rows = self.group_snapshot(group, leader_start)
+                        remember(rows)
+                        live = [x for x in rows if x["state"] not in {"Z", "X"}]
+                    except Exception as exc:
+                        monitor.setdefault("cleanup_observation_errors", []).append(
+                            type(exc).__name__ + ": " + str(exc))
+                        live = None
+                if exited and live == []:
+                    break
+                time.sleep(self.poll_seconds)
+            if live != [] or not exited:
+                killed = False
+                if group is not None:
+                    killed = signal_group(signal.SIGKILL)
+                if not killed and proc is not None and not leader_reaped:
+                    if pidfd is not None and hasattr(signal, "pidfd_send_signal"):
+                        try:
+                            signal.pidfd_send_signal(pidfd, signal.SIGKILL)
+                        except ProcessLookupError:
+                            pass
+                    else:
+                        monitor["cleanup_failure"] = "No safe leader pidfd is available after group signal failure"
+                # Continue observing after SIGKILL, with the leader still held unreaped.
+                deadline = time.monotonic() + self.grace_seconds
+                while time.monotonic() < deadline:
+                    try:
+                        exited = observe_exit_without_reaping() is not None
+                        if group is not None and leader_start is not None:
+                            rows = self.group_snapshot(group, leader_start)
+                            remember(rows)
+                            live = [x for x in rows if x["state"] not in {"Z", "X"}]
+                        if exited and live == []:
+                            break
+                    except Exception as exc:
+                        monitor.setdefault("cleanup_observation_errors", []).append(
+                            type(exc).__name__ + ": " + str(exc))
+                        live = None
+                    time.sleep(self.poll_seconds)
+            # Observe the group before releasing its unreaped leader PID. Unknown group
+            # observations remain a failure even though the owned group was signalled.
+            if group is not None and leader_start is not None:
+                try:
+                    remaining = self.group_snapshot(group, leader_start)
+                    monitor["remaining_group_members"] = remaining
+                    if any(x["state"] not in {"Z", "X"} for x in remaining):
+                        monitor["cleanup_failure"] = "Live group members remain after termination"
+                except Exception as exc:
+                    monitor["cleanup_failure"] = type(exc).__name__ + ": " + str(exc)
+            if proc is not None:
+                try:
+                    proc.wait(timeout=self.grace_seconds)
+                    leader_reaped = True
+                    monitor["owned_leader_reaped"] = True
+                except subprocess.TimeoutExpired:
+                    monitor["cleanup_failure"] = "Owned leader did not exit after termination attempts"
+
+        with out.open("wb") as stdout, err.open("wb") as stderr, samples_path.open("w") as samples:
+            try:
+                proc = subprocess.Popen(record["command"], cwd=cwd, env=env,
+                                        stdout=stdout, stderr=stderr, start_new_session=True)
+                group = proc.pid
+                if hasattr(os, "pidfd_open"):
+                    try:
+                        pidfd = os.pidfd_open(proc.pid, 0)
+                    except ProcessLookupError:
+                        pass
+                first = self.process_info(proc.pid)
+                if first["pgrp"] != proc.pid or first["session"] != proc.pid:
+                    raise ValueError("Child was not launched in its own isolated session/group")
+                if proc.pid <= 1 or proc.pid in {os.getpgrp(), os.getsid(0)}:
+                    raise ValueError("Unsafe child group identity")
+                leader_start = first["starttime_ticks"]
+                known[proc.pid] = leader_start
+                monitor["leader"] = first
+                monitor["leader_pidfd_opened"] = pidfd is not None
+                while True:
+                    try:
+                        rows = self.group_snapshot(group, leader_start)
+                        remember(rows)
+                        total = sum(row["rss_bytes"] for row in rows)
+                        monitor["sample_count"] += 1
+                        live_rss = sum(row["rss_bytes"] for row in rows if row["state"] not in {"Z", "X"})
+                        if live_rss > 0:
+                            monitor["positive_live_sample_count"] += 1
+                        monitor["peak_sampled_group_rss_bytes"] = max(
+                            monitor["peak_sampled_group_rss_bytes"], total)
+                        samples.write(json.dumps({"seconds": round(time.monotonic() - start, 6),
+                                                  "group_rss_bytes": total, "members": rows},
+                                                 sort_keys=True) + "\n")
+                        samples.flush()
+                        if total > budget:
+                            monitor["threshold_breached"] = True
+                            monitor["breach_sample"] = {"group_rss_bytes": total, "members": rows}
+                    except Exception as exc:
+                        monitor["monitor_failure"] = type(exc).__name__ + ": " + str(exc)
+                    if time.monotonic() - start >= timeout:
+                        record["timed_out"] = True
+                    if monitor["threshold_breached"] or monitor["monitor_failure"] or record.get("timed_out"):
+                        stop_owned_processes()
+                        break
+                    observed_exit = observe_exit_without_reaping()
+                    if observed_exit is not None:
+                        try:
+                            rows = self.group_snapshot(group, leader_start)
+                            remember(rows)
+                            live = [x for x in rows if x["state"] not in {"Z", "X"}]
+                            if live:
+                                monitor["orphaned_live_members"] = True
+                                monitor["orphan_members_at_leader_exit"] = live
+                                stop_owned_processes()
+                            else:
+                                proc.wait(timeout=self.grace_seconds)
+                                leader_reaped = True
+                                monitor["owned_leader_reaped"] = True
+                        except Exception as exc:
+                            monitor["monitor_failure"] = type(exc).__name__ + ": " + str(exc)
+                            stop_owned_processes()
+                        break
+                    time.sleep(self.poll_seconds)
+            except Exception as exc:
+                if proc is None:
+                    launch_error = type(exc).__name__ + ": " + str(exc)
+                else:
+                    monitor["monitor_failure"] = type(exc).__name__ + ": " + str(exc)
+                    stop_owned_processes()
+            finally:
+                if pidfd is not None:
+                    os.close(pidfd)
+        monitor["ended_at_utc"] = utc()
+        monitor["observed_identities"] = [{"pid": pid, "starttime_ticks": tick}
+                                         for pid, tick in sorted(known.items())]
+        monitor["samples"] = {"path": samples_path.name, **binding(samples_path)}
+        if monitor["positive_live_sample_count"] == 0 and monitor["monitor_failure"] is None:
+            monitor["monitor_failure"] = "No positive resident-memory observation of a live owned group"
+        monitor_failed = bool(monitor["threshold_breached"] or monitor["monitor_failure"]
+                              or monitor["orphaned_live_members"] or monitor.get("cleanup_failure")
+                              or monitor["positive_live_sample_count"] == 0)
+        monitor["gate_passed"] = not monitor_failed
+        write_json(monitor_path, monitor)
+        record.update({"ended_at_utc": utc(), "seconds": round(time.monotonic() - start, 6),
+                       "exit_code": proc.returncode if proc is not None else None,
+                       "stdout": {"path": out.name, **binding(out)},
+                       "stderr": {"path": err.name, **binding(err)},
+                       "rss_monitor": {"path": monitor_path.name, **binding(monitor_path)},
+                       "resource_gate_failed": monitor_failed})
+        if launch_error:
+            record["launch_error"] = launch_error
+        self.commands.append(record)
+        write_json(self.root / "commands.json", self.commands)
+        print(f"{label}: exit={record['exit_code']} seconds={record['seconds']} "
+              f"sampled_rss_peak={monitor['peak_sampled_group_rss_bytes']} "
+              f"rss_gate={'failed' if monitor_failed else 'passed'}", flush=True)
+        # These failures are permanent even when a terminated child exits zero.
+        if monitor_failed:
+            raise RuntimeError(label + " resident-memory monitoring gate failed; see original monitor receipt")
+        if required and (record["exit_code"] != 0 or record.get("timed_out") or launch_error):
+            raise RuntimeError(label + " failed; see original byte streams")
+        return record, out.read_bytes(), err.read_bytes()
+
 def check(condition, label):
     if not condition:
         raise ValueError(label)
@@ -56,7 +406,7 @@ def check(condition, label):
 
 RESOURCE_FRACTION_NUMERATOR = 3
 RESOURCE_FRACTION_DENOMINATOR = 5
-MINIMUM_LIMIT_BYTES = 512 * 1024 * 1024
+MINIMUM_RSS_BUDGET_BYTES = 512 * 1024 * 1024
 
 
 def resource_snapshot():
@@ -146,10 +496,6 @@ def resource_snapshot():
             candidates.append({"kind": "cgroup_headroom", "path": row["usage_file"],
                                "bytes": row["headroom_bytes"]})
     soft, hard = resource.getrlimit(resource.RLIMIT_AS)
-    for name, value in (("inherited_soft_RLIMIT_AS", soft), ("inherited_hard_RLIMIT_AS", hard)):
-        if value != resource.RLIM_INFINITY:
-            check(value >= 0, "Invalid inherited address-space limit")
-            candidates.append({"kind": name, "bytes": value})
     budget = min(row["bytes"] for row in candidates)
     cap = budget * RESOURCE_FRACTION_NUMERATOR // RESOURCE_FRACTION_DENOMINATOR
     cap = cap // (1024 * 1024) * (1024 * 1024)
@@ -160,59 +506,84 @@ def resource_snapshot():
             check(fields[2] == "kB", "Unexpected process memory units")
             status[fields[0].rstrip(":")] = int(fields[1]) * 1024
     return {
-        "schema_version": 1, "kind": "E128_HEAVY_MESH_CHILD_RESOURCE_REPORT",
+        "schema_version": 1, "kind": "E128_HEAVY_MESH_RSS_RESOURCE_REPORT",
         "status": "observed" if not observation_errors else "unusable_missing_cgroup_bounds",
         "observation_errors": observation_errors,
         "session_id": "sess-20261214-0602-3kmy", "observed_at_utc": utc(),
         "physical_memory_bytes": mem, "cgroups": cgroup_rows,
         "candidate_budgets": candidates, "limiting_budget_bytes": budget,
         "fraction": [RESOURCE_FRACTION_NUMERATOR, RESOURCE_FRACTION_DENOMINATOR],
-        "proposed_RLIMIT_AS_bytes": cap if not observation_errors else None,
-        "minimum_useful_limit_bytes": MINIMUM_LIMIT_BYTES,
+        "proposed_RSS_budget_bytes": cap if not observation_errors else None,
+        "minimum_useful_RSS_budget_bytes": MINIMUM_RSS_BUDGET_BYTES,
         "inherited_RLIMIT_AS": {"soft": soft, "hard": hard},
         "current_process_memory_bytes": status,
-        "interpretation": "RLIMIT_AS constrains virtual address space of the proof process and its children. "
-                          "It is not a measurement of peak resident memory or proof of an earlier OOM. "
-                          "The workflow shell, runner and later artifact upload remain outside this limit.",
+        "interpretation": "Budget for sampled compiler/checker process-group resident memory. "
+                          "Address-space limits are observed only and are never changed. This is not "
+                          "an instantaneous hard memory bound or evidence of any earlier OOM. "
+                          "The monitor, shell, runner and later artifact upload remain outside this budget.",
     }
 
 
-def apply_child_resource_limit(report_path, rec):
+def configure_resident_memory_budget(report_path, rec):
     import resource
     old_raw = Path(report_path).read_bytes()
     old = json.loads(old_raw)
-    check(old.get("kind") == "E128_HEAVY_MESH_CHILD_RESOURCE_REPORT"
-          and old.get("schema_version") == 1
-          and old.get("fraction") == [3, 5], "Invalid pre-proof resource report")
+    check(old.get("kind") == "E128_HEAVY_MESH_RSS_RESOURCE_REPORT"
+          and old.get("schema_version") == 1 and old.get("fraction") == [3, 5],
+          "Invalid pre-proof resident-memory report")
     current = resource_snapshot()
     (rec.root / "resource-report-before-proof.json").write_bytes(old_raw)
     write_json(rec.root / "resource-report-current.json", current)
     check(old.get("status") == current.get("status") == "observed",
-          "Cannot enforce a safe bound without complete memory/cgroup observations")
-    # Re-observe the runner and take the lower cap; never rely only on a stale report.
-    prior_cap = old.get("proposed_RLIMIT_AS_bytes")
-    check(type(prior_cap) is int and prior_cap >= 0, "Invalid reported address-space cap")
-    cap = min(prior_cap, current["proposed_RLIMIT_AS_bytes"])
-    check(cap >= MINIMUM_LIMIT_BYTES, "Insufficient observed memory for a bounded proof child")
-    check(cap > current["current_process_memory_bytes"].get("VmSize", 0) + 256 * 1024 * 1024,
-          "Bounded child would start too near its address-space ceiling")
-    before = resource.getrlimit(resource.RLIMIT_AS)
-    resource.setrlimit(resource.RLIMIT_AS, (cap, cap))
-    after = resource.getrlimit(resource.RLIMIT_AS)
-    check(after == (cap, cap), "Address-space limit was not applied exactly")
+          "Cannot monitor safely without complete memory/cgroup observations")
+    prior_budget = old.get("proposed_RSS_budget_bytes")
+    check(type(prior_budget) is int and prior_budget >= 0, "Invalid reported resident-memory budget")
+    budget = min(prior_budget, current["proposed_RSS_budget_bytes"])
+    check(budget >= MINIMUM_RSS_BUDGET_BYTES, "Insufficient observed memory for a bounded proof child")
+    rec.rss_budget_bytes = budget
+    limits = resource.getrlimit(resource.RLIMIT_AS)
     result = {
-        "before": {"soft": before[0], "hard": before[1]},
-        "after": {"soft": after[0], "hard": after[1]},
-        "applied_RLIMIT_AS_bytes": cap,
+        "applied_group_RSS_budget_bytes": budget,
+        "unchanged_RLIMIT_AS": {"soft": limits[0], "hard": limits[1]},
         "pre_proof_report": binding(rec.root / "resource-report-before-proof.json"),
         "fresh_report": binding(rec.root / "resource-report-current.json"),
-        "scope": "This Python proof child and inherited compiler/checker processes only.",
+        "poll_seconds": rec.poll_seconds,
+        "scope": "Sampled process-group RSS for each compiler/checker; Python monitor, shell and uploader "
+                 "are outside this budget. No address-space limit is changed.",
     }
-    write_json(rec.root / "resource-limit-applied.json", result)
-    print("E128_HEAVY_MESH_CHILD_RESOURCE_LIMIT " + json.dumps(result, sort_keys=True), flush=True)
+    write_json(rec.root / "resident-memory-budget.json", result)
+    print("E128_HEAVY_MESH_GROUP_RSS_BUDGET " + json.dumps(result, sort_keys=True), flush=True)
     return result
 
 
+def observe_mathlib_private_object(runtime, rec, label):
+    path = Path(runtime["formal_directory"]) / (
+        ".lake/packages/mathlib/.lake/build/lib/lean/"
+        "Mathlib/Analysis/Normed/Module/Multilinear/Basic.olean.private")
+    report_path = rec.root / (label + "-mathlib-private-object.json")
+    record = {"path": str(path), "observed_at_utc": utc(), "exists": False,
+              "regular_file": False, "readable": False}
+    try:
+        record["exists"] = path.exists()
+        record["regular_file"] = path.is_file()
+        if record["regular_file"]:
+            size = path.stat().st_size
+            sha = hashlib.sha256()
+            blob = hashlib.sha1(b"blob " + str(size).encode() + b"\0")
+            actual = 0
+            with path.open("rb") as source:
+                for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                    actual += len(chunk); sha.update(chunk); blob.update(chunk)
+            check(actual == size, "Mathlib private object size changed while reading")
+            record["binding"] = {"bytes": actual, "sha256": sha.hexdigest(), "git_blob": blob.hexdigest()}
+            record["readable"] = True
+    except Exception as exc:
+        record["observation_error"] = {"type": type(exc).__name__, "errno": getattr(exc, "errno", None),
+                                       "message": str(exc)}
+    write_json(report_path, record)
+    check(record["exists"] and record["regular_file"] and record["readable"],
+          "Expected Mathlib private object is absent, nonregular or unreadable; see exact observation")
+    return {"file": record, "receipt": {"path": report_path.name, **binding(report_path)}}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -239,7 +610,7 @@ def main():
     build.mkdir()
     result = {
         "schema_version": 1,
-        "kind": "BOUNDED_HEAVY_MESH_DIAGNOSTIC_PROBE",
+        "kind": "RSS_BOUNDED_HEAVY_MESH_DIAGNOSTIC_PROBE",
         "status": "running", "phase": "resource_environment", "started_at_utc": utc(),
         "session_id": "sess-20261214-0602-3kmy",
         "source_commit": args.source_commit,
@@ -254,7 +625,7 @@ def main():
         "probe_source": binding(Path(__file__)),
     }
     try:
-        result["resource_limit"] = apply_child_resource_limit(args.resource_report, rec)
+        result["resident_memory_budget"] = configure_resident_memory_budget(args.resource_report, rec)
         result["phase"] = "authentication_and_proof"
         check(args.source_commit == SOURCE_COMMIT, "Unreviewed patched source commit")
         check(binding(HERE / "recover_geometry.py")["git_blob"] == READER_BLOB,
@@ -306,6 +677,10 @@ def main():
         require_binding(formal / ".lake/packages/mathlib/.lake/build/lib/lean/Mathlib.olean",
                         runtime["mathlib_root_object"])
         compiler, checker = Path(runtime["compiler"]), Path(runtime["checker"])
+        result["phase"] = "private_object_environment"
+        result["mathlib_private_object"] = observe_mathlib_private_object(runtime, rec, "preflight")
+        result["private_object_precompile_receipts"] = []
+        result["phase"] = "authentication_and_proof"
         env = {k: v for k, v in os.environ.items() if k not in {"GH_TOKEN", "GITHUB_TOKEN"}}
         env.update(runtime["vars"])
         env["LEAN_PATH"] = str(build) + os.pathsep + env["LEAN_PATH"]
@@ -474,6 +849,10 @@ def main():
                 require_binding(build / entry["path"], entry)
 
         for module in COMPILE_TARGETS:
+            observed = observe_mathlib_private_object(runtime, rec, "precompile-" + module)
+            check(observed["file"]["binding"] == result["mathlib_private_object"]["file"]["binding"],
+                  "Mathlib private object changed before compilation")
+            result["private_object_precompile_receipts"].append(observed["receipt"])
             src, obj = build / (module + ".lean"), build / (module + ".olean")
             _, stdout, stderr = rec.run("compile-" + module,
                 [compiler, "-j1", "-DElab.async=false", "-DwarningAsError=true", "-o", obj.name, src.name],
@@ -528,17 +907,20 @@ def main():
         for entry in result["sources"]:
             require_binding(build / (entry["module"] + ".lean"), entry)
         import resource
-        cap = result["resource_limit"]["applied_RLIMIT_AS_bytes"]
-        check(resource.getrlimit(resource.RLIMIT_AS) == (cap, cap), "Child resource ceiling changed")
+        previous_as = result["resident_memory_budget"]["unchanged_RLIMIT_AS"]
+        check(resource.getrlimit(resource.RLIMIT_AS) == (previous_as["soft"], previous_as["hard"]),
+              "Diagnostic changed inherited address-space limits")
         result.update(status="passed_targeted_probe", named_axioms=axioms,
                       fresh_compile_count=2, fresh_kernel_count=2, audit_modules=checked_modules,
                       interpretation="RouterFinal and HeavyMesh passed strict compilation and independent kernels "
-                                     "under the recorded child address-space ceiling. 54 dependency objects retain "
+                                     "under the sampled process-group RSS monitor. 54 dependency objects retain "
                                      "authenticated earlier successes. This diagnostic establishes no complete "
                                      "geometry, sparse-half donor or registered acceptance.")
     except Exception as error:
         result.update(status="failed_targeted_probe", error=type(error).__name__ + ": " + str(error),
                       failure_kind="resource_environment_failure" if result["phase"] == "resource_environment"
+                      else "private_object_environment_failure" if result["phase"] == "private_object_environment"
+                      else "resident_memory_gate_failure" if rec.commands and rec.commands[-1].get("resource_gate_failed")
                       else "verification_failure")
     finally:
         result["ended_at_utc"] = utc()

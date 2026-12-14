@@ -1,0 +1,141 @@
+{
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "baseline_as_helper": {
+    "bytes": 31537,
+    "git_blob": "6a499679139c79fee41e77c7f34022b837a25375",
+    "sha256": "330b894cf41671addcb6c582bfb38ceb41719122e55c18b82d21e3007245c0ef"
+  },
+  "engineering_test_review": {
+    "RLIMIT_AS_after": [
+      -1,
+      -1
+    ],
+    "RLIMIT_AS_before": [
+      -1,
+      -1
+    ],
+    "all_reported_passed": true,
+    "authenticated_command_files": 7,
+    "authenticated_raw_stream_and_monitor_files": 21,
+    "authenticated_sample_files": 7,
+    "case_count": 11,
+    "cases": [
+      "below-budget-success",
+      "threshold-exit-zero-rejected",
+      "persistent-read-failure-cleans-group",
+      "live-child-after-leader-exit-rejected",
+      "empty-snapshots-rejected",
+      "zombie-only-snapshots-rejected",
+      "null-budget-no-launch",
+      "signal-identity-refusals",
+      "timeout-is-enforced",
+      "private-object-observation",
+      "main-null-resource-report-no-launch"
+    ],
+    "independently_reexecuted_by_reviewer": false,
+    "method": "Read the actual test code; authenticated helper/test/report bindings and every recorded command/stdout/stderr/monitor/sample receipt. Persistent failure case now disables both group and individual observations; post-cleanup inspection uses the unmodified class.",
+    "test_execution_by": "lean_environment",
+    "test_report": {
+      "bytes": 5800,
+      "git_blob": "584e9db60f5a1c6d6d31a33c1efe996e6ed0e168",
+      "sha256": "ca0dc5242ca110261092334efc51cd4d7b044e31ab97f2bf1703f440a643fc76"
+    },
+    "test_script": {
+      "bytes": 13953,
+      "git_blob": "2f0e3fe1da813d7251a49220e411064b47e17d4a",
+      "sha256": "45d23ed2654759e7843a941aa7c1727004ee0fb0f489c187bbee4166bdc05ee1"
+    }
+  },
+  "git_refs_modified": false,
+  "kind": "INDEPENDENT_RSS_WATCHDOG_STATIC_AND_RECEIPT_REVIEW",
+  "lean_executed_by_reviewer": false,
+  "limitations": [
+    "RSS is sampled rather than a hard instantaneous bound; shared resident pages can be counted repeatedly.",
+    "Local engineering cases use Python processes and explicitly labelled synthetic or injected observations. They do not establish Lean correctness or hosted runner behavior.",
+    "No prior OOM, missing-file cause, complete geometry, donor acceptance or registered theorem acceptance is inferred."
+  ],
+  "mathematical_gate_comparison": {
+    "constants_unchanged": {
+      "AUDIT_THEOREMS": true,
+      "COMPILE_TARGETS": true,
+      "GEOMETRY_TARGETS": true,
+      "GEOMETRY_THEOREMS": true,
+      "READER_BLOB": true,
+      "ROOT": true,
+      "ROUTER": true,
+      "SOURCE_COMMIT": true,
+      "SOURCE_TREE": true,
+      "SUFFIXES": true
+    },
+    "draft_sha256": "1e2f6b90adcce776edebafd00f1d181c67b592cd5a7611b9ee1951e6ad66f202",
+    "full_source_basis_authentication_text_equal": true,
+    "main_rec_run_call_count": 7,
+    "main_rec_run_calls_exact_ast_equal": true,
+    "named_axiom_gate_exact_text_equal": true,
+    "old_sha256": "330b894cf41671addcb6c582bfb38ceb41719122e55c18b82d21e3007245c0ef",
+    "setrlimit_calls_in_new": 0
+  },
+  "named_axioms": [
+    "W160RouterFinal.finish",
+    "W160ConcreteFan.heavy_mesh"
+  ],
+  "production_verifiers_modified": false,
+  "proof_sources_modified": false,
+  "resolved_findings": [
+    {
+      "finding": "Empty/zombie-only snapshots formerly incremented the sole sample counter.",
+      "resolution": "Separate positive_live_sample_count is required and covered by explicit negative fixtures."
+    },
+    {
+      "finding": "Unreadable /proc observations could lose the group anchor and kill only the leader.",
+      "resolution": "The exact owned start_new_session child is held unreaped using WNOWAIT until group cleanup; a forked-child test disables both observation paths and confirms no live child remains."
+    },
+    {
+      "finding": "Workflow diagnostics skipped exit-zero commands with a failed RSS gate.",
+      "resolution": "Failed-row display now includes resource_gate_failed and its monitor binding."
+    }
+  ],
+  "resource_guards": [
+    "No setrlimit call exists; inherited RLIMIT_AS is observed and checked unchanged.",
+    "Physical and mapped cgroup budgets must be observed; missing usable observations or budget prevents proof launch.",
+    "Every proof compile, leanchecker invocation, and named-axiom audit uses the RSS recorder. Only exact compiler-version argv [lean,--version] uses the original receipt recorder.",
+    "Process-level RSS is sampled in each fresh start_new_session group. Positive live RSS must be observed; empty or zombie-only observations cannot yield acceptance.",
+    "Threshold breach, monitor failure, surviving descendants or cleanup failure remain permanent failures even if the process exits zero or required=False.",
+    "waitid with WNOWAIT retains the owned session-leader PID through group cleanup; poll does not reap it early. Signal guards reject unsafe, parent/session, mismatched, reaped or no-longer-waitable anchors.",
+    "Raw stdout/stderr, exact argv and timeouts, sample records, monitor records and digests are retained. Workflow upload remains outside the monitored group.",
+    "The exact Mathlib/Analysis/Normed/Module/Multilinear/Basic.olean.private path is observed and hashed before proof and before each compile; later bindings must match.",
+    "Successful compiled objects are accepted only after strict diagnostics checks, separate kernel checks and byte rechecks. Source and inherited object bindings are checked again at completion."
+  ],
+  "reviewed_helper": {
+    "bytes": 53342,
+    "git_blob": "c2f62558b0347bf1296ebd981fb958464914baf5",
+    "sha256": "1e2f6b90adcce776edebafd00f1d181c67b592cd5a7611b9ee1951e6ad66f202"
+  },
+  "reviewed_workflow": {
+    "bytes": 5298,
+    "git_blob": "a163b657315ab2a06f8f321201059811f56d024f",
+    "sha256": "b411702827d635031954e1de4058ea0a6d33af901ca61dd4c5ccb6b654ed9912"
+  },
+  "reviewer": "swarm_audit",
+  "schema_version": 1,
+  "scope": "Static code, exact baseline comparison, and authenticated local engineering-test receipts only. No Lean proof or hosted-runtime acceptance.",
+  "scope_counts": {
+    "fresh_independent_kernel_checks": 2,
+    "fresh_strict_compilations": 2,
+    "inherited_authenticated_objects": 54,
+    "named_axiom_reports": 2,
+    "source_files": 58
+  },
+  "session_id": "sess-20261214-0602-3kmy",
+  "source_commit": "a566d2f8ce0a2c83cfb3bdc16dc7d767861f9971",
+  "source_tree": "152d47f6394e2304697e8acb77f9ac50963857bf",
+  "status": "PASSED_NO_REMAINING_CONCRETE_BLOCKER",
+  "targets": [
+    "RouterFinal",
+    "HeavyMesh"
+  ]
+}

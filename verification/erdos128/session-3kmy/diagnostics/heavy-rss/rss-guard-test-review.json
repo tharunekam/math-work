@@ -1,0 +1,155 @@
+{
+  "RLIMIT_AS_after": [
+    -1,
+    -1
+  ],
+  "RLIMIT_AS_before": [
+    -1,
+    -1
+  ],
+  "case_count": 11,
+  "cases": [
+    {
+      "case": "below-budget-success",
+      "command_record": {
+        "bytes": 1333,
+        "git_blob": "2124ee57fca658aa1b770c77d8dba4c6e6eba92a",
+        "sha256": "d69e8427daaa55afb56bd5b9af93c52f1ec80c7b680043c08d2a1b80416be849"
+      },
+      "evidence_directory": "engineering-tests-bw145t8_/below-budget-success",
+      "passed": true,
+      "positive_live_samples": 7
+    },
+    {
+      "case": "threshold-exit-zero-rejected",
+      "command_record": {
+        "bytes": 1473,
+        "git_blob": "efe38ddce9de46dd4671a40d94b725dfceb206b6",
+        "sha256": "91d22226b21dbec633254dfcdaff1ab6ae1e28f36fa66e4e6c9f1861b67dfc57"
+      },
+      "error": "RuntimeError: threshold-exit-zero-rejected resident-memory monitoring gate failed; see original monitor receipt",
+      "eventual_exit_code": 0,
+      "evidence_directory": "engineering-tests-bw145t8_/threshold-exit-zero-rejected",
+      "passed": true,
+      "peak_sampled_group_rss_bytes": 26476544,
+      "required_false_does_not_bypass_gate": true
+    },
+    {
+      "both_group_and_individual_process_observations_fail": true,
+      "case": "persistent-read-failure-cleans-group",
+      "child_after_cleanup": {
+        "observed": "absent",
+        "pid": 8
+      },
+      "command_record": {
+        "bytes": 1440,
+        "git_blob": "5a69817308169ae22e72e59cef95faa2a0d8182b",
+        "sha256": "df0928ca925d0cb45ff73c1067733cada2d444d3ef540f32d26c6ca747f553dd"
+      },
+      "error": "RuntimeError: persistent-read-failure-cleans-group resident-memory monitoring gate failed; see original monitor receipt",
+      "evidence_directory": "engineering-tests-bw145t8_/persistent-read-failure-cleans-group",
+      "interpretation": "The test injects an observation failure. Failure stays permanent; WNOWAIT ownership safely terminates the whole group.",
+      "passed": true
+    },
+    {
+      "case": "live-child-after-leader-exit-rejected",
+      "child_after_cleanup": {
+        "observed": "absent",
+        "pid": 10
+      },
+      "command_record": {
+        "bytes": 1444,
+        "git_blob": "2fa8787d7436d65e02512ad15fe3e1fbbf598f56",
+        "sha256": "2652d86182c540a3f32eb7988e789d78a96bf1f4bc39bf24d0518f80e3f35455"
+      },
+      "error": "RuntimeError: live-child-after-leader-exit-rejected resident-memory monitoring gate failed; see original monitor receipt",
+      "evidence_directory": "engineering-tests-bw145t8_/live-child-after-leader-exit-rejected",
+      "passed": true
+    },
+    {
+      "case": "empty-snapshots-rejected",
+      "command_record": {
+        "bytes": 1259,
+        "git_blob": "cc5c45cbdc29946a1dca718934e5dfde222bf32e",
+        "sha256": "63b2757be7cfb8dcd88aed22dc06eaf3e6c6c53de142e855d5dcbb932df47ecd"
+      },
+      "error": "RuntimeError: empty-snapshots-rejected resident-memory monitoring gate failed; see original monitor receipt",
+      "evidence_directory": "engineering-tests-bw145t8_/empty-snapshots-rejected",
+      "injected_observations": true,
+      "passed": true
+    },
+    {
+      "case": "zombie-only-snapshots-rejected",
+      "command_record": {
+        "bytes": 1283,
+        "git_blob": "57539659edfaba395f0e5ca612b1fc341a49b111",
+        "sha256": "15b5182bbcbef24049eac1b1998483023be8e8802ff54f1a55f71c1f0939143c"
+      },
+      "error": "RuntimeError: zombie-only-snapshots-rejected resident-memory monitoring gate failed; see original monitor receipt",
+      "evidence_directory": "engineering-tests-bw145t8_/zombie-only-snapshots-rejected",
+      "injected_observations": true,
+      "passed": true
+    },
+    {
+      "attempted_process_count": 0,
+      "case": "null-budget-no-launch",
+      "passed": true
+    },
+    {
+      "actual_signals_sent": 0,
+      "case": "signal-identity-refusals",
+      "cases": [
+        "unsafe-one",
+        "own-process-group",
+        "mismatched-group",
+        "already-reaped",
+        "lost-waitable-child-anchor"
+      ],
+      "passed": true
+    },
+    {
+      "case": "timeout-is-enforced",
+      "command_record": {
+        "bytes": 1266,
+        "git_blob": "4c24c311a44c3abf7e5f62727d297efa4cdd64ee",
+        "sha256": "1834ae8aca6a68dbd0fb0ed7d327634ebd95ed9e549706a09174f3191aa2e7e4"
+      },
+      "error": "RuntimeError: timeout-is-enforced failed; see original byte streams",
+      "evidence_directory": "engineering-tests-bw145t8_/timeout-is-enforced",
+      "passed": true,
+      "timeout_seconds": 0.2
+    },
+    {
+      "case": "private-object-observation",
+      "evidence_directory": "engineering-tests-bw145t8_/private-object-observation",
+      "missing_file_receipt_written_before_failure": true,
+      "passed": true,
+      "synthetic_fixture": true
+    },
+    {
+      "attempted_process_count": 0,
+      "case": "main-null-resource-report-no-launch",
+      "evidence_directory": "engineering-tests-bw145t8_/main-null-resource-environment",
+      "failure_kind": "resource_environment_failure",
+      "passed": true,
+      "synthetic_observation": true
+    }
+  ],
+  "helper": {
+    "bytes": 53342,
+    "git_blob": "c2f62558b0347bf1296ebd981fb958464914baf5",
+    "sha256": "1e2f6b90adcce776edebafd00f1d181c67b592cd5a7611b9ee1951e6ad66f202"
+  },
+  "kind": "ENGINEERING_ONLY_SAMPLED_RSS_GUARD_TESTS",
+  "proof_execution_count": 0,
+  "schema_version": 1,
+  "scope": "Local Python subprocess and synthetic environment tests only; no Lean theorem or hosted runtime acceptance.",
+  "session_id": "sess-20261214-0602-3kmy",
+  "status": "passed",
+  "test_directory": "engineering-tests-bw145t8_",
+  "test_script": {
+    "bytes": 13953,
+    "git_blob": "2f0e3fe1da813d7251a49220e411064b47e17d4a",
+    "sha256": "45d23ed2654759e7843a941aa7c1727004ee0fb0f489c187bbee4166bdc05ee1"
+  }
+}

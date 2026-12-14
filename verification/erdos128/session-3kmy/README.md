@@ -12,7 +12,7 @@ Run **49248781783** now passed all seven strict compilations, independent kernel
 
 The independent checker `geometry/check_routing_data.py` confirmed885 reachable acyclic routing definitions,1006 distinct rows and10060 valid memberships, with exact archived vertex-set equality. Its pinned report is `geometry/routing-data-report.json`. This finite-data check does not replace the remaining Lean proof. HeavyMesh source is unchanged.
 
-Two earlier closing probes lost runners before upload. Bounded run49249401984 then stopped during RouterFinal import reading, before HeavyMesh, with zero current proof passes. Its complete new evidence is preserved under `heavy/receipts/49249401984/`. The message does not establish whether the private import file was absent or unreadable under the applied address-space cap. A resident-memory watchdog and explicit import-file metadata preflight are being drafted and independently reviewed; no mathematical source edit is inferred from this error.
+Two earlier closing probes lost runners before upload. Bounded run49249401984 then stopped during RouterFinal import reading, before HeavyMesh, with zero current proof passes. Its complete new evidence is preserved under `heavy/receipts/49249401984/`. The message does not establish whether the private import file was absent or unreadable under the applied address-space cap. The reviewed resident-memory watchdog and explicit import-file metadata preflight are now activated on unchanged sourcea566. Eleven engineering cases and independent review passed; actual hosted Lean results are pending. The full16-worker repair3 retry is being reviewed for parallel execution. No mathematical source edit is inferred from the import-read error.
 
 ## Required acceptance
 
