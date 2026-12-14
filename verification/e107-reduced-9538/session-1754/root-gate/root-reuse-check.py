@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Inert E107 registered-H2 assembly gate; never substitutes for upstream acceptance.
+
+Reuse only already authenticated quadrant artifacts. Check the complete native
+dependency graph, then strictly compile and independently replay exactly two new
+modules. Reused imports are not described as freshly kernel-replayed. The shipped
+request is disabled and deliberately lacks the four future artifact bindings.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import stat
+import subprocess
+import time
+import zipfile
+
+ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
+ROOT = "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
+ROOT_MODULE = "OMAReductions." + ROOT.removeprefix("OMA.")
+TARGET = "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2"
+FLAGS = ["--root=.", "-j1", "-M24000", "-DElab.async=false",
+         "-DwarningAsError=true", "-DautoImplicit=false",
+         "-DrelaxedAutoImplicit=false", "--json"]
+MODULE = re.compile(r"[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*\Z")
+
+
+def need(value, message):
+    if not value:
+        raise ValueError(message)
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write_json(path, value):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def identity(data):
+    return {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+            "git_blob": hashlib.sha1(b"blob " + str(len(data)).encode() + b"\0" + data).hexdigest()}
+
+
+def pin(data, expected, label):
+    actual = identity(data)
+    need(all(actual[k] == expected[k] for k in actual), "Byte identity differs: " + label)
+    return actual
+
+
+def relative(text):
+    need(isinstance(text, str) and bool(text), "Missing relative path")
+    path = PurePosixPath(text)
+    need(not path.is_absolute() and ".." not in path.parts and "\0" not in text,
+         "Unsafe relative path")
+    return Path(*path.parts)
+
+
+def local(root, text):
+    path = root / relative(text)
+    need(path.is_file() and not path.is_symlink()
+         and path.resolve().is_relative_to(root.resolve()), "Missing regular input: " + text)
+    return path
+
+
+def pointer(value, keys):
+    need(isinstance(keys, list) and keys, "Missing exact JSON record pointer")
+    for key in keys:
+        value = value[key]
+    return value
+
+
+def module_path(module, suffix):
+    need(MODULE.fullmatch(module), "Invalid module name: " + str(module))
+    return Path(module.replace(".", "/") + suffix)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("request", "evidence", "artifacts", "formal", "lean_bin", "output"):
+        parser.add_argument("--" + name.replace("_", "-"), type=Path, required=True)
+    args = parser.parse_args()
+    evidence, artifacts, formal, lean_bin, output = [
+        p.resolve() for p in (args.evidence, args.artifacts, args.formal, args.lean_bin, args.output)]
+    need(not output.exists(), "Output directory must be new")
+    output.mkdir(parents=True)
+    result = {"schema": "e107-root-reuse-receipt-v1", "complete": False,
+              "status": "PREPARATION_ONLY", "reused_imports_freshly_kernel_replayed": False,
+              "upstream_official_checked": False, "publication_performed": False,
+              "commands": [], "artifacts": [], "rebuild_required": [], "failure": None}
+    opened = []
+    try:
+        request = read_json(args.request)
+        need(request["schema"] == "e107-root-reuse-gate-v1", "Wrong request schema")
+        if request.get("enabled") is not True:
+            result["status"] = "DISABLED_UNBOUND"
+            result["failure"] = "Inert request: missing peer bindings must be independently reviewed before enablement."
+            return 2
+        need(request["target"] == TARGET and request["root"]["module"] == ROOT_MODULE,
+             "Wrong registered H2 target or Root module")
+        quadrants = request["quadrants"]
+        need([q["index"] for q in quadrants] == [1, 2, 3, 4], "Require exactly four ordered quadrants")
+        for q in quadrants:
+            need(q["target"] == ROOT + ".H" + str(q["index"])
+                 and MODULE.fullmatch(q["module"]) and MODULE.fullmatch(q["theorem"]),
+                 "Unbound or incorrect exact quadrant identity")
+        inventory = request["source_inventory"]
+        pin(local(evidence, inventory["path"]).read_bytes(), inventory, "source inventory")
+        result["source_inventory"] = inventory
+        runtime = request["runtime"]
+        need(subprocess.check_output(["git", "-C", str(formal), "rev-parse", "HEAD"], text=True).strip()
+             == runtime["commit"], "Wrong Formal Conjectures commit")
+        need((formal / "lean-toolchain").read_text().strip() == "leanprover/lean4:v4.33.1",
+             "Wrong Lean toolchain")
+        manifest = (formal / "lake-manifest.json").read_bytes()
+        need(hashlib.sha256(manifest).hexdigest() == runtime["lake_manifest_sha256"],
+             "Dependency lock changed")
+        for package in json.loads(manifest)["packages"]:
+            package_root = formal / ".lake/packages" / package["name"]
+            need(subprocess.check_output(["git", "-C", str(package_root), "rev-parse", "HEAD"], text=True).strip()
+                 == package["rev"], "Package revision differs: " + package["name"])
+            need(subprocess.check_output(["git", "-C", str(package_root), "diff", "--name-only", "HEAD", "--"]) == b"",
+                 "Tracked package source was modified: " + package["name"])
+        lean, kernel, lake = [lean_bin / n for n in ("lean", "leanchecker", "lake")]
+        for path, key in ((lean, "compiler_sha256"), (kernel, "leanchecker_sha256"), (lake, "lake_sha256")):
+            need(hashlib.sha256(path.read_bytes()).hexdigest() == runtime[key], "Runtime executable differs")
+        need(subprocess.check_output(["git", "-C", str(formal), "diff", "--name-only", "HEAD", "--"]) == b"",
+             "Tracked Formal Conjectures source was modified")
+        result["runtime"] = runtime
+
+        # An export descriptor binds actual ZIP members to an already authenticated
+        # result record. It is a portable index, never proof evidence by itself.
+        exports = {}
+        for q in quadrants:
+            a = q["artifact"]
+            report = q["acceptance_report"]
+            raw_report = local(evidence, report["path"]).read_bytes()
+            pin(raw_report, report, "independent quadrant acceptance report")
+            accepted_report = json.loads(raw_report)
+            need(pointer(accepted_report, report["accepted_pointer"]) is True,
+                 "Peer's independent reader did not accept the exact result")
+            need(pointer(accepted_report, report["artifact_sha256_pointer"]) == a["sha256"],
+                 "Independent acceptance report is for a different artifact")
+            folder = artifacts / ("quadrant" + str(q["index"]))
+            run, jobs, meta = [read_json(local(folder, x)) for x in ("run.json", "jobs.json", "artifact.json")]
+            need(run["id"] == a["run_id"] and run["run_attempt"] == a["attempt"]
+                 and run["head_sha"] == a["head_sha"] and run["workflow_id"] == a["workflow_id"]
+                 and run["status"] == "completed" and run["conclusion"] == "success",
+                 "Wrong or nonterminal quadrant workflow")
+            job = [j for j in jobs["jobs"] if j["id"] == a["job_id"]]
+            need(len(job) == 1 and job[0]["run_id"] == a["run_id"]
+                 and job[0]["status"] == "completed" and job[0]["conclusion"] == "success",
+                 "Wrong or unsuccessful quadrant job")
+            need(meta["id"] == a["artifact_id"] and meta["name"] == a["name"]
+                 and meta["expired"] is False and meta["size_in_bytes"] == a["bytes"]
+                 and meta["digest"] == "sha256:" + a["sha256"]
+                 and meta["workflow_run"]["id"] == a["run_id"]
+                 and meta["workflow_run"]["head_sha"] == a["head_sha"], "Artifact API identity mismatch")
+            archive_path = local(folder, "artifact.zip")
+            need(archive_path.stat().st_size == a["bytes"], "Artifact size differs")
+            digest = hashlib.sha256()
+            with archive_path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(block)
+            need(digest.hexdigest() == a["sha256"], "Original ZIP digest differs")
+            archive = zipfile.ZipFile(archive_path)
+            opened.append(archive)
+            names = archive.namelist()
+            need(len(names) == len(set(names)), "Duplicate ZIP member")
+            for entry in archive.infolist():
+                relative(entry.filename)
+                need(not stat.S_ISLNK(entry.external_attr >> 16), "Symlink ZIP member")
+
+            def member(name, expected):
+                info = archive.getinfo(name)
+                need(not info.is_dir() and info.file_size == expected["bytes"], "Wrong ZIP member size")
+                data = archive.read(info)
+                pin(data, expected, name)
+                return data
+
+            receipt = q["receipt"]
+            raw_receipt = member(receipt["member"], receipt)
+            saved = json.loads(raw_receipt)
+            need(pointer(saved, receipt["complete_pointer"]) is True, "Quadrant receipt is incomplete")
+            need(str(saved["github_run_id"]) == str(a["run_id"])
+                 and str(saved["github_run_attempt"]) == str(a["attempt"])
+                 and saved["github_sha"] == a["head_sha"], "Receipt belongs to a different actual run")
+            need(saved["runtime"] == q["receipt_runtime"], "Quadrant runtime receipt differs")
+            need(saved["runtime"]["compiler_sha256"] == runtime["compiler_sha256"]
+                 and saved["runtime"]["leanchecker_sha256"] == runtime["leanchecker_sha256"]
+                 and saved["runtime"]["formal_commit"] == runtime["commit"]
+                 and saved["runtime"]["lake_manifest_sha256"] == runtime["lake_manifest_sha256"],
+                 "Quadrant uses a different trusted runtime")
+            seen = set()
+            for row in q["exports"]:
+                module = row["module"]
+                module_path(module, ".olean")
+                need(module not in seen, "Duplicate exported module")
+                seen.add(module)
+                record = pointer(saved, row["record_pointer"])
+                src = row["source"]
+                source_bytes = member(src["member"], src)
+                need(record["source"] == {k: src[k] for k in ("bytes", "sha256", "git_blob")},
+                     "Source export is not the authenticated native source")
+                family = {name: {k: obj[k] for k in ("bytes", "sha256", "git_blob")}
+                          for name, obj in row["objects"].items()}
+                need(record["objects"] == family, "Export differs from original complete binary family")
+                primary_name = module.rsplit(".", 1)[-1] + ".olean"
+                need(primary_name in family, "Missing primary object")
+                family_dir = str(PurePosixPath(row["objects"][primary_name]["member"]).parent)
+                actual_family = {n for n in names if str(PurePosixPath(n).parent) == family_dir
+                                 and PurePosixPath(n).name.startswith(primary_name)}
+                need(actual_family == {obj["member"] for obj in row["objects"].values()},
+                     "Incomplete native object-sidecar inventory")
+                for name, obj in row["objects"].items():
+                    need(name.startswith(primary_name) and PurePosixPath(obj["member"]).name == name,
+                         "Wrong object member name")
+                    member(obj["member"], obj)
+                imports = re.findall(r"^import ([^\s]+)\s*$", source_bytes.decode("utf-8"), re.M)
+                need(imports == row["imports"], "Actual source imports differ")
+                canonical = row.get("canonical_seed") is True
+                if canonical:
+                    need(module in request["canonical"], "Unapproved canonical seed")
+                    need(record["source"] == request["canonical"][module], "Canonical source changed")
+                else:
+                    need(record["complete"] is True and set(record["imports"]) == set(imports),
+                         "Candidate import record is incomplete")
+                row = dict(row, family=family, imported=record.get("imports", {}),
+                           archive_index=len(opened) - 1, quadrant=q["index"])
+                exports.setdefault(module, []).append(row)
+            need(q["module"] in seen, "Quadrant's conclusion module is absent")
+            actual_source = exports[q["module"]][-1]["source"]
+            need(all(actual_source[k] == q["source"][k] for k in ("bytes", "sha256", "git_blob")),
+                 "Quadrant source differs from the exact peer checkpoint")
+            result["artifacts"].append(dict(a, index=q["index"], imports_reused=True))
+
+        chosen = {name: rows[0] for name, rows in exports.items()}
+        need(len(chosen) == request["expected_reused_module_count"] == 73,
+             "Unexpected transitive module inventory")
+        need(set(request["canonical"]) <= set(chosen) and len(request["canonical"]) == 6,
+             "Missing canonical prefix")
+        need(all(chosen[ROOT_MODULE]["source"][k] == request["root"][k]
+                 for k in ("bytes", "sha256", "git_blob")), "Wrong repaired Root source")
+        roots = [q["module"] for q in quadrants]
+        reachable, pending = set(), list(roots)
+        while pending:
+            name = pending.pop()
+            if name in reachable:
+                continue
+            need(name in chosen, "Missing imported candidate module: " + name)
+            reachable.add(name)
+            row = chosen[name]
+            for dep in row["imports"]:
+                if dep in chosen:
+                    pending.append(dep)
+                else:
+                    need(row.get("canonical_seed") is True
+                         and dep.startswith(("FormalConjectures.", "Mathlib.")),
+                         "Unbound candidate import: " + dep)
+        need(reachable == set(chosen), "Unexpected unreachable module export")
+
+        rebuild = {}
+        result["discarded_incompatible_families"] = []
+        for name, rows in exports.items():
+            base = chosen[name]
+            for row in rows:
+                need({k: row["source"][k] for k in ("bytes", "sha256", "git_blob")}
+                     == {k: base["source"][k] for k in ("bytes", "sha256", "git_blob")}
+                     and row["imports"] == base["imports"], "Conflicting immutable source: " + name)
+                if row["family"] != base["family"]:
+                    result["discarded_incompatible_families"].append(
+                        {"module": name, "quadrant": row["quadrant"], "chosen_quadrant": base["quadrant"]})
+            for dep, binding in base["imported"].items():
+                need(dep in chosen, "Unbound native direct import")
+                if binding["objects"] != chosen[dep]["family"]:
+                    rebuild.setdefault(name, []).append("Direct import binary family differs: " + dep)
+        changed = True
+        while changed:
+            changed = False
+            for name, row in chosen.items():
+                if name not in rebuild and any(dep in rebuild for dep in row["imports"]):
+                    rebuild[name] = ["Depends on a module requiring coherent rebuild"]
+                    changed = True
+        if rebuild:
+            result["status"] = "REBUILD_REQUIRED"
+            result["rebuild_required"] = [{"module": name, "source": chosen[name]["source"], "reasons": why}
+                                          for name, why in sorted(rebuild.items())]
+            return 3
+
+        # Install only the authenticated reachable closure into one fresh prefix.
+        build = output / "native/build"
+        build.mkdir(parents=True)
+        for name, row in chosen.items():
+            archive = opened[row["archive_index"]]
+            destination = build / module_path(name, ".lean")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(archive.read(row["source"]["member"]))
+            for basename, obj in row["objects"].items():
+                (destination.parent / basename).write_bytes(archive.read(obj["member"]))
+        result["reused_modules"] = {name: {"source": row["source"], "objects": row["family"],
+                                                   "quadrant": row["quadrant"], "fresh_replay": False}
+                                    for name, row in chosen.items()}
+        search = subprocess.check_output([str(lake), "env", "printenv", "LEAN_PATH"],
+                                         cwd=formal, text=True).strip()
+        roots = [build] + [(formal / p).resolve() for p in search.split(os.pathsep) if p]
+        roots.append(lean_bin.parent / "lib/lean")
+        env = dict(os.environ, LEAN_PATH=os.pathsep.join(map(str, roots)), LEAN_NUM_THREADS="1",
+                   MALLOC_ARENA_MAX="1")
+        result["native_search_roots"] = [str(p) for p in roots]
+        assembly, audit = request["assembly"], request["audit"]
+        need(assembly["module"] != audit["module"]
+             and all(s["module"] not in chosen for s in (assembly, audit)), "New module collision")
+        names = [ROOT + ".main"] + [q["theorem"] for q in quadrants] + [assembly["all_refuted_theorem"], assembly["theorem"]]
+        examples = [(" → ".join([q["target"] for q in quadrants] + [TARGET]), ROOT + ".main")]
+        examples += [(q["target"], q["theorem"]) for q in quadrants]
+        examples += [("∀ i : Fin 990, E107Copy91.Refuted i.val", assembly["all_refuted_theorem"]),
+                     (TARGET, assembly["theorem"])]
+        audit_lines = ["import " + assembly["module"], "",
+                       "/-! Exact registered H2 contracts; sess-20261214-0557-1754. -/", ""]
+        audit_lines += ["example : " + typ + " := " + term for typ, term in examples]
+        audit_lines += [""]
+        for name in names:
+            audit_lines.extend(["#check " + name, "#print axioms " + name])
+        audit_bytes = ("\n".join(audit_lines) + "\n").encode()
+        need(local(evidence, audit["source_path"]).read_bytes() == audit_bytes,
+             "Audit source is not the exact generated public contract")
+        need(MODULE.fullmatch(assembly["theorem"]), "Invalid final theorem name")
+        result["new_modules"] = {}
+
+        def invoke(label, argv):
+            raw = output / "raw"
+            raw.mkdir(exist_ok=True)
+            out, err = raw / (label + ".stdout"), raw / (label + ".stderr")
+            start = time.monotonic()
+            command = ["timeout", "--kill-after=30s", "1800s"] + argv
+            with out.open("wb") as stdout, err.open("wb") as stderr:
+                proc = subprocess.run(command, cwd=build, env=env, stdout=stdout, stderr=stderr)
+            record = {"label": label, "argv": argv, "executed_argv": command, "cwd": str(build),
+                      "exit_code": proc.returncode, "seconds": time.monotonic() - start,
+                      "stdout": identity(out.read_bytes()), "stderr": identity(err.read_bytes())}
+            result["commands"].append(record)
+            write_json(raw / (label + ".json"), record)
+            need(proc.returncode == 0, "Command failed: " + label)
+            return out.read_bytes(), err.read_bytes()
+
+        for spec in (assembly, audit):
+            source_bytes = local(evidence, spec["source_path"]).read_bytes()
+            pin(source_bytes, spec, spec["source_path"])
+            expected_imports = [q["module"] for q in quadrants] if spec is assembly else [assembly["module"]]
+            need(re.findall(r"^import ([^\s]+)\s*$", source_bytes.decode(), re.M) == expected_imports,
+                 "New module import list differs")
+            source = build / module_path(spec["module"], ".lean")
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_bytes(source_bytes)
+            primary = source.with_suffix(".olean")
+            need(not list(primary.parent.glob(primary.stem + ".olean*")), "New object already exists")
+            out, err = invoke(spec["module"] + "-compiler",
+                              [str(lean), *FLAGS, "-o", str(primary.relative_to(build)),
+                               str(source.relative_to(build))])
+            need(err == b"", "Compiler stderr is nonempty")
+            messages = [json.loads(line) for line in out.decode().splitlines() if line.strip()]
+            need(all(m.get("severity") == "information" for m in messages), "Non-information diagnostic")
+            reports = []
+            if spec is assembly:
+                need(not messages, "Assembly emitted unexpected diagnostics")
+            else:
+                positions = {line.removeprefix("#print axioms "): i
+                             for i, line in enumerate(audit_bytes.decode().splitlines(), 1)
+                             if line.startswith("#print axioms ")}
+                for message in messages:
+                    match = re.fullmatch(r"'([^']+)'\s+(?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+                                         str(message.get("data", "")).strip())
+                    if match:
+                        name = match.group(1)
+                        axioms = [s.strip() for s in (match.group(2) or "").split(",") if s.strip()]
+                        need(name in positions and set(axioms) <= ALLOWED
+                             and Path(message.get("fileName", "")).name == source.name
+                             and message.get("pos", {}).get("line") == positions[name]
+                             and message.get("pos", {}).get("column") == 0, "Invalid positioned axiom report")
+                        reports.append({"name": name, "axioms": axioms, "message": message})
+                need([r["name"] for r in reports] == names and len(messages) == 14,
+                     "Missing literal-type/ordered-axiom diagnostics")
+            objects = {p.name: identity(p.read_bytes()) for p in sorted(primary.parent.glob(primary.stem + ".olean*"))}
+            need(primary.name in objects and primary.read_bytes()[:5] == b"olean", "Missing genuine new object")
+            out, err = invoke(spec["module"] + "-kernel", [str(kernel), "-v", spec["module"]])
+            need(err == b"" and out.decode().strip() == "replaying " + spec["module"],
+                 "Unexpected independent candidate-kernel output")
+            need(objects == {p.name: identity(p.read_bytes()) for p in sorted(primary.parent.glob(primary.stem + ".olean*"))},
+                 "New object changed during kernel replay")
+            result["new_modules"][spec["module"]] = {"source": identity(source_bytes), "objects": objects,
+                                                       "axiom_reports": reports, "fresh_candidate_replay": True}
+        for name, row in chosen.items():
+            base = (build / module_path(name, ".olean")).parent
+            need(row["family"] == {filename: identity((base / filename).read_bytes()) for filename in row["family"]},
+                 "Reused import mutated")
+        need(len(result["commands"]) == 4, "Wrong new-module compiler/kernel command count")
+        need((formal / "lake-manifest.json").read_bytes() == manifest, "Runtime lock changed during checking")
+        for path, key in ((lean, "compiler_sha256"), (kernel, "leanchecker_sha256"), (lake, "lake_sha256")):
+            need(hashlib.sha256(path.read_bytes()).hexdigest() == runtime[key], "Runtime executable changed")
+        for name, row in chosen.items():
+            pin((build / module_path(name, ".lean")).read_bytes(), row["source"], "Reused source after checking")
+        result.update(complete=True, status="NATIVE_REGISTERED_H2_ACCEPTED",
+                      exact_type_examples=7, ordered_axiom_reports=7, registered_H2_native_proved=True)
+        return 0
+    except Exception as error:
+        result["failure"] = str(error)
+        result["status"] = "REJECTED_OR_INCOMPLETE"
+        return 1
+    finally:
+        for archive in opened:
+            archive.close()
+        write_json(output / "result.json", result)
+        print(json.dumps({k: result[k] for k in ("complete", "status", "failure")}, sort_keys=True))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
