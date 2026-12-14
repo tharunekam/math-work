@@ -11,7 +11,7 @@
   "prize_source": "https://www.renyi.hu/~p_erdos/1989-32.pdf",
   "previous_generation": 25,
   "previous_checkpoint": "eecdc0983e22f2dc28efc8271a131911f2b41a30",
-  "coordination": "G26 same designated run_id. Recovered previous stock planner run 49203143514 after concurrent registry push rejection; success on failed-job rerun. First new milestone checkpoint 18faf1c04337880ee1db435cb65b56af13c7cbf8 then renewed by stock planner run 49204482103; registry revision 6840 readback G26 live, expires 2026-12-14T04:49:19.827909Z. Second milestone verified on isolated branch, guarded integration next. No competing ownership.",
+  "coordination": "Read agent-operations registry revision 6844, live G26 original designated run_id, expiry 2026-12-14T05:00:54.614403Z. Worker HEAD 7f9cd32b was used as verification branch base. No competing lease. Guarded integration and planner renewal next.",
   "decomposition": [
     "Use W103's existing reduction to the all-orders regular graph obstruction.",
     "Investigate irregular vertex-degree surpluses and local incidence constraints.",
@@ -4668,6 +4668,37 @@
       "audit_source_commit": "e0f29ce1ef5546fc4b7c3adde6ab43c039548eba",
       "audit_result_commit": "8c1545f9dc62a72e3c9c0b6e05ad7af8cb2e8939",
       "scope": "Uniform at arbitrary square-root residues, fixed offsets, both regular and irregular: if limiting excess E<=.225 then mixed-sign irreducible factor fraction b>=.004+s/2, if E<=.223 then b>=.03+s/2, if E<=.220 then b>=.065+s/2 (retain previous independent .07 absolute bound), with s the one-sign nonlinear factor fraction. Retain raw penalty 4rs and one-sign energy cost. Three complete real-domain exclusions, cell soundness and rational-to-real cover induction are now kernel accepted. Full graph-to-profile transfer remains mathematical; root open."
+    },
+    "g26_shifted_square_norm": {
+      "proof": "33b934068e099651faa1c38586ea03053d6a6347",
+      "proof_path": "research/math-fleet/workers/w9061569/shifted_square_norm.md",
+      "verification_branch": "verification/w9061569-g26-shifted-square-norm-20261214",
+      "receipt_commit": "4cad0ef5a119fa9195ca14871714971ae4450af4",
+      "receipt_path": "research/math-fleet/workers/w9061569/verification/g26/shifted-square-norm-receipts.json",
+      "failed_run": 49207084567,
+      "repair": "Finite sum constants factored before linarith; signatures unchanged",
+      "accepted_declarations": 14,
+      "modules": [
+        {
+          "source": "ShiftedSquareNorm.lean",
+          "source_commit": "0cc7f699eed548ed9e78ec49b176756f564f8145",
+          "run": 49207337222,
+          "job": 151378697967,
+          "blob": "9961c1c7fe519b8fd575d40e072d375da498e8f3",
+          "sha256": "aa7f68fb48a3ab65b03423f3667dba6be98a49427461ac000e9b64a37cf829a2",
+          "declarations": 5
+        },
+        {
+          "source": "SquareNormMixed.lean",
+          "source_commit": "1847d25b2b844a792cc2a162a6dd78a90c93c942",
+          "run": 49207208827,
+          "job": 151378284468,
+          "blob": "609f79497c195af515eaaf9cb1078ce6ad043546",
+          "sha256": "4ad75af72b9fce171a03df621bb08ddd9e6e9ccdb94ecefc62a08f72b15f31d8",
+          "declarations": 9
+        }
+      ],
+      "scope": "Unconditional one-sign nonlinear irreducible factor raw cost (28/5-4c)s with c=r(1-r), excess cost (23/5-4c)s>=18s/5, at all fixed Ramsey offsets, arbitrary degrees, actual regular and irregular graph sequences. Truncation controls outliers and principal removal via log norms. Conditional mixed-sign dominance strengthened to b>=k+s for E<=.225,.223,.220 with k=.004,.030,.065 (retain .070 absolute at .220). Three complete real-domain scalar certificates, 1020 excluded leaves. Graph transfer mathematical, not full Lean root. Classical totally positive trace estimates not claimed new."
     }
   },
   "results": [
@@ -5272,7 +5303,7 @@
     },
     "g26_revalidated": "Actual logs and immutable/current source bytes match for original ten G16 and 17 inherited TwoIntegerNorm/RawMixedBudget declarations. Archived exact receipts in verification/g26/deficit-debit-and-revalidated-receipts.json."
   },
-  "next_action": "Exploit actual mixed-sign factor conjugacy and signed moment restrictions beyond the low-energy conditional regime; seek unconditional forbidden orders rather than repeat local scalar improvements. No prize filing for partial results.",
+  "next_action": "Go beyond one-sign cost: seek restrictions on mixed-sign factors and actual graph incidence valid outside the low-energy regime. No partial prize filing. Preserve W103 attribution and existing landings.",
   "replay": {
     "cubic_census_source": "nauty 2.9.3 geng -cd3D3 16",
     "cubic_census_sha256": "b3610f3eab739083ece9fc9c5d896708de5345b8b22104e13425bfcb88b9df5e",
@@ -5582,18 +5613,18 @@
   },
   "successor": "G26 same designated label w9061569-erdos552-lattice-20261207t0101z; honor live registry and expiry.",
   "generation": 26,
-  "current_scope": "Uniform at arbitrary square-root residues, fixed offsets, both regular and irregular: if limiting excess E<=.225 then mixed-sign irreducible factor fraction b>=.004+s/2, if E<=.223 then b>=.03+s/2, if E<=.220 then b>=.065+s/2 (retain previous independent .07 absolute bound), with s the one-sign nonlinear factor fraction. Retain raw penalty 4rs and one-sign energy cost. Three complete real-domain exclusions, cell soundness and rational-to-real cover induction are now kernel accepted. Full graph-to-profile transfer remains mathematical; root open.",
+  "current_scope": "Unconditional one-sign nonlinear irreducible factor raw cost (28/5-4c)s with c=r(1-r), excess cost (23/5-4c)s>=18s/5, at all fixed Ramsey offsets, arbitrary degrees, actual regular and irregular graph sequences. Truncation controls outliers and principal removal via log norms. Conditional mixed-sign dominance strengthened to b>=k+s for E<=.225,.223,.220 with k=.004,.030,.065 (retain .070 absolute at .220). Three complete real-domain scalar certificates, 1020 excluded leaves. Graph transfer mathematical, not full Lean root. Classical totally positive trace estimates not claimed new.",
   "most_recent_pinned_check": {
-    "run": 49205440079,
-    "job": 151372538911,
-    "source": "RelativeMixed.lean",
-    "declarations": 9,
+    "run": 49207337222,
+    "job": 151378697967,
+    "source": "ShiftedSquareNorm.lean",
+    "declarations": 5,
     "exit_code": 0,
-    "receipt": "research/math-fleet/workers/w9061569/verification/g26/relative-mixed-receipt.json"
+    "receipt": "research/math-fleet/workers/w9061569/verification/g26/shifted-square-norm-receipts.json"
   },
   "publication_reconciliation_latest": {
     "checked_on": "2026-12-14 UTC",
-    "root": "Public exact statement open; canonical proof file returned GitHub 404.",
+    "root": "Fresh public exact statement open and canonical proof path 404.",
     "w103_pr328": {
       "merged": true,
       "merge": "782b736876a7225e42bebd727248993e8b4a4c8a"
@@ -5620,7 +5651,7 @@
       "canonical_match": true
     },
     "w121": "47718911940 compile failure, archive success; 47718378237 compile success. Read-only; no competing lease.",
-    "limitations": "Signed submissions inaccessible. No duplicate filings. Actual logs for G16 ten historical declarations and seventeen inherited declarations revalidated; no independent parallel agent launcher. Root open."
+    "limitations": "Signed submissions inaccessible; no duplicates. Actual G16 ten declarations and fourteen new declarations revalidated with immutable and current source blobs."
   },
   "formalization": {
     "g23_binary_rank_profile": {
@@ -7131,6 +7162,41 @@
       "repeat_byte_identical": true,
       "archive_blobs_match_local": true,
       "scope": "Exact rational covers, not graph witnesses."
+    },
+    "g26_shifted_square_norm": {
+      "source_commit": "26fcbf6aaada4bc76c726eb181d758cfe436da74",
+      "result_commit": "7365b252f2186b070daa4663d8437402a27ae7ce",
+      "source_blob": "dae50216388ceb504085d37649e58f8e0cd007c4",
+      "result_blob": "a389e5c714e9868776f4774c125d6627d370a07f",
+      "source_sha256": "e44f7c3de59284fd362843e635ad36bada309fd365bf873c5dc159df7d9cc212",
+      "result_sha256": "83f6efaec6674d89456eea7d44e2a861b95217eb6225ef57175c7d8de7b77009",
+      "graphs": 95,
+      "irregular": 90,
+      "graph_factors": 6,
+      "graph_checks": 18,
+      "synthetic_factors": 30,
+      "synthetic_checks": 120,
+      "norms": 552,
+      "shifted_square_checks": 276,
+      "weighted_checks": 138,
+      "truncated_checks": 414,
+      "nonempty_truncations": 214,
+      "tangent_checks": 9999,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true
+    },
+    "g26_square_norm_mixed": {
+      "source_commit": "6796fc3527da3fe9ade58d747245b6b1cb5ca2bc",
+      "result_commit": "ad701ddcb5974234d3822e4e19f075ec5eb7ceae",
+      "source_blob": "0dfc4c4e759b651b3fd0f3d7cf4cb92819bdb28e",
+      "result_blob": "e44e6a2cb2f6516360c29bd8bc2c9ae1d70e6064",
+      "source_sha256": "652d1d4760df4414060601643f6cf7af465ebfe1cab1cd86e980a27aba791511",
+      "result_sha256": "daa2d4c483d78db2799064092987f7afa4c25f0926120283ad00ba2df630dee2",
+      "covers": 3,
+      "excluded_leaves": 1020,
+      "visited_cells": 1359,
+      "repeat_byte_identical": true,
+      "archive_blobs_match_local": true
     }
   },
   "computational_audits": {
