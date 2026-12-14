@@ -35,3 +35,9 @@ The source411 template `full-harness/workflow-repair4.yml` is INERT. Its request
 The ten-class endpoint retains all nonnegative real weights, unit mass, original independent-set bounds, literal graph and ordered edge energy. The selected59-support adapter removes only the donor premise, retaining its chosen support container and strict Fin16 independent-set bounds. Fin10 and this adapter are helpers; registered H2, complete support coverage, the Erdős128 root, upstream publication and leaderboard credit are not claimed.
 
 Pull/rebase before shared publication, use expected-head nonforced updates, preserve peer work and retain original failures and author credits. Mark parent claims PROVED only after actual full acceptance. Before a clean context-end handoff, push exact remaining goals and evidence and release unfinished claims to OPEN.
+
+## Authenticated progress at 2026-12-14T10:27:16Z
+
+Full retry49256521557 now has authenticated s07 and s15 receipt/object pairs:236 disjoint numerical kernels,16 common replays and11 fresh strict compilation/kernel pairs. Both original receipt ZIPs and both complete new-object ZIPs are preserved under its run directory. s14 has reported GitHub success; its independent artifact authentication remains pending.
+
+Source411 diagnostic49263563017 separately passed the exact imports-only and topSpan-prefix strict/compiler-kernel pairs. The latter includes links_append and prints only propext, Classical.choice and Quot.sound. Whole HeavyMesh then reached8979877888 sampled RSS bytes over budget8978956288 after8.778268s, with empty streams. This proves successful standalone prefix boundaries, not the full module or an exact stopping declaration. Evidence and all fresh diagnostic/RouterFinal objects are retained under heavy/receipts/49263563017/. Exact chunk00/chunk10 source-prefix diagnostics are being prepared without a proof-source change.

@@ -1,0 +1,82 @@
+{
+  "breach_sample": {
+    "group_rss_bytes": 8979877888,
+    "members": [
+      {
+        "pgrp": 3297,
+        "pid": 3297,
+        "ppid": 2760,
+        "rss_bytes": 8979877888,
+        "session": 3297,
+        "starttime_ticks": 15879,
+        "state": "S"
+      }
+    ]
+  },
+  "budget_bytes": 8978956288,
+  "ended_at_utc": "2026-12-14T10:21:04.651006+00:00",
+  "gate_passed": false,
+  "interpretation": "Sampled sum of process-level RSS. Threads are not counted separately; shared pages may be counted repeatedly. This is not an instantaneous hard memory bound.",
+  "kind": "SAMPLED_PROCESS_GROUP_RSS_MONITOR",
+  "leader": {
+    "pgrp": 3297,
+    "pid": 3297,
+    "ppid": 2760,
+    "rss_bytes": 0,
+    "session": 3297,
+    "starttime_ticks": 15879,
+    "state": "R"
+  },
+  "leader_exit_observation": {
+    "code": 2,
+    "method": "waitid WEXITED|WNOHANG|WNOWAIT; child remains unreaped",
+    "pid": 3297,
+    "status": 15
+  },
+  "leader_pidfd_opened": true,
+  "monitor_failure": null,
+  "observed_identities": [
+    {
+      "pid": 3297,
+      "starttime_ticks": 15879
+    }
+  ],
+  "orphaned_live_members": false,
+  "owned_leader_reaped": true,
+  "peak_sampled_group_rss_bytes": 8979877888,
+  "poll_seconds": 0.05,
+  "positive_live_sample_count": 158,
+  "remaining_group_members": [
+    {
+      "pgrp": 3297,
+      "pid": 3297,
+      "ppid": 2760,
+      "rss_bytes": 0,
+      "session": 3297,
+      "starttime_ticks": 15879,
+      "state": "Z"
+    }
+  ],
+  "sample_count": 158,
+  "samples": {
+    "bytes": 30148,
+    "git_blob": "c8bf406a598a84a72b98fd60c6f3906a508bca1a",
+    "path": "0084-compile-HeavyMesh.rss.jsonl",
+    "sha256": "068d956ff89bf581e83932c77df2bc27e4758aca95c7fbef164772cb47007e2f"
+  },
+  "schema_version": 1,
+  "scope": "Only the new compiler/checker process group; the monitor and uploader are outside it.",
+  "termination_signals": [
+    {
+      "already_gone": false,
+      "anchor": "owned unreaped start_new_session child verified with waitid WNOWAIT",
+      "anchor_pid": 3297,
+      "anchor_starttime_ticks": 15879,
+      "at_utc": "2026-12-14T10:21:04.424516+00:00",
+      "group": 3297,
+      "initial_proc_identity_observed": true,
+      "signal": 15
+    }
+  ],
+  "threshold_breached": true
+}
