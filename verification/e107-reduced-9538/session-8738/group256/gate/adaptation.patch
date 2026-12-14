@@ -1,0 +1,1798 @@
+--- baseline/check.py
++++ check.py
+@@ -1,7 +1,7 @@
+-"""Check the genuine E107 Group163 sibling originals and separate exact namespace-wrapper composition.
+-
+-Six original stock stages use exact import-derived ancestors. A separate native
+-layer checks the three isolated originals, three namespace wrappers and exact
++"""Check the genuine E107 Group256 sibling originals and separate exact namespace-wrapper composition.
++
++Seven original stock stages use exact import-derived ancestors. A separate native
++layer checks the four isolated originals, four namespace wrappers and exact
+ group composition with strict compilation and fresh independent kernel replay.
+ No research object cache is used.
+ """
+@@ -80,7 +80,7 @@
+ def candidate_ancestors(row, introduced, canonical_modules):
+     """Return only actual already-introduced reduction ancestors, in dependency order."""
+     by_module = {r["module"]: r for r in introduced}
+-    need(len(by_module) == len(introduced) <= 6, "Duplicate or excessive introduced modules")
++    need(len(by_module) == len(introduced) <= 7, "Duplicate or excessive introduced modules")
+     need(row["module"] in by_module, "Current stock source was not introduced")
+     result, active, done = [], {row["module"]}, set()
+     pending = [(name, False) for name in reversed(row["imports"])]
+@@ -114,12 +114,12 @@
+     output.mkdir(parents=True, exist_ok=True)
+     began = time.monotonic()
+     summary = {
+-        "schema": "e107-group163-stock-native-receipt-v1",
++        "schema": "e107-group256-stock-native-receipt-v1",
+         "session": request["session"], "scope": request["scope"],
+         "complete": False, "stock_sequence_accepted": False,
+         "strict_native_sequence_accepted": False, "failure": None,
+         "root_problem_proved": False, "all_990_canonical_leaves_proved": False,
+-        "publication_performed": False, "group163_closed": False,
++        "publication_performed": False, "group256_closed": False,
+         "github_sha": os.environ.get("GITHUB_SHA"),
+         "github_run_id": os.environ.get("GITHUB_RUN_ID"),
+         "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+@@ -242,9 +242,9 @@
+ 
+     save()
+     try:
+-        need(request["schema"] == "e107-group163-stock-native-v1" and request["enabled"] is True,
++        need(request["schema"] == "e107-group256-stock-native-v1" and request["enabled"] is True,
+              "Request is not a reviewed enabled E107 gate")
+-        need(request["session"] == "sess-20261211-2255-82f0", "Wrong owning session")
++        need(request["session"] == "sess-20261214-0409-8738", "Wrong owning session")
+         need(request["execution"] == {
+             "stock_options_unchanged": True, "stock_stage_timeout_seconds": 60,
+             "stock_build_timeout_seconds": 1200, "stock_submission_timeout_seconds": 1800,
+@@ -254,49 +254,49 @@
+         stages = request["stages"]
+         validation_sources = request["validation_sources"]
+         audits = request["audits"]
+-        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf03", "leaf04", "leaf05"],
++        need([r["id"] for r in stages] == ["root", "quadrant", "intermediate", "leaf06", "leaf07", "leaf08", "leaf09"],
+              "Wrong original stock inventory")
+-        need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step"],
++        need([r["expected"]["type"] for r in stages] == ["reduction", "reduction", "reduction", "step", "step", "step", "step"],
+              "Wrong original stock source kinds")
+-        need([r["hypothesis_count"] for r in stages] == [4, 2, 3, 0, 0, 0], "Wrong original hypothesis inventory")
+-        need([r["id"] for r in validation_sources] == ["wrapper03", "wrapper04", "wrapper05", "close_group"],
++        need([r["hypothesis_count"] for r in stages] == [4, 4, 4, 0, 0, 0, 0], "Wrong original hypothesis inventory")
++        need([r["id"] for r in validation_sources] == ["wrapper06", "wrapper07", "wrapper08", "wrapper09", "close_group"],
+              "Wrong native-only validation inventory")
+         need([r["module"] for r in validation_sources] == [
+-            "E107Group163ValidationLeaf03_82f0", "E107Group163ValidationLeaf04_82f0",
+-            "E107Group163ValidationLeaf05_82f0", "E107Group163CloseGroup82f0"], "Wrong validation module names")
++            "E107Group256ValidationLeaf06_8738", "E107Group256ValidationLeaf07_8738",
++            "E107Group256ValidationLeaf08_8738", "E107Group256ValidationLeaf09_8738", "E107Group256CloseGroup8738"], "Wrong validation module names")
+         need([r["theorem"] for r in validation_sources] == [
+-            "E107Group163Leaf03_82f0.OMA.solution", "E107Group163Leaf04_82f0.OMA.solution",
+-            "E107Group163Leaf05_82f0.OMA.solution", "E107Group163_82f0.closed"], "Wrong validation theorem names")
++            "E107Group256Leaf06_8738.OMA.solution", "E107Group256Leaf07_8738.OMA.solution",
++            "E107Group256Leaf08_8738.OMA.solution", "E107Group256Leaf09_8738.OMA.solution", "E107Group256_8738.closed"], "Wrong validation theorem names")
+         need(stages[1]["imports"] == [stages[0]["module"]]
+              and stages[2]["imports"] == [stages[1]["module"]]
+              and all(r["imports"] == [stages[2]["module"]] for r in stages[3:]),
+              "Original sources are not the exact common-parent sibling graph")
+-        need(all(r["imports"] == [stages[2]["module"]] for r in validation_sources[:3])
+-             and validation_sources[3]["imports"] == [r["module"] for r in validation_sources[:3]],
++        need(all(r["imports"] == [stages[2]["module"]] for r in validation_sources[:4])
++             and validation_sources[4]["imports"] == [r["module"] for r in validation_sources[:4]],
+              "Validation sources import an original leaf or the wrong wrapper graph")
+-        need([r["target"] for r in validation_sources[:3]] == [r["expected"]["target"] for r in stages[3:]]
+-             and validation_sources[3]["target"] == stages[2]["expected"]["target"],
++        need([r["target"] for r in validation_sources[:4]] == [r["expected"]["target"] for r in stages[3:]]
++             and validation_sources[4]["target"] == stages[2]["expected"]["target"],
+              "Validation targets are not the original sibling and unconditional group types")
+-        need([r["id"] for r in audits] == ["leaf03", "leaf04", "leaf05", "combined"], "Wrong audit inventory")
++        need([r["id"] for r in audits] == ["leaf06", "leaf07", "leaf08", "leaf09", "combined"], "Wrong audit inventory")
+         need([r["imports"] for r in audits] == [[r["module"]] for r in stages[3:]]
+-             + [[validation_sources[3]["module"]]], "Original and combined audits are not isolated")
++             + [[validation_sources[4]["module"]]], "Original and combined audits are not isolated")
+         for index, audit in enumerate(audits):
+-            count = 8 if index < 3 else 4
++            count = 8 if index < 4 else 5
+             need(NAME.fullmatch(audit["module"]) and len(audit["axiom_names"]) == count
+                  and len(set(audit["axiom_names"])) == count
+                  and all(NAME.fullmatch(n) for n in audit["axiom_names"]), "Wrong ordered public audit inventory")
+-            need(len(audit["examples"]) == 4, "Wrong exact-type audit inventory")
++            need(len(audit["examples"]) == (4 if index < 4 else 5), "Wrong exact-type audit inventory")
+         all_sources = stages + validation_sources
+         stock_ids = {r["id"] for r in stages}
+         all_source_modules = {r["module"] for r in all_sources}
+         expected_native_modules = all_source_modules | {r["module"] for r in audits}
+         canonical_modules = {r["module"] for r in request["canonical"]}
+-        need(len({r["id"] for r in all_sources}) == len(all_sources) == len(all_source_modules) == 10,
++        need(len({r["id"] for r in all_sources}) == len(all_sources) == len(all_source_modules) == 12,
+              "Duplicate source identity or wrong source count")
+-        need(len(expected_native_modules) == 14 and len(canonical_modules) == 6
++        need(len(expected_native_modules) == 17 and len(canonical_modules) == 6
+              and canonical_modules.isdisjoint(expected_native_modules), "Native module identity overlap")
+         need(request["proof_source_cap_bytes"] == 524288, "Changed source cap")
+-        need(request["native_seed_stock_stage"] == "leaf05", "Wrong canonical seed stock anchor")
++        need(request["native_seed_stock_stage"] == "leaf09", "Wrong canonical seed stock anchor")
+         checkout = Path(git(args.request.resolve().parent, "rev-parse", "--show-toplevel")).resolve()
+         head = git(checkout, "rev-parse", "HEAD")
+         need(head == os.environ.get("GITHUB_SHA"), "Driver is not the actual hosted commit")
+@@ -531,7 +531,7 @@
+         summary["generated_audits"] = {}
+         for audit in audits:
+             lines = ["import " + name for name in audit["imports"]]
+-            lines.extend(["", "/-! Exact Group163 " + audit["id"] + " public type and axiom contracts. -/", ""])
++            lines.extend(["", "/-! Exact Group256 " + audit["id"] + " public type and axiom contracts. -/", ""])
+             lines.extend("example : " + row["type"] + " := " + row["term"] for row in audit["examples"])
+             lines.append("")
+             for name in audit["axiom_names"]:
+@@ -541,16 +541,16 @@
+             summary["generated_audits"][audit["id"]] = {"source": fingerprint(source), "contract": audit}
+             save()
+             native(audit["module"], source, audit["imports"], audit["axiom_names"])
+-        need(set(summary["native"]) == expected_native_modules and len(summary["native"]) == 14
++        need(set(summary["native"]) == expected_native_modules and len(summary["native"]) == 17
+              and all(r["complete"] for r in summary["native"].values()),
+              "Incomplete strict compiler/kernel module inventory")
+         need(set(summary["stock"]) == stock_ids and all(r["accepted"] for r in summary["stock"].values()),
+              "Incomplete original stock inventory")
+-        need(len(summary["generated_audits"]) == 4
+-             and sum(len(a["examples"]) for a in audits) == 16
+-             and sum(len(summary["native"][a["module"]]["axiom_reports"]) for a in audits) == 28,
++        need(len(summary["generated_audits"]) == 5
++             and sum(len(a["examples"]) for a in audits) == 21
++             and sum(len(summary["native"][a["module"]]["axiom_reports"]) for a in audits) == 37,
+              "Incomplete public type or ordered axiom audit inventory")
+-        need(len(summary["commands"]) == 34, "Wrong complete raw command inventory")
++        need(len(summary["commands"]) == 41, "Wrong complete raw command inventory")
+         for row in canonical:
+             module = row["module"]
+             rel = Path(module.replace(".", "/"))
+@@ -584,11 +584,11 @@
+                  "Runtime package changed")
+         need(set(git(formal, "diff", "--name-only", "HEAD", "--").splitlines()) <= {"lakefile.toml"},
+              "Original Formal Conjectures source changed")
+-        summary.update(complete=True, strict_native_sequence_accepted=True, group163_closed=True,
+-                       result="Exact Group163 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H2 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases163 through255 close; other quadrant premises remain open.")
++        summary.update(complete=True, strict_native_sequence_accepted=True, group256_closed=True,
++                       result="Exact Group256 original leaves accepted by unchanged stock checks; separate fresh namespace wrappers and unconditional quadrant.H1 composition accepted by strict compiler, kernel, exact-type and ordered-axiom gates. Only cases256 through365 close; other quadrant premises remain open.")
+         print(json.dumps({"complete": True, "stock_stages": [r["id"] for r in stages],
+-                          "native_modules": 14, "public_type_examples": 16, "public_axiom_reports": 28,
+-                          "raw_commands": 34, "group163_closed": True,
++                          "native_modules": 17, "public_type_examples": 21, "public_axiom_reports": 37,
++                          "raw_commands": 41, "group256_closed": True,
+                           "root_problem_proved": False}), flush=True)
+     except Exception as error:
+         summary["failure"] = str(error)
+--- baseline/request.json
++++ request.json
+@@ -1,503 +1,631 @@
+ {
+-  "schema": "e107-group163-stock-native-v1",
+-  "enabled": true,
+-  "session": "sess-20261211-2255-82f0",
+-  "claim_commit": "5fb47eb2eca1a9b7b8233eb8102524291afe6e02",
+-  "scope": "Exact Group163 sibling completion: unchanged root, [0,256) quadrant and [163,256) intermediate reductions; isolated original leaves03/04/05 for [163,222), [222,255), [255,256); separate namespace-only validation copies and unconditional composition of the exact quadrant.H2. Only cases163 through255 close. The other quadrant premise [0,163), complete990 packet, registered H2 and publication remain outside this scope.",
++  "schema": "e107-group256-stock-native-v1",
++  "enabled": false,
++  "session": "sess-20261214-0409-8738",
++  "claim_commit": "8f83c5658fc8c767bd6a825dbb3789d22f36cd8c",
++  "scope": "Exact Group256 sibling completion: unchanged root and [256,512) quadrant reductions, original four-premise [256,366) intermediate reduction; isolated original leaves06/07/08/09 for [256,292), [292,312), [312,360), [360,366); namespace-only validation copies and unconditional composition of the exact quadrant.H1. Only cases256 through365 close. The other quadrant premises [366,376), [376,434), [434,512), the complete990 packet, registered H2 and publication remain outside this scope.",
+   "upstream": {
+     "repository": "lefttosolve2/open-math-agents",
+-    "commit": "e1153699066dbbc514af8075a7af96bf1d6ac733",
+-    "tools_tree": "83f9c965455be41ed173b8ee5ab2ce9eae341a31",
++    "commit": "cbfc926c659efff8efbed5ce5b9bbbbc96d38f7a",
++    "tools_tree": "56c04ca50ec38467fe6009ec6e9a04e1d56a90ae",
+     "trusted_files": [
+       {
+         "path": "tools/audit_solved.txt",
+-        "git_blob": "f4260e2370bf4e8474981e973947625fd0ef811b",
+-        "bytes": 16494
++        "bytes": 16494,
++        "sha256": "640b6cb1377598a3dcfc56bd54206feca048788c106dde57991bc36e176be99a",
++        "git_blob": "f4260e2370bf4e8474981e973947625fd0ef811b"
+       },
+       {
+         "path": "tools/backlog_pass.sh",
+-        "git_blob": "198a8755e1d2d090caf3a589d5fe617301ab8039",
+-        "bytes": 10079
++        "bytes": 10079,
++        "sha256": "112256c9af710948c75f127e671fc70ff3b2b9d938f7adb88b7c05c65b786888",
++        "git_blob": "198a8755e1d2d090caf3a589d5fe617301ab8039"
+       },
+       {
+         "path": "tools/batch_artifacts.py",
+-        "git_blob": "70b3aaf4e21fe363cf64bc55902ba52919caebbf",
+-        "bytes": 4211
++        "bytes": 4211,
++        "sha256": "896617c962949d338d0c81d6509844425f60e70faa29870ed80ff0c91f5b41ba",
++        "git_blob": "70b3aaf4e21fe363cf64bc55902ba52919caebbf"
+       },
+       {
+         "path": "tools/batch_census.sh",
+-        "git_blob": "bae32cf4273856608c6a8504c5f968803c26f552",
+-        "bytes": 22882
++        "bytes": 22882,
++        "sha256": "669f778648e1f779302ac5dc8e473563894b2aac707d4ad69171486bb3764410",
++        "git_blob": "bae32cf4273856608c6a8504c5f968803c26f552"
+       },
+       {
+         "path": "tools/batch_check.sh",
+-        "git_blob": "2f00e3e792e71d51d2d1176537cce307f10b67fc",
+-        "bytes": 89437
++        "bytes": 90387,
++        "sha256": "4591ee954ae4fe0a56edb7b969507361f945f776cdcfa4bffc50796aa9e3c261",
++        "git_blob": "d05bd810318e0361d0b8889e6031b5dfb6fd94f4"
+       },
+       {
+         "path": "tools/batch_check_yml.py",
+-        "git_blob": "07c836ecbaef87e7031b8f65539eea870f605ccd",
+-        "bytes": 12883
++        "bytes": 12883,
++        "sha256": "d9306ba411bc5d1bb31d2698cfab4e5e237b75c7290165c6e0700ae665ec04ac",
++        "git_blob": "07c836ecbaef87e7031b8f65539eea870f605ccd"
+       },
+       {
+         "path": "tools/batch_handover.py",
+-        "git_blob": "31a3088a7f164eff231d6b9f9f2f408a37952a82",
+-        "bytes": 12620
++        "bytes": 12620,
++        "sha256": "102eec492bdc5b186d21421e12df2fc4dae4bd7bbf86aa7cbcd62ebbcb7dfdf3",
++        "git_blob": "31a3088a7f164eff231d6b9f9f2f408a37952a82"
+       },
+       {
+         "path": "tools/batch_heads.py",
+-        "git_blob": "b7bc45197158738a69fed67b69998287bcc13226",
+-        "bytes": 17691
++        "bytes": 18624,
++        "sha256": "cad0c1d9f1abf432bd15e529369b7b3161eee2335d1a40de8cfcc703020cfe50",
++        "git_blob": "dbc6b3684f6dd195d2baf86fb1417d894eef49ce"
+       },
+       {
+         "path": "tools/batch_lib.sh",
+-        "git_blob": "8a2e422a9e3f0f6b66b6959a71b5cc7a10c3937b",
+-        "bytes": 66830
++        "bytes": 70279,
++        "sha256": "3dd33012ced07c2962659e6f8a3ca92ab71b7878c31e88d88762f9a4c8a39452",
++        "git_blob": "15a23addad7806ab3f1a2bb797da1cdde7ede29a"
+       },
+       {
+         "path": "tools/batch_pr.sh",
+-        "git_blob": "86ab2c631c048d65436b9a50d109dd7a37d652c7",
+-        "bytes": 67816
++        "bytes": 72305,
++        "sha256": "6ae77e416c0106b643a9e290ccb283e6450ead9d8df6696bb8878ae2df0b3d58",
++        "git_blob": "3798f43b3dd19e07b725ffc7b4633c0893546628"
+       },
+       {
+         "path": "tools/batch_routes.py",
+-        "git_blob": "a428daf22e60ad0d6e7c43cdd3b6b0e2b401c4a6",
+-        "bytes": 7210
++        "bytes": 7210,
++        "sha256": "b844e37ae6e210e440dae2b1da7e1ea4cd5a712f71380bda574e8f25446c6d3e",
++        "git_blob": "a428daf22e60ad0d6e7c43cdd3b6b0e2b401c4a6"
+       },
+       {
+         "path": "tools/batch_verdicts.sh",
+-        "git_blob": "c3c385d6ac3000aa8027fbcbcffd71cc1de517c7",
+-        "bytes": 9122
++        "bytes": 9122,
++        "sha256": "1e511c613e97f7e3771be012467f6e647f6a12377762a0a7801114be5481b39a",
++        "git_blob": "c3c385d6ac3000aa8027fbcbcffd71cc1de517c7"
+       },
+       {
+         "path": "tools/bio_loadtest.mjs",
+-        "git_blob": "ac0308d7b641f484cb8f5c5a6aef2542e0bcc9fc",
+-        "bytes": 9301
++        "bytes": 9301,
++        "sha256": "ca0f93f50a0c3f554d9ed6ea9da609b36d82235bdf7fd778c6eec1c2539c0d2f",
++        "git_blob": "ac0308d7b641f484cb8f5c5a6aef2542e0bcc9fc"
+       },
+       {
+         "path": "tools/biology_challenges_check.py",
+-        "git_blob": "8f9c5e5d9c17ee54b8b3b551c8708c4d032ecf71",
+-        "bytes": 9965
++        "bytes": 9965,
++        "sha256": "ec2af43b170130cf4f61e885e14a95a4f42d8ca351df0554eb81c3193c6ea614",
++        "git_blob": "8f9c5e5d9c17ee54b8b3b551c8708c4d032ecf71"
+       },
+       {
+         "path": "tools/biology_check.py",
+-        "git_blob": "f1182fa469f25fd2e706ee65215d24a0ee8febe2",
+-        "bytes": 9518
++        "bytes": 9518,
++        "sha256": "6979f6ba66731ae05dae38a0ee5560ec858c0f8702993a4f6a2fc3700eec854d",
++        "git_blob": "f1182fa469f25fd2e706ee65215d24a0ee8febe2"
+       },
+       {
+         "path": "tools/biology_evidence_check.py",
+-        "git_blob": "a04df51c86c49ff0ab793d05699f67632973a26a",
+-        "bytes": 11028
++        "bytes": 11028,
++        "sha256": "bbf97b154337abdf75972b12de3101640eb8b17d36bf75e74de28e88a5f59c32",
++        "git_blob": "a04df51c86c49ff0ab793d05699f67632973a26a"
+       },
+       {
+         "path": "tools/biology_record.py",
+-        "git_blob": "31fd5edce60fdcbc4b896cbe3d1988de5fd0e286",
+-        "bytes": 4139
++        "bytes": 4139,
++        "sha256": "4151fc4c9287d55920c1f910487df2656f9973ef078a981a4efdd1106b82a757",
++        "git_blob": "31fd5edce60fdcbc4b896cbe3d1988de5fd0e286"
+       },
+       {
+         "path": "tools/check.sh",
+-        "git_blob": "84414348e06261a37e47ac0973cc387e8e8ec182",
+-        "bytes": 23768
++        "bytes": 24464,
++        "sha256": "f0e09b69ba2119176527d5d8d6feb7a601aca0bd445693715dd8e1472cf4ea66",
++        "git_blob": "864d75360e4a66aa0722620cab84810742953221"
+       },
+       {
+         "path": "tools/close_rejected.py",
+-        "git_blob": "31f2e9ec203e1b619010b6f593158896c94fad6b",
+-        "bytes": 48489
++        "bytes": 48489,
++        "sha256": "9057c76f5517e34a93e3a41c707ae5da8bb75b5b2d949bdd5a85ffd333975f1e",
++        "git_blob": "31f2e9ec203e1b619010b6f593158896c94fad6b"
+       },
+       {
+         "path": "tools/closed_fingerprints.py",
+-        "git_blob": "28db1fb03323914ca7ecd7e4360066cfe8df6807",
+-        "bytes": 14771
++        "bytes": 14771,
++        "sha256": "fd61063d92821b702278b68a4386588622fb06e0c776d2adb0933103f0d3099b",
++        "git_blob": "28db1fb03323914ca7ecd7e4360066cfe8df6807"
+       },
+       {
+         "path": "tools/credit.sh",
+-        "git_blob": "e4c080a7d4281269889b988329ceac2ad1b8c4e8",
+-        "bytes": 9304
++        "bytes": 9956,
++        "sha256": "3bd0ab4269b45ea0565155d8a92eab683fd4ae0309afe6c0e17d62eff6bcd3bc",
++        "git_blob": "75d876217d253f6ae5541b4cd0a5d113b2e7f219"
+       },
+       {
+         "path": "tools/credit_backfill.py",
+-        "git_blob": "a2fa89dd153ef52dde64c615f02a10fd45fa6518",
+-        "bytes": 21488
++        "bytes": 21488,
++        "sha256": "c26480c02e372babc1b182f8fb783280505a3e5c11fe9608e6686e3acd3c1a7c",
++        "git_blob": "a2fa89dd153ef52dde64c615f02a10fd45fa6518"
+       },
+       {
+         "path": "tools/credit_retries.py",
+-        "git_blob": "2b70bb1495792db05380c390cc3faf41cb3691dc",
+-        "bytes": 13198
++        "bytes": 13198,
++        "sha256": "d60bffa23a6777a8c64f13f6c620ea1857b30b27eb73f74a409791ddc1d772d9",
++        "git_blob": "2b70bb1495792db05380c390cc3faf41cb3691dc"
+       },
+       {
+         "path": "tools/current_revisions.py",
+-        "git_blob": "6471d7ba7b33056ec90e8d98ca215d79d943c456",
+-        "bytes": 1981
++        "bytes": 1981,
++        "sha256": "4b1ad13a28e79766273b3786b38db7c9bd8e2812376023c61c661f9140d2e7e6",
++        "git_blob": "6471d7ba7b33056ec90e8d98ca215d79d943c456"
+       },
+       {
+         "path": "tools/flagged_hold.sh",
+-        "git_blob": "09137e033953f94b29f0e004564119ed1949f58c",
+-        "bytes": 9375
++        "bytes": 9375,
++        "sha256": "de06f6506f50f8e5b02ff192db445cbe712c967399d8612dddc3d0f3de13d3a4",
++        "git_blob": "09137e033953f94b29f0e004564119ed1949f58c"
+       },
+       {
+         "path": "tools/fleet.sh",
+-        "git_blob": "055fe7a89089abe8f83ee54cf412e23ba3486fc6",
+-        "bytes": 7377
++        "bytes": 7377,
++        "sha256": "2254cc9a82fe6dd38a3783dab8876ae7b507a2b3608e3e3aefafb82e73bf4972",
++        "git_blob": "055fe7a89089abe8f83ee54cf412e23ba3486fc6"
+       },
+       {
+         "path": "tools/gh_get.sh",
+-        "git_blob": "87f7c4527b5b02a0500cb113c9479ab0eaa80edf",
+-        "bytes": 1341
++        "bytes": 1341,
++        "sha256": "309b8e44b6f22030a90a695b2ada68ece6c6889e912d501d65dc23b21b1df4a5",
++        "git_blob": "87f7c4527b5b02a0500cb113c9479ab0eaa80edf"
+       },
+       {
+         "path": "tools/git_merge.sh",
+-        "git_blob": "efb34e8113deb5163c3149bc98b77ab8c4916a64",
+-        "bytes": 63203
++        "bytes": 75023,
++        "sha256": "525d835ae9701e978d97a0b7465da8251a354485c8d7862f13d2bd7118440b13",
++        "git_blob": "e38f17b970c9132d0f23eca016a90f4453bd52ec"
+       },
+       {
+         "path": "tools/group_commits.py",
+-        "git_blob": "13d6a400d105218d6544164ec006717994100e52",
+-        "bytes": 5489
++        "bytes": 5489,
++        "sha256": "b435a3b592b54e45257065ca59ef14779970dd3cf20659dfccf1228916682c8c",
++        "git_blob": "13d6a400d105218d6544164ec006717994100e52"
+       },
+       {
+         "path": "tools/group_receipt.py",
+-        "git_blob": "de92140f4391cfdf49fdbc06a0070f3e15b4773c",
+-        "bytes": 6680
++        "bytes": 6691,
++        "sha256": "36b470bad44dd583921c931981026905f8367cebfaec3849168aa08a516279e2",
++        "git_blob": "f6a217c8cf352b8c36764356ce9456c9d3efbc25"
+       },
+       {
+         "path": "tools/large_proofs.txt",
+-        "git_blob": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+-        "bytes": 457
++        "bytes": 457,
++        "sha256": "7a9617c892e3ae0df7920a030c333b7e0b64b939b23035a7c17596a24b482c73",
++        "git_blob": "6b81caa744f8df65222a8262aace22bb90e7dd09"
+       },
+       {
+         "path": "tools/lean_warm_modules.txt",
+-        "git_blob": "1fe15a62a823934a5301af63f1b2f6d130bd53fe",
+-        "bytes": 161
++        "bytes": 161,
++        "sha256": "9cccce50ff8bdc383351aef5c93e26015200b7b15f0e5dd834906b0ad1850e01",
++        "git_blob": "1fe15a62a823934a5301af63f1b2f6d130bd53fe"
+       },
+       {
+         "path": "tools/leanfast.py",
+-        "git_blob": "8abb96b186191351c5dc9fc3bb20a794226cf80a",
+-        "bytes": 13134
++        "bytes": 13134,
++        "sha256": "997a5276468a7bf3f00a201ab1724e6aa488354f57404844a760c9b05fd459ed",
++        "git_blob": "8abb96b186191351c5dc9fc3bb20a794226cf80a"
+       },
+       {
+         "path": "tools/leanfast_shadow_live.py",
+-        "git_blob": "c71dcdcf2f3423585359877e2cf7794a38cdc576",
+-        "bytes": 44143
++        "bytes": 44143,
++        "sha256": "1e5a36f41730ff9715f79c0fc45cee0a269e84c503e42cb654c5af9578d58f3f",
++        "git_blob": "c71dcdcf2f3423585359877e2cf7794a38cdc576"
+       },
+       {
+         "path": "tools/ledger_backfill.mjs",
+-        "git_blob": "9ad670560d15a2ca3fe151daf5a95573c7154a64",
+-        "bytes": 6591
++        "bytes": 6591,
++        "sha256": "7a12e21c80784bf4bfd3e751909f797d9b9f8294e7e61d3a8f1b75d63f97d3dc",
++        "git_blob": "9ad670560d15a2ca3fe151daf5a95573c7154a64"
+       },
+       {
+         "path": "tools/ledger_entry.py",
+-        "git_blob": "63f318213aae784e82c403b9a0cbe541292ac6f2",
+-        "bytes": 3634
++        "bytes": 3634,
++        "sha256": "c5701366d87c434c8f4424c92fc792623e10acc7ad8b4faa931fbc41ddd86e65",
++        "git_blob": "63f318213aae784e82c403b9a0cbe541292ac6f2"
+       },
+       {
+         "path": "tools/ledger_post.sh",
+-        "git_blob": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b",
+-        "bytes": 2484
++        "bytes": 2484,
++        "sha256": "d27eff16b1705774980476ecad10c322a27b16e0ce89c047f321752baa25bf4c",
++        "git_blob": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b"
+       },
+       {
+         "path": "tools/lint.py",
+-        "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+-        "bytes": 36509
++        "bytes": 65320,
++        "sha256": "645bbcc96e42ac63cff41ed7d66c285e5e08a56fed3b77a5731b5b5557f6f044",
++        "git_blob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5"
+       },
+       {
+         "path": "tools/main_sync.py",
+-        "git_blob": "9472ce68d2b8cbba1b82c8a2f131313caeccdf1f",
+-        "bytes": 23415
++        "bytes": 23415,
++        "sha256": "9dacadbb9d142f4cfb942c465b7b540ada502878817b2805f848d1153a27e129",
++        "git_blob": "9472ce68d2b8cbba1b82c8a2f131313caeccdf1f"
+       },
+       {
+         "path": "tools/merge_by_git",
+-        "git_blob": "bb5d30e4edaabeeaf4569efadd8c0985c2680036",
+-        "bytes": 229
++        "bytes": 229,
++        "sha256": "7eecb5f828beab5a652c5f844059934170c2d1a7d647bf45373935348748d2c5",
++        "git_blob": "bb5d30e4edaabeeaf4569efadd8c0985c2680036"
+       },
+       {
+         "path": "tools/merger.v2",
+-        "git_blob": "cacaea4a2ecd3777ddb0fd70a2d64f99e12b3a7a",
+-        "bytes": 108
++        "bytes": 108,
++        "sha256": "834cdc0c02533e7fa923c1572841f1194c46e7b9b1a9363ae638d714c30ed155",
++        "git_blob": "cacaea4a2ecd3777ddb0fd70a2d64f99e12b3a7a"
+       },
+       {
+         "path": "tools/merger.v3",
+-        "git_blob": "a335b558a56b78c5250d74c6169333404584ee56",
+-        "bytes": 81
++        "bytes": 81,
++        "sha256": "57aec2b27426050a98991e3eb69f2fc49211bb444b1329dc7afd75bd310866cc",
++        "git_blob": "a335b558a56b78c5250d74c6169333404584ee56"
+       },
+       {
+         "path": "tools/merger_backoff.sh",
+-        "git_blob": "bbb2ca308ff305676e54943c0e1bf268e856edc7",
+-        "bytes": 4222
++        "bytes": 5396,
++        "sha256": "63b31c4c9b54963f97e1592b7bf1243dd559c0e837db3323ae48e3bec2c66bcb",
++        "git_blob": "07bfb3594a1895f180ec0a0b36b9af1e2b8c2fac"
+       },
+       {
+         "path": "tools/merger_batch_dispatch.sh",
+-        "git_blob": "68b5abc7fcc4c3ea6b01ce6a0ecf9fcd509599fb",
+-        "bytes": 3620
++        "bytes": 3620,
++        "sha256": "a2cfab6d5384d5e8b7259cd9804eb3369f2ae95eb6b8becf57d13b97c7f1c762",
++        "git_blob": "68b5abc7fcc4c3ea6b01ce6a0ecf9fcd509599fb"
+       },
+       {
+         "path": "tools/merger_handoff.sh",
+-        "git_blob": "c1291fa864869b3b21171a198d43c7769a02cf64",
+-        "bytes": 1503
++        "bytes": 1503,
++        "sha256": "96727309fb24e144ed45a5de4357e6acd3af5245500a3cb560a451d90c2d92e5",
++        "git_blob": "c1291fa864869b3b21171a198d43c7769a02cf64"
+       },
+       {
+         "path": "tools/merger_hold.txt",
+-        "git_blob": "7d53c8188536379e5de74565e8c1227683b3e32c",
+-        "bytes": 8596
++        "bytes": 8596,
++        "sha256": "31d4dc314fc9ca08ac8ce36fc2e88f8e8552b5837c4fcae3a48b9f985a10d9e7",
++        "git_blob": "7d53c8188536379e5de74565e8c1227683b3e32c"
+       },
+       {
+         "path": "tools/merger_loop.sh",
+-        "git_blob": "84d00f43a780d8cb7129dd3b7a584b2dc5bd19be",
+-        "bytes": 105345
++        "bytes": 112975,
++        "sha256": "dbb6dfea08b64fb08af49407bcce07f7d67bfd19c0294e06ad52e50851b8f3ea",
++        "git_blob": "9646eb8d930e735ec98e955c41b860b9089fb1cb"
+       },
+       {
+         "path": "tools/merger_order.sh",
+-        "git_blob": "8a2828b3cb8c057fb15661248a4330374147a6b9",
+-        "bytes": 13753
++        "bytes": 13753,
++        "sha256": "b74ff53d3e927212bf1fe6e2b5f47364075c04de6081a8ab58a4b1b94b491d06",
++        "git_blob": "8a2828b3cb8c057fb15661248a4330374147a6b9"
+       },
+       {
+         "path": "tools/merger_pick.sh",
+-        "git_blob": "fe9c113c1c0873d2a48b4cb6209020d1458303f6",
+-        "bytes": 13311
++        "bytes": 13311,
++        "sha256": "9bfedc1d1095ea0f6a79f7f389d8d4fa96f8c546b809b32e78bd9e55dcfdb6dd",
++        "git_blob": "fe9c113c1c0873d2a48b4cb6209020d1458303f6"
+       },
+       {
+         "path": "tools/merger_pr_read.sh",
+-        "git_blob": "c886de2c41b8eb1902ad79f1c17ccb637a1408e4",
+-        "bytes": 3512
++        "bytes": 3512,
++        "sha256": "ae7f1a14ea1084b403e22ea0096701d844a2797e71ebc54af893eaeede3a5c44",
++        "git_blob": "c886de2c41b8eb1902ad79f1c17ccb637a1408e4"
+       },
+       {
+         "path": "tools/merger_priority.txt",
+-        "git_blob": "128aec620d43ad94747acd0760ba232dc4440f37",
+-        "bytes": 4656
++        "bytes": 4656,
++        "sha256": "66fee1f604eba997509f1f2bdcfc9ddd382883b9f4159e92746b7a98a865ff8a",
++        "git_blob": "128aec620d43ad94747acd0760ba232dc4440f37"
+       },
+       {
+         "path": "tools/merger_rank.py",
+-        "git_blob": "ada9eff0a6a6c3f6a4e9c130392a0732f8df1a46",
+-        "bytes": 1395
++        "bytes": 1395,
++        "sha256": "149cb2886c4ee72c957e0d7e5b43cd9896aa5ecf6a88f216507f51d81e7ccd4f",
++        "git_blob": "ada9eff0a6a6c3f6a4e9c130392a0732f8df1a46"
+       },
+       {
+         "path": "tools/merger_spacing.sh",
+-        "git_blob": "61eb30676d8580d9dc456a2dfb11256fd947501b",
+-        "bytes": 6172
++        "bytes": 7515,
++        "sha256": "d360be3811d492ac21228c31f91bdf1c3d7032e17edd7314252f91d07d71180e",
++        "git_blob": "2910e46bf4e17bf6dae3b1b569c412387123ce59"
+       },
+       {
+         "path": "tools/merger_step_read.sh",
+-        "git_blob": "6c0927603ad113d1e7fd01edbd5308897cd29c71",
+-        "bytes": 3976
++        "bytes": 3976,
++        "sha256": "899cb8e604b0a38f527f9d62ae580332dd2aa5791c6583ab7a6b6522d25710e5",
++        "git_blob": "6c0927603ad113d1e7fd01edbd5308897cd29c71"
+       },
+       {
+         "path": "tools/merger_takeover",
+-        "git_blob": "fa882c6a10953dbd8d068a1c0621eacc545ee2bf",
+-        "bytes": 11
++        "bytes": 11,
++        "sha256": "5a4a65a7aa8fe16cbcbbbd7301635ef099a49e4f485da3544acd954fa08e2f15",
++        "git_blob": "fa882c6a10953dbd8d068a1c0621eacc545ee2bf"
+       },
+       {
+         "path": "tools/merger_turn.py",
+-        "git_blob": "48e0f123fed82c923667751a89e7e47229c2e5d8",
+-        "bytes": 15349
++        "bytes": 15349,
++        "sha256": "25a9015d966cc435e10d83ce431685570595f1271d0db0e34eb271847ce3cd86",
++        "git_blob": "48e0f123fed82c923667751a89e7e47229c2e5d8"
+       },
+       {
+         "path": "tools/merger_workers.sh",
+-        "git_blob": "3b011a3ca98e78c1056c6f3c510ec085ed54b9bb",
+-        "bytes": 21577
++        "bytes": 22205,
++        "sha256": "9124f658849567632b2388c76928132264942b9e9c0d818878b74702b830c0a6",
++        "git_blob": "ac0d9e6a223d315fb37030f5af7919c40423c148"
+       },
+       {
+         "path": "tools/oma.sh",
+-        "git_blob": "d023ad5b981475bad0170d1ce3b885a989f2c76a",
+-        "bytes": 154458
++        "bytes": 162437,
++        "sha256": "fd9f78790ad4f317fb66d3b29e764bea815e29ce8cd47bb0ec04d5201d458d63",
++        "git_blob": "311ccd76e149dd65b5c2234d61c728a09030a493"
+       },
+       {
+         "path": "tools/oma_audit.lean",
+-        "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b",
+-        "bytes": 2563
++        "bytes": 2563,
++        "sha256": "d473a98797e10a52126c5960dcdd64c54fe1fb85124b8c4abecb6428d8da820f",
++        "git_blob": "9015b86e89b0de2725b18088f46a3bdc330b3a7b"
+       },
+       {
+         "path": "tools/oma_guard.lean",
+-        "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2",
+-        "bytes": 7009
++        "bytes": 7009,
++        "sha256": "026b6e1bdd86b2653ee7ab580fd74037478e3eadae20ccc4942900ce3b9e2d8f",
++        "git_blob": "b706f59bb5a3532a0bbff16dc0ca4003d4095aa2"
+       },
+       {
+         "path": "tools/oma_stage.lean",
+-        "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+-        "bytes": 3990
++        "bytes": 3990,
++        "sha256": "ccf2bd27bc87570ee91426abbac757757239c7a3087beacadca12d784c4610f4",
++        "git_blob": "e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+       },
+       {
+         "path": "tools/pending_index.py",
+-        "git_blob": "411408d0c802a50bf7143f0c34fd6f39d44c5900",
+-        "bytes": 16585
++        "bytes": 16585,
++        "sha256": "99882735788a7f5720972ac97f8dbfa7d2c44b374bce91e35861174b59523f34",
++        "git_blob": "411408d0c802a50bf7143f0c34fd6f39d44c5900"
++      },
++      {
++        "path": "tools/pending_items.py",
++        "bytes": 5881,
++        "sha256": "c0ea9e4665aca5b37eeb5652a49abacaa58fdb62165526197924f010c821ca2e",
++        "git_blob": "0ddcf8f26006b615743b71b36d46d35ea20c40eb"
+       },
+       {
+         "path": "tools/pending_states.py",
+-        "git_blob": "18fdbe9ec975c1f9f43e0213a28f0e3a24ddba3d",
+-        "bytes": 3698
++        "bytes": 4916,
++        "sha256": "3871163e1707b9a2ece58b27875be2bd2f0b9c1642bd7b398854ae0468a8883c",
++        "git_blob": "8bea4f8d77d9e54b5d60533b43886fb87a6c6cdd"
+       },
+       {
+         "path": "tools/physics_check.py",
+-        "git_blob": "2a75f4bc5b0d4628d3a5bb42ed65677db5e15290",
+-        "bytes": 9181
++        "bytes": 9181,
++        "sha256": "d8088bf3b06c894b3fa345c5f7f3bcb8e02d04996f013074932c5737e1a333f6",
++        "git_blob": "2a75f4bc5b0d4628d3a5bb42ed65677db5e15290"
+       },
+       {
+         "path": "tools/physics_claim.py",
+-        "git_blob": "d14c3c0b475c7000434c1216c844979edf073f20",
+-        "bytes": 5980
++        "bytes": 5980,
++        "sha256": "d430923fee49f9f8bf3ccad22688d5a38a488ac933a56506307cfc4b1103a099",
++        "git_blob": "d14c3c0b475c7000434c1216c844979edf073f20"
+       },
+       {
+         "path": "tools/physics_curate.py",
+-        "git_blob": "f8868228ca9c0e4f003e1675c82da48011541142",
+-        "bytes": 6824
++        "bytes": 6824,
++        "sha256": "8bc101c1f8487e4179dc8ec5c2fee5b160cc96b3d6bff232d668f3d67edc260a",
++        "git_blob": "f8868228ca9c0e4f003e1675c82da48011541142"
+       },
+       {
+         "path": "tools/physics_evidence_check.py",
+-        "git_blob": "ed567462714c132b280411849e203a8fd3f6f5cb",
+-        "bytes": 8785
++        "bytes": 8785,
++        "sha256": "3c3d569d50204877979de9d79927932bdb1f3a6155dbf11c1fe7481ec756cdad",
++        "git_blob": "ed567462714c132b280411849e203a8fd3f6f5cb"
++      },
++      {
++        "path": "tools/physics_merge.py",
++        "bytes": 47296,
++        "sha256": "52ad7fe72cb09bea263add557b92193e271cc65c8b808e4aeac05d814cb12a44",
++        "git_blob": "66216284af9c4250af3523de3d950ab6ff4eda03"
+       },
+       {
+         "path": "tools/physics_record.py",
+-        "git_blob": "478c147ba41d540f3d4adb7f6efef0cdc0ce5811",
+-        "bytes": 4139
++        "bytes": 5908,
++        "sha256": "9c35df5eb9139a7783c99f05f91723105eec078a8dd4da4659dce85b00f7d076",
++        "git_blob": "83efe0c868c15e8adb308603273188c45a0d8f93"
+       },
+       {
+         "path": "tools/physics_requirements.txt",
+-        "git_blob": "0b91e6f624d8338ddb4c30480a784c2bb895742a",
+-        "bytes": 27
++        "bytes": 27,
++        "sha256": "ba0c7bb96b070e12d33614fd81acaf5e7ed41f510691ab5c85a1d8b5b9c1e0c3",
++        "git_blob": "0b91e6f624d8338ddb4c30480a784c2bb895742a"
+       },
+       {
+         "path": "tools/physics_run.sh",
+-        "git_blob": "d47dda072d29d1e78c66f0ed80df3731e7e3093c",
+-        "bytes": 4171
++        "bytes": 4549,
++        "sha256": "0c660255bd552abc0d65265ede9751ce37a7c37d410c6ae5e836b053e1237d72",
++        "git_blob": "20f529dd67a43a0121acaf7335fd54cdab43514c"
+       },
+       {
+         "path": "tools/proof_checkout.py",
+-        "git_blob": "a76434322d636a059bee6892d474ebcd23d03242",
+-        "bytes": 2185
++        "bytes": 2185,
++        "sha256": "138598dcd3775f86855808a73f195787438758b8ad52289a773706e3bde853b1",
++        "git_blob": "a76434322d636a059bee6892d474ebcd23d03242"
+       },
+       {
+         "path": "tools/prooflen.py",
+-        "git_blob": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264",
+-        "bytes": 1726
++        "bytes": 17880,
++        "sha256": "2b5a264e2d8732d1d51abac5ac1aa288c6fe5ab362f49298e2eb039bc05daeda",
++        "git_blob": "451106b8092cbb732def3f27fff540e24bce4942"
+       },
+       {
+         "path": "tools/proposal_check.py",
+-        "git_blob": "4b7ee3eb3e81689b81e9865899fd61fd0c2947db",
+-        "bytes": 6797
++        "bytes": 6797,
++        "sha256": "204458f61c5514d4e192661aa80bc0aa479a51cf46ffdf3cf29f43a6f366789f",
++        "git_blob": "4b7ee3eb3e81689b81e9865899fd61fd0c2947db"
+       },
+       {
+         "path": "tools/proposal_vote.py",
+-        "git_blob": "36a2d134d1baf2a2e17fb1bfc1ff2c940414e0c8",
+-        "bytes": 18239
++        "bytes": 18239,
++        "sha256": "9cbf07091045015a61c03255d2e964f65cc6bd9818f43b87e017ffa9c373313a",
++        "git_blob": "36a2d134d1baf2a2e17fb1bfc1ff2c940414e0c8"
+       },
+       {
+         "path": "tools/publication_guard.py",
+-        "git_blob": "8b3216b947aaf966de5a72d1c32cef3d85a3a47a",
+-        "bytes": 6210
++        "bytes": 6210,
++        "sha256": "edabfe0246ec6516b426fdb8d3e005f3db02bb4e7ab53e7e1e833e2678ca902b",
++        "git_blob": "8b3216b947aaf966de5a72d1c32cef3d85a3a47a"
+       },
+       {
+         "path": "tools/rejected_diff.sh",
+-        "git_blob": "214251ca74eba78a895ba2932d810029869a73e6",
+-        "bytes": 2164
++        "bytes": 2164,
++        "sha256": "b043246f3ec979da9f88ff93fa9538cfd6f191afeedbd8a30de8146f0895c85e",
++        "git_blob": "214251ca74eba78a895ba2932d810029869a73e6"
++      },
++      {
++        "path": "tools/reopen_filed_early.py",
++        "bytes": 21254,
++        "sha256": "1414c3cdf7d01484cd80134434ad216d23f58bdf408864fd88d24c75df2db7be",
++        "git_blob": "555fdba82ecb58c989500c9b272146ea8f75ad79"
+       },
+       {
+         "path": "tools/requeue.tsv",
+-        "git_blob": "910d6cd6c7e96df8bb3610dde45da97b3b13b38f",
+-        "bytes": 178065
++        "bytes": 178065,
++        "sha256": "8ee21ea320c93eaeace06ad478740f25db78b07731e6f20057ed9badef63f14d",
++        "git_blob": "910d6cd6c7e96df8bb3610dde45da97b3b13b38f"
+       },
+       {
+         "path": "tools/review_vote.py",
+-        "git_blob": "a20ef48c1eaf306a82e07e72a31860502e607fe6",
+-        "bytes": 38009
++        "bytes": 40172,
++        "sha256": "acffdc840656686b59b4eb7fdf370da5b5f9d2d5d1fc78a346328353630f586c",
++        "git_blob": "44767aec21ad1f8e6c72c3f02ee149ec055fa479"
+       },
+       {
+         "path": "tools/shadow_replay.mjs",
+-        "git_blob": "7d130d73e237116e52248751a239f274e6d72e1b",
+-        "bytes": 4975
++        "bytes": 4975,
++        "sha256": "e3389fd6ad98b54eac6dcb1e5ad6450073b42e3d5199465d06daed11cb12655c",
++        "git_blob": "7d130d73e237116e52248751a239f274e6d72e1b"
+       },
+       {
+         "path": "tools/shadow_replay_input.sh",
+-        "git_blob": "0b327a31ad51bfbc9cc2c96a2d22f2f2052d740c",
+-        "bytes": 3346
++        "bytes": 3346,
++        "sha256": "3d01faf73782f8eab80c105a306911b1402df8b07948f31d06248faba1ca51b9",
++        "git_blob": "0b327a31ad51bfbc9cc2c96a2d22f2f2052d740c"
+       },
+       {
+         "path": "tools/site_batch.sh",
+-        "git_blob": "706b0dc167e550e70280a4713d30706144ccc256",
+-        "bytes": 180397
++        "bytes": 183906,
++        "sha256": "7dd764cd7aeba189fa8a445d2d85717d21c5b01ab443484a0484a8639d7063c4",
++        "git_blob": "6114e4700d70e931f1810d2ed2e247cb828a6ebd"
+       },
+       {
+         "path": "tools/site_batch_remote.sh",
+-        "git_blob": "4eb7cb3593eb501c05cab4224636bd74c5a25cd1",
+-        "bytes": 81875
++        "bytes": 81875,
++        "sha256": "c4988f86a9b1e14102a8cb40cafe9ef56769a989ee7904e84e70bb836126c9bb",
++        "git_blob": "4eb7cb3593eb501c05cab4224636bd74c5a25cd1"
+       },
+       {
+         "path": "tools/site_lane.sh",
+-        "git_blob": "0fc38b63c5f3b248982f9b8b2d750c59d383c94b",
+-        "bytes": 8009
++        "bytes": 8009,
++        "sha256": "ccd4f475c583f09aa82e855cf78d4796376959de283b9dbe0c278fb6b42d5627",
++        "git_blob": "0fc38b63c5f3b248982f9b8b2d750c59d383c94b"
+       },
+       {
+         "path": "tools/site_receipt.sh",
+-        "git_blob": "d32e7755619ee45cfdcc848a6d568ee058ce49a6",
+-        "bytes": 23731
++        "bytes": 23731,
++        "sha256": "3c137174efe5009b012debe58234f3fedb433cffb05639d24300ee32ab1a7d87",
++        "git_blob": "d32e7755619ee45cfdcc848a6d568ee058ce49a6"
+       },
+       {
+         "path": "tools/site_split.sh",
+-        "git_blob": "7a391b35e1d7d60afb97d7de2495e5a2a810fafd",
+-        "bytes": 67923
++        "bytes": 67923,
++        "sha256": "ebcaafd656a2e9c87dd1eba5cb8c879834fd4cba29bb64ad3de7df861f394e22",
++        "git_blob": "7a391b35e1d7d60afb97d7de2495e5a2a810fafd"
+       },
+       {
+         "path": "tools/sweep_dead.py",
+-        "git_blob": "d7661aca55384d36d4ba1c07c713c3cecb329d1c",
+-        "bytes": 62526
++        "bytes": 62747,
++        "sha256": "e6e49402d4ad9b91b6fa8b028c4a7b5792fb6a5d986654d1e2ed1a35927732e6",
++        "git_blob": "5cdc53e67b5866cf3dc1c874e4ac459641305206"
++      },
++      {
++        "path": "tools/taken_batches.sh",
++        "bytes": 4383,
++        "sha256": "9777f6aad06f48e616a9f21d59962cf8369a4c36c7714c9fea0de01eb479f13f",
++        "git_blob": "b3c7e18a5e2e3730ec79aea88dc8b765a0b2f54c"
+       },
+       {
+         "path": "tools/verdict_one.sh",
+-        "git_blob": "309e9b82a77644cacddb8b39c88c83e68c4f582b",
+-        "bytes": 58587
++        "bytes": 75204,
++        "sha256": "5effcd2f5ca5c5be772d5cdb8a625b92646bc16c842db7db61fb1ec7954b78cf",
++        "git_blob": "f555a9c40834af773d5c22f455a707b2d1eef8af"
+       },
+       {
+         "path": "tools/verify_writer_head.py",
+-        "git_blob": "2613f2d32f794bb943531701d54ac6fa4080f36e",
+-        "bytes": 6570
++        "bytes": 6874,
++        "sha256": "63640ecb7585fa81202fe47a65c09497160af077aee8562745b356f0e90b4ab1",
++        "git_blob": "1b3ea660ff30108687623678cc26ead3389d19a6"
++      },
++      {
++        "path": "tools/wiki_goal.py",
++        "bytes": 1490,
++        "sha256": "748b862b73a97d656cd91f4caa68c1c1ce9edd65b94c7e05f7fa71b8cb349b44",
++        "git_blob": "73acd94f6e1219a4353cf4992c1dc59918d3cebe"
+       },
+       {
+         "path": "tools/writer_admission.py",
+-        "git_blob": "8cf4a4b10c0b49794d7f0a15286ade915f1cfafe",
+-        "bytes": 12681
++        "bytes": 12681,
++        "sha256": "6c0a058121114c054c0a1555c322d352e0a91eddc6bb17e5e04b9c4a0a00b02c",
++        "git_blob": "8cf4a4b10c0b49794d7f0a15286ade915f1cfafe"
+       },
+       {
+         "path": "tools/writer_credit.py",
+-        "git_blob": "426bb942af70acabcb1799df7738942f2cafd5f2",
+-        "bytes": 3519
++        "bytes": 3519,
++        "sha256": "a4fb0146dcdcf5f5e588805129475f961a7d1e4adf0f3425aca080e2ec2d5e4f",
++        "git_blob": "426bb942af70acabcb1799df7738942f2cafd5f2"
+       },
+       {
+         "path": "tools/writer_paths.py",
+-        "git_blob": "948b781f1dfc85417cd137bd8bd9ac8fa43a4d54",
+-        "bytes": 3257
++        "bytes": 3257,
++        "sha256": "37878b4a55f82397794a31d9f6e2e899c0c383ccd58ccf983af788a290de85e5",
++        "git_blob": "948b781f1dfc85417cd137bd8bd9ac8fa43a4d54"
+       },
+       {
+         "path": "tools/writer_publish.py",
+-        "git_blob": "d1944c01ab4ee80849f207592684aeb3528a6a7e",
+-        "bytes": 33276
++        "bytes": 33287,
++        "sha256": "343a47ad33658fae99d410052b3ade426d6a661cf8079f1fd36ca84959122dbf",
++        "git_blob": "8fe3b48090135e3b98ca5459999632d1251ca875"
+       },
+       {
+         "path": "tools/writeup_check.py",
+-        "git_blob": "ff8c1ad9665c0ac68c82ce7a0edab6a7f272e9d0",
+-        "bytes": 3627
++        "bytes": 3627,
++        "sha256": "0b523e120b10a07b6d0530eee636a0ef7bc833e43c9fcee0eca08ace29a79898",
++        "git_blob": "ff8c1ad9665c0ac68c82ce7a0edab6a7f272e9d0"
+       },
+       {
+         "path": "data/catalog.json",
+-        "git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+-        "bytes": 3585891
++        "bytes": 3585968,
++        "sha256": "a037b4bd39441b59c25580d4679d790e6a980e6b6a2c8c63f594d753bde6ceb7",
++        "git_blob": "10e6e697b302cac7a54d10e514cf5295230a034a"
+       },
+       {
+         "path": "data/extra.json",
+-        "git_blob": "59b2553869490d189666e27e2829ef474745ade8",
+-        "bytes": 444626
++        "bytes": 444626,
++        "sha256": "e48871bb7f1b00596561f85b02328f17b5991562b57fbbd0fe9cc932d7a56a0a",
++        "git_blob": "59b2553869490d189666e27e2829ef474745ade8"
+       },
+       {
+         "path": "data/extra2.json",
+-        "git_blob": "f1023327246b38c6ee483d1b18d4270071dc0b2d",
+-        "bytes": 12262324
++        "bytes": 12262324,
++        "sha256": "3cc27dfb3b289d7e5c9134dc07587d192578e73e7d4818effad85d75d97a1923",
++        "git_blob": "f1023327246b38c6ee483d1b18d4270071dc0b2d"
+       },
+       {
+         "path": "data/extra3.json.gz",
+-        "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635",
+-        "bytes": 14029524
++        "bytes": 14029524,
++        "sha256": "4e11e7ac496237d2d45725701ddd92ea9cf95a5b8938934182d0796018724a84",
++        "git_blob": "7668ef6da2e272c866a4a99fba4a81da7de9c635"
+       },
+       {
+         "path": "data/placeholders.json",
+-        "git_blob": "c7e3a90b0b2fa2534c58799709dbd2416c98ab3a",
+-        "bytes": 16891
++        "bytes": 17194,
++        "sha256": "0e41abb773b4e029b73bf9e36c922311a8e90066482d738d4a1063929db60334",
++        "git_blob": "472e3dbffd748bf8a7c9a7b115bae2c4691117c9"
+       }
+     ]
+   },
+@@ -583,112 +711,134 @@
+     },
+     {
+       "id": "quadrant",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Quadrant.lean",
+-      "bytes": 98878,
+-      "git_blob": "d8483ae13e19939a6d98ea32edf62972482128d3",
+-      "sha256": "4c340ec18eed26433b2c1cfd0bc637bac828cf9c5afe58f1b67f888e01236f47",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2",
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.lean",
++      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean",
++      "bytes": 99130,
++      "sha256": "515a5c39f306e3d02c6e28c15a724c78b9970126afb724c20f0b3b988e188386",
++      "git_blob": "33b38ef549824f412fa504da77437af53cb1b577",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
+       "imports": [
+         "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2"
+       ],
+-      "hypothesis_count": 2,
++      "hypothesis_count": 4,
+       "expected": {
+         "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
+         "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2"
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
+       }
+     },
+     {
+       "id": "intermediate",
+-      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Intermediate.lean",
+-      "bytes": 98872,
+-      "git_blob": "69832bf307d641eeecd6dc79139328c9945ac3ae",
+-      "sha256": "c08e061807db83911cc7b5e4e28be4c17ebe4cb711139fa395bd74e3aa1d197e",
+-      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2"
+-      ],
+-      "hypothesis_count": 3,
++      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Intermediate.lean",
++      "bytes": 99014,
++      "sha256": "1ad2436c4751a41895451a9a882087d2d73e0fc47b0e35ad5d7216747ad26da4",
++      "git_blob": "3a6db6571ed8d8e7f68e4daf7de4014ab1f84d90",
++      "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2"
++      ],
++      "hypothesis_count": 4,
+       "expected": {
+         "type": "reduction",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1",
+-        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1",
++        "theorem": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+-        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++        "module": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+       }
+     },
+     {
+-      "id": "leaf03",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H1.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Leaf03.lean",
+-      "bytes": 459084,
+-      "sha256": "9570b29cfcd7c34a1ce4b64f264d017140e001f7686ccfc360ab9e49c95cfa6e",
+-      "git_blob": "19ee2d8f4e10cae217074b57484359d11ce35452",
+-      "module": "E107Group163OriginalLeaf03_82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++      "id": "leaf06",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf06.lean",
++      "bytes": 482324,
++      "sha256": "dae76081699517ee3dd8b0ee4543a46c871d45f42ddf95ffb58db3847505707a",
++      "git_blob": "bc698557a921c9157621abcf04d9b7a4106a0c75",
++      "module": "E107Group256OriginalLeaf06_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H1",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H1",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     },
+     {
+-      "id": "leaf04",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H2.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Leaf04.lean",
+-      "bytes": 491291,
+-      "sha256": "5118d2946d2897ccab1c7a8af5fe2a994469e4b9946da4076282907d1dc10dfd",
+-      "git_blob": "9592d4687a7424e3629bcedbe3d984a8c8a66393",
+-      "module": "E107Group163OriginalLeaf04_82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++      "id": "leaf07",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H2.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf07.lean",
++      "bytes": 455098,
++      "sha256": "5602ecb233d7b25f2d18c6a90b46b9978d4e4c4d32d64e5d38d2652148554940",
++      "git_blob": "206b703c61c63416a64c1675470ad939d8641781",
++      "module": "E107Group256OriginalLeaf07_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H2",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H2",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+     },
+     {
+-      "id": "leaf05",
+-      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3.lean",
+-      "source_path": "lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean",
+-      "bytes": 4056,
+-      "git_blob": "d356df1cf3181c96a4fe20ac26b86b3c89030d8d",
+-      "sha256": "4f1b2a558bcef73bea8f8cc6dfc2b4d72c3d5dcecbfeb0152f7c831674df879f",
+-      "module": "E107Case255Leaf82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
++      "id": "leaf08",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H3.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf08.lean",
++      "bytes": 466074,
++      "sha256": "c47ea769c6539e0bde488ab4519ccabd50601ef6f430f66e824d7766581ae35b",
++      "git_blob": "2cf5b362987dafacdf1460810181c15ccf753661",
++      "module": "E107Group256OriginalLeaf08_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
+       ],
+       "hypothesis_count": 0,
+       "expected": {
+         "type": "step",
+-        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H1.R2.H2.R1.H3",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H3",
+         "theorem": "OMA.solution",
+-        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1",
+-        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
++        "verdict": "accepted",
++        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
++      }
++    },
++    {
++      "id": "leaf09",
++      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H4.lean",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Leaf09.lean",
++      "bytes": 424882,
++      "sha256": "b2d16d75cef701251d013b32712f8061109eba944c4a149629fd9a57855408ab",
++      "git_blob": "688f546db7e2503a915dbcddebf2dac30463d0d7",
++      "module": "E107Group256OriginalLeaf09_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++      ],
++      "hypothesis_count": 0,
++      "expected": {
++        "type": "step",
++        "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2.R2.H2.R2.H1.R1.H4",
++        "theorem": "OMA.solution",
++        "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1",
++        "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
+         "verdict": "accepted",
+         "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound"
+       }
+@@ -714,7 +864,7 @@
+       "--json"
+     ]
+   },
+-  "workflow_path": ".github/workflows/e107-packet-group163-82f0.yml",
++  "workflow_path": ".github/workflows/e107-packet-group256-8738.yml",
+   "provenance": {
+     "original_accepted_root_blob": "a886cd9b3bd214dbc45461a2d125921943bc177d",
+     "original_accepted_root_sha256": "0b7a5bee434d46ccdf614e83a20e36f368a5b49abaf551540556b6de75570a39",
+@@ -972,77 +1122,163 @@
+       "complete_990_scope_claimed": false,
+       "registered_H2_proved": false,
+       "publication_scope_claimed": false
++    },
++    "group256": {
++      "session": "sess-20261214-0409-8738",
++      "claim_commit": "8f83c5658fc8c767bd6a825dbb3789d22f36cd8c",
++      "source_checkpoint": "b5012b2d734fa405d1414527f566b47cf9d79d0d",
++      "source_manifest_sha256": "9650ad89c9497a6382507a70c84401a4b5da7e294ba06175668dfbd1c64d4fb6",
++      "baseline_group163": {
++        "check.py": "157ca1b9adf40c9e521dc8e79458238f93994c868a60a6f09da7448fd2e09129",
++        "request.json": "efd74bbcce5ec903ccc6ec26ede0093bbf5bf378c4be74c57eb912a2c8b0a1ff",
++        "e107-packet-group163-82f0.yml": "cbccc8478a51a833fa8c829fb4f1d95b3972fc6a02a38bd0ae0c12165eb51401",
++        "staging-manifest.json": "e33c0d828eb0be5caea9d8af3d014df8fb4792006300a8e592615eeeb50937c5"
++      },
++      "baseline_upstream_commit": "e1153699066dbbc514af8075a7af96bf1d6ac733",
++      "current_upstream_commit": "cbfc926c659efff8efbed5ce5b9bbbbc96d38f7a",
++      "original_bank_checkpoint": "b6e1c930043bbd5dbd883a7db46735e5ce6b2135",
++      "read_only_prerequisites": [
++        {
++          "path": "lemmas/E107Session82f0/Prototype/Root.lean",
++          "bytes": 330553,
++          "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
++          "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32",
++          "read_only": true
++        },
++        {
++          "path": "lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean",
++          "bytes": 99130,
++          "sha256": "515a5c39f306e3d02c6e28c15a724c78b9970126afb724c20f0b3b988e188386",
++          "git_blob": "33b38ef549824f412fa504da77437af53cb1b577",
++          "read_only": true
++        }
++      ],
++      "original_leaf_intervals": [
++        [
++          256,
++          292
++        ],
++        [
++          292,
++          312
++        ],
++        [
++          312,
++          360
++        ],
++        [
++          360,
++          366
++        ]
++      ],
++      "closed_interval": [
++        256,
++        366
++      ],
++      "inventories": {
++        "stock_checks": 7,
++        "native_sources": 12,
++        "generated_audits": 5,
++        "strict_compiler_fresh_kernel_pairs": 17,
++        "public_type_examples": 21,
++        "ordered_native_axiom_reports": 37,
++        "positioned_native_audit_messages": 74,
++        "raw_commands_if_complete": 41
++      },
++      "source_changes": "Only one documented ! header byte per original reducer/leaf; wrappers insert only64 namespace bytes; closure applies original four-premise reducer to exactly four wrapper solutions.",
++      "all_original_credits_preserved": true,
++      "only_closed_target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++      "complete_990_scope_claimed": false,
++      "registered_H2_proved": false,
++      "publication_scope_claimed": false,
++      "fresh_then_current_upstream_verification_required_before_submission": true
+     }
+   },
+   "validation_sources": [
+     {
+-      "id": "wrapper03",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf03.lean",
+-      "bytes": 459148,
+-      "sha256": "febb4db8132d5f053d3c0b090d65e10eda507ac535b409467f609618dd96f676",
+-      "git_blob": "4d611872f0d7bdeffd5bfb55d4c8d098f3ae2fcf",
+-      "module": "E107Group163ValidationLeaf03_82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+-      ],
+-      "theorem": "E107Group163Leaf03_82f0.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1",
+-      "namespace": "E107Group163Leaf03_82f0",
+-      "original_stock_stage": "leaf03"
+-    },
+-    {
+-      "id": "wrapper04",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf04.lean",
+-      "bytes": 491355,
+-      "sha256": "311bd78868807ffaa06db06d47d9256965c9b9041d7bf1030e097e3a7ed6aa9d",
+-      "git_blob": "26993ff8d2cc795e1d69d193afbe9386a40d7e1f",
+-      "module": "E107Group163ValidationLeaf04_82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+-      ],
+-      "theorem": "E107Group163Leaf04_82f0.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2",
+-      "namespace": "E107Group163Leaf04_82f0",
+-      "original_stock_stage": "leaf04"
+-    },
+-    {
+-      "id": "wrapper05",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf05.lean",
+-      "bytes": 4120,
+-      "sha256": "de6ac6b1e1dcd70f08911c4920b42176483ad1a3106848d93c66071023c843e6",
+-      "git_blob": "664143faf2d641d08ac1f8f0b44c12a75e5f82c0",
+-      "module": "E107Group163ValidationLeaf05_82f0",
+-      "imports": [
+-        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1"
+-      ],
+-      "theorem": "E107Group163Leaf05_82f0.OMA.solution",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
+-      "namespace": "E107Group163Leaf05_82f0",
+-      "original_stock_stage": "leaf05"
++      "id": "wrapper06",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf06.lean",
++      "bytes": 482388,
++      "sha256": "100840e753f3a911622ed287cdd69ccfa90141816d4bb5d0195eb86798c10d6e",
++      "git_blob": "d549b02ede769b592303b192cea31ddbd64a0823",
++      "module": "E107Group256ValidationLeaf06_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++      ],
++      "theorem": "E107Group256Leaf06_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
++      "namespace": "E107Group256Leaf06_8738",
++      "original_stock_stage": "leaf06"
++    },
++    {
++      "id": "wrapper07",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf07.lean",
++      "bytes": 455162,
++      "sha256": "fd68b9fee3774b215cd7956cd0e27f49afc7c2655e5f04f55b897558c0e3a5bc",
++      "git_blob": "60e872e05ab6cfd4e524c91945c1499991fa96b0",
++      "module": "E107Group256ValidationLeaf07_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++      ],
++      "theorem": "E107Group256Leaf07_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
++      "namespace": "E107Group256Leaf07_8738",
++      "original_stock_stage": "leaf07"
++    },
++    {
++      "id": "wrapper08",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf08.lean",
++      "bytes": 466138,
++      "sha256": "a64420b3ea1507770ff498b030753d603bfaf0a39f31788beb25de2610bb1cfe",
++      "git_blob": "b4315b30a442ac32a5bfc7effc7a5d475cea5bfe",
++      "module": "E107Group256ValidationLeaf08_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++      ],
++      "theorem": "E107Group256Leaf08_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
++      "namespace": "E107Group256Leaf08_8738",
++      "original_stock_stage": "leaf08"
++    },
++    {
++      "id": "wrapper09",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf09.lean",
++      "bytes": 424946,
++      "sha256": "279456d1d26448a99e311cc9163f79dc97039efba08158681757510656b89671",
++      "git_blob": "7f1a168cec032abd807effb808d165305e9eb17c",
++      "module": "E107Group256ValidationLeaf09_8738",
++      "imports": [
++        "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1"
++      ],
++      "theorem": "E107Group256Leaf09_8738.OMA.solution",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
++      "namespace": "E107Group256Leaf09_8738",
++      "original_stock_stage": "leaf09"
+     },
+     {
+       "id": "close_group",
+-      "source_path": "lemmas/E107Session82f0/PacketGroups/Group163/Validation/CloseGroup.lean",
+-      "bytes": 912,
+-      "sha256": "3729ae2c6e37a5f74022157e9fcdc908100e262c1a90af462796a9a7fffc23df",
+-      "git_blob": "f38d339a175233ce97eaa0e067809d353d8c19dc",
+-      "module": "E107Group163CloseGroup82f0",
+-      "imports": [
+-        "E107Group163ValidationLeaf03_82f0",
+-        "E107Group163ValidationLeaf04_82f0",
+-        "E107Group163ValidationLeaf05_82f0"
+-      ],
+-      "theorem": "E107Group163_82f0.closed",
+-      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
++      "source_path": "lemmas/E107Session8738/PacketGroups/Group256/Validation/CloseGroup.lean",
++      "bytes": 1080,
++      "sha256": "c14b9b106b1f4567dfa1a9ff40534035c9be409660e9958854f412059d6ec283",
++      "git_blob": "9d061f98ecd1dc473d333781493d7123c33ff30f",
++      "module": "E107Group256CloseGroup8738",
++      "imports": [
++        "E107Group256ValidationLeaf06_8738",
++        "E107Group256ValidationLeaf07_8738",
++        "E107Group256ValidationLeaf08_8738",
++        "E107Group256ValidationLeaf09_8738"
++      ],
++      "theorem": "E107Group256_8738.closed",
++      "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
+       "hypothesis_count": 0
+     }
+   ],
+   "audits": [
+     {
+-      "id": "leaf03",
+-      "module": "E107Group163OriginalAudit03_82f0",
+-      "imports": [
+-        "E107Group163OriginalLeaf03_82f0"
++      "id": "leaf06",
++      "module": "E107Group256OriginalAudit06_8738",
++      "imports": [
++        "E107Group256OriginalLeaf06_8738"
+       ],
+       "examples": [
+         {
+@@ -1050,15 +1286,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1068,16 +1304,16 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+-      "id": "leaf04",
+-      "module": "E107Group163OriginalAudit04_82f0",
+-      "imports": [
+-        "E107Group163OriginalLeaf04_82f0"
++      "id": "leaf07",
++      "module": "E107Group256OriginalAudit07_8738",
++      "imports": [
++        "E107Group256OriginalLeaf07_8738"
+       ],
+       "examples": [
+         {
+@@ -1085,15 +1321,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1103,16 +1339,16 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
+-      "id": "leaf05",
+-      "module": "E107Group163OriginalAudit05_82f0",
+-      "imports": [
+-        "E107Case255Leaf82f0"
++      "id": "leaf08",
++      "module": "E107Group256OriginalAudit08_8738",
++      "imports": [
++        "E107Group256OriginalLeaf08_8738"
+       ],
+       "examples": [
+         {
+@@ -1120,15 +1356,15 @@
+           "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
+         },
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
+-          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
+           "term": "OMA.solution"
+         }
+       ],
+@@ -1138,43 +1374,104 @@
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
+         "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.main",
+-        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
+         "OMA.solution"
+       ]
+     },
+     {
++      "id": "leaf09",
++      "module": "E107Group256OriginalAudit09_8738",
++      "imports": [
++        "E107Group256OriginalLeaf09_8738"
++      ],
++      "examples": [
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.H2",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++          "term": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
++          "term": "OMA.solution"
++        }
++      ],
++      "axiom_names": [
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.refuted_iff_raw",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_start",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_extend",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2.trace_finalize",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.main",
++        "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.main",
++        "OMA.solution"
++      ]
++    },
++    {
+       "id": "combined",
+-      "module": "E107Group163CombinedAudit82f0",
+-      "imports": [
+-        "E107Group163CloseGroup82f0"
++      "module": "E107Group256CombinedAudit8738",
++      "imports": [
++        "E107Group256CloseGroup8738"
+       ],
+       "examples": [
+         {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H1",
+-          "term": "E107Group163Leaf03_82f0.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H2",
+-          "term": "E107Group163Leaf04_82f0.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2_H2_R1.H3",
+-          "term": "E107Group163Leaf05_82f0.OMA.solution"
+-        },
+-        {
+-          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H1_R2.H2",
+-          "term": "E107Group163_82f0.closed"
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H1",
++          "term": "E107Group256Leaf06_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H2",
++          "term": "E107Group256Leaf07_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H3",
++          "term": "E107Group256Leaf08_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2_H1_R1.H4",
++          "term": "E107Group256Leaf09_8738.OMA.solution"
++        },
++        {
++          "type": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1_H2_R2_H2_R2.H1",
++          "term": "E107Group256_8738.closed"
+         }
+       ],
+       "axiom_names": [
+-        "E107Group163Leaf03_82f0.OMA.solution",
+-        "E107Group163Leaf04_82f0.OMA.solution",
+-        "E107Group163Leaf05_82f0.OMA.solution",
+-        "E107Group163_82f0.closed"
++        "E107Group256Leaf06_8738.OMA.solution",
++        "E107Group256Leaf07_8738.OMA.solution",
++        "E107Group256Leaf08_8738.OMA.solution",
++        "E107Group256Leaf09_8738.OMA.solution",
++        "E107Group256_8738.closed"
+       ]
+     }
+   ],
+-  "native_seed_stock_stage": "leaf05",
+-  "proof_source_cap_bytes": 524288
++  "native_seed_stock_stage": "leaf09",
++  "proof_source_cap_bytes": 524288,
++  "pending_root_prerequisite": {
++    "status": "BLOCKED_CURRENT_LINT_REJECTS_HISTORICAL_ROOT",
++    "historical_root_source": {
++      "path": "lemmas/E107Session82f0/Prototype/Root.lean",
++      "bytes": 330553,
++      "sha256": "e75848b7f627a9191da6bddb32df06ed577527ff3f27bee609d4b94183befb08",
++      "git_blob": "23633eec61ddbefaf8a9f7bc52de4dd4a019bf32"
++    },
++    "error": "more than 300 local definitions in a reduction",
++    "independent_current_lint_review": {
++      "path": "verification/e107-reduced-9538/session-8738/group256/source-review/current-lint/review.json",
++      "bytes": 19591,
++      "sha256": "8e9dbaf43c61cde4062a5e224d9c616e93b18e45dfca8f31e17bb891c5367c3a",
++      "git_blob": "bcf70305a5648b39a059e81dfb66b64fdd372b6b"
++    },
++    "repair_owner": "sess-20261214-0409-8f15",
++    "repair_path": "lemmas/E107Session8f15/Root.lean",
++    "replacement_source_not_yet_bound": true,
++    "activation_allowed": false,
++    "restart_condition": "Independently review and verify the peer-owned replacement Root; bind its immutable source and public signature, update the source/request manifests, re-review and read back the exact gate before enabling. Preserve current checker limits."
++  }
+ }
+--- baseline/e107-packet-group163-82f0.yml
++++ e107-packet-group256-8738.yml
+@@ -1,30 +1,32 @@
+-name: E107 Group163 exact sibling and closure verification 82f0
++name: E107 Group256 exact sibling and closure verification 8738
+ on:
+   push:
+     branches: ['swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2']
+     paths:
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/group163/gate/check.py'
+-      - 'verification/e107-reduced-9538/session-82f0/canonical-packet/group163/gate/request.json'
+-      - '.github/workflows/e107-packet-group163-82f0.yml'
++      - 'verification/e107-reduced-9538/session-8738/group256/gate/check.py'
++      - 'verification/e107-reduced-9538/session-8738/group256/gate/request.json'
++      - '.github/workflows/e107-packet-group256-8738.yml'
+       - 'lemmas/E107Session82f0/Prototype/Root.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Quadrant.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Intermediate.lean'
+-      - 'lemmas/E107Session82f0/PacketSmoke/Case255/Leaf.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Leaf03.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Leaf04.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf03.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf04.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/Leaf05.lean'
+-      - 'lemmas/E107Session82f0/PacketGroups/Group163/Validation/CloseGroup.lean'
++      - 'lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Intermediate.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf06.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf07.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf08.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Leaf09.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf06.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf07.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf08.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/Leaf09.lean'
++      - 'lemmas/E107Session8738/PacketGroups/Group256/Validation/CloseGroup.lean'
+ permissions:
+   contents: read
+ jobs:
+   canonical:
+-    name: group163-stock-and-native
++    name: group256-stock-and-native
+     runs-on: ubuntu-24.04
+     timeout-minutes: 335
+     env:
+-      DRIVER: verification/e107-reduced-9538/session-82f0/canonical-packet/group163/gate
++      DRIVER: verification/e107-reduced-9538/session-8738/group256/gate
+       LEAN_NUM_THREADS: '1'
+       MALLOC_ARENA_MAX: '1'
+     steps:
+@@ -34,11 +36,11 @@
+           set -euo pipefail
+           sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+           mkdir -p "$RUNNER_TEMP/result/setup"
+-          test ! -e "$RUNNER_TEMP/e107-packet-group163-82f0.swap"
+-          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group163-82f0.swap"
+-          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group163-82f0.swap"
+-          sudo mkswap "$RUNNER_TEMP/e107-packet-group163-82f0.swap"
+-          sudo swapon "$RUNNER_TEMP/e107-packet-group163-82f0.swap"
++          test ! -e "$RUNNER_TEMP/e107-packet-group256-8738.swap"
++          sudo fallocate -l 16G "$RUNNER_TEMP/e107-packet-group256-8738.swap"
++          sudo chmod 600 "$RUNNER_TEMP/e107-packet-group256-8738.swap"
++          sudo mkswap "$RUNNER_TEMP/e107-packet-group256-8738.swap"
++          sudo swapon "$RUNNER_TEMP/e107-packet-group256-8738.swap"
+           free -h | tee "$RUNNER_TEMP/result/setup/memory.txt"
+           df -h "$RUNNER_TEMP" "$GITHUB_WORKSPACE" | tee "$RUNNER_TEMP/result/setup/disk.txt"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+@@ -47,20 +49,20 @@
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+           sparse-checkout: |
+-            /verification/e107-reduced-9538/session-82f0/canonical-packet/group163/gate/
++            /verification/e107-reduced-9538/session-8738/group256/gate/
+             /lemmas/E107Session82f0/Prototype/Root.lean
+-            /lemmas/E107Session82f0/PacketSmoke/Case255/
+-            /lemmas/E107Session82f0/PacketGroups/Group163/
+-            /.github/workflows/e107-packet-group163-82f0.yml
++            /lemmas/E107Session82f0/PacketSmoke/Case373/Quadrant.lean
++            /lemmas/E107Session8738/PacketGroups/Group256/
++            /.github/workflows/e107-packet-group256-8738.yml
+       - name: Preserve the actual workflow before setup
+         shell: bash
+         run: |
+           set -euo pipefail
+-          cp driver/.github/workflows/e107-packet-group163-82f0.yml "$RUNNER_TEMP/result/setup/workflow.yml"
++          cp driver/.github/workflows/e107-packet-group256-8738.yml "$RUNNER_TEMP/result/setup/workflow.yml"
+       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+         with:
+           repository: lefttosolve2/open-math-agents
+-          ref: e1153699066dbbc514af8075a7af96bf1d6ac733
++          ref: cbfc926c659efff8efbed5ce5b9bbbbc96d38f7a
+           path: upstream
+           persist-credentials: false
+           sparse-checkout-cone-mode: false
+@@ -101,7 +103,7 @@
+           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+           lean --version | tee "$RUNNER_TEMP/result/setup/lean-version.txt"
+           lake exe cache get > "$RUNNER_TEMP/result/setup/mathlib-cache.log" 2>&1 || { tail -80 "$RUNNER_TEMP/result/setup/mathlib-cache.log"; exit 1; }
+-      - name: Check Group163 originals and exact namespace closure
++      - name: Check Group256 originals and exact namespace closure
+         shell: bash
+         run: |
+           set -euo pipefail
+@@ -111,9 +113,9 @@
+         if: always()
+         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+         with:
+-          name: e107-packet-group163-82f0-${{ github.run_id }}-${{ github.run_attempt }}
++          name: e107-packet-group256-8738-${{ github.run_id }}-${{ github.run_attempt }}
+           path: |
+             ${{ runner.temp }}/result/
+-            driver/verification/e107-reduced-9538/session-82f0/canonical-packet/group163/gate/
++            driver/verification/e107-reduced-9538/session-8738/group256/gate/
+           retention-days: 30
+           if-no-files-found: error

@@ -21,3 +21,7 @@ Reducer suffixes follow the original registered problem ID. The remaining rows a
 Shared prerequisite: session8f15 separately owns `e107_canonical_root_leaf_inlining_8f15` at `1325e4fc33c20f01bfadf284f5ed6b719915321f`. Current lint rejects the historical Prototype/Root for410 local definitions (current limit300); their new proposed root is pending exact source review and stock/native acceptance. Historical accepted Group366 evidence remains historical evidence; new current gates must verify their actual frozen prerequisites.
 
 No all-990 proof, registered-root closure, upstream submission, or merge is asserted by this frontier.
+
+## Later ownership observation at 2026-12-14T04:52:20.589957Z
+
+Fresh shared head `9844c2375f87c13b97d294d41313f461c0f39cac` adds the prior exact8f15 Group376 [376,434) claim. Preserve that owner; the earlier row is only its timestamped snapshot. Peer Root source at ae6d33ac is independently reconstructed and passes current lint; real stock/native verification remains required. Group256 retains its three previously claimed scopes and its gate is still inactive at this checkpoint. The [434,512) interval and later intervals require a fresh full ledger check before any claim.
