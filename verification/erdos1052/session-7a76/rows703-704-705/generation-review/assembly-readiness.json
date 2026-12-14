@@ -1,0 +1,379 @@
+{
+  "schema": "e1052-h3-assembly-readiness-7a76-v1",
+  "session_id": "sess-20261214-0603-7a76",
+  "observed_utc": "2026-12-14T08:38:26Z",
+  "scope": "Read-only assembly audit. No proof, ownership, ref, submission, or checker changes.",
+  "ledger": {
+    "repository": "tharunekam/math-work",
+    "branch": "swarm/problem-Erdos1052.erdos_1052",
+    "commit": "a667168c1a34d67c8b83e6df8a1ab610a9f180da",
+    "blob": "c73e76a36d1f33af0ab63fdf81cf9308a336de75",
+    "sha256": "c977f1e295f73cd9d9fbf1052dfbae6a0fb480d3be740ffeb3b54d32ba2b79db",
+    "latest_b3e8_checkpoint": "2026-12-14T08:28:38Z"
+  },
+  "assembly_owner": {
+    "session_id": "sess-20261214-0606-b3e8",
+    "scope": "h3_registered_assembly_b3e8",
+    "claimed_utc": "2026-12-14T06:10:47Z",
+    "ownership_preserved": true
+  },
+  "registered_target": {
+    "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3",
+    "type": "OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1.H3",
+    "canonical_import": "OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H2_R1_H1_R1_H1_R1_H1_R1_H3_R2_H1_R1_H1_R1",
+    "submission_path": "proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.H3.lean",
+    "required_export": "OMA.solution",
+    "additional_RowsClosed_premise_permitted": false,
+    "canonical_upstream_commit": "fa62ce543e873bec36c21ab25d224581e746a758",
+    "canonical_reduction_blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
+    "canonical_reduction_sha256": "708988dcadb83915d26350370cdff2562b5d67608e1d9f5b2580059d718a7df4"
+  },
+  "full_root": {
+    "problem_id": "Erdos1052.erdos_1052",
+    "type": "{n | Erdos1052.IsUnitaryPerfect n}.Finite",
+    "status": "OPEN",
+    "distinction": "The finite H3 survivor-mask and exponent restriction is a registered child in the reduction tree, not finiteness of all unitary perfect numbers. Its canonical parent consumes H1, H2, H3 and H4; this audit did not determine the current proof disposition of the other siblings."
+  },
+  "assembly_interface": {
+    "numeric_core_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56",
+    "numeric_core_path": "lemmas/E1052H3Ced9/remaining/PureNumericDefault.lean",
+    "numeric_core_blob": "900aa63f3c5c4f730f6bd0cf57e7bcab624fd965",
+    "numeric_core_sha256": "a79cd8ce002cbd6c952e536a0fa31ebb0be92ad586ae40a4ac2811f1bc4e3e1c",
+    "row_count": {
+      "ordinary": 849,
+      "sixHoles": 73,
+      "total": 922
+    },
+    "row_predicate": "(WitegForest.searchMode w 53 mode).unresolved = 0",
+    "RowsClosed": "(∀ w ∈ ordinaryRows, (searchMode w 53 .ordinary).unresolved = 0) ∧ (∀ w ∈ sixHoleRows, (searchMode w 53 .sixHoles).unresolved = 0)",
+    "semantic_block_predicate": "E1052H3B3e8.IndexedRows.ClosedAt mode ws i",
+    "semantic_block_definition": "ClosedAt mode ws i := (searchMode (entry ws i) 53 mode).unresolved = 0",
+    "block_composition": "E1052H3B3e8.IndexedRows.block_append",
+    "complete_row_bridge": "E1052H3B3e8.IndexedRows.rowsClosed_of_semantic_blocks",
+    "registered_bridge": "WitegRejectedCover.registered_of_rows",
+    "expanded_contract": "E1052H3B3e8.GlueTypeGuard.registered_of_semantic_blocks",
+    "required_blocks": [
+      "Block (ClosedAt .ordinary ordinaryRows) 0 ordinaryRows.length",
+      "Block (ClosedAt .sixHoles sixHoleRows) 0 sixHoleRows.length"
+    ],
+    "packet_index_is_table_index": false,
+    "unnecessary_recheck": "The semantic bridge directly consumes verified .closed proofs; it does not require rerunning each original Boolean test.",
+    "original_statement_commit": "61fa3e91347285df3e135ed9ecc204f34b9a0f56"
+  },
+  "released_rows": [
+    {
+      "row": 607,
+      "mode": "sixHoles",
+      "base": 22621,
+      "original_table_index": 66,
+      "module": "lemmas.E1052Session7a76.Row607.Final",
+      "theorem": "E1052Session7a76.Row607.closed",
+      "type": "(WitegForest.searchMode 22621 53 .sixHoles).unresolved = 0",
+      "acceptance_commit": "2720d3065a95c307b12881611da3eccd16d95012",
+      "proof_source_evidence_commit": "c503ad715c581280379e25beb50f8b550babb3c8",
+      "proof_source_commit_kind": "frozen_candidate",
+      "final_sha256": "242e90c5675a38a053e27a97560877920a7e2a382b194bae27484f73e2c12894",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    },
+    {
+      "row": 643,
+      "mode": "sixHoles",
+      "base": 3253,
+      "original_table_index": 6,
+      "module": "lemmas.E1052Session7a76.Row643.Final",
+      "theorem": "E1052Session7a76.Row643.closed",
+      "type": "(WitegForest.searchMode 3253 53 .sixHoles).unresolved = 0",
+      "acceptance_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+      "proof_source_evidence_commit": "084e604b6df703548e387a6c533425f8db8548c4",
+      "proof_source_commit_kind": "frozen_candidate",
+      "final_sha256": "54d5b3d447f689d00f0ac05e8c3189575a6436ff7c538ec564c75ccd79548198",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    },
+    {
+      "row": 646,
+      "mode": "sixHoles",
+      "base": 6553,
+      "original_table_index": 20,
+      "module": "lemmas.E1052Session7a76.Row646.Final",
+      "theorem": "E1052Session7a76.Row646.closed",
+      "type": "(WitegForest.searchMode 6553 53 .sixHoles).unresolved = 0",
+      "acceptance_commit": "3d0821b74d88388bc774a49d5e9c8327390ce3a3",
+      "proof_source_evidence_commit": "82f1d13c0e815937f1a7f3d7308b62d40ec010a6",
+      "proof_source_commit_kind": "frozen_candidate",
+      "final_sha256": "592e7f67e6219a94419d9161ddf229cbb36f9433b8c645d55e5db44341310697",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    },
+    {
+      "row": 649,
+      "mode": "ordinary",
+      "base": 21997,
+      "original_table_index": 734,
+      "module": "lemmas.E1052Session7a76.Row649.Final",
+      "theorem": "E1052Session7a76.Row649.closed",
+      "type": "(WitegForest.searchMode 21997 53 .ordinary).unresolved = 0",
+      "acceptance_commit": "716122b7ad71ef88beb0f8c8674597d1381a7dc3",
+      "proof_source_evidence_commit": "9f2c8c3730167066a82700cf8a4b65ac89fe772a",
+      "proof_source_commit_kind": "generated_source_and_receipt_publication",
+      "final_sha256": "397d8c9b74ca3881e2dd571469cd7cafaf9c1caf8e5f25cf988e244d6984272e",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    },
+    {
+      "row": 679,
+      "mode": "sixHoles",
+      "base": 19477,
+      "original_table_index": 58,
+      "module": "lemmas.E1052Session7a76.Row679.Final",
+      "theorem": "E1052Session7a76.Row679.closed",
+      "type": "(WitegForest.searchMode 19477 53 .sixHoles).unresolved = 0",
+      "acceptance_commit": "7e7e54d7927f229e9f969afff1bae13c52c4c08a",
+      "proof_source_evidence_commit": "c078104af443e51520a42192ba05d2065e002842",
+      "proof_source_commit_kind": "generated_source_and_receipt_publication",
+      "final_sha256": "8a69409f2448356a2ab8f928f7cd93be501e46c71d9ce6bb2b051c8ffb2d1aa4",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    },
+    {
+      "row": 681,
+      "mode": "ordinary",
+      "base": 7177,
+      "original_table_index": 149,
+      "module": "lemmas.E1052Session7a76.Row681.Final",
+      "theorem": "E1052Session7a76.Row681.closed",
+      "type": "(WitegForest.searchMode 7177 53 .ordinary).unresolved = 0",
+      "acceptance_commit": "7e7e54d7927f229e9f969afff1bae13c52c4c08a",
+      "proof_source_evidence_commit": "c078104af443e51520a42192ba05d2065e002842",
+      "proof_source_commit_kind": "generated_source_and_receipt_publication",
+      "final_sha256": "6c53ffa96e7530cf9c2a2b681c0070d908b503b725485351017e749154f6c36e",
+      "status": "PROVED_RELEASED_FOR_ASSEMBLY"
+    }
+  ],
+  "pending_rows": [
+    {
+      "row": 703,
+      "mode": "ordinary",
+      "base": 18013,
+      "original_table_index": 564,
+      "module": "lemmas.E1052Session7a76.Row703.Final",
+      "theorem": "E1052Session7a76.Row703.closed",
+      "type": "(WitegForest.searchMode 18013 53 .ordinary).unresolved = 0",
+      "status": "PENDING_ACTUAL_RUN_AND_INDEPENDENT_ACCEPTANCE",
+      "run_id": 49244516746,
+      "job_id": 151498988509,
+      "claim_commit": "fa6d47d0b10be51f8057bf99f62a86647745c670"
+    },
+    {
+      "row": 704,
+      "mode": "ordinary",
+      "base": 9649,
+      "original_table_index": 240,
+      "module": "lemmas.E1052Session7a76.Row704.Final",
+      "theorem": "E1052Session7a76.Row704.closed",
+      "type": "(WitegForest.searchMode 9649 53 .ordinary).unresolved = 0",
+      "status": "PENDING_ACTUAL_RUN_AND_INDEPENDENT_ACCEPTANCE",
+      "run_id": 49244516746,
+      "job_id": 151498988509,
+      "claim_commit": "fa6d47d0b10be51f8057bf99f62a86647745c670"
+    },
+    {
+      "row": 705,
+      "mode": "ordinary",
+      "base": 21881,
+      "original_table_index": 728,
+      "module": "lemmas.E1052Session7a76.Row705.Final",
+      "theorem": "E1052Session7a76.Row705.closed",
+      "type": "(WitegForest.searchMode 21881 53 .ordinary).unresolved = 0",
+      "status": "PENDING_ACTUAL_RUN_AND_INDEPENDENT_ACCEPTANCE",
+      "run_id": 49244516746,
+      "job_id": 151498988509,
+      "claim_commit": "fa6d47d0b10be51f8057bf99f62a86647745c670"
+    }
+  ],
+  "conditional_bridge_acceptance": {
+    "run_id": 49236918837,
+    "job_id": 151473903035,
+    "source_commit": "2f3c761e3363f4c250a3ab0d571fb0f9961015aa",
+    "status": "CONDITIONAL_GLUE_VERIFIED",
+    "modules": 5,
+    "commands": 16,
+    "named_axiom_reports": 14,
+    "all_commands_exit_zero": true,
+    "all_row_premises_remain_explicit": true,
+    "concrete_row_closures_supplied": 0,
+    "full_H3_proof": false,
+    "stock_verdict": null,
+    "allowed_axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "evidence": [
+      "conditional_receipt",
+      "conditional_source_binding",
+      "conditional_commands"
+    ]
+  },
+  "remaining_dependencies": [
+    {
+      "id": "complete_exact_row_cover",
+      "status": "OPEN",
+      "detail": "Collect and bind a unique exact semantic witness for every one of the 922 original mode/base/table positions, including all positions outside the historical 842-row batch. Historical remaining175 and earlier748/922 counts are not current totals. No whole-cover acceptance was found."
+    },
+    {
+      "id": "other_live_rows",
+      "status": "PEER_OWNED",
+      "detail": "Examples beyond this session's pending703/704/705: b3e8 owns706/708; a4gm owns709/714; 3beb owns710/712; 941d owns715; 9464 owns717/722/723. These are snapshot examples, not an exhaustive remaining count or a takeover invitation."
+    },
+    {
+      "id": "finite_proof_representation",
+      "status": "PENDING_ACTUAL_PREFIX_GATES_AND_COMPLETE_ASSEMBLY",
+      "detail": "The factored conditional prefix is485623bytes. The corrected pruned conditional candidate is465215bytes, leaving59073bytes under the observed524288-byte cap before concrete row evidence/integration. The latest ledger launches its own gate and a docstring-only retry of the factored prefix. Neither adds a row closure. All row coverage and exact theorem/axiom semantics must survive any final representation."
+    },
+    {
+      "id": "discharge_RowsClosed",
+      "status": "OPEN",
+      "detail": "Compose complete ordinary and sixHoles semantic blocks, obtain RowsClosed, then apply the exact registered bridge. Export OMA.solution with the registered H3 type and no extra closure premise."
+    },
+    {
+      "id": "final_stock_acceptance",
+      "status": "OPEN",
+      "detail": "Verify the actual clean standalone submission with current canonical imports, source-size/lint constraints, exact theorem guard, allowed-axiom audit and unchanged stock checker. The finite-row receipts and conditional glue receipt are not full-file stock acceptance."
+    },
+    {
+      "id": "publication",
+      "status": "NOT_READY",
+      "detail": "Preserve b3e8 assembly/publication ownership. Only an actually accepted complete H3 source is eligible for clean upstream publication; this audit authorizes no duplicate run, filing, or PR."
+    }
+  ],
+  "representation_snapshot": {
+    "factored_prefix_bytes": 485623,
+    "pruned_candidate": {
+      "blob": "e09a5604247a01fb247f96556a6fc6f68c1eef11",
+      "sha256": "da29b344783783c9d9b5724b254ddf9e5347bf2a8c2add9ca3c79ba895e27829",
+      "bytes": 465215,
+      "remaining_bytes": 59073,
+      "removed_declarations": 40,
+      "removed_bytes": 20408,
+      "latest_ledger_gate_verdict": "PENDING"
+    },
+    "prior_factored_run": {
+      "run_id": 49241967402,
+      "job_id": 151490412596,
+      "prefix_compile_and_kernel": "PASSED",
+      "contract_compile": "FAILED_MISSING_MODULE_DOCSTRING",
+      "contract_kernel": "NOT_REACHED",
+      "repair": "292-byte module comment only; new actual gate pending per latest b3e8 checkpoint"
+    },
+    "stock_rule_observation": {
+      "upstream_commit": "fa62ce543e873bec36c21ab25d224581e746a758",
+      "default_proof_cap_bytes": 524288,
+      "target_in_large_proofs_allowlist": false,
+      "lean_compile_timeout_seconds": 1800,
+      "requires_refresh_at_final_submission": true
+    },
+    "naive_flatten_warning": "For example row681's accepted modular source closure is606759bytes. That is not a measured lower bound on a carefully assembled file, but it prevents assuming a raw concatenation fits."
+  },
+  "separate_already_filed_target": {
+    "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H3",
+    "receipt": 85120,
+    "observed_state": "queued",
+    "observation_utc": "2026-12-14T08:26:00Z",
+    "distinction": "Different prime257 H3. Its prior accepted filing does not complete or duplicate this finite922-row target."
+  },
+  "metadata_only_nominees": [
+    {
+      "row": 719,
+      "status": "METADATA_ONLY_NOT_RESERVED",
+      "requires_fresh_root_claim": true
+    },
+    {
+      "row": 721,
+      "status": "METADATA_ONLY_NOT_RESERVED",
+      "requires_fresh_root_claim": true
+    },
+    {
+      "row": 724,
+      "status": "METADATA_ONLY_NOT_RESERVED",
+      "requires_fresh_root_claim": true
+    }
+  ],
+  "sources": {
+    "canonical_reduction": {
+      "blob": "462eef694d7f0a3cfb9cfe1665bcb5d54a38f66a",
+      "sha256": "708988dcadb83915d26350370cdff2562b5d67608e1d9f5b2580059d718a7df4",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/fa62ce543e873bec36c21ab25d224581e746a758/reductions/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.R2.H1.R1.H1.R1.lean",
+      "bytes": 8133
+    },
+    "formal_root": {
+      "blob": "8bf54d338ce698892379cac20cec50c8daa6f5c0",
+      "sha256": "f845b976f10ea528f28b6b561b7d074fd76d34734cd5eeb77e3b7dee8397e1d4",
+      "url": "https://github.com/google-deepmind/formal-conjectures/blob/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/ErdosProblems/1052.lean",
+      "bytes": 2842
+    },
+    "indexed_bridge": {
+      "blob": "bd30133e994f9b80f75770d3dee2584033db22fb",
+      "sha256": "7426938fa3de5d053af563f9af5c1c5faeea7770589b6f4693f5928fa0dccdcd",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/lemmas/E1052SessionB3e8/IndexedRowsB3e8.lean",
+      "bytes": 5869
+    },
+    "registered_tail": {
+      "blob": "f33cd09a4c9e4846bf1b883c98dd8b24c7224e26",
+      "sha256": "07a8a2c88fac7c5326f49fc444fcde1d7d861728576fbaf8514a54c1b6656957",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/lemmas/E1052SessionB3e8/H3SemanticTailB3e8.lean",
+      "bytes": 147514
+    },
+    "registered_guard": {
+      "blob": "d22388973b582218ab8c6c7548d0a166ecaf5fba",
+      "sha256": "a4b606a6d45d7d1ba1ff08c02c70203168ff0571f02e345a105c7f53a624891c",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/verification/erdos1052/session-b3e8/hosted-glue/sources/H3GlueTypeGuardB3e8.lean",
+      "bytes": 1566
+    },
+    "conditional_receipt": {
+      "blob": "7f5bf0fa5fb27160b0d708394383714edffc2752",
+      "sha256": "b6470eccfa83c155918c915078c7fbba845194267c434b48a00a366b0d11f925",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/verification/erdos1052/session-b3e8/hosted-glue/results/run-49236918837-attempt-1/result/conditional-glue.json",
+      "bytes": 6372
+    },
+    "conditional_source_binding": {
+      "blob": "3e6089a08dffc67bc9a4de7ffc584f8228b9103a",
+      "sha256": "0b843dbe5338049f0d4ae286ae0a4d44595f15d7b7f00ecb38a25da683369890",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/verification/erdos1052/session-b3e8/hosted-glue/results/run-49236918837-attempt-1/result/source-binding.json",
+      "bytes": 8878
+    },
+    "conditional_commands": {
+      "blob": "463f93675ae9573e36e6d21953a769907b078e8f",
+      "sha256": "c52f9a6fb47dcddc348762095e2ba860a6de022c79a5646eb22f063f2a48b4c6",
+      "url": "https://github.com/tharunekam/math-work/blob/0eef47192ed914ade45b1683f01680b0ee3bdaf1/verification/erdos1052/session-b3e8/hosted-glue/results/run-49236918837-attempt-1/result/commands.json",
+      "bytes": 37491
+    },
+    "six_row_handoff": {
+      "blob": "ac0d4459c57b133df53f4a601a8a3a727354ff09",
+      "sha256": "f166ac8dbd888a63a3a272ab0eabe2fecd6c41c4d47b0a6f83f23a677ecd8c85",
+      "url": "https://github.com/tharunekam/math-work/blob/39878865056331a20b003ac7723570f5840841f9/verification/erdos1052/session-7a76/six-row-assembly-handoff.md",
+      "bytes": 6275
+    },
+    "six_row_handoff_data": {
+      "blob": "bd56d42b65f4e9db81ba8b27757e7d11334da59f",
+      "sha256": "08e0959dd822f093acb46b83770323340f7b40edacdb8ff2cee93138cf181663",
+      "url": "https://github.com/tharunekam/math-work/blob/39878865056331a20b003ac7723570f5840841f9/verification/erdos1052/session-7a76/six-row-assembly-handoff.json",
+      "bytes": 17734
+    },
+    "lint": {
+      "blob": "eb668c302dfb3e2f68fd1913f303c6e759f6bbd5",
+      "sha256": "645bbcc96e42ac63cff41ed7d66c285e5e08a56fed3b77a5731b5b5557f6f044",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/fa62ce543e873bec36c21ab25d224581e746a758/tools/lint.py",
+      "bytes": 65320
+    },
+    "stock_checker": {
+      "blob": "864d75360e4a66aa0722620cab84810742953221",
+      "sha256": "f0e09b69ba2119176527d5d8d6feb7a601aca0bd445693715dd8e1472cf4ea66",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/fa62ce543e873bec36c21ab25d224581e746a758/tools/check.sh",
+      "bytes": 24464
+    },
+    "large_proofs": {
+      "blob": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+      "sha256": "7a9617c892e3ae0df7920a030c333b7e0b64b939b23035a7c17596a24b482c73",
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/fa62ce543e873bec36c21ab25d224581e746a758/tools/large_proofs.txt",
+      "bytes": 457
+    }
+  }
+}
+
