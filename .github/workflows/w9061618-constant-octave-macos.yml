@@ -1,0 +1,73 @@
+name: Check exact one-bit and two-bit Sidon constructions at every cutoff
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - '.github/workflows/w9061618-constant-octave-macos.yml'
+      - 'research/math-fleet/workers/w9061618/research/E39Constant*.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39Parity*.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39SparseCharges.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39PrimeWitnesses.lean'
+      - 'research/math-fleet/workers/w9061618/research/E39OddPrimeWitness.lean'
+      - 'research/math-fleet/workers/w9061618/research/OneWidthDeletion.lean'
+      - 'research/math-fleet/workers/w9061618/verification/check-constant-octave.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    timeout-minutes: 225
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE: research/math-fleet/workers/w9061618/research
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/
+            /research/math-fleet/workers/w9061618/verification/check-constant-octave.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          persist-credentials: false
+          path: formal
+      - name: Restore the exact compiler and project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results stage
+          test "$(uname -sm)" = "Darwin arm64"
+          command -v zstd >/dev/null || brew install zstd
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$native" >> "$GITHUB_PATH"
+          export PATH="$native:$PATH"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee results/compiler.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/compiler.txt
+          (cd formal && lake exe cache get Mathlib.NumberTheory.SumPrimeReciprocals Mathlib.Data.Nat.Totient Mathlib.Data.Nat.GCD.BigOperators Mathlib.Topology.Algebra.InfiniteSum.Real Mathlib.Tactic Mathlib.Analysis.Real.Sqrt Mathlib.NumberTheory.Chebyshev Mathlib.NumberTheory.Primorial Mathlib.NumberTheory.Bertrand Mathlib.Algebra.Field.ZMod Mathlib.RingTheory.IntegralDomain Mathlib.Tactic.Linarith && lake build FormalConjecturesForMathlib.Combinatorics.Basic)
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile every dependency and the original all-cutoff density theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I evidence/research/math-fleet/workers/w9061618/verification/check-constant-octave.py "evidence/$SOURCE" formal stage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: complete-constant-loss-sidon-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            stage/*.lean
+            stage/receipts/
+            results/
+          retention-days: 30

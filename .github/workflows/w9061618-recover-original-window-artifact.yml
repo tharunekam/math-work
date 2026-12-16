@@ -1,0 +1,51 @@
+name: Retain the original accepted Erdős 39 finite-window stock artifact
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-recover-original-window-artifact.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  retain:
+    runs-on: macos-26
+    timeout-minutes: 8
+    steps:
+      - name: Read and identify the original immutable archive and every member
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64, hashlib, io, json, os, pathlib, urllib.request, zipfile
+          repo = "tharunekam/math-work"
+          art = 16168415951
+          base = "https://api.github.com/repos/" + repo + "/actions/artifacts/" + str(art)
+          headers = {"Authorization":"Bearer " + os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          def fetch(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=50).read()
+          meta = json.loads(fetch(base))
+          digest = "c357597dc720dced269fa2f06947f4f9a197f681e6cc3c417fc35ac901cfb201"
+          assert meta["id"]==art and meta["workflow_run"]["id"]==48024098965 and meta["workflow_run"]["head_sha"]=="3ee3975306f06526199213b9792fda4447fabd09"
+          raw=fetch(base+"/zip")
+          assert len(raw)==meta["size_in_bytes"]==8211
+          assert hashlib.sha256(raw).hexdigest()==meta["digest"].removeprefix("sha256:")==digest
+          # Chunk the original compressed archive so no runner log line exceeds 7 KB.
+          for i in range(0,len(raw),3000):
+              print("E39_ORIGINAL_ZIP "+json.dumps({"offset":i,"base64":base64.b64encode(raw[i:i+3000]).decode()}))
+          doc={}
+          with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+              assert archive.testzip() is None
+              for m in archive.infolist():
+                  if m.is_dir(): continue
+                  key=m.filename
+                  assert key not in doc and ".." not in pathlib.PurePosixPath(key).parts and not key.startswith("/")
+                  data=archive.read(m)
+                  doc[key]={"size":len(data),"sha256":hashlib.sha256(data).hexdigest(),"git_blob":hashlib.sha1(b"blob "+str(len(data)).encode()+b"\0"+data).hexdigest()}
+                  print("E39_ORIGINAL_MEMBER "+json.dumps({"path":key,**doc[key]},separators=(",",":")))
+                  for i in range(0,len(data),3000):
+                      print("E39_ORIGINAL_BYTES "+json.dumps({"path":key,"offset":i,"base64":base64.b64encode(data[i:i+3000]).decode()},separators=(",",":")))
+              verdicts=[json.loads(archive.read(m)) for m in doc if m.endswith("-verdict.json")]
+              assert len(verdicts)==2 and all(v["ok"] and v["verdict"]=="accepted" and v["errors"]==[] for v in verdicts)
+              assert {v["file"] for v in verdicts}=={"reductions/Erdos39.erdos_39.R3.H2.R1.lean","proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean"}
+          print("E39_ORIGINAL_COMPLETE "+json.dumps({"members":len(doc),"source_artifact":art,"zip_sha256":digest}))

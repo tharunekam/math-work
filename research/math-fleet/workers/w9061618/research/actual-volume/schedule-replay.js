@@ -1,0 +1,2 @@
+function check(){const records=[];for (const A of [1,2,3,7,15,31]){const B=A===7?2:A===15?4:A===31?8:1;let steps=0;for(let k=1;k<=64;k++)for(let x=0;x<=60;x++){const K=BigInt(k),V=BigInt(x),a=BigInt(A),b=BigInt(B);for(let y=0;y<=96;y++){const U=BigInt(y),h=U-V+2n*K;if(h>0n&&h*h*b*b>a*a*V)continue;const d=16n*b*b-a*a;if(8n*b*b*K*U+d*K*K>8n*b*b*(K+2n)*V)throw Error("normalized step");steps++}}records.push({numerator:A,denominator:B,exactSteps:steps})}return records}
+console.log(JSON.stringify(check(),null,2));

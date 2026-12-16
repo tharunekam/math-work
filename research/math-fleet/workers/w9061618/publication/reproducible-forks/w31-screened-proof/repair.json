@@ -1,0 +1,57 @@
+{
+  "source_fork": "ce3afbead4d4fb6f74b016f1863606f8ab9c6e84",
+  "prior_head_results": [
+    {
+      "file": "reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean",
+      "type": "reduction",
+      "problem": "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1",
+      "hypotheses": [
+        "∀ p : ℕ, 1000000000000000 < p → p ≤ 100000000000000000 → p%278460=1 →\n    ([(11,1594),(19,7558),(23,4178),(29,6588774),(31,1916651182),(37,12048781294),(41,1867241186814),(43,340798646),(47,18835637523434),(53,1235138021096878),(59,2323434605418366),(61,2273613226524528638),(67,3660145826484698782),(71,1904538357533391683582),(73,801827491959699061758),(79,90262783041439694060286),(83,1257535800131598351022014),(89,46407209737292398989844478),(97,13273208295288282532824480766),(101,2182831581441917915888233737982),(103,216860567636961622674791858174),(107,1534246092520493449164376367102),(109,131160268505048864256579317530622),(113,2086600993532990144149029168045694),(127,4624538610445492180189527913733283838)] : List (ℕ × ℕ)).all (fun v => v.2.testBit (p%v.1)) = true →\n    ∃ x : ℕ, p < 5*x ∧ 5*x ≤ 3*p ∧ ∃ a b : ℕ,\n      a ∣ x ∧ b ∣ x ∧ ((5*x-p) ∣ a+b ∨ (5*x-p) ∣ a+p*b)",
+        "∀ k : ℕ, let p := 1260*k+1\n    p.Prime → p%278460=1 → 100000000000000000 < p →\n    (∀ q, q ∣ 252*k+1 → q%4 ≠ 3) →\n    (∀ q, q ∣ 126*k+1 → q%9 = 1) →\n    (∀ q, q ∣ 84*k+1 → q%14 = 1) →\n    (∀ r : ℕ, r%5=4 → ¬(r ∣ p+1 ∨ r ∣ p+5 ∨ r ∣ p^2+5)) →\n    (∀ s d : ℕ, 0<s → 0<d → d ∣ s*p+1 → ¬(5*s ∣ d+1 ∨ 5*s ∣ p+d)) →\n    ([(11,1594),(19,7558),(23,4178),(29,6588774),(31,1916651182),(37,12048781294),(41,1867241186814),(43,340798646),(47,18835637523434),(53,1235138021096878),(59,2323434605418366),(61,2273613226524528638),(67,3660145826484698782),(71,1904538357533391683582),(73,801827491959699061758),(79,90262783041439694060286),(83,1257535800131598351022014),(89,46407209737292398989844478),(97,13273208295288282532824480766),(101,2182831581441917915888233737982),(103,216860567636961622674791858174),(107,1534246092520493449164376367102),(109,131160268505048864256579317530622),(113,2086600993532990144149029168045694),(127,4624538610445492180189527913733283838)] : List (ℕ × ℕ)).all (fun v => v.2.testBit (p%v.1)) = true →\n    ∃ x : ℕ, p < 5*x ∧ 5*x ≤ 3*p ∧ ∃ a b : ℕ,\n      a ∣ x ∧ b ∣ x ∧ ((5*x-p) ∣ a+b ∨ (5*x-p) ∣ a+p*b)"
+      ],
+      "module": "OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1.main",
+      "imports": "OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2",
+      "errors": [],
+      "target": "OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.H2",
+      "prerequisite": "reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean",
+      "needsReduction": "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_f654d7eb723c0df61afec5557819401c\n'OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1.main' depends on axioms: [propext]"
+    },
+    {
+      "file": "proofs/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1",
+      "errors": [],
+      "target": "OMA.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2_H2_R1.H1",
+      "prerequisite": "reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1.lean",
+      "needsReduction": "SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.H2.R1",
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "log": "OMASubmission_1182.lean:266:8: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_1182.lean:267:12: error: Unknown constant `Bool.or_eq_true.mpr`\nOMASubmission_1182.lean:268:6: error: No goals to be solved\nOMASubmission_1182.lean:728:12: error: Type mismatch: After simplification, term\n  certified\n has type\n  (SierpinskiOriginalResidueFamilies.mask3850.testBit ((r / 278460 + 32151401 * t) % 3850) &&\n        SierpinskiOriginalResidueFamilies.mask1936.testBit ((r / 278460 + 32151401 * t) % 1936) &&\n      SierpinskiOriginalResidueFamilies.mask3875.testBit ((r / 278460 + 32151401 * t) % 3875)) =\n    true\nbut is expected to have type\n  (SierpinskiOriginalResidueFamilies.mask3850.testBit ((r / 278460 + 32151401 * t) % 3850) &&\n      (SierpinskiOriginalResidueFamilies.mask1936.testBit ((r / 278460 + 32151401 * t) % 1936) &&\n        SierpinskiOriginalResidueFamilies.mask3875.testBit ((r / 278460 + 32151401 * t) % 3875))) =\n    true\nOMA_AUDIT_9cd451564b35a03515cb053ec85b89c6\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    }
+  ],
+  "original_run": 48147314165,
+  "job": 147764677418,
+  "original_artifact": 16219247528,
+  "original_artifact_sha256": "8a012b9aea74f16685570903d0165981866379acbc34fdd7472f7d5b50a28f07",
+  "new_blob": "4ad8376080b3ef3fe8676209c38dd35a551238f7",
+  "new_sha256": "71b8b751a46f8e9ff47c220f9d437c0dc80d884ff54eee749eac07fabb5e4988",
+  "new_bytes": 223355,
+  "changes": [
+    "Replace deprecated Bool.or_eq_true.mpr by Bool.or_eq_true_iff.mpr",
+    "Normalize the three binary Boolean constraints with Bool.and_assoc",
+    "Use direct simp to discharge the array membership."
+  ],
+  "status": "REPAIRED_CHILD_AWAITING_ORIGINAL_STOCK"
+}

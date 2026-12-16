@@ -1,0 +1,1089 @@
+{
+  "problem_id": "Erdos39.erdos_39.R3.H2",
+  "url": "https://lefttosolve.com/p/Erdos39.erdos_39.R3.H2",
+  "worker": "w9061618",
+  "worker_branch": "research/math-fleet/w9061618",
+  "run_id": "w9061618-dense-sidon",
+  "timestamp": "2026-12-09T04:34:00Z",
+  "status": "IN_PROGRESS",
+  "upstream_base": "fba33e7632ba03b130c15311b59d7883ed70c906",
+  "working_base": "bee3a79910d951e885998b325393f230663e2c23",
+  "prerequisite": "reductions/Erdos39.erdos_39.R3.lean",
+  "prerequisite_blob": "c8616e3b395d92d2056614922532d68099a92111",
+  "upstream_path": "proofs/Erdos39.erdos_39.R3.H2.lean",
+  "scope": "Construct one infinite Sidon set having eventual lower exponent 1/2−1/k for each integer k>2. This is the substantive dense-set child of the $500 Erdős 39 parent. The prize is offered for the parent.",
+  "deconfliction": {
+    "worker_heads": 345,
+    "claim_blobs": 1069,
+    "claim_locations": 1220,
+    "changed_branches_read": 8,
+    "changed_branch_claim_blobs": 30,
+    "exact_claim_matches": 0,
+    "fork_branches": 279,
+    "distinct_fork_heads": 267,
+    "fork_target_or_child_hits": 0,
+    "site_checked": "2026-12-08T05:31:18.875915Z",
+    "live_agents": 0,
+    "solved": false,
+    "blocked": false,
+    "refuted": false,
+    "earliest_signed_or_pending_proof_or_R1_R2_R3": [],
+    "parent_pr": 110149,
+    "sibling_H1_pr": 110422,
+    "author_reservation": false,
+    "public_exact_open_prs": 0
+  },
+  "working_pr": "https://github.com/tharunekam/math-work/pull/589",
+  "verified_at": "2026-12-08 07:54:22 UTC",
+  "verified": {
+    "greedy_bound": "6*N ≤ M^3+5*M for the same unbounded Sidon set at every cutoff N, with M its number of elements at most N.",
+    "sharp_bound_source": "research/OrderedCoverage.lean",
+    "sharp_bound_commit": "44db55a4f8382e09a29370a0ae99510ac17eb83e",
+    "density_fragment": "k=3,4,5,6 with constant one for one increasing-union set; exact all-k existence remains open.",
+    "kernel": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "normalization": "A bound for 2k absorbs the constants for k; dyadic cutoff suffices for any nondecreasing profile.",
+    "reduction": "Ordinary finite-window reducer and compactness child passed the original stock checker in 48024098965. First-party signed paths 65606 and 65607 are submitted. The independently stronger sparse alternative is research-only.",
+    "stock_run": "https://github.com/tharunekam/math-work/actions/runs/48006979266",
+    "mixed_radix": {
+      "source": "research/PrimeCodeSidon.lean",
+      "verified_commit": "6496aac00fc01029f256c474b9b54d8abbb63b1e",
+      "theorems": [
+        "Code.sidon_words",
+        "Code.word_injective",
+        "Code.word_size",
+        "primeHeight_covers",
+        "active_modulus_lt_label",
+        "stage_density",
+        "density_through_eight"
+      ],
+      "scope": "The no-collision theorem, cutoff counting arithmetic and coding construction compiled against the pinned native kernel."
+    },
+    "candidate_through_eight": {
+      "commit": "b62db355024df4fb3b8b6fedb00d2ed8af56abf9",
+      "source": "research/ConcreteSidonDensity.lean",
+      "workflow": "https://github.com/tharunekam/math-work/actions/runs/48003073564",
+      "status": "INTEGRATED_KERNEL_CHECK_PENDING",
+      "statement": "One infinite Sidon set with eventual density at least N^(3/8), and the integer bounds for 3 through 8."
+    },
+    "alteration": {
+      "complete_deletion_estimate": "a6171cc3279c86c629438931af24e9df4ec887e4",
+      "density_arithmetic": "a1464a7be2fd02b49c7b9f8905bd3799d429d1a2",
+      "description": "Every genuinely discarded eligible label through height K lies in an explicit signed-divisor table with total at most (K+1)^2*2^(floor(2*K^2/5)+2). Prime supply and deletion inequalities imply the integer bounds k≤11. Both core results were checked by the locked compiler.",
+      "integrated_candidate": "c27efbaa9dc971bd8485e5b89d4ae08a13586eb5",
+      "integrated_run": 48007892332,
+      "integrated_status": "PENDING",
+      "barrier": "008917d17ae6d6ca6022284af9a6c2211f3f948b",
+      "barrier_scope": "At exponent 5/12 the present quotient-counting envelope permits more deleted labels on an infinite sequence of exact square-scale pairs than the prime supply exponent."
+    },
+    "stock_windows": "https://github.com/tharunekam/math-work/actions/runs/48005993196",
+    "submission": {
+      "repository": "tharunekam/open-math-agents",
+      "branch": "batch/w9061618-erdos39-verified-pair-7656699",
+      "base": "7656699a2331aadde88389c645351dee13c88618",
+      "reduction_commit": "7ac150c56aa6b283f107625001d74802af5697a2",
+      "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+      "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d",
+      "changed_files": [
+        [
+          "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+          "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2"
+        ],
+        [
+          "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+          "39e5080c2fb172036013fdb6fe691043113bc82f"
+        ]
+      ],
+      "confirmed_by": "Each commit changes one exact file, with the latest upstream base as the first direct parent.",
+      "top_level_changes": [
+        [
+          "proofs",
+          "5442d09e3645392fe1783698563bc74a8d84b6ee"
+        ],
+        [
+          "reductions",
+          "56b9a3a165ae80e079027a038d85229f178ec4fd"
+        ]
+      ],
+      "stock_run": 48065545615,
+      "source_review": "Both commits, both exact changed-file object IDs, every unchanged top-level subtree and the final named ref were verified."
+    },
+    "cofinal": {
+      "commit": "9251356d7ae94785212710ef379dd50ba7cea812",
+      "source": "research/CofinalCounts.lean",
+      "scope": "One infinite Sidon set has at least p positive members by 4p² for arbitrarily large p. At cofinal cutoffs the same set meets all bounds through an arbitrary prescribed K simultaneously. Complete native stock Lean theorem and positive duplicate-free counts. The exact Set.ncard adapter is submitted for independent checking.",
+      "related_canonical_result": "Erdos329.erdos_329.variants.lower_bound and kruckeberg_1961 already prove classical square-root upper-density lower bounds. This branch independently gives the positive integer counts and finite simultaneous exponent form."
+    },
+    "sparse_equivalence": {
+      "proof_commit": "4150ed64158c1b0d6eccb9bcbcbec3586fb76c11",
+      "independently_rebuilt_from": "ce7e10ebfab65eaced99edf6cd5999a1e5cfa609",
+      "theorem": "DenseSidon.Sparse.diagonal_finite_sidon_iff_global",
+      "meaning": "The original integer existence assertion, allowing arbitrary multiplicative constants, is equivalent to one shared diverging schedule with only one inequality at each square-power checkpoint in each independently chosen finite horizon. Both directions are proved. The existence of such witnesses is open.",
+      "registered_candidate": "ce7e10ebfab65eaced99edf6cd5999a1e5cfa609",
+      "official_stock_run": "https://github.com/tharunekam/math-work/actions/runs/48012157997",
+      "official_status": "PENDING"
+    },
+    "clean_core_replay": {
+      "source_pin": "ce7e10ebfab65eaced99edf6cd5999a1e5cfa609",
+      "modules": 36,
+      "axiom_reports": 79,
+      "allowed_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "receipt": "verification/clean-36-module-core.json",
+      "fully_checked_roots": [
+        "SparseSidonCriterion",
+        "SparseSubmissionArithmetic",
+        "CofinalCounts",
+        "CompleteDeletionBound",
+        "AlterationDensity",
+        "CoordinatesBounds",
+        "AlterationHeight",
+        "DeletionBarrier",
+        "CubicCounting",
+        "OrderedCoverage",
+        "PrimeWordBuilder",
+        "DyadicDensity"
+      ]
+    }
+  },
+  "related_research": {
+    "finite_state_obstruction": "https://github.com/tharunekam/math-work/pull/591",
+    "compactness_transfer": "54da991039f42b94001001d9b54de6ef0956f927",
+    "sidon_insertion_prior": "dc6b17da25e76f1012ce619be682cf54efaf3685"
+  },
+  "clean_sparse_fork": {
+    "branch": "batch/w9061618-erdos39-checkpoint-reduction",
+    "base": "b5ab90e9c430935745f39585ccd95e517bd6a5bd",
+    "tree": "bb6cd786e979e0bf485bbae1f20cc59dcd3a561e",
+    "head": "e25a55a0133591e7a1ee62b3104b8cacafc20311",
+    "files": {
+      "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean": {
+        "blob": "39e5080c2fb172036013fdb6fe691043113bc82f",
+        "sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2",
+        "bytes": 2439
+      },
+      "reductions/Erdos39.erdos_39.R3.H2.R1.lean": {
+        "blob": "1d4712b31f5d728f457c3d06fcbf8f71ec09123b",
+        "sha256": "b226aa88a124dde7736741ae16a1fd3c4b64d8d5099146f18a0d1b2898192259",
+        "bytes": 8370
+      }
+    },
+    "changed_root_entries": [
+      [
+        "proofs",
+        "f6ab2847e61ee1e5a8fb04027d9b132c95cdaff0",
+        "f301d393937d7944090a83258e659995d38c7d70"
+      ],
+      [
+        "reductions",
+        "3b6952bd653a162e26449b0fe65dfb7411d64b4e",
+        "21d57eb7117696652614c37e1b8e2a8b54696780"
+      ]
+    ],
+    "expected_diff": [
+      "A\tproofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+      "A\treductions/Erdos39.erdos_39.R3.H2.R1.lean"
+    ],
+    "named_ref_readback": "e25a55a0133591e7a1ee62b3104b8cacafc20311",
+    "named_path_blob_readbacks": [
+      "39e5080c2fb172036013fdb6fe691043113bc82f",
+      "1d4712b31f5d728f457c3d06fcbf8f71ec09123b"
+    ],
+    "prerequisite_blob": "c8616e3b395d92d2056614922532d68099a92111",
+    "prior_clean_equivalent_tree": "897eeb88221c1d03f2a9c8f920032c26778a4fe2",
+    "prior_full_git_binary_receipt": "verification/sparse-clean-binary-git.json",
+    "verification_status": "PENDING_STOCK",
+    "upstream_pr": null,
+    "fork_local_verification_pr": "https://github.com/tharunekam/open-math-agents/pull/144",
+    "named_stock_run": 48020199302,
+    "checked_status_at": "2026-12-08 09:35:25 UTC"
+  },
+  "hosted_sparse_checkout": {
+    "head": "9a61059ecbfddebc37ded3e03977e42094efa4a6",
+    "workflow": 48016152709,
+    "branch_snapshot": "Named fork branch read at its base; immutable commit independently rehashed and diffed by native Git.",
+    "prerequisite": "c8616e3b395d92d2056614922532d68099a92111"
+  },
+  "prefix_collision_deletion": {
+    "proof": "7e72f4a37d1a4544de30443404ffa7ffda6d54ee",
+    "result": "On every prefix of an arbitrary finite set, deleting the maxima of nontrivial repeated pair sums produces a Sidon set. Its counts equal the exact surviving surplus; the resulting sparse criterion is necessary and sufficient.",
+    "native_declarations": 5
+  },
+  "original_protocol_replay": {
+    "rejected_original": 48005993196,
+    "repaired_file_sha256": "97c85deea691e75d70e6331f25efdcfed704c14a46641d89c282a5ce3077e05b",
+    "original_head_retired": "0ed230c3bf938c4fc8db1a3e846fdffc040d6a2f",
+    "same_target_paths": true,
+    "preferred_sparse_fork": "batch/w9061618-erdos39-checkpoint-reduction",
+    "preferred_clean_stock": 48020199302,
+    "preferred_for_publication": "The signed finite-window pair. Keep the alternative sparse fork for research."
+  },
+  "finite_certificates": {
+    "five": {
+      "source": "8d53f25af653ca49a19a3394a20a20dd5cb2f8d0",
+      "members": 2167,
+      "cutoffs": [
+        2,
+        16,
+        512,
+        65536,
+        33554432
+      ],
+      "counts": [
+        2,
+        4,
+        16,
+        116,
+        2167
+      ],
+      "degrees": [
+        4,
+        8,
+        12,
+        14,
+        17
+      ],
+      "verification": "Exhaustive unordered sums, positive differences and separate bitmask replay.",
+      "kernel": [
+        48024437953,
+        48024438023
+      ]
+    },
+    "six": {
+      "source": "1e6e9c187b1510aeaade3e7899302d4992f63c26",
+      "members": 50038,
+      "counts": [
+        2,
+        4,
+        16,
+        116,
+        1528,
+        50038
+      ],
+      "degrees": [
+        4,
+        8,
+        11,
+        12,
+        13,
+        15
+      ],
+      "expanded_points_sha256": "357d112271717275c1e51b4e64045e633e8a1fea5298b29c371a146c4b71a8bf",
+      "verification": "Original and independent immutable-mask reconstructions verified all numeric equations, primitive-generator cycle, separate sum bands and 2,274,987 short upper differences. All upper pairs are covered by the CRT uniqueness argument.",
+      "source_replay": "5d66bf7ab0cffc33978148e8c4986737715222da",
+      "generic_kernel": 48034007495,
+      "generic_kernel_source": "006ca8e3eb387beb46151b714af8bda92518143a"
+    },
+    "scope": "Explicit single-set witnesses for finite horizons. The global existence assertion remains open."
+  },
+  "schedule_obstruction": {
+    "argument": "a051c61cb7297e528992b5892662ccdbba1f98ff",
+    "lean": "006ca8e3eb387beb46151b714af8bda92518143a",
+    "kernel": 48034007635,
+    "status": "MATHEMATICAL_ARGUMENT_COMPLETE_KERNEL_PENDING",
+    "theorem": "For 1≤J≤K with K²≤2J², the normalized square-count sum on J<j≤K is at most 153/32. For any integer r≥0, fewer than 5*4^r indices in the window satisfy d(j)>2 and r*d(j)≥j². At most 15*4^r*ceil(log₂ X) such indices occur for 4<j≤X."
+  },
+  "prescribed_prefix": {
+    "source": "280edf3fc173de18f5b7454e6361b39a1b655c82",
+    "kernel": 48027738975,
+    "status": "KERNEL_PENDING",
+    "theorem": "Any finite positive Sidon seed can be prescribed without changing which families of all-cutoff density exponents are attainable."
+  },
+  "seeded_bertrand_chain": {
+    "source": "67a8d2e9032922b2149b4af8c32ad056b1b7346b",
+    "kernel": 48038570819,
+    "status": "MATHEMATICAL_ARGUMENT_COMPLETE_KERNEL_PENDING",
+    "theorem": "Every prescribed finite positive Sidon prefix extends to one infinite Sidon set with N≤256 A(N)^4 at all sufficiently large cutoffs and N≤4 A(N)^2 at arbitrarily large cutoffs.",
+    "finite": {
+      "seed_bound": 6,
+      "subsets": 64,
+      "sidon_seeds": 36,
+      "two_block_extensions": 144,
+      "unordered_sums_including_diagonals": 25452396,
+      "cofinal_endpoint_checks": 288,
+      "integer_cutoffs_checked_by_monotonicity": 196135056,
+      "constant_count_plateaus": 73584,
+      "prime_choices": "Both extreme primes in each Bertrand interval.",
+      "result": "pass"
+    },
+    "gluing": "In separated sum bands, deleting at most choose(|P|,2) points from an arbitrary Sidon upper block makes it compatible with a Sidon lower block P.",
+    "gluing_replay": {
+      "sidon_subsets_in_0_to_9": 216,
+      "forbidden_subsets": 1024,
+      "forbidden_difference_tests": 221184,
+      "separated_block_pair_tests": 1296,
+      "result": "pass"
+    },
+    "matching_gap_source": "74fd3741674bc9289edd4b9a64a212aafaa5572d",
+    "matching_gap_kernel": 48039372500,
+    "matching_gap": "The same extension also has arbitrarily large N with A(N)^4≤N, giving exact lower and upper logarithmic counting exponents 1/4 and 1/2."
+  },
+  "near_optimal_crt_chain": {
+    "source": "8e2f1f803cd9c703e1528980f211fab3a5970599",
+    "native": 48043934706,
+    "status": "MATHEMATICAL_ARGUMENT_COMPLETE_KERNEL_PENDING",
+    "theorem": "For each fixed K≥2 and every prescribed finite positive Sidon prefix, one infinite Sidon set satisfies eventual N≤2048K² A(N)^4 and cofinal (K−1)²N≤2K² A(N)^2.",
+    "separate_sets_for_distinct_K": true,
+    "validation": {
+      "two_stage_chains": 16,
+      "exhaustive_pair_sums": 14277768,
+      "all_cutoffs_via_plateaus": 86569552,
+      "plateaus": 16292,
+      "seed_1_2_results": [
+        {
+          "K": 2,
+          "first_prime": 7,
+          "first_count": 6,
+          "second_prime": 199,
+          "second_count": 123,
+          "second_cap": 79202
+        },
+        {
+          "K": 3,
+          "first_prime": 11,
+          "first_count": 10,
+          "second_prime": 733,
+          "second_count": 530,
+          "second_cap": 1074578
+        },
+        {
+          "K": 4,
+          "first_prime": 13,
+          "first_count": 12,
+          "second_prime": 1361,
+          "second_count": 1074,
+          "second_cap": 3704642
+        },
+        {
+          "K": 5,
+          "first_prime": 17,
+          "first_count": 16,
+          "second_prime": 2897,
+          "second_count": 2386,
+          "second_cap": 16785218
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "adaptive_crt_chain": {
+    "source": "1d3ed7eb4598d1d13693bd4b9b66ecb09dd2c418",
+    "native": 48048954703,
+    "status": "MATHEMATICAL_ARGUMENT_COMPLETE_KERNEL_PENDING",
+    "scope": "One seeded set for any prescribed monotone unbounded g, with limsup C(N)/sqrt(N) at least 1/sqrt(2) and eventual N <= 2048 (g(N)+2)^2 C(N)^4",
+    "regression": {
+      "two_stage_chains": 16,
+      "exhaustive_pair_sums": 4796220,
+      "all_cutoffs_via_plateaus": 29109904,
+      "plateaus": 11796,
+      "seed_1_2_results": [
+        {
+          "firstGain": 2,
+          "secondGain": 5,
+          "first_prime": 7,
+          "first_count": 6,
+          "second_prime": 499,
+          "second_count": 416,
+          "second_cap": 498002
+        },
+        {
+          "firstGain": 3,
+          "secondGain": 4,
+          "first_prime": 11,
+          "first_count": 10,
+          "second_prime": 977,
+          "second_count": 779,
+          "second_cap": 1909058
+        },
+        {
+          "firstGain": 3,
+          "secondGain": 5,
+          "first_prime": 11,
+          "first_count": 10,
+          "second_prime": 1217,
+          "second_count": 1007,
+          "second_cap": 2962178
+        },
+        {
+          "firstGain": 3,
+          "secondGain": 4,
+          "first_prime": 11,
+          "first_count": 10,
+          "second_prime": 977,
+          "second_count": 779,
+          "second_cap": 1909058
+        }
+      ],
+      "result": "pass"
+    }
+  },
+  "sparse_tactic_repair": {
+    "first_native": 48043453300,
+    "original_parent_verdict": "rejected",
+    "original_h1_verdict": "fault building rejected prerequisite",
+    "repair": "895e3748b8664dea6b8ff823dc4f615b12d12f1e",
+    "blob": "861478b43905bc954d649d9959f298310b2b3ed7",
+    "corrected_native": 48048137083,
+    "status": "AWAITING_STOCK"
+  },
+  "finite_window_publication": {
+    "status": "SUBMITTED",
+    "kind": "paired reduction and completed compactness child",
+    "verified_utc": "2026-12-08T12:33:36Z",
+    "source_packet": "84dda388d7ec8e30bab4aab4f62ad1f9b6bbceb2",
+    "native_stock_run": 48024098965,
+    "native_stock_job": 147332256837,
+    "archive": {
+      "workflow_run": 48024098965,
+      "job": 147332256837,
+      "artifact": 16168415951,
+      "sha256": "c357597dc720dced269fa2f06947f4f9a197f681e6cc3c417fc35ac901cfb201",
+      "bytes": 8211,
+      "style_diagnostics": {
+        "reduction": [],
+        "h1": [
+          "OMASubmission_1166.lean:5:0 module docstring",
+          "OMASubmission_1166.lean:60:0 module docstring"
+        ]
+      }
+    },
+    "source": [
+      {
+        "path": "reductions/Erdos39.erdos_39.R3.H2.R1.lean",
+        "blob": "f47e2fa5308ab55aaef2ac93dd5d8082a5084ad2",
+        "sha256": "97c85deea691e75d70e6331f25efdcfed704c14a46641d89c282a5ce3077e05b"
+      },
+      {
+        "path": "proofs/Erdos39.erdos_39.R3.H2.R1.H1.lean",
+        "blob": "39e5080c2fb172036013fdb6fe691043113bc82f",
+        "sha256": "1037a89ed618517957555ac54e3dc4cc1c548c6c6ed07aeccf9ffeb842455de2"
+      }
+    ],
+    "native_style_diagnostics": {
+      "reduction": [],
+      "h1": [
+        "OMASubmission_1166.lean:5:0 module docstring",
+        "OMASubmission_1166.lean:60:0 module docstring"
+      ]
+    },
+    "fork_head": "2910fd65f0b15dcd41f0ddeb45f5621d501594d1",
+    "clean_branch_replay": 48062362564,
+    "priority": [
+      48058558429,
+      48063362344
+    ],
+    "publisher_intake": "https://github.com/tharunekam/math-work/pull/616",
+    "intake_merge": "22ba650d803df77dbb5a6ea12507c0311739e338",
+    "official_pr": null,
+    "residual": "Finite Sidon sets on every horizon satisfying every prescribed earlier counting inequality.",
+    "signed_receipts": {
+      "child": 65606,
+      "reduction": 65607,
+      "received_utc": "2026-12-08T12:59:12.290Z",
+      "handle": "tharunekam"
+    },
+    "fresh_fork": {
+      "b": "batch/w9061618-erdos39-verified-pair-7656699",
+      "base": "7656699a2331aadde88389c645351dee13c88618",
+      "r": "7ac150c56aa6b283f107625001d74802af5697a2",
+      "head": "b51634eaa018479abf2cc0841fb8bcc92c19920a",
+      "tree": "35394ca73c0c01ed4d54514ba5116a29691d934d"
+    },
+    "complete_native_archive_commit": "7bd3e14be9e3dd591164dcef1a87459456e3247b",
+    "signed_observation_run": 48069662574,
+    "public_pr": null,
+    "central_commit": "4e5d50c3a540f3e0788d4f4497bbb7ea356a4549"
+  },
+  "prime_word_height_recovery": {
+    "decoded_heights": {
+      "checked_commit": "bbc594879a4c9e840a7e5154be210067d13b48df",
+      "run": 48135188644,
+      "job": 147721654471,
+      "exit": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "radix27_relations": {
+      "source_commit": "02e493564871f39ec1c02b6427e1742d8f18ac6c",
+      "native": 48136423372,
+      "component_result": "Both collision implications elaborated using standard axioms; strict gate failed on two lint diagnostics.",
+      "lint_repair": "69f709b1c595dcd44e111c25631792f7b0d0334b",
+      "retry": 48144260896,
+      "verified": {
+        "commit": "69f709b1c595dcd44e111c25631792f7b0d0334b",
+        "run": 48144260896,
+        "job": 147753834442,
+        "verdict": "strict exit zero",
+        "checked": [
+          "collision_reflects",
+          "collision_iff"
+        ],
+        "artifact": 16212545894,
+        "evidence_commit": "c616df950f3be4ac3ae9c041a0d0dccf56aff73f"
+      }
+    },
+    "binary": {
+      "source": "b43fad6edcc4e90e662e47173fd662aebd99e757",
+      "bound_source": "research/BinaryHeightBound.lean",
+      "bound": "c=√2−1, B=⌊log₂N⌋, R=⌊√B⌋. N^c ≤ B A(N) [2(R+1)]^(8+c) 2^(3cR+4c+3) for N≥2^(100000²+300000).",
+      "basis": "Strictly positive payload reveals the greater height from the mixed-radix interval. Subtract that height’s marker, read the other height and reconstruct every original digit-pair sum. The marker volume multiplier is at most 2k.",
+      "kernel_status": "Complete candidate, including the infinite Sidon set and density statement, awaits full native result.",
+      "evaluated": {
+        "real_prime_pairs": 143916,
+        "ordered_energy": 589752,
+        "stress_pairs": 4278,
+        "actual_internal_carries": 2460,
+        "payload_columns": 458470
+      },
+      "apple_run": 48141898093,
+      "corrected_syntax": "94334658de9565fb83be60d0e991545df36ed278",
+      "core_retry": 48146962475,
+      "full_retry": 48146962807
+    },
+    "barrier_repair": "fed256d2ff8af3a1ff48a735f7a685b7b89054d4",
+    "signed_registered": [
+      65606,
+      65607
+    ],
+    "root_status": "Erdős 39 remains open at exponent one half.",
+    "octave_prime_schedule": {
+      "source": "89556617be89a1f0a1356b65085c0b7b86bd3649",
+      "native": 48148466047,
+      "unconditional_cost": "Every nonnegative volume encounters arbitrarily late one-bit excess above a sqrt(V) for every a < 2sqrt(2). An actual pairwise-coprime prime schedule has excess within 2 of 2sqrt(2V) at every height.",
+      "one_width_source": "38c2d7f841d73a4e223b74eda5f59f75fc25a87e",
+      "one_width_native": 48150266157,
+      "owner_and_injectivity": "3bf24e9b759a2245f18800f20e0d63737f587dc8",
+      "exact_eligible_height_pairs": 30056326,
+      "scope": "Geometry, CRT label separation and deletion estimates. The explicit entire 8+c binary construction remains separately under native check.",
+      "complete_set_candidate": "a1ca1f31347c4b27cb067ea5675ab7c245f240b7",
+      "full_native": 48154930237,
+      "prime_replay": {
+        "source": "2ee59313c1836b6e8b66faa55de66e21da9ad434",
+        "prime_interval": [
+          29,
+          8192
+        ],
+        "prime_moduli": [
+          3,
+          5,
+          11,
+          17,
+          37,
+          67,
+          131,
+          257,
+          521,
+          1031,
+          2053,
+          4099,
+          8209
+        ],
+        "primitive_roots": [
+          2,
+          2,
+          2,
+          3,
+          2,
+          2,
+          2,
+          3,
+          3,
+          14,
+          2,
+          2,
+          7
+        ],
+        "label_bits": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          3,
+          6,
+          8,
+          11,
+          15,
+          19,
+          23,
+          28,
+          34
+        ],
+        "counts_by_height": {
+          "7": 22,
+          "8": 254,
+          "9": 719
+        },
+        "prime_words": 995,
+        "active_modulus_too_large": 24,
+        "original_and_binary_pairs": 495510,
+        "decoded_payload_columns": 4421111,
+        "pairs_with_internal_carry": 297066,
+        "distinct_sums": 495510,
+        "repeated_unordered_pairs": 0,
+        "ordered_additive_energy": 1979055,
+        "discarded": 0,
+        "surviving_labels": 995,
+        "distinct_survivor_sums": 495510
+      },
+      "candidate_bound": "B=floor(log2 N), R=floor(sqrt(2B)), c=sqrt(2)-1. N^c ≤ B A(N) [2(R+1)]^(1+c) 2^(2cR+4c+3).",
+      "status": "All-size candidate and finite replays; the full native gate is pending."
+    },
+    "last_native": {
+      "complete_original_run": 48154930237,
+      "complete_original_job": 147791615620,
+      "revised_sources": "e3ad8a376f4d268c36da76286e428cb755c36ff1",
+      "updated_modules": [
+        "RetainedPrimeCount",
+        "OctaveVolume"
+      ],
+      "rerun": 48169387819,
+      "remaining": "Exact endpoint one-half still open. The submitted compactness reduction and its finite side certificate are under signed receipts 65606 and 65607."
+    }
+  },
+  "publication_recovery": {
+    "census_run": 48135288465,
+    "census_registry": 642,
+    "known_duplicate_fix_pr": 643,
+    "fix_status": "proposed; actual deployed loader rejects the duplicate pair",
+    "original_publisher_retry": 48149203538,
+    "ready_groups": {
+      "w27": "e6dfed3194ccd64a51f8bc097517b57b88759f0c",
+      "w406": "6e887ab0bcd3f2c0c9c6faeff0d6fb034f71fba5"
+    },
+    "repaired_w31": "ce3afbead4d4fb6f74b016f1863606f8ab9c6e84",
+    "open_pr_heads_disagree": [
+      226118,
+      222000,
+      220573
+    ],
+    "w406_proposed_warning_clean_tree": "34b64490d037eb7ed6a813a437a4dd80a1e0aca8",
+    "w406_warning_clean_run": 48152688924,
+    "w406_six_further_originals": "a98d0aacdb252f08f2d5b4766e3b0d4b8095df6b",
+    "effective_publisher_block": "Original working registry at af8567f1 has a repeated pair across two arrays. #643 removes the exact repeat and preserves every enrolled original.",
+    "last_verified_priority": "c616df950f3be4ac3ae9c041a0d0dccf56aff73f",
+    "latest_signed": {
+      "evidence": "ebc8267853c0f4dcf5f508a1c14728830f7403a6",
+      "w406": [
+        68946,
+        68947,
+        68948,
+        68949,
+        68950,
+        68951
+      ],
+      "w27": [
+        69082,
+        69083
+      ],
+      "w31": [
+        69084
+      ]
+    },
+    "two_verified_landings": {
+      "upstream": "b8bfc3beea00b6fd911f5cd67e9dbd5714b860e6",
+      "receipts": [
+        46951,
+        46952
+      ],
+      "tracking_pr": 651,
+      "followthrough": "859cee8abbba36848af8a546f42ded6760e52a4b",
+      "fork": "4b985ba07d9361a1ac76595c4416eb5055e3d027",
+      "run": 48179486636
+    }
+  },
+  "local_strict_kernel": {
+    "receipt_commit": "d1186e1b45ce3780e5c2eb3b340586b731d69c40",
+    "core_modules": 21,
+    "audited_declarations": 47,
+    "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "verified": "All 21 pinned original Lean core modules exited zero with warnings-as-errors, including the bitwise coordinate height bound, pair tests, strict ternary decoder and prefix deletion.",
+    "official_target_complete": false,
+    "remaining": "Assemble the Mathlib density estimates and bridge from the attained sqrt(2)-1 regime to the requested exponent 1/2."
+  },
+  "deletion_width": {
+    "source": "research/E39CoreWidth.lean",
+    "kernel_receipt": "research/receipts/linux-E39CoreWidth.json",
+    "source_commit": "9253053ee102c9be50ad28f6770cc7c81301c097",
+    "theorem": "If k ≤ 4s, binary width(k) ≤ width(s)+2.",
+    "clean_octave_run": 48186778698,
+    "native_binary_height": {
+      "run": 48163042582,
+      "archive_commit": "9c3e84bb2805333456843bfd31abc95c2f4bf6cc",
+      "modules": 11,
+      "audited": 19,
+      "artifact_sha256": "f2a907e262e22504a5dc0e5fda63227af9b8f45a7431fc558c51007e272a8b1f"
+    },
+    "finite_window_signed": [
+      65606,
+      65607
+    ],
+    "full_target": "OPEN"
+  },
+  "weighted_deletion": {
+    "commit": "1e880938fddb7db965510f0eeff1574980998f33",
+    "proof": "E39WeightedDeletion.geometric",
+    "second": "E39WeightedDeletion.actual_size",
+    "verified": "Original Linux Lean 4.33.1, exit 0, original axiom audits.",
+    "application_commit": "887cfdb28dc8f00dbc158cd56980c8aee2105f99",
+    "full_octave_run": 48191880472,
+    "deletion_run": 48191880618,
+    "scope": "The actual geometric sum removes one polynomial factor; the density exponent one half remains open."
+  },
+  "current_publication": {
+    "w402_original_signed": [
+      69349,
+      69350,
+      69351,
+      69352,
+      69353
+    ],
+    "w402_signed_at": "2026-12-09T00:34:13.567Z",
+    "w402_fork": "b1fd8a6e34863eced0d8994069b0a9570223d656",
+    "w403_official_landing": "6771b381b9a9136e676fbc48b72c59cfaa4268f2",
+    "w403_cleanup_pull": 669,
+    "w844_and_w402_prior_receipts": [
+      69295,
+      69296,
+      69297,
+      69298,
+      69299,
+      69300
+    ]
+  },
+  "parallel_geometric_verification": {
+    "research_pr": 680,
+    "checked_first_four": "65e2d1c718a1a2668b49cd9da49aab4afbaeb559",
+    "native_zip_archive": "83d25a3cd28d76415e6fb6f2247e5e68486ca401",
+    "full_finite_depth_proved": "58bc8b26cf7aec6a48e50b71e090dd959ef994e8",
+    "completed_coloring_research_pr": 677,
+    "merged": "de52cc531014b78f74aca9b02a01ea1a84cbe4ef",
+    "models_colored": 7895,
+    "scope": "Supporting W632/W633 geometry, independent of the active paid E39 claim.",
+    "unordered_four": {
+      "number": 696,
+      "head": "c9bd8fd2600ab2126f8c1cf4624693e6d8bf0ceb",
+      "sha": "7b8b47491907b4bc1c291e1f965a0cd96ca7bd43",
+      "utc": "2026-12-09T01:26:13Z",
+      "source_files": [
+        [
+          "research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/E19CensusOrder.lean",
+          "c1214a2ad6d277f391bb32727f97ba700aef1e51"
+        ],
+        [
+          "research/lefttosolve/Erdos19.erdos_19/support-twelve-census-induction/sources/E19UnorderedFour.lean",
+          "021475930df6b578a585ac301611465ee165886b"
+        ]
+      ]
+    },
+    "rank10_complete": "38f7d11616a86115ad0595851f2ce0694928b2b6",
+    "palette_soundness": "890190d7943d08b6b0cb73690decfbc3372fffd3",
+    "eleven_census": {
+      "pr": 705,
+      "merged": "c93507485d0b276bdba9605f4094c92578363fc0",
+      "models": 354149,
+      "extensions": 3956255,
+      "exact_palette_workflow": 48210353433,
+      "consecutive_indexed_workflow": 48210109717,
+      "physical_masks_research_pr": 712
+    },
+    "twelve_colors": {
+      "upper_working_pr": 729,
+      "merge": "c8387a858fde3a71b525dd0ccb140ab2ff8c7bcc",
+      "upper_models": 7895,
+      "assignments": 437886,
+      "intersecting_pairs": 4117576,
+      "lower_models": 1036,
+      "lower_working_pr": 726,
+      "lower_source": "72dcb59b57adc64d1d728485c065d18789731e6c",
+      "upper_run": 48215071838,
+      "lower_run": 48216420288,
+      "physical_run": 48215901091,
+      "universal_coverage_checkpoint": "ee6a315f5d68cc2dd7c4d7b7f44210a3308aa1ea"
+    },
+    "nine_parent": {
+      "physical_lemma": "4a963760f73cb7bce0e341c0198686fc3187a0f7",
+      "kernel_inputs": "dca86302efb6b5975c5ad4407e7c6cfa80ea54b5",
+      "native": 48222326484,
+      "pure_triple_replay": {
+        "sites": 12,
+        "triples": 220,
+        "fixed_pair": [
+          7,
+          25
+        ],
+        "candidate_third_triples": 49,
+        "intersecting_subfamilies": 1282,
+        "counts_by_rank": [
+          1,
+          49,
+          455,
+          525,
+          210,
+          42
+        ],
+        "pencils_by_rank": [
+          1,
+          21,
+          105,
+          105,
+          0,
+          0
+        ],
+        "maximum_intersecting": 7,
+        "maximum_pencil": 5,
+        "sharp_seven": [
+          7,
+          25,
+          97,
+          42,
+          82,
+          76,
+          52
+        ],
+        "admissible_rank_profiles": [
+          [
+            9,
+            9,
+            0,
+            0,
+            18
+          ],
+          [
+            9,
+            8,
+            1,
+            0,
+            21
+          ],
+          [
+            10,
+            10,
+            0,
+            0,
+            20
+          ],
+          [
+            10,
+            9,
+            1,
+            0,
+            23
+          ],
+          [
+            11,
+            11,
+            0,
+            0,
+            22
+          ]
+        ]
+      },
+      "full_closed_candidate": "55fa83965d1940ed862cb61ef2c745dc6467462c",
+      "model_files_pr": 743,
+      "complete_census_pr": 742,
+      "complete_census_merged": "c4067f73f5572f5dd12a084a3754f5a9bcff0b1d",
+      "exact_nine_positive_models": 27558,
+      "all_rank_nine_original": 156964,
+      "registered_stock": "Unverified. Native data banks and single-file stock compliance in progress."
+    }
+  },
+  "gap96_deletion": {
+    "verified_source": "7d45d5d4f192916662343b11fb0df00fe2c42c85",
+    "merged_proof_bundle": {
+      "number": 698,
+      "head": "a5c6f634cc14f709f62995a32a5d41afb5f73db4",
+      "sha": "fc980190723efe8481097075935727d920a4a2d4",
+      "utc": "2026-12-09T01:26:22Z",
+      "source_files": [
+        [
+          "research/lefttosolve/Erdos39.erdos_39/binary-height-decoding/sources/E39GapDeletion.lean",
+          "c6a78abb4a7fff4e92b4362390f3f4d54c6bf1ff"
+        ],
+        [
+          "research/lefttosolve/Erdos39.erdos_39/binary-height-decoding/sources/E39RowGap.lean",
+          "def44b75cceca343912ab5c5350c36a09bab15e2"
+        ]
+      ]
+    },
+    "core_results": [
+      "E39GapDeletion.geometric_gap",
+      "E39RowGap.total_at_gap96",
+      "E39RowGap.total_with_linear_factor"
+    ],
+    "construction_application": {
+      "source": "a4ada8f19c561cbae18cd97164f5722e25dfee22",
+      "declaration": "DenseSidon.MixedRadix.OctaveVolume.erased_gap96",
+      "verification_runs": [
+        [
+          48204425212,
+          "Check one-width deletion bounds, large-prime uniqueness and injectivity on the octave schedule",
+          "queued",
+          null
+        ],
+        [
+          48204425161,
+          "Check the complete one-width octave-prime Sidon set and all-cutoff bound",
+          "queued",
+          null
+        ]
+      ]
+    },
+    "paid_target": "OPEN",
+    "original_signed": [
+      65606,
+      65607
+    ]
+  },
+  "sierpinski_h1": {
+    "verified_fork": "d6af90deab6450ccc22fa2e12dbb2cc072408b61",
+    "accepted_blob": "4ad8376080b3ef3fe8676209c38dd35a551238f7",
+    "original_run": 48185650810,
+    "artifact": 16240361038,
+    "publisher_fleet_pr": 715,
+    "fleet_merge": "21e4d307fddbbf2ca9b8ef4ebe730dcfe4116e9a",
+    "refreshed_run": 48210880050,
+    "signed_priority_run": 48211270833,
+    "working_pr_718": "daf2f050d7078d8809e29763f2b920d85f38f7c8",
+    "registered_range_optimal_cover": 649,
+    "all_masked_nonunits_optimal_cover": 653,
+    "all_masked_nonunits": 136896,
+    "optimality_working_prs": [
+      728,
+      734
+    ],
+    "native_649_run": 48216187625,
+    "research_extensions": {
+      "working_pr": 744,
+      "working_merge": "16c7f3430d675b07a9d18d3ae95d446e617d2d07",
+      "first_stock_miss": "100058457671172001",
+      "original_families": 859,
+      "finite_stock_run": 48206488843
+    },
+    "site_sized": {
+      "working_handoff": 768,
+      "working_merge": "b8e09d2100f7ab5bc4829d5c7066c76ae19c08d2",
+      "fork_head": "22e74c40de98ff5e935386b109cc26425dfc8102",
+      "run": 48206488843,
+      "job": 147971576212,
+      "zip_sha256": "733b79503724bd2a0ecb96c1f748861bb934385ef9454ff56af366f6460d3c7f",
+      "status": "READY_FOR_PUBLISH",
+      "observed_upstream_create": "HTTP 403; exact-branch postcheck empty"
+    }
+  },
+  "sparse_prime_deletions": {
+    "core": "b2afb0fb771f422a5b9aaca2fbe56b210e676fd5",
+    "geometric_application": "273a79d81129b1dee9db184d6c1fbd4705046cfe",
+    "primorial_application": "a1d5a3873ed7b3f1d6211edf0bd156342889cbee",
+    "original_runs": [
+      48210223703,
+      48210493096,
+      48211161575,
+      48211161503
+    ],
+    "actual_lemma": "DenseSidon.MixedRadix.OctaveVolume.prime_window_erased_mem",
+    "prime_window_cases": 6156,
+    "independent_collision_volumes": 737100,
+    "modeled_height_pairs": 201600,
+    "status": "Native proofs pending; original paid dense Sidon claim remains open."
+  },
+  "two_bit_construction": {
+    "research_pr": 732,
+    "head": "db01cdee17734a0013bc92962a127b2a70acf230",
+    "original_failed_job": 48191880472,
+    "cast_correction": "c26f5e2ed2d5129f567d2d4b0ff0f07a411853fa",
+    "native_41_modules": 48216020108,
+    "constant": "sqrt(2)-1",
+    "rational_power_source": "049f12924cc9aa3451ac9d13c8e888734c8e577f",
+    "claimed_indices": [
+      3,
+      11
+    ],
+    "native_status": "QUEUED",
+    "open_goal": "same set with all indices > 2"
+  },
+  "one_bit_sidons": {
+    "source": "161f4146cfcad67fe29e3be2e6c94e56a7d50c16",
+    "native": 48217719923,
+    "research_pr": 732,
+    "upstream_research_head": "98096cc3ad66b3729f2293e20e317af82774898f",
+    "weighted_deletions": 8,
+    "bits_reserved": 7,
+    "continued_indices": "3 through 11",
+    "target_12": "Conditional exact deficit and least stage bonus are known. Exceptional true-owner counts remain open.",
+    "index_12_source": "783b05b6dcdd6455ef97fa4cdd5d5b4a8a3644d4",
+    "index_12_replay": {
+      "minimum_bonus_cases": 68500,
+      "lifted_rows": 51864,
+      "registered_rational_identities": 44850,
+      "volume_pairs": 8345577,
+      "overlap_pairs": 5922434,
+      "hard_rows": 106762,
+      "odd_block_compatible_hard_rows": 100239,
+      "compatible_first_shells": 6973,
+      "max_physical_saving": 47,
+      "exact_unbounded_witnesses": 5000,
+      "integer_unit_quotients": 450
+    },
+    "physical_owners": "6cc0db7d4714a1f92339c189b76138d224497260",
+    "one_sided_source": "e64872444f9d61d4e6f407f9367a53c6a1d61995",
+    "physical_benchmark": {
+      "schedules": 15,
+      "nonempty_schedules": 15,
+      "height_rows": 90,
+      "oriented_records": 4604572,
+      "divisor_hits": 858004,
+      "eligible_prime_completions": 34194,
+      "exact_physical_ordered_collisions": 5566,
+      "per_row_owners": 415,
+      "distinct_owners": 298,
+      "distinct_surviving_words": 83,
+      "distinct_surviving_unordered_sums": 339,
+      "one_sided_tuples": 2783,
+      "one_sided_owners": 225,
+      "one_sided_surviving_words": 156,
+      "one_sided_surviving_unordered_sums": 981
+    },
+    "graph_classes": "110aa907d42a08adb8834079424cdf76fd2e73f3",
+    "graph_benchmark": {
+      "schedules": 15,
+      "nonempty_schedules": 15,
+      "height_rows": 90,
+      "oriented_records": 4604572,
+      "divisor_hits": 858004,
+      "eligible_prime_completions": 34194,
+      "exact_physical_ordered_collisions": 5566,
+      "per_row_owners": 415,
+      "distinct_owners": 298,
+      "distinct_surviving_words": 83,
+      "distinct_surviving_unordered_sums": 339,
+      "one_sided_tuples": 2783,
+      "one_sided_owners": 225,
+      "one_sided_surviving_words": 156,
+      "one_sided_surviving_unordered_sums": 981,
+      "cohort_levels": 45,
+      "unique_candidate_words": 345,
+      "distinct_graph_edges": 521,
+      "heavy_color_words": 176,
+      "heavy_color_sums": 1193,
+      "maximum_independent_words": 192,
+      "maximum_independent_sums": 1397
+    },
+    "tagged_research": {
+      "three_colors": "b87ff8f8f1c4582ea665e21fcdf99f420e984db1",
+      "two_moment": "b9807f6180a5893f7bda4a6e0b5197243924e27b",
+      "three_strides": "a1fc26ec905eae2229d48eb7820fa9d46ac4bf85",
+      "unused_prime_moduli": "eee0f94c9c30c469f574422f2fa23c7de41dfc2d",
+      "clean_working_pr": 732,
+      "clean_head": "c0cd8919442d52d48dc8764df931a91869c738ba",
+      "hard_rows_replayed": 106762,
+      "all_paired_strides": 4243584,
+      "stock": "kernel pending; registered 5/12 is open"
+    }
+  }
+}

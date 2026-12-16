@@ -1,0 +1,7 @@
+# Dense infinite Sidon sets for Erdős 39, R3.H2
+
+The precise upstream child asks for one infinite Sidon set A of natural numbers such that for each integer k > 2 there are C and N₀ with N^(k−2) ≤ C^(2k) |A ∩ [1,N]|^(2k) for every N ≥ N₀. It occurs in the accepted parent reduction reductions/Erdos39.erdos_39.R3.lean. The prize is attached to the parent conjecture.
+
+GreedySidon.lean builds nested prefixes. At step x add x unless an old triple satisfies x+a=b+c. Old elements lie below x, so a doubled new largest element cannot collide with an old pair. This gives the Sidon induction. Every positive x is represented by three points in its own prefix, including x+x=x+x for inserted x. Counting triples gives N ≤ |prefix N|³ at every N. The next step takes the union, proves it infinite, and derives the requested inequality simultaneously for 3 ≤ k ≤ 6 with C=1. The research source is being tested in the pinned Lean environment.
+
+The full child requires arbitrarily large k on the same set. Cubic coverage alone gives exponent 1/3. The outstanding existence assertion needs stronger density at every sufficiently large scale. Independent work examines prefix-compatible finite constructions, compactness for cofinal finite witnesses, and residue-dispersion barriers to single-progression extension. Finite high-density examples without a common threshold per exponent do not establish the target.
