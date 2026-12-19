@@ -16656,13 +16656,13 @@ theorem eRot6_eAdd (z w : ℤ × ℤ) : eRot6 (eAdd z w) = eAdd (eRot6 z) (eRot6
   rcases z with ⟨x, y⟩
   rcases w with ⟨u, v⟩
   simp only [eRot6, eAdd, Prod.mk.injEq]
-  exact ⟨by ring, rfl⟩
+  exact ⟨by ring, trivial⟩
 
 theorem eRot6_eSub (z w : ℤ × ℤ) : eRot6 (eSub z w) = eSub (eRot6 z) (eRot6 w) := by
   rcases z with ⟨x, y⟩
   rcases w with ⟨u, v⟩
   simp only [eRot6, eSub, Prod.mk.injEq]
-  exact ⟨by ring, rfl⟩
+  exact ⟨by ring, trivial⟩
 
 theorem eRot6_eMul (z w : ℤ × ℤ) : eRot6 (eMul z w) = eMul z (eRot6 w) := by
   rcases z with ⟨x, y⟩
