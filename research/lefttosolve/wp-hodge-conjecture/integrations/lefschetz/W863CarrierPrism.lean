@@ -32,7 +32,6 @@ noncomputable def piece {j k : ℕ} (q : Point ι → ι) (s : Simplex j (Point 
     apply Continuous.subtype_mk
     apply continuous_pi
     intro i
-    simp only [point_val]
     have cv := _root_.stdSimplex.continuous_map (S := ℝ) v
     have ct : Continuous (fun x : BarySimplex k => (_root_.stdSimplex.map time x).val 1) :=
       (continuous_apply (1 : Fin 2)).comp
@@ -42,7 +41,10 @@ noncomputable def piece {j k : ℕ} (q : Point ι → ι) (s : Simplex j (Point 
     have cr : Continuous (fun x : BarySimplex k =>
         (roundSimplex q s (_root_.stdSimplex.map v x)).val i) :=
       (continuous_apply i).comp (continuous_subtype_val.comp ((roundSimplex q s).continuous.comp cv))
-    exact ((continuous_const.sub ct).mul cs).add (ct.mul cr)⟩
+    exact show Continuous (fun x : BarySimplex k =>
+      (1 - (_root_.stdSimplex.map time x).val 1) * (s (_root_.stdSimplex.map v x)).val i +
+      (_root_.stdSimplex.map time x).val 1 * (roundSimplex q s (_root_.stdSimplex.map v x)).val i)
+      from ((continuous_const.sub ct).mul cs).add (ct.mul cr)⟩
 
 theorem piece_pre {j k l : ℕ} (q : Point ι → ι) (s : Simplex j (Point ι))
     (v : Fin (k+1) → Fin (j+1)) (time : Fin (k+1) → Fin 2)
