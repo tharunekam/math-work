@@ -16656,13 +16656,13 @@ theorem eRot6_eAdd (z w : ℤ × ℤ) : eRot6 (eAdd z w) = eAdd (eRot6 z) (eRot6
   rcases z with ⟨x, y⟩
   rcases w with ⟨u, v⟩
   simp only [eRot6, eAdd, Prod.mk.injEq]
-  constructor <;> ring
+  exact ⟨by ring, rfl⟩
 
 theorem eRot6_eSub (z w : ℤ × ℤ) : eRot6 (eSub z w) = eSub (eRot6 z) (eRot6 w) := by
   rcases z with ⟨x, y⟩
   rcases w with ⟨u, v⟩
   simp only [eRot6, eSub, Prod.mk.injEq]
-  constructor <;> ring
+  exact ⟨by ring, rfl⟩
 
 theorem eRot6_eMul (z w : ℤ × ℤ) : eRot6 (eMul z w) = eMul z (eRot6 w) := by
   rcases z with ⟨x, y⟩
@@ -16691,15 +16691,14 @@ theorem eRot6_iter_eAdd (k : ℕ) (z w : ℤ × ℤ) :
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [Function.iterate_succ_apply', ih, eRot6_eAdd,
-      ← Function.iterate_succ_apply', ← Function.iterate_succ_apply']
+    simp only [Function.iterate_succ_apply', ih, eRot6_eAdd]
 
 theorem eRot6_iter_eMul (k : ℕ) (z w : ℤ × ℤ) :
     eRot6^[k] (eMul z w) = eMul z (eRot6^[k] w) := by
   induction k with
   | zero => rfl
   | succ k ih =>
-    rw [Function.iterate_succ_apply', ih, eRot6_eMul, ← Function.iterate_succ_apply']
+    simp only [Function.iterate_succ_apply', ih, eRot6_eMul]
 
 theorem eAdd_eSub_cancel_left (a b c : ℤ × ℤ) :
     eSub (eAdd a b) (eAdd a c) = eSub b c := by
