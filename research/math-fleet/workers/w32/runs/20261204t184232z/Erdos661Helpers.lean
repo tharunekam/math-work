@@ -16537,7 +16537,7 @@ theorem heavy_classes_obstruction {α β R : Type*}
   by_cases hA : ∀ a, ma a ≤ K
   · exact Or.inl hA
   · right
-    push_neg at hA
+    push Not at hA
     obtain ⟨a, ha⟩ := hA
     intro b
     by_contra hb
@@ -16595,3 +16595,240 @@ theorem primitive :
     (11973:ℤ) ∈ labels A B ∧ (22753:ℤ) ∈ labels A B ∧ Nat.gcd 11973 22753=1 := by decide
 
 end W32OrientedCosetWitness
+
+namespace W32ConjugateOrientation
+
+open W32OrientedCoset
+
+def eAdd (z w : ℤ × ℤ) : ℤ × ℤ := (z.1 + w.1, z.2 + w.2)
+def eSub (z w : ℤ × ℤ) : ℤ × ℤ := (z.1 - w.1, z.2 - w.2)
+def eNeg (z : ℤ × ℤ) : ℤ × ℤ := (-z.1, -z.2)
+def eConj (z : ℤ × ℤ) : ℤ × ℤ := (z.1 - z.2, -z.2)
+def eRot6 (z : ℤ × ℤ) : ℤ × ℤ := (z.1 - z.2, z.1)
+
+theorem eNorm_eq_zero_iff (z : ℤ × ℤ) : eNorm z = 0 ↔ z = (0, 0) := by
+  rcases z with ⟨x, y⟩
+  constructor
+  · intro h
+    have h4 : (2 * x - y) ^ 2 + 3 * y ^ 2 = 0 := by
+      simp only [eNorm] at h
+      linarith
+    have hy : y = 0 := by nlinarith
+    have hx : x = 0 := by nlinarith
+    exact Prod.ext hx hy
+  · intro h
+    rw [h]
+    simp [eNorm]
+
+theorem eConj_invol (z : ℤ × ℤ) : eConj (eConj z) = z := by
+  rcases z with ⟨x, y⟩
+  simp only [eConj, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eNorm_eConj (z : ℤ × ℤ) : eNorm (eConj z) = eNorm z := by
+  rcases z with ⟨x, y⟩
+  simp only [eConj, eNorm]
+  ring
+
+theorem eConj_eAdd (z w : ℤ × ℤ) : eConj (eAdd z w) = eAdd (eConj z) (eConj w) := by
+  rcases z with ⟨x, y⟩
+  rcases w with ⟨u, v⟩
+  simp only [eConj, eAdd, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eConj_eMul (z w : ℤ × ℤ) : eConj (eMul z w) = eMul (eConj z) (eConj w) := by
+  rcases z with ⟨x, y⟩
+  rcases w with ⟨u, v⟩
+  simp only [eConj, eMul, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eNorm_eRot6 (z : ℤ × ℤ) : eNorm (eRot6 z) = eNorm z := by
+  rcases z with ⟨x, y⟩
+  simp only [eRot6, eNorm]
+  ring
+
+theorem eRot6_eq_eMul (z : ℤ × ℤ) : eRot6 z = eMul (1, 1) z := by
+  rcases z with ⟨x, y⟩
+  simp only [eRot6, eMul, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eRot6_eAdd (z w : ℤ × ℤ) : eRot6 (eAdd z w) = eAdd (eRot6 z) (eRot6 w) := by
+  rcases z with ⟨x, y⟩
+  rcases w with ⟨u, v⟩
+  simp only [eRot6, eAdd, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eRot6_eSub (z w : ℤ × ℤ) : eRot6 (eSub z w) = eSub (eRot6 z) (eRot6 w) := by
+  rcases z with ⟨x, y⟩
+  rcases w with ⟨u, v⟩
+  simp only [eRot6, eSub, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eRot6_eMul (z w : ℤ × ℤ) : eRot6 (eMul z w) = eMul z (eRot6 w) := by
+  rcases z with ⟨x, y⟩
+  rcases w with ⟨u, v⟩
+  simp only [eRot6, eMul, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eRot6_pow3_eq_neg (z : ℤ × ℤ) : eRot6^[3] z = eNeg z := by
+  rcases z with ⟨x, y⟩
+  simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, eRot6, eNeg, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eRot6_pow6 (z : ℤ × ℤ) : eRot6^[6] z = z := by
+  rcases z with ⟨x, y⟩
+  simp only [Function.iterate_succ_apply', Function.iterate_zero_apply, eRot6, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eNorm_eRot6_iter (k : ℕ) (z : ℤ × ℤ) : eNorm (eRot6^[k] z) = eNorm z := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', eNorm_eRot6, ih]
+
+theorem eRot6_iter_eAdd (k : ℕ) (z w : ℤ × ℤ) :
+    eRot6^[k] (eAdd z w) = eAdd (eRot6^[k] z) (eRot6^[k] w) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, eRot6_eAdd,
+      ← Function.iterate_succ_apply', ← Function.iterate_succ_apply']
+
+theorem eRot6_iter_eMul (k : ℕ) (z w : ℤ × ℤ) :
+    eRot6^[k] (eMul z w) = eMul z (eRot6^[k] w) := by
+  induction k with
+  | zero => rfl
+  | succ k ih =>
+    rw [Function.iterate_succ_apply', ih, eRot6_eMul, ← Function.iterate_succ_apply']
+
+theorem eAdd_eSub_cancel_left (a b c : ℤ × ℤ) :
+    eSub (eAdd a b) (eAdd a c) = eSub b c := by
+  rcases a with ⟨x, y⟩
+  rcases b with ⟨u, v⟩
+  rcases c with ⟨p, q⟩
+  simp only [eSub, eAdd, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eSub_eMul_left (a b c : ℤ × ℤ) :
+    eSub (eMul a b) (eMul a c) = eMul a (eSub b c) := by
+  rcases a with ⟨x, y⟩
+  rcases b with ⟨u, v⟩
+  rcases c with ⟨p, q⟩
+  simp only [eSub, eMul, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eAdd_eMul_left (a b c : ℤ × ℤ) :
+    eAdd (eMul a b) (eMul a c) = eMul a (eAdd b c) := by
+  rcases a with ⟨x, y⟩
+  rcases b with ⟨u, v⟩
+  rcases c with ⟨p, q⟩
+  simp only [eAdd, eMul, Prod.mk.injEq]
+  constructor <;> ring
+
+theorem eNorm_conjugate_flip (p1 p2 w : ℤ × ℤ) :
+    eNorm (eMul (eMul p1 p2) w) = eNorm (eMul (eMul p1 (eConj p2)) w) := by
+  rw [eNorm_eMul, eNorm_eMul, eNorm_eMul, eNorm_eMul, eNorm_eConj]
+
+theorem non_sign_conjugate_collision (p1 p2 w : ℤ × ℤ)
+    (hp1 : eNorm p1 ≠ 0) (hw : eNorm w ≠ 0)
+    (hsplit : p2.2 ≠ 0) (hinert : 2 * p2.1 ≠ p2.2) :
+    eNorm (eMul (eMul p1 p2) w) = eNorm (eMul (eMul p1 (eConj p2)) w) ∧
+    eMul (eMul p1 p2) w ≠ eMul (eMul p1 (eConj p2)) w ∧
+    eMul (eMul p1 p2) w ≠ eNeg (eMul (eMul p1 (eConj p2)) w) := by
+  refine ⟨eNorm_conjugate_flip p1 p2 w, ?_, ?_⟩
+  · intro heq
+    have hsub : eSub (eMul w (eMul p1 p2)) (eMul w (eMul p1 (eConj p2))) = (0, 0) := by
+      have hcomm : ∀ a b : ℤ × ℤ, eMul a b = eMul b a := by
+        intro a b; rcases a with ⟨x, y⟩; rcases b with ⟨u, v⟩
+        simp only [eMul, Prod.mk.injEq]; constructor <;> ring
+      rw [hcomm w _, hcomm w _, heq]
+      rcases eMul (eMul p1 (eConj p2)) w with ⟨x, y⟩
+      simp only [eSub, Prod.mk.injEq]; constructor <;> ring
+    rw [eSub_eMul_left, eSub_eMul_left] at hsub
+    have hnorm : eNorm w * (eNorm p1 * eNorm (eSub p2 (eConj p2))) = 0 := by
+      rw [← eNorm_eMul, ← eNorm_eMul, hsub]; simp [eNorm]
+    have hdiff0 : eNorm (eSub p2 (eConj p2)) = 0 := by
+      rcases mul_eq_zero.mp hnorm with h1 | h2
+      · exact absurd h1 hw
+      · rcases mul_eq_zero.mp h2 with h3 | h4
+        · exact absurd h3 hp1
+        · exact h4
+    have hpair := (eNorm_eq_zero_iff _).mp hdiff0
+    rcases p2 with ⟨x, y⟩
+    simp only [eSub, eConj, Prod.mk.injEq] at hpair
+    exact hsplit (by linarith)
+  · intro heq
+    have hadd : eAdd (eMul w (eMul p1 p2)) (eMul w (eMul p1 (eConj p2))) = (0, 0) := by
+      have hcomm : ∀ a b : ℤ × ℤ, eMul a b = eMul b a := by
+        intro a b; rcases a with ⟨x, y⟩; rcases b with ⟨u, v⟩
+        simp only [eMul, Prod.mk.injEq]; constructor <;> ring
+      rw [hcomm w _, hcomm w _, heq]
+      rcases eMul (eMul p1 (eConj p2)) w with ⟨x, y⟩
+      simp only [eAdd, eNeg, Prod.mk.injEq]; constructor <;> ring
+    rw [eAdd_eMul_left, eAdd_eMul_left] at hadd
+    have hnorm : eNorm w * (eNorm p1 * eNorm (eAdd p2 (eConj p2))) = 0 := by
+      rw [← eNorm_eMul, ← eNorm_eMul, hadd]; simp [eNorm]
+    have hsum0 : eNorm (eAdd p2 (eConj p2)) = 0 := by
+      rcases mul_eq_zero.mp hnorm with h1 | h2
+      · exact absurd h1 hw
+      · rcases mul_eq_zero.mp h2 with h3 | h4
+        · exact absurd h3 hp1
+        · exact h4
+    have hpair := (eNorm_eq_zero_iff _).mp hsum0
+    rcases p2 with ⟨x, y⟩
+    simp only [eAdd, eConj, Prod.mk.injEq] at hpair
+    exact hinert (by linarith)
+
+theorem unit_orbit_coset_diff (k : ℕ) (δ δ' h w w' : ℤ × ℤ)
+    (hrot : eRot6^[k] δ' = δ) :
+    eSub (eAdd δ (eMul h w)) (eRot6^[k] (eAdd δ' (eMul h w'))) =
+      eMul h (eSub w (eRot6^[k] w')) := by
+  rw [eRot6_iter_eAdd, hrot, eRot6_iter_eMul, eAdd_eSub_cancel_left, eSub_eMul_left]
+
+theorem unit_orbit_chord_norm_dvd (k : ℕ) (δ δ' h w w' : ℤ × ℤ) (P : ℤ)
+    (hrot : eRot6^[k] δ' = δ) (hP : eNorm h = P) :
+    P ∣ eNorm (eSub (eAdd δ (eMul h w)) (eRot6^[k] (eAdd δ' (eMul h w')))) := by
+  rw [unit_orbit_coset_diff k δ δ' h w w' hrot, eNorm_eMul, hP]
+  exact dvd_mul_right P _
+
+theorem conjugate_shift_residual (δ h w w' : ℤ × ℤ) :
+    eSub (eAdd δ (eMul h w)) (eConj (eAdd (eConj δ) (eMul h w'))) =
+      eSub (eMul h w) (eMul (eConj h) (eConj w')) := by
+  rw [eConj_eAdd, eConj_invol, eConj_eMul, eAdd_eSub_cancel_left]
+
+end W32ConjugateOrientation
+
+namespace W32UnitOrbitCosetWitness
+
+open W32OrientedCoset W32ConjugateOrientation
+
+def A : Finset (ℤ × ℤ) :=
+  {(-2, -2), (-2, 0), (-1, -1), (-1, 0), (0, -2), (0, -1),
+   (0, 1), (0, 2), (1, 0), (1, 1), (2, 0), (2, 2)}
+
+def B : Finset (ℤ × ℤ) :=
+  {(-4, -1), (-3, -4), (-3, -1), (-2, -3), (-1, 2), (-1, 3),
+   (1, -3), (1, -2), (2, 3), (3, 1), (3, 4), (4, 1)}
+
+def vectors : Finset (ℤ × ℤ) :=
+  (A ×ˢ B).image (fun ab => eSub ab.2 ab.1)
+
+def labels : Finset ℤ :=
+  (A ×ˢ B).image (fun ab => eNorm (eSub ab.2 ab.1))
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem exact_compression :
+    A.card = 12 ∧ B.card = 12 ∧ Disjoint A B ∧
+    vectors.card = 96 ∧ labels.card = 12 ∧
+    (1 : ℤ) ∈ labels ∧ (3 : ℤ) ∈ labels ∧ Nat.gcd 1 3 = 1 := by decide
+
+set_option maxRecDepth 10000 in
+set_option maxHeartbeats 0 in
+theorem conjugate_non_sign_pair :
+    eNorm (eMul (3, 1) (4, 1)) = 91 ∧
+    eNorm (eMul (3, 1) (eConj (4, 1))) = 91 ∧
+    eMul (3, 1) (4, 1) ≠ eMul (3, 1) (eConj (4, 1)) ∧
+    eMul (3, 1) (4, 1) ≠ eNeg (eMul (3, 1) (eConj (4, 1))) := by decide
+
+end W32UnitOrbitCosetWitness
