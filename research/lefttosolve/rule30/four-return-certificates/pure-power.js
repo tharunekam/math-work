@@ -1,5 +1,7 @@
 "use strict";
 
+const clocked = require("./clocked-four-return.js");
+
 // Site zero is the low bit. Temporal masks include ticks 0 through 3*lag.
 function xorPrefix(bits, limit, mask, stride) {
   for (let offset = stride; offset <= limit; offset *= 2) {
@@ -48,7 +50,7 @@ function splitTrace(lag) {
 
 // Keep A(t) in bit 2t and B(t) in 2t+1. The same DFS may now track
 // initial choices without reconstructing words, supplying a second count.
-function interleavedTrace(lag) {
+function interleavedTrace(lag, prefix = null) {
   const ticks = 3 * lag;
   const even = ((1n << BigInt(2 * (ticks + 1))) - 1n) / 3n;
   const mask = 3n * even;
@@ -63,14 +65,25 @@ function interleavedTrace(lag) {
     if (a & tests) continue;
     const b = xorPrefix((a | (trace << 1n)) & even, 2 * ticks, mask, 2);
     const child = a | (b << 1n);
-    pending.push([sites + 1, child], [sites + 1, child ^ (2n * even)]);
+    const fixed = prefix && sites < prefix.width;
+    const chosen = fixed && ((prefix.word >> BigInt(sites)) & 1n) !== 0n;
+    if (!fixed || !chosen) pending.push([sites + 1, child]);
+    if (!fixed || chosen) pending.push([sites + 1, child ^ (2n * even)]);
   }
   return counts;
 }
 
 function run(rank) {
   const lag = 2 ** rank;
-  const {counts, witness} = splitTrace(lag);
+  let counts, witness;
+  if (rank < 16) {
+    ({counts, witness} = splitTrace(lag));
+  } else {
+    const result = clocked.search(rank);
+    clocked.spatialVerify(result);
+    counts = result.exactWordCountsByWidth;
+    witness = result.widestSurvivingWordHex;
+  }
   const independent = interleavedTrace(lag);
   if (JSON.stringify(independent) !== JSON.stringify(counts)) {
     throw new Error("Temporal layouts disagreed for lag " + lag);
@@ -86,11 +99,11 @@ function run(rank) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = {run};
+  module.exports = {run, interleavedTrace};
   if (require.main === module) {
-    const lastRank = process.argv[2] === undefined ? 15 : Number(process.argv[2]);
-    if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 15) {
-      throw new Error("Supply an integer maximum dyadic rank from 0 to 15.");
+    const lastRank = process.argv[2] === undefined ? 16 : Number(process.argv[2]);
+    if (!Number.isSafeInteger(lastRank) || lastRank < 0 || lastRank > 16) {
+      throw new Error("Supply an integer maximum dyadic rank from 0 to 16.");
     }
     for (let rank = 0; rank <= lastRank; rank++) {
       console.log(JSON.stringify(run(rank)));
