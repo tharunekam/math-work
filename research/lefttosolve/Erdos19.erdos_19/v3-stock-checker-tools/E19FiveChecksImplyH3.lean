@@ -2453,7 +2453,7 @@ theorem read_bit (a : Block) (i : Fin 12) :
   simp only [ds,List.getElem_ofFn]
   change (if (⟨i.val,i.isLt⟩ : Fin 12).castSucc ∈ a then (1 : Nat) else 0).testBit 0 =
     decide (i.castSucc ∈ a)
-  by_cases h : i.castSucc ∈ a <;> simp [h] <;> decide
+  by_cases h : i.castSucc ∈ a <;> simp [h]
 
 theorem decode_encode (a : Block) (hole : (12 : Point) ∉ a) : decode (encode a) = a := by
   ext v
@@ -4795,6 +4795,7 @@ theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
 
 /-- Each nontriple costs at least five pair replacements, whereas each triple
 costs two. Thus nine large blocks within budget 23 include at least eight triples. -/
+omit [DecidableEq α] in
 theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) :
     5*F.card ≤ (∑ A∈F, (A.card.choose 2-1))+3*(F.filter fun A => A.card=3).card := by
   classical
