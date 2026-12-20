@@ -1,0 +1,19 @@
+# Characteristic-two full integer interval by retaining internal polarity matchings
+
+Generation 31, W9061569/W103 forbidden-order support. Extends UNRESTRICTED-FIBER-INTERVAL.md; classical affine polarity attribution retained.
+
+**Theorem.** If Q=2^m and k is even with 4<=k<=Q-2, every integer N in [kQ,Q^2] admits a simple k-regular C4-free graph. This includes odd N and starts Q vertices below the previous interval. For k=2, use cycles for every N>=5.
+
+On F x F use the simple polarity graph: distinct (a,x),(b,y) adjacent iff x+y=ab. If two distinct vertices have two common neighbors, subtracting the equations either forces the original vertices equal (same first coordinate) or uniquely fixes the first coordinate of the common neighbor, then its second coordinate. Hence the graph is C4-free. For a!=0, edges within fiber a form a perfect matching x<->x+a^2, because characteristic two and a^2!=0. Fiber zero has no internal edges.
+
+For any l in [k+1,Q] use cyclic indices 0,...,l-1 with short cyclic edges at distances 1,...,t=k/2. The short graph has degree k. Pair the t neighbors to either side of index 0 consecutively when t is even. When t is odd, pair 1 with l-1 (distance 2<=t) and pair the remaining consecutive even-length intervals. This gives t disjoint short edges covering exactly the k neighbors of 0. Assign index 0 field label a=1. For each repair pair choose a distinct two-element orbit of w->1/w on F* other than fixed point 1, and label its endpoints b=1+w,c=1+1/w. Both labels are nonzero, distinct from 1 and from other assigned labels. There are (Q-2)/2 such orbits: w^2=1 has only w=1 in characteristic two. Assign remaining indices any unused labels, possibly zero; enough exist since l<=Q. Zero can only be assigned to a nonneighbor.
+
+Keep the entire fibers except label 1, in which retain an arbitrary subset S of size r, no parity or reflection restriction. Retain cross edges of the short base graph. Include internal polarity matchings only in the k full neighbor fibers of label 1. The retained partial fiber and all nonneighbor fibers have exactly k cross neighbors and no internal edges. Each full neighbor vertex (b,x) has k-1 guaranteed cross neighbors plus one internal edge; it has an extra cross neighbor iff z=x+b belongs to S. These are precisely the degree k+1 surplus vertices.
+
+For each repair pair b,c, the polarity cross edge has y=x+bc. Since (b+1)(c+1)=1, bc+b+c=0, so y+c=x+b. Therefore a surplus vertex at b is paired to a surplus vertex at c with exactly the same z. Delete all these repair edges for z in S. Every surplus vertex loses exactly one edge, all others lose none. The resulting graph is a subgraph of the simple affine polarity graph, so is C4-free and k-regular, and has (l-1)Q+r vertices. As r ranges over all integers 0..Q and l over k+1..Q, the intervals concatenate to [kQ,Q^2].
+
+If Q>=2k, disjoint unions give every integer N>=kQ, because Q^2>=2kQ and successive integer multiple intervals overlap. This also removes the earlier even-order restriction in the union consequence for characteristic two.
+
+For fixed c>=1 choose even d in [c+3,2c+2], and k=Q-d for Q sufficiently large. Then kQ<= (k+c+1)^2 since the difference is (2c+2-d)k+(c+1)^2, and (k+c+3)^2<=Q^2. Consequently the entire registered band is attainable. At c=0 the interval theorem still applies, but this particular parameter argument does not cover the whole band.
+
+Scope: constructive sufficient condition, not a proof/disproof of H2; H2 seeks missing orders at arbitrarily large even k for each offset, not at every k. No novelty against all literature is claimed. Full graph assembly needs Lean formalization and independent owner review. Exact regression uses extension fields GF(8), GF(16), GF(32) (irreducible moduli x^3+x+1, x^4+x+1, x^5+x^2+1). Exhaustive k,l,r in first two fields, selected k,l,r in last. Source and output are retained with the research handoff.
