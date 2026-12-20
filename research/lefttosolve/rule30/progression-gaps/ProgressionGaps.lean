@@ -142,7 +142,7 @@ theorem simultaneous (x : Nat→Int→Bool) (ux : RuleLaw x)
       ¬Agrees x (sample u r a (j+n*2^(addedBits offsets.length r))+s) := by
   induction offsets generalizing r a with
   | nil =>
-    refine ⟨0,by decide,?_⟩
+    refine ⟨0,Nat.two_pow_pos _,?_⟩
     intro n s h
     simp at h
   | cons s tail ih =>

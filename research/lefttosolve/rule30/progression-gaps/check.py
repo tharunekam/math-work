@@ -37,7 +37,7 @@ def order(source):
         local = source.with_name(module + ".lean")
         if not local.is_file():
             options = ALL.get(module, [])
-            if len(options) != 1:
+            if not options or len({hashlib.sha256(f.read_bytes()).hexdigest() for f in options}) != 1:
                 raise RuntimeError(f"Ambiguous import {module} {options}")
             local = options[0]
         order(local)
