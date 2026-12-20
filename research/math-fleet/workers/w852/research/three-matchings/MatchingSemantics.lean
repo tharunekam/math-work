@@ -111,7 +111,7 @@ private theorem opposite_sound (x : Nat → Prop) (l : Nat) :
   by_cases h : l % 2 = 0
   · have ho : (l+1) % 2 ≠ 0 := by omega
     have hd : (l+1) / 2 = l / 2 := by omega
-    simpa [interp, Certificate.opposite, h, ho, hd] using (fun (a : x (l/2)) (b : ¬ x (l/2)) => b a)
+    simp [interp, Certificate.opposite, h, ho, hd]
   · have ho : (l-1) % 2 = 0 := by omega
     have hd : (l-1) / 2 = l / 2 := by omega
     simp [interp, Certificate.opposite, h, ho, hd]
