@@ -87,7 +87,7 @@ private theorem ratio_lower (S : Finset Unused) :
       calc
         _ ≤ 1+1/((v p:ℝ)-1) := by
           linarith [one_div_le_one_div_of_le dpos (by linarith : (v p:ℝ)-1 ≤ (v p:ℝ))]
-        _ = _ := by field_simp [ne_of_gt dpos] <;> ring
+        _ = _ := by field_simp [ne_of_gt dpos]; ring
     rw [Finset.sum_insert hp,Finset.prod_insert hp]
     have s : 0≤∑ r∈S,(1/(v r:ℝ)) := Finset.sum_nonneg fun _ _ => by positivity
     calc

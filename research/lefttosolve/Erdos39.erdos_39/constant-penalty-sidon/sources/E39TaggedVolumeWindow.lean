@@ -51,9 +51,9 @@ theorem first_low_fits (j : ℕ) :
   change 2^(j+1)*(2^Y+1)≤2^(labels (288*j+228)+labels Y)
   rw [labelSum,Nat.pow_add 2 (j+1) (Y+1)]
   apply Nat.mul_le_mul_left
-  rw [Nat.pow_succ]
-  have yp : 0<2^Y := by positivity
-  omega
+  have yp : 0<2^Y := Nat.two_pow_pos Y
+  have step : 2^Y+1 ≤ 2^Y*2 := by omega
+  simpa only [Y, Nat.pow_succ] using step
 
 /-- A baseline bound on every row and the residue saving on each nonempty
 hard row imply the original deletion budget uniformly through the window. -/
@@ -64,7 +64,7 @@ theorem tagged_charge {j X Y q C : ℕ} (hx : 24≤X) (hy : 12≤Y) (limit : X�
     C≤2^(deletions X) := by
   by_cases empty : C=0
   · simp [empty]
-  apply sufficient
+  apply sufficient (Y := Y)
   by_cases easy : required X Y=0
   · simpa only [easy,pow_zero,mul_one] using base
   obtain ⟨fit,save⟩ := extra (by omega) (by omega)
