@@ -7,11 +7,11 @@ open OMA.S_mo_515627
 structure RowInv (start : Registers) (w : Nat → Nat → ℝ) (s : Registers) : Prop where
   pc : s.pc=44
   frame : MatrixFrame start s
-  count : s.natReg 7≤start.natReg 6
+  count : s.natReg 7≤ start.natReg 6
   previous : ∀ a b, a < s.natReg 7 → b<start.natReg 6 → s.query (a,b)=matrixValue start w a b
 
 theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (start s : Registers) (large : 32≤start.natReg 4) (unit : start.natReg 2=1)
+    (start s : Registers) (large : 32≤ start.natReg 4) (unit : start.natReg 2=1)
     (initial : RowInv start w s) :
     ∃ ticks t, W254.Exec (program tour) w o limit ticks s t ∧
       ticks≤(start.natReg 6-s.natReg 7)*(7+33*start.natReg 6) ∧
