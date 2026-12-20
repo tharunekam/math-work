@@ -90,6 +90,7 @@ theorem first_shell_unit {q X Y : ℕ} (strict : 2^Y<q)
   have overlap := strict_overlap strict fits
   unfold quotientBits at shell
   have same : labels X+labels Y=Y+2 := by omega
+  have hp : 0<2^Y := Nat.two_pow_pos Y
   have qp : 0<2*q := by omega
   have low : 1 ≤ 2^(labels X+labels Y)/(2*q) :=
     (Nat.le_div_iff_mul_le qp).mpr (by simpa using fits)

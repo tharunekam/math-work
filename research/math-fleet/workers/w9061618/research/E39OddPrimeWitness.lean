@@ -5,8 +5,8 @@ namespace DenseSidon.MixedRadix.OddPrimeWitness
 
 /-- Only positive upper-block quotients are needed after simultaneous change of sign. -/
 def oriented (q r U V : ℕ) (small : List ℕ) : List ℤ :=
-  (signedCoefficients U).flatMap fun u => (oneThrough V).flatMap fun v =>
-    small.map fun d => (q : ℤ)*u+(r : ℤ)*(v : ℤ)*d
+  (signedCoefficients U).flatMap fun u => (oneThrough V).flatMap fun v : ℕ =>
+    small.map fun d : ℕ => (q : ℤ)*u+(r : ℤ)*(v : ℤ)*(d : ℤ)
 
 private theorem uniform {α β : Type} (xs : List α) (f : α → List β) (n : ℕ)
     (size : ∀ x, (f x).length=n) : (xs.flatMap f).length=xs.length*n := by
@@ -39,7 +39,7 @@ private theorem normalize {q r U V d : ℕ} {small : List ℕ} {u v : ℤ}
       t=(q:ℤ)*u+(r:ℤ)*v*d ∨ t=-((q:ℤ)*u+(r:ℤ)*v*d) := by
   cases v with
   | ofNat n =>
-    have hn : 0<n := by by_contra! e; have : n=0 := by omega; subst n; exact vn rfl
+    have hn : 0<n := Nat.pos_of_ne_zero fun e => vn (by subst e; rfl)
     refine ⟨_,List.mem_flatMap.mpr ⟨u,signedCoefficients_mem un hu,List.mem_flatMap.mpr
       ⟨n,oneThrough_mem.mpr ⟨hn,hv⟩,List.mem_map.mpr ⟨d,hd,rfl⟩⟩⟩,Or.inl rfl⟩
   | negSucc n =>
@@ -49,6 +49,7 @@ private theorem normalize {q r U V d : ℕ} {small : List ℕ} {u v : ℤ}
         List.mem_map.mpr ⟨d,hd,rfl⟩⟩⟩,Or.inr ?_⟩
     have opposite : (Int.negSucc n : ℤ) = -((n+1:ℕ):ℤ) := by rfl
     rw [opposite]
+    push_cast
     ring
 
 /-- Both residue lists can be augmented by modulus two for odd prime labels and
