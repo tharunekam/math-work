@@ -95,7 +95,7 @@ jobs:
           names=["SierpinskiPrimePeriods.witness_valid","SierpinskiPrimePeriods.refine_period","SierpinskiPrimePeriods.all_seven_prime_refinements","SierpinskiPeriodClassification.necessary","SierpinskiPeriodClassification.prime_periods_iff","SierpinskiPeriodClassification.integer_periods_iff"]
           (directory/"AuditSeven.lean").write_text("import UnmaskedClassification\n"+"".join("#print axioms "+n+"\n" for n in names))
           for module in modules+["AuditSeven"]:
-              cmd=["lean","-DwarningAsError=true","-o",module+".olean",module+".lean"]
+              cmd=["lean","-DwarningAsError=true","-DmaxRecDepth=50000","-o",module+".olean",module+".lean"]
               start=time.monotonic()
               try:
                   run=subprocess.run(cmd,env=env,capture_output=True,timeout=6500)
