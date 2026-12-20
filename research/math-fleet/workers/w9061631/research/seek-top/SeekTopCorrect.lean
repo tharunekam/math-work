@@ -67,6 +67,6 @@ theorem positions_eq {depth fuel bits : Nat} (width : bits < 2^(2^depth)) :
     · simp only [shiftedPositions,oldPositions,if_pos z]
     · rw [shiftedPositions,oldPositions,if_neg z,if_neg z]
       rw [seekTop_eq_log2 z width]
-      exact congrArg (List.cons bits.log2) (ih ((Nat.mod_le _ _).trans_lt width))
+      exact congrArg (List.cons bits.log2) (ih (Nat.lt_of_le_of_lt (Nat.mod_le _ _) width))
 
 end SierpinskiSeekTop
