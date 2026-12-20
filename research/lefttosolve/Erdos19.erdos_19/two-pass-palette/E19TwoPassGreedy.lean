@@ -1,5 +1,5 @@
 import E19FastPacked
-import Init.Data.List.Sort.Lemmas
+import Init.Data.List.Perm
 
 namespace E19TwoPassGreedy
 
@@ -47,7 +47,25 @@ def fill (priority : List Nat) : Nat → List Slot → Option (List Slot)
 def word (slots : List Slot) : Nat :=
   ((slots.map Slot.color) ++ List.range 12).foldr (fun c rest => c + 16*rest) 0
 
-def ordered (rows : List Nat) : List Nat := rows.mergeSort (fun a b => decide (a ≤ b))
+private def insertSorted (x : Nat) : List Nat → List Nat
+  | [] => [x]
+  | y :: ys => if x ≤ y then x :: y :: ys else y :: insertSorted x ys
+
+private theorem insertSorted_perm (x : Nat) : ∀ xs, (x :: xs).Perm (insertSorted x xs)
+  | [] => .refl _
+  | y :: ys => by
+    unfold insertSorted
+    split
+    · exact .refl _
+    · exact (List.Perm.swap y x ys).trans ((insertSorted_perm x ys).cons y)
+
+def ordered : List Nat → List Nat
+  | [] => []
+  | x :: xs => insertSorted x (ordered xs)
+
+theorem ordered_perm : ∀ (rows : List Nat), rows.Perm (ordered rows)
+  | [] => .refl _
+  | x :: xs => ((ordered_perm xs).cons x).trans (insertSorted_perm x (ordered xs))
 
 def generate (large : List Nat) : Option Nat :=
   let full := E19Packed.keys large
@@ -85,7 +103,7 @@ theorem sound {rows : List Nat} (checked : accepts rows = true) :
       simpa only [accepts,generated] using checked
     have thirteen : E19Packed.Fast.quick 13 (ordered rows,c) = true :=
       scan_mono (by decide : 12 ≤ 13) _ _ twelve
-    exact ⟨c,(List.mergeSort_perm rows _).symm,E19Packed.Fast.quick_sound _ _ twelve,
+    exact ⟨c,ordered_perm rows,E19Packed.Fast.quick_sound _ _ twelve,
       E19Packed.Fast.quick_sound _ _ thirteen⟩
 
 end E19TwoPassGreedy
