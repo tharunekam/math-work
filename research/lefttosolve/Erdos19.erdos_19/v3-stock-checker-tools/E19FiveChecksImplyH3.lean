@@ -5179,7 +5179,7 @@ theorem extend {α : Type*} [DecidableEq α] {k : Nat} {old L : Family α}
     · simp only [color,dif_pos ha,dif_pos hb] at same
       have ne : (⟨A.val,ha⟩ : old) ≠ ⟨B.val,hb⟩ :=
         fun h => diff (Subtype.ext (congrArg Subtype.val h))
-      exact proper _ _ ne overlap (Fin.ext (congrArg Fin.val same))
+      exact proper _ _ ne overlap (Fin.castSucc_inj.mp same)
     · simp only [color,dif_pos ha,dif_neg hb] at same
       exact spare _ same
   · by_cases hb : B.val ∈ old
@@ -5393,7 +5393,7 @@ private theorem charged (s : Nat) {rows : List Nat} {m : Nat} (member : m ∈ ro
   | cons h t ih =>
     rcases List.mem_cons.mp member with same | more
     · subst h
-      simp [ofSize,List.countP_cons,eq]
+      simp [ofSize,eq]
     · have pos := ih more
       simp only [ofSize,List.countP_cons] at *
       omega
@@ -5441,7 +5441,7 @@ theorem tail {head : Nat} {old : List Nat} (legal : Legal (head :: old))
   have top : (points head).length = 4 := by omega
   have prior := charged 4 hm four
   have counted : ofSize 4 (head :: old) = ofSize 4 old + 1 := by
-    simp [ofSize,List.countP_cons,top]
+    simp [ofSize,top]
   omega
 
 end E19TripleParents
@@ -5603,10 +5603,10 @@ private theorem counted (s : Nat) {rows : Family} {m : Nat} (hm : m∈rows)
     rcases List.mem_cons.mp hm with same | more
     · subst h
       have key : (points m).length=s := eq
-      simp [ofSize,List.countP_cons,key]
+      simp [ofSize,key]
     · have positive := ih more
       cases hit : ((points h).length == s) <;>
-        simp [ofSize,List.countP_cons,hit] at positive ⊢ <;> omega
+        simp [ofSize,hit] at positive ⊢ <;> omega
 
 private theorem small_size {rows : Family} (leg : Legal rows) (geo : Geometry rows)
     {m : Nat} (hm : m∈rows) (many : 9≤rows.length) : card m≤4 := by
@@ -5644,7 +5644,7 @@ private theorem crossed_tail {q : Nat} {old : Family} (quad : card q=4) (t : Tri
 
 private theorem ten {rows old : Family} {q a b c : Nat} {six : Family}
     (geo : Geometry rows) (base : rows.Perm (q::old)) (leg : Legal (q::old))
-    (size : rows.length=10) (nine : old.length=9) (t : Triples old)
+    (_size : rows.length=10) (nine : old.length=9) (t : Triples old)
     (chosen : old.Perm (a::b::c::six)) (ab : a &&& b=0) (ac : a &&& c=0)
     (bc : b &&& c=0) : Split rows := by
   have sixLen:=chosen.length_eq
@@ -5743,7 +5743,7 @@ theorem all_rows (six : Six) (eight : Eight) (nine : Nine) (crossed : Crossed) :
   by_cases regular : rows.length=9
   · obtain ⟨s,perm,leg⟩ := arrange geo
     cases s with
-    | nil => have n:=perm.length_eq;simp at n;omega
+    | nil => have n:=perm.length_eq; rw [regular] at n; simp at n
     | cons m old =>
       have n:=perm.length_eq
       have oldSize : old.length=8 := by simp only [List.length_cons] at n;omega
@@ -5948,7 +5948,7 @@ theorem registered [E19V3FiniteChecks] : E19RegisteredPalette.H3 := E19FourParen
 end E19V3PhysicalClosure
 
 theorem E19V3FiniteChecks.implies_H3 (facts : E19V3FiniteChecks) : E19RegisteredPalette.H3 := by
-  letI : E19V3FiniteChecks := facts
+  let : E19V3FiniteChecks := facts
   exact E19V3PhysicalClosure.registered
 
 #print axioms E19V3FiniteChecks.implies_H3
