@@ -314,7 +314,7 @@ theorem bit_key (ms : List Nat) (i v : Nat) : (key v ms).testBit i = entry ms i 
       rw [Nat.testBit_succ]
       have divide : key v (m :: rest) / 2 = key v rest := by
         simp only [key]
-        cases h : m.testBit v <;> simp <;> omega
+        cases h : m.testBit v <;> simp; omega
       rw [divide,ih]
       simp only [entry,List.getElem?_cons_succ]
 
@@ -1164,7 +1164,7 @@ theorem five_on_blocks {L : Family} {source : List Nat} (asMasks : large L = dec
     calc
       (0 : Nat).testBit v.val = (mask a &&& mask b).testBit v.val :=
         congrArg (fun n : Nat => n.testBit v.val) disjoint.symm
-      _ = true := by simp only [Nat.testBit_and,xa,xb]
+      _ = true := by simp only [Nat.testBit_and,xa,xb,Bool.and_self]
 
 /-- A missing encoded site and the fixed hole give two distinct absent points. -/
 theorem support_le_eleven {L : Family} {source : List Nat}
@@ -1205,7 +1205,7 @@ theorem support_le_eleven {L : Family} {source : List Nat}
       Finset.card_le_card subset
     _ = 11 := by
       rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨different, Finset.mem_univ _⟩),
-          Finset.card_erase_of_mem (Finset.mem_univ (12 : Point))] <;> decide
+          Finset.card_erase_of_mem (Finset.mem_univ (12 : Point))]; decide
 
 /-- The actual thirteen-color conclusion for a twelve-site family whose large
 blocks cannot receive five colors. The remaining census input is a representative
@@ -2446,7 +2446,7 @@ theorem encode_bound (a : Block) : encode a < 2^12 := by
 theorem read_bit (a : Block) (i : Fin 12) :
     (encode a).testBit i.val = decide (i.castSucc ∈ a) := by
   let ds := List.ofFn fun j : Fin 12 => if j.castSucc ∈ a then (1 : Nat) else 0
-  have hi : i.val < ds.length := by simpa [ds] using i.isLt
+  have hi : i.val < ds.length := by simp [ds, i.isLt]
   change (key 0 ds).testBit i.val = _
   rw [bit_key]
   simp only [entry,List.getElem?_eq_getElem hi,Option.map_some,Option.getD_some]
@@ -2539,8 +2539,8 @@ theorem present (S : Family) (hole : ∀ a ∈ S, (12 : Point) ∉ a) :
         decoded (m::rows) = insert (decode m) (decoded rows) := by simp [decoded]
         _ = insert a S := by rw [row,rep]
     · intro x hx
-      rcases List.mem_cons.mp hx with rfl | old
-      · exact bitBound
+      rcases List.mem_cons.mp hx with eq | old
+      · rw [eq]; exact bitBound
       · exact bounded _ old
     · rw [Finset.sum_insert fresh]
       change (points m).length * ((points m).length - 1) / 2 - 1 + loss rows =
@@ -2684,7 +2684,7 @@ theorem color_of_named_hole (k : Nat) (L : Family)
       ((large P).biUnion id).card = 12 → (¬ Proper 5 (large P)) → Proper k P) : Proper k L := by
   classical
   have fewer : ((large L).biUnion id).card < (Finset.univ : Finset Point).card := by
-    rw [support,Finset.card_univ,Fintype.card_fin] <;> decide
+    rw [support,Finset.card_univ,Fintype.card_fin]; decide
   obtain ⟨hole,_,absent⟩ := Finset.exists_mem_notMem_of_card_lt_card fewer
   let e : Point ≃ Point := Equiv.swap hole 12
   have sends : e hole = (12 : Point) := Equiv.swap_apply_left _ _
@@ -2899,7 +2899,7 @@ theorem solve_partial {k : Nat} (done : RankComplete k) (L : Family) (S : Finset
     (minimum : ∀ A ∈ L, 2 ≤ A.card)
     (linear : ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).card ≤ 1) (upper : ∀ A ∈ L, A.card ≤ 5)
     (size : S.card ≤ 12) (inside : ∀ A ∈ large L, A ⊆ S)
-    (paid : (∑ A ∈ large L, A.card.choose 2 - 1) ≤ 23) (rank : (large L).card = k) : Proper 12 L := by
+    (paid : (∑ A ∈ large L, (A.card.choose 2 - 1)) ≤ 23) (rank : (large L).card = k) : Proper 12 L := by
   classical
   have fewer : S.card < (Finset.univ : Finset Point).card := by
     rw [Finset.card_univ,Fintype.card_fin]
@@ -3141,7 +3141,7 @@ theorem page_sound {xs : Pool} {word : Nat} (checked : checkPage xs word = true)
     have both := Bool.and_eq_true_iff.mp checked
     intro q hq
     rcases List.mem_cons.mp hq with rfl | old
-    · exact ⟨ordered p,_,equivalent_of_perm (List.mergeSort_perm p _).symm,
+    · exact ⟨ordered q,_,equivalent_of_perm (List.mergeSort_perm q _).symm,
         E19Packed.Fast.quick_sound _ _ both.1⟩
     · exact ih both.2 q old
 
@@ -3319,7 +3319,7 @@ theorem page_sound {xs : Pool} {tape : Nat} (checked : page xs tape = true) :
         simpa only [page,decoded,Bool.and_eq_true] using checked
       intro p hp
       rcases List.mem_cons.mp hp with rfl | later
-      · exact ⟨ordered head,code,equivalent_of_perm (List.mergeSort_perm head _).symm,
+      · exact ⟨ordered p,code,equivalent_of_perm (List.mergeSort_perm p _).symm,
           E19Packed.Fast.quick_sound _ _ both.1⟩
       · exact ih both.2 p later
 
@@ -4796,7 +4796,7 @@ theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
 /-- Each nontriple costs at least five pair replacements, whereas each triple
 costs two. Thus nine large blocks within budget 23 include at least eight triples. -/
 theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) :
-    5*F.card ≤ (∑ A∈F, A.card.choose 2-1)+3*(F.filter fun A => A.card=3).card := by
+    5*F.card ≤ (∑ A∈F, (A.card.choose 2-1))+3*(F.filter fun A => A.card=3).card := by
   classical
   let T:=F.filter fun A => A.card=3
   have localCost (A : Finset α) (ha : A∈F) :
@@ -4808,25 +4808,26 @@ theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) 
       have h := Nat.choose_le_choose 2 (show 4≤A.card by omega)
       change 6≤A.card.choose 2 at h
       omega
-  have paid : 5*F.card ≤ (∑ A∈F,A.card.choose 2-1)+3*T.card := calc
+  have paid : 5*F.card ≤ (∑ A∈F, (A.card.choose 2-1))+3*T.card := calc
     _ = ∑ _A∈F,(5:ℕ) := by simp [Nat.mul_comm]
     _ ≤ ∑ A∈F,((A.card.choose 2-1)+(if A.card=3 then 3 else 0)) := Finset.sum_le_sum localCost
     _ = _ := by
       rw [Finset.sum_add_distrib]
       congr 1
       calc
-        _ = ∑ _A∈T,(3:ℕ) := by simp only [T,Finset.sum_filter]
+        _ = ∑ _A∈T,(3:ℕ) := by
+          rw [← Finset.sum_filter (s := F) (p := fun A => A.card = 3) (f := fun _ => (3 : ℕ))]
         _ = _ := by simp [Nat.mul_comm]
   exact paid
 
 theorem triples_within_budget {F : Finset (Finset α)}
-    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (nine : 9≤F.card) : 8≤(F.filter fun A => A.card=3).card := by
   have paid := triple_penalty large
   omega
 
 theorem all_triples_of_eleven {F : Finset (Finset α)}
-    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (eleven : F.card=11) : ∀ A∈F, A.card=3 := by
   have paid := triple_penalty large
   have cap := Finset.card_filter_le F (fun A => A.card=3)
@@ -4837,7 +4838,7 @@ theorem disjoint_within_budget {F : Finset (Finset α)} {S : Finset α}
     (sites : S.card≤12) (inside : ∀ A∈F, A⊆S)
     (large : ∀ A∈F, 3≤A.card)
     (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (nine : 9≤F.card) :
+    (budget : (∑ A∈F, (A.card.choose 2-1))≤23) (nine : 9≤F.card) :
     ∃ A∈F, ∃ B∈F, A.card=3 ∧ B.card=3 ∧ A≠B ∧ Disjoint A B := by
   let T := F.filter fun A => A.card=3
   have eight : 8≤T.card := triples_within_budget large budget nine
@@ -4890,7 +4891,7 @@ theorem some_disjoint_of_six_triples {F : Finset (Finset α)} {S : Finset α}
 theorem disjoint_at_eight {F : Finset (Finset α)} {S : Finset α}
     (sites : S.card≤12) (inside : ∀ A∈F, A⊆S) (large : ∀ A∈F, 3≤A.card)
     (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (eight : 8≤F.card) :
+    (budget : (∑ A∈F, (A.card.choose 2-1))≤23) (eight : 8≤F.card) :
     ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
   apply some_disjoint_of_six_triples sites inside large linear _ eight
   have bound:=triple_penalty large
@@ -4905,7 +4906,7 @@ open scoped BigOperators
 private theorem counts {rows : List Nat} (nd : rows.Nodup)
     (bd : ∀ m∈rows, m<2^12) :
     (decoded rows).card=rows.length ∧
-      (∑ A∈decoded rows,A.card.choose 2-1)=loss rows := by
+      (∑ A∈decoded rows, (A.card.choose 2-1))=loss rows := by
   induction rows with
   | nil => simp [decoded,loss]
   | cons m rows ih =>
@@ -4998,7 +4999,7 @@ private theorem constant_sorted {rows : List Nat} (all : ∀ m∈rows, E19Census
       ih (fun n hn => all n (List.mem_cons_of_mem _ hn))⟩
 
 private theorem legal_tail {m : Nat} {rows : List Nat} (h : Legal (m::rows)) : Legal rows := by
-  cases h <;> assumption
+  cases h; assumption
 
 /-- A ten- or eleven-line instance is a legal continuation of a nine-line
 instance by one block or by two disjoint blocks. The original labels, complete
@@ -5012,7 +5013,7 @@ theorem decompose {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
   rcases rank with ten|eleven
   · obtain ⟨ordered,p,leg⟩ := E19CensusOrder.arrange geo
     cases ordered with
-    | nil => have size:=p.length_eq; simp at size; omega
+    | nil => have size:=p.length_eq; rw [ten] at size; simp at size
     | cons m old =>
       have size:=p.length_eq
       refine ⟨[m],old,p,?_,legal_tail leg,leg,p.nodup geo.distinct,?_⟩
@@ -5074,7 +5075,7 @@ theorem decompose_six {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
   rcases rank with seven|eight
   · obtain ⟨ordered,p,leg⟩ := E19CensusOrder.arrange geo
     cases ordered with
-    | nil => have size:=p.length_eq; simp at size; omega
+    | nil => have size:=p.length_eq; rw [seven] at size; simp at size
     | cons m old =>
       have size:=p.length_eq
       refine ⟨[m],old,p,?_,legal_tail leg,(List.nodup_cons.mp (p.nodup geo.distinct)).2,?_⟩
@@ -5178,7 +5179,7 @@ theorem extend {α : Type*} [DecidableEq α] {k : Nat} {old L : Family α}
   · by_cases hb : B.val ∈ old
     · simp only [color,dif_pos ha,dif_pos hb] at same
       have ne : (⟨A.val,ha⟩ : old) ≠ ⟨B.val,hb⟩ :=
-        fun h => diff (Subtype.ext (congrArg Subtype.val h))
+        fun h => diff (Subtype.ext (Subtype.mk.inj h))
       exact proper _ _ ne overlap (Fin.castSucc_inj.mp same)
     · simp only [color,dif_pos ha,dif_neg hb] at same
       exact spare _ same
@@ -5606,7 +5607,7 @@ private theorem counted (s : Nat) {rows : Family} {m : Nat} (hm : m∈rows)
       simp [ofSize,key]
     · have positive := ih more
       cases hit : ((points h).length == s) <;>
-        simp [ofSize,hit] at positive ⊢ <;> omega
+        simp [ofSize,hit] at positive ⊢; omega
 
 private theorem small_size {rows : Family} (leg : Legal rows) (geo : Geometry rows)
     {m : Nat} (hm : m∈rows) (many : 9≤rows.length) : card m≤4 := by
