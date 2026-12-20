@@ -63,7 +63,7 @@ jobs:
           lake exe cache get
           lake env bash -c '
             set -euo pipefail
-            export LEAN_PATH="$PWD:${LEAN_PATH:-}"
+            export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:${LEAN_PATH:-}"
             for mod in MovingOffsets AdaptiveDivisors; do
               rc=0
               echo "lean -DwarningAsError=true -o $mod.olean $mod.lean" >>../evidence/command.txt

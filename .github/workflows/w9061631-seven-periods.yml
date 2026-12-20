@@ -90,7 +90,7 @@ jobs:
           directory=pathlib.Path.cwd()
           out=directory.parent/"evidence"
           env=dict(os.environ)
-          env["LEAN_PATH"]=str(directory)+os.pathsep+env.get("LEAN_PATH","")
+          env["LEAN_PATH"]=str(directory/".lake/build/lib/lean")+os.pathsep+str(directory)+os.pathsep+env.get("LEAN_PATH","")
           modules=["SharpPeriod","PrimeCompatible","UnmaskedClassification"]
           names=["SierpinskiPrimePeriods.witness_valid","SierpinskiPrimePeriods.refine_period","SierpinskiPrimePeriods.all_seven_prime_refinements","SierpinskiPeriodClassification.necessary","SierpinskiPeriodClassification.prime_periods_iff","SierpinskiPeriodClassification.integer_periods_iff"]
           (directory/"AuditSeven.lean").write_text("import UnmaskedClassification\n"+"".join("#print axioms "+n+"\n" for n in names))
