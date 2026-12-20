@@ -45,7 +45,7 @@ import ExactFirstDescent
 #print axioms A330073.FirstDescent.sharp_contraction
 #print axioms A330073.FirstDescent.equality_witness
 LEAN
-export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+export LEAN_PATH="$PWD/.lake/build/lib/lean:$PWD:$(lake env printenv LEAN_PATH)"
 lean FirstDescentAxioms.lean | tee "$result/axioms.txt"
 python3 -I - "$result/axioms.txt" <<'PY'
 import pathlib, re, sys
