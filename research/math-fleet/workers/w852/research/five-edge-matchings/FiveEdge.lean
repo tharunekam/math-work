@@ -38,13 +38,56 @@ abbrev Extension {R : Type u} {C : Type v} (f : Fin 3 → Fin 5 → R × C) (x :
 
 abbrev cell (x : Fin 8 × Fin 8) : Cell := (x.1.val, x.2.val)
 
+private def allFin (n : Nat) (p : Fin n → Bool) : Bool :=
+  (List.finRange n).all p
+
+private def anyFin (n : Nat) (p : Fin n → Bool) : Bool :=
+  (List.finRange n).any p
+
+private theorem allFin_eq_true {n : Nat} {p : Fin n → Bool} :
+    allFin n p = true ↔ ∀ i : Fin n, p i = true := by
+  simp [allFin, List.all_eq_true, List.mem_finRange]
+
+private theorem anyFin_eq_true {n : Nat} {p : Fin n → Bool} :
+    anyFin n p = true ↔ ∃ i : Fin n, p i = true := by
+  simp [anyFin, List.any_eq_true, List.mem_finRange]
+
+private def apartB (x y : Cell) : Bool := x.1 != y.1 && x.2 != y.2
+
+private def extB (rows cols : Fin 5) (x : Cell) : Bool :=
+  anyFin 5 fun i => anyFin 5 fun j => anyFin 5 fun k =>
+    let a := edge rows cols 0 i
+    let b := edge rows cols 1 j
+    let c := edge rows cols 2 k
+    apartB x a && apartB x b && apartB x c && apartB a b && apartB a c && apartB b c
+
+private theorem extB_iff (rows cols : Fin 5) (x : Cell) :
+    extB rows cols x = true ↔ Extension (edge rows cols) x := by
+  simp [extB, anyFin_eq_true, apartB, Extension, Apart, and_assoc]
+
 /-- Label 7 on either side stands for a vertex off all three matchings. -/
+private theorem normalized_obstruction_bool :
+    allFin 5 fun rows => allFin 5 fun cols => allFin 8 fun r => allFin 8 fun c =>
+      (!extB rows cols (r.val, c.val)) ==
+        ((r.val == 0 && c.val == 0) ||
+         (rows.val == 0 && cols.val == 0 && r.val == 4 && c.val == 4)) := by
+  decide
+
 theorem normalized_obstruction :
     ∀ rows cols : Fin 5, ∀ r c : Fin 8,
       (¬ Extension (edge rows cols) (r.val, c.val)) ↔
         ((r.val, c.val) = ((0, 0) : Cell) ∨
          rows.val = 0 ∧ cols.val = 0 ∧ (r.val, c.val) = ((4, 4) : Cell)) := by
-  decide
+  intro rows cols r c
+  have h := (allFin_eq_true.mp (allFin_eq_true.mp (allFin_eq_true.mp (allFin_eq_true.mp
+    normalized_obstruction_bool rows) cols) r) c)
+  rw [← extB_iff]
+  cases he : extB rows cols (r.val, c.val) <;> simp [he, and_assoc] at h ⊢
+  · exact h
+  · constructor
+    · intro hr hc; rcases h.1 with h1 | h2 <;> contradiction
+    · intro hrow hcol hr hc
+      rcases h.2 with ((h1 | h2) | h3) | h4 <;> contradiction
 
 /-- At least one of three distinct candidate cells extends; they may share endpoints. -/
 theorem one_of_three (rows cols : Fin 5) (x y z : Fin 8 × Fin 8)
