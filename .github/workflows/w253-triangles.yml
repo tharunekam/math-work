@@ -80,24 +80,25 @@ jobs:
           cd formal
           files="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w253/opg-exact-colorings/triangles"
           results="$GITHUB_WORKSPACE/results"
-          cp "$files"/*.lean .
-          sha256sum Triangle*.lean | tee "$results/input.sha256"
-          lean -DwarningAsError=true -o TriangleDirections.olean TriangleDirections.lean 2>&1 | tee "$results/directions.log"
-          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TrianglePalette.olean TrianglePalette.lean' 2>&1 | tee "$results/palette.log"
-          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TriangleTransfer.olean TriangleTransfer.lean' 2>&1 | tee "$results/transfer.log"
-      - name: Rebuild both canonical reductions and verify the graph transfer
-        shell: bash
-        run: |
-          set -euo pipefail
-          cd formal
           src="$GITHUB_WORKSPACE/canonical"
           test "$(git -C "$src" rev-parse HEAD)" = 537ea1a3e423375a3ed295f35fcbedb8759e3049
           mkdir -p OMAStatements OMAReductions
           cp "$src/statements/opg-exact-colorings-of-graphs.lean" OMAStatements/S_opg_exact_colorings_of_graphs.lean
           cp "$src/reductions/opg-exact-colorings-of-graphs.R2.lean" OMAReductions/R_opg_exact_colorings_of_graphs_R2.lean
           cp "$src/reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean" OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1.lean
-          sha256sum OMAStatements/S_opg_exact_colorings_of_graphs.lean OMAReductions/R_opg_exact_colorings_of_graphs_R2*.lean CanonicalBridge.lean | tee "$GITHUB_WORKSPACE/results/canonical.sha256"
-          lake env bash -c 'set -e; export LEAN_PATH=".:$LEAN_PATH"; for f in OMAStatements/S_opg_exact_colorings_of_graphs OMAReductions/R_opg_exact_colorings_of_graphs_R2 OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1; do lean -o "$f.olean" "$f.lean"; done; lean -DwarningAsError=true CanonicalBridge.lean' 2>&1 | tee "$GITHUB_WORKSPACE/results/canonical.log"
+          cp "$files"/*.lean .
+          sha256sum Triangle*.lean | tee "$results/input.sha256"
+          sha256sum OMAStatements/S_opg_exact_colorings_of_graphs.lean OMAReductions/R_opg_exact_colorings_of_graphs_R2*.lean CanonicalBridge.lean | tee "$results/canonical.sha256"
+          lake env bash -c 'set -e; export LEAN_PATH=".:$LEAN_PATH"; for f in OMAStatements/S_opg_exact_colorings_of_graphs OMAReductions/R_opg_exact_colorings_of_graphs_R2 OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1; do lean -o "$f.olean" "$f.lean"; done' 2>&1 | tee "$results/canonical-prereqs.log"
+          lean -DwarningAsError=true -o TriangleDirections.olean TriangleDirections.lean 2>&1 | tee "$results/directions.log"
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TrianglePalette.olean TrianglePalette.lean' 2>&1 | tee "$results/palette.log"
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TriangleTransfer.olean TriangleTransfer.lean' 2>&1 | tee "$results/transfer.log"
+      - name: Verify the canonical graph transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env bash -c 'set -e; export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true CanonicalBridge.lean' 2>&1 | tee "$GITHUB_WORKSPACE/results/canonical.log"
       - name: Require the sizing lemma
         run: test "${{ steps.sizing.outcome }}" = success
       - name: Archive exact source hashes and kernel logs
