@@ -25,8 +25,7 @@ theorem hard_colors {X Y : ℕ} (hx : 24≤X) (hy : 12≤Y)
     _ ≤ 8*Y^3 := hi
     _ < 8*2^((Y^3).log2+1) := Nat.mul_lt_mul_of_pos_left Nat.lt_log2_self (by decide)
     _ = 2^((Y^3).log2+3+1) := by
-      rw [show (Y^3).log2+3+1=3+((Y^3).log2+1) by omega,Nat.pow_add]
-      norm_num))
+      rw [show (Y^3).log2+3+1=3+((Y^3).log2+1) by omega,Nat.pow_add,show (2:ℕ)^3=8 by decide]))
   unfold color
   omega
 
