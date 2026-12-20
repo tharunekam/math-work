@@ -22,6 +22,7 @@ KNOWN = {
     "E19PhysicalMatchingExtension": PHYSICAL,
     "E19FreshMatching": PHYSICAL,
     "E19ExactPaletteTable": PHYSICAL,
+    "E19MaskKey": PHYSICAL,
     "E19PalettePigeonhole": ROOT / "support-twelve-census-induction/sources",
 }
 MODULE = re.compile(r"[A-Z][A-Za-z0-9_]*\Z")

@@ -67,7 +67,7 @@ theorem color_of_named_hole (k : Nat) (L : Family)
       ((large P).biUnion id).card = 12 → (¬ Proper 5 (large P)) → Proper k P) : Proper k L := by
   classical
   have fewer : ((large L).biUnion id).card < (Finset.univ : Finset Point).card := by
-    rw [support,Finset.card_univ,Fintype.card_fin] <;> decide
+    rw [support,Finset.card_univ,Fintype.card_fin]; decide
   obtain ⟨hole,_,absent⟩ := Finset.exists_mem_notMem_of_card_lt_card fewer
   let e : Point ≃ Point := Equiv.swap hole 12
   have sends : e hole = (12 : Point) := Equiv.swap_apply_left _ _

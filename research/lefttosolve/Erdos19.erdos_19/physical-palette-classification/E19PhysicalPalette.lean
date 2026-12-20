@@ -40,7 +40,7 @@ theorem five_on_blocks {L : Family} {source : List Nat} (asMasks : large L = dec
     calc
       (0 : Nat).testBit v.val = (mask a &&& mask b).testBit v.val :=
         congrArg (fun n : Nat => n.testBit v.val) disjoint.symm
-      _ = true := by simp only [Nat.testBit_and,xa,xb]
+      _ = true := by simp only [Nat.testBit_and,xa,xb,Bool.and_self]
 
 /-- A missing encoded site and the fixed hole give two distinct absent points. -/
 theorem support_le_eleven {L : Family} {source : List Nat}
@@ -81,7 +81,7 @@ theorem support_le_eleven {L : Family} {source : List Nat}
       Finset.card_le_card subset
     _ = 11 := by
       rw [Finset.card_erase_of_mem (Finset.mem_erase.mpr ⟨different, Finset.mem_univ _⟩),
-          Finset.card_erase_of_mem (Finset.mem_univ (12 : Point))] <;> decide
+          Finset.card_erase_of_mem (Finset.mem_univ (12 : Point))]; decide
 
 /-- The actual thirteen-color conclusion for a twelve-site family whose large
 blocks cannot receive five colors. The remaining census input is a representative

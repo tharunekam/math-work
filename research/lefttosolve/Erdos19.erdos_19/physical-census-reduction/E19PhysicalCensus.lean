@@ -17,7 +17,7 @@ theorem encode_bound (a : Block) : encode a < 2^12 := by
 theorem read_bit (a : Block) (i : Fin 12) :
     (encode a).testBit i.val = decide (i.castSucc ∈ a) := by
   let ds := List.ofFn fun j : Fin 12 => if j.castSucc ∈ a then (1 : Nat) else 0
-  have hi : i.val < ds.length := by simpa [ds] using i.isLt
+  have hi : i.val < ds.length := by simp [ds, i.isLt]
   change (key 0 ds).testBit i.val = _
   rw [bit_key]
   simp only [entry,List.getElem?_eq_getElem hi,Option.map_some,Option.getD_some]
@@ -110,8 +110,8 @@ theorem present (S : Family) (hole : ∀ a ∈ S, (12 : Point) ∉ a) :
         decoded (m::rows) = insert (decode m) (decoded rows) := by simp [decoded]
         _ = insert a S := by rw [row,rep]
     · intro x hx
-      rcases List.mem_cons.mp hx with rfl | old
-      · exact bitBound
+      rcases List.mem_cons.mp hx with eq | old
+      · rw [eq]; exact bitBound
       · exact bounded _ old
     · rw [Finset.sum_insert fresh]
       change (points m).length * ((points m).length - 1) / 2 - 1 + loss rows =
