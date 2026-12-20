@@ -1,12 +1,11 @@
-name: Verify partial-fiber matching repair
+name: Verify partial affine fiber auxiliary lemmas
 
 on:
   push:
     branches:
-      - research/erdos552-three-direction-leave-20261210
+      - cleanup/erdos552-partial-fiber-20261210
     paths:
-      - cleanup/erdos552-three-direction-leave-20261210/PartialFiber.lean
-      - cleanup/erdos552-three-direction-leave-20261210/partial_fiber_audit.mjs
+      - cleanup/erdos552-partial-fiber-20261210/PartialFiber.lean
       - .github/workflows/check-erdos552-partial-fiber.yml
 
 permissions:
@@ -22,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
-      SOURCE: cleanup/erdos552-three-direction-leave-20261210/PartialFiber.lean
+      SOURCE: cleanup/erdos552-partial-fiber-20261210/PartialFiber.lean
       FORMAL_REV: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB_REV: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
@@ -32,7 +31,7 @@ jobs:
           ref: ${{ github.sha }}
           path: source
           persist-credentials: false
-          sparse-checkout: cleanup/erdos552-three-direction-leave-20261210
+          sparse-checkout: cleanup/erdos552-partial-fiber-20261210
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,7 +45,6 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p results
-          node source/cleanup/erdos552-three-direction-leave-20261210/partial_fiber_audit.mjs | tee results/regression.json
           test "$(git -C source rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL_REV"
           git -C source show "HEAD:$SOURCE" > results/PartialFiber.lean
@@ -83,11 +81,11 @@ jobs:
           source = (results / "PartialFiber.lean").read_bytes()
           text = source.decode("utf-8")
           names = [
-              "Erdos552.PartialFiber.reflection_involutive",
-              "Erdos552.PartialFiber.repair_closure",
-              "Erdos552.PartialFiber.paired_edge",
-              "Erdos552.PartialFiber.odd_band",
-              "Erdos552.PartialFiber.even_band",
+              "Erdos552.PartialFiber.correction_product",
+              "Erdos552.PartialFiber.correction_involutive",
+              "Erdos552.PartialFiber.correction_no_fixed",
+              "Erdos552.PartialFiber.correction_edge",
+              "Erdos552.PartialFiber.band_covered",
           ]
           if re.search(r"\b(sorry|admit|sorryAx)\b", text):
               raise ValueError("The proof contains a placeholder")

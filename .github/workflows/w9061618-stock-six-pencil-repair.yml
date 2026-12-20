@@ -1,0 +1,135 @@
+name: Check the corrected typed-petal and 66-line six-pencil candidate with unchanged upstream tools
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-stock-six-pencil-repair.yml
+      - research/math-fleet/workers/w9061618/research/stock-six-pencil-repair/**
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKET: worker/research/math-fleet/workers/w9061618/research/stock-six-pencil-repair
+jobs:
+  lint:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research/stock-six-pencil-repair
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          repository: tharunekam/open-math-agents
+          ref: a378db0deebce89c2cf3833df2732e1d99829b06
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean
+            /proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Check source, ancestry, path, size and complete stock lint
+        run: python "$PACKET/check.py" "$PACKET" upstream results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: direct-h3-lint-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+
+  stock:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 175
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research/stock-six-pencil-repair
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: upstream
+          repository: tharunekam/open-math-agents
+          ref: a378db0deebce89c2cf3833df2732e1d99829b06
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.lean
+            /proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H3.R1.H1.R1.H4.R1.H4.R1.H1.lean
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and authenticate native Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          case "$RUNNER_OS" in
+            macOS) dist=darwin_aarch64; sha=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d ;;
+            Linux) dist=linux; sha=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 ;;
+          esac
+          archive="$RUNNER_TEMP/lean-4.33.1-$dist.tar.zst"
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$dist.tar.zst" -o "$archive"
+          python -c 'import hashlib,sys; assert hashlib.file_digest(open(sys.argv[1],"rb"),"sha256").hexdigest()==sys.argv[2]' "$archive" "$sha"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-$dist/bin" >> "$GITHUB_PATH"
+          if [[ "$RUNNER_OS" == macOS ]] && ! command -v timeout >/dev/null; then
+            brew list coreutils >/dev/null 2>&1 || brew install coreutils
+            echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
+          fi
+      - name: Restore the pinned formal-conjectures Mathlib cache
+        run: |
+          set -euo pipefail
+          cd formal
+          git rev-parse HEAD > ../results/formal.sha
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -60 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD > ../results/mathlib.sha
+      - name: Compile the complete pencil geometry against the pinned Mathlib
+        run: python "$PACKET/symbolic.py" "$PACKET" formal results
+      - name: Compile the exact six-pencil theorem with the stock checker
+        run: python "$PACKET/check.py" "$PACKET" upstream results --formal formal
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-pencil-stock-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/

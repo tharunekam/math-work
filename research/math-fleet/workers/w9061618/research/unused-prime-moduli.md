@@ -1,0 +1,7 @@
+# Moduli coprime to every octave coordinate
+
+Write the coordinate primes as q_j. They satisfy q_j > 2^(j+1), so their reciprocal series converges. The reciprocal sum over all primes diverges. Removing the coordinate primes leaves a divergent reciprocal sum, and therefore finite sets of unused primes with arbitrarily large reciprocal sum.
+
+Let M be the product of such a finite set. Every coordinate prime is coprime to M. Euler's totient identity gives M/φ(M) = ∏ p/(p−1) ≥ 1 + ∑ 1/p. Thus the ratio M/φ(M) can be arbitrarily large with M fixed independently of height. For a cohort whose members are coprime to M, one unit residue retains at least 1/φ(M) of the labels. Prime labels dividing M form a finite exceptional set. Different heights may choose different residues, and the modular reconstruction theorem continues to apply. This improves finite multiplicative constants. For any fixed M it does not increase the limiting exponent.
+
+Exact finite auditing removed the smallest coordinate prime from every octave, the worst admissible choice for this ratio. Up to 256 the remaining 47 primes have a 306-bit product and guarantee M/φ(M) ≥ 4.325013. Up to 65,536 the remaining 6,527 primes have a 93,905-bit product and guarantee ≥ 8.509335 for every coordinate schedule. Every ratio shown was rounded downward using integer arithmetic. All 140 possible small schedules through 64 and all 512 totient/heaviest-class examples were checked independently.

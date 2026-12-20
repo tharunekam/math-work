@@ -1,0 +1,54 @@
+name: Recover independently publishable groups across all 150 stock-accepted files
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-publisher-classification.yml
+      - research/math-fleet/workers/w9061618/publication/registry-audit/classify-publication.py
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/publication/registry-audit/classify-publication.py
+            /research/math-fleet/workers/w9061618/publication/registry-audit/current-canonical-155.json
+            /research/math-fleet/workers/w9061618/publication/registry-audit/official-150-folders-first-party.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: official
+          repository: lefttosolve2/open-math-agents
+          ref: a78f7169dcee679913ab20c3ce44f5795546f23e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/prooflen.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: registry
+          ref: 2b656bd787f401fc0decbbc82d69e615510a5f68
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/batch-holds.json
+            /verification/oma-publication/receipts/
+            /verification/oma-publication/proofs/
+            /verification/oma-publication/reductions/
+            /verification/oma-publication/statements/
+      - name: Recheck all original source bytes, exact canonical targets, prerequisites and earlier PR heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I audit/research/math-fleet/workers/w9061618/publication/registry-audit/classify-publication.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: canonical-publisher-classification-${{ github.run_id }}
+          path: opportunities/
+          retention-days: 30

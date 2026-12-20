@@ -1,0 +1,126 @@
+name: Verify the exact named Erdős 358 H1 fork on Intel macOS
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths:
+      - .github/workflows/w9061630-macos-named-first-moment.yml
+permissions:
+  contents: read
+jobs:
+  stock:
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    env:
+      BASE: 6d4953bcb52731fe6862959023b045759d20b9fb
+      CANDIDATE: b4f19a353761e6e5227605e9d2500d5887a5b6aa
+      EXPECTED_TREE: 0c352bbfcc9b4858b122fb8badbd5ae210e0cd16
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: canonical
+          repository: tharunekam/open-math-agents
+          fetch-depth: 2
+          ref: ${{ env.CANDIDATE }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean
+            /proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Verify the registered parent and exact one-file candidate
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(git -C canonical rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          test "$(git -C canonical rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          test "$(git -C canonical hash-object reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean)" = ff0ff43790d2ba7dddd793f303b0252500042977
+          echo "d6fb79d365206bd19ced6f9621bb7bc5a2a163e32609230447fba2677d1a6331  canonical/proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean" | shasum -a 256 -c - | tee result/candidate.sha256
+          test "$(git -C canonical hash-object proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean)" = def6b5207401a9f263ceeee0313a72c76025c08c
+          git -C canonical diff --no-renames --name-status "$BASE" HEAD >result/files.txt
+          diff -u <(printf "A\t%s\n" proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean) result/files.txt
+          git -C canonical rev-parse HEAD HEAD^ HEAD^{tree} >result/checker-commits.txt
+          git -C worker rev-parse HEAD >result/worker.commit
+      - name: Install the pinned Intel macOS archive and GNU timeout
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Darwin x86_64"
+          command -v zstd >/dev/null || brew install zstd
+          command -v gtimeout >/dev/null || brew install coreutils
+          gnubin="$(brew --prefix coreutils)/libexec/gnubin"
+          test -x "$gnubin/timeout"
+          echo "$gnubin" >>"$GITHUB_PATH"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the registered ancestor and run the original theorem and axiom checker
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          export OMA_CHECK_GIT_SOURCE=1 OMA_FC="$root/formal"
+          cd formal
+          python3 -I - <<'PY'
+          from pathlib import Path
+          p=Path("lakefile.toml")
+          text=p.read_text()
+          with p.open("a") as out:
+              for name in ("OMAStatements","OMAReductions"):
+                  Path(name).mkdir(exist_ok=True)
+                  if f'name = "{name}"' not in text:
+                      out.write(f'\n[[lean_lib]]\nname = "{name}"\nglobs = ["{name}.+"]\n')
+                      out.write('leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+          PY
+          lean --run "$root/canonical/tools/oma_stage.lean" "$root/canonical" 'OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3' --git
+          lake build 'OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3' 2>&1 | tee "$root/result/parent.log"
+          cd "$root/canonical"
+          echo 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=<pinned formal checkout> bash tools/check.sh proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean <result>/verdict.json' >"$root/result/command.txt"
+          rc=0
+          bash tools/check.sh 'proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean' "$root/result/verdict.json" >"$root/result/stdout" 2>"$root/result/stderr" || rc=$?
+          echo "$rc" >"$root/result/exit"
+          cat "$root/result/stdout" "$root/result/stderr"
+          test -f "$root/result/verdict.json" && cat "$root/result/verdict.json"
+          test "$rc" -eq 0
+          python3 -I -c 'import json,sys; r=json.load(open(sys.argv[1])); assert r["ok"] and r["verdict"]=="accepted" and not r["errors"] and r["theorem"]=="OMA.solution",r' "$root/result/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-named-stock
+          path: result/
+          retention-days: 30

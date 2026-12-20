@@ -1,0 +1,112 @@
+name: Check all 272764 six- through nine-line palettes and the stronger twelve-color tables
+on:
+  push:
+    branches: [research/erdos19-complete-lower-palettes]
+    paths:
+      - .github/workflows/erdos19-complete-lower-palettes.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/lower-palette-census/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  HARNESS: research/lefttosolve/Erdos19.erdos_19/lower-palette-census
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 160
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/lower-palette-census
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install and authenticate the upstream Linux compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/E19Packed.lean
+            /research/math-fleet/workers/w9061618/research/E19FastPacked.lean
+            /research/math-fleet/workers/w9061618/research/E19PaletteDecision.lean
+            /research/math-fleet/workers/w9061618/research/E19PaletteJoin.lean
+            /research/math-fleet/workers/w9061618/research/w632-original-enumerate.mjs
+            /research/math-fleet/workers/w9061618/research/*-palette-pages.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c93507485d0b276bdba9605f4094c92578363fc0
+          path: packet
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos19.erdos_19/ten-line-census/streams/
+      - name: Rebuild both enumerators, check the full original order and measure every physical color
+        run: |
+          python -I "$HARNESS/check-kernel.py" prepare
+          tar --zstd -cf original-lower-inputs.tar.zst inputs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-lower-inputs
+          path: original-lower-inputs.tar.zst
+          compression-level: 0
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: original-lower-input-diagnostics
+          path: |
+            inputs/deps/
+            inputs/**/summary.json
+  kernel:
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [6, 7, 8, 9]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/lower-palette-census
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install and authenticate the upstream Linux compiler
+        run: bash checker/research/lefttosolve/Erdos19.erdos_19/complete-palette-verification/install-lean.sh
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: original-lower-inputs
+      - name: Compile all pages and the finite coverage theorem at both palette bounds
+        env:
+          RANK: ${{ matrix.rank }}
+        run: |
+          tar --zstd -xf original-lower-inputs.tar.zst
+          python -I "$HARNESS/check-kernel.py" rank --rank "$RANK"
+          tar --zstd -cf "lower-rank-$RANK-kernel.tar.zst" pages
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: lower-rank-${{ matrix.rank }}-native-kernel
+          path: lower-rank-*-kernel.tar.zst
+          compression-level: 0
+          retention-days: 30
+      - name: Preserve partial diagnostics
+        if: failure()
+        run: |
+          if test -d pages; then tar --zstd --exclude='*.olean' -cf diagnostics.tar.zst pages; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: lower-rank-${{ matrix.rank }}-diagnostics
+          path: diagnostics.tar.zst

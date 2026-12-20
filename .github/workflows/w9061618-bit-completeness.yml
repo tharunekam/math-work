@@ -1,0 +1,83 @@
+name: Check the bit-mask characterization of finite Sidon lists
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - '.github/workflows/w9061618-bit-completeness.yml'
+      - 'research/math-fleet/workers/w9061618/research/BitSidonCompleteness.lean'
+      - 'research/math-fleet/workers/w9061618/research/BitSidonCharacterization.lean'
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Install the pinned Lean release
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan default leanprover/lean4:v4.33.1
+          lean --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+      - name: Compile both exact mask invariants and the acceptance theorem
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH" LEAN_PATH="$RUNNER_TEMP/sidon-objects" LEAN_NUM_THREADS=1
+          mkdir -p "$LEAN_PATH"
+          out="$PWD/result"
+          git rev-parse HEAD > "$out/commit.txt"
+          cd research/math-fleet/workers/w9061618/research
+          for mod in GreedyProfile CubicCounting OrderedCoverage FiniteSidonCertificate BitSidonCertificate BitSidonCompleteness BitSidonCharacterization; do
+            sha256sum "$mod.lean" >> "$out/input-sha256.txt"
+            cmd=(lean -j1 -s 131072 -DElab.async=false -DautoImplicit=false -DwarningAsError=true --json -o "$LEAN_PATH/$mod.olean" "$mod.lean")
+            printf '%q ' "${cmd[@]}" >> "$out/commands.txt"
+            printf '\n' >> "$out/commands.txt"
+            rc=0
+            "${cmd[@]}" > "$out/$mod.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "$out/$mod.exit"
+            cat "$out/$mod.log"
+            test "$rc" -eq 0
+            test -s "$LEAN_PATH/$mod.olean"
+            sha256sum "$LEAN_PATH/$mod.olean" >> "$out/output-sha256.txt"
+            if grep -F sorryAx "$out/$mod.log"; then exit 1; fi
+          done
+          python3 -I - "$out" <<'PY'
+          import json, pathlib, re, sys
+          checks = {
+              'BitSidonCompleteness': ['scan_point_bit_iff', 'scan_sum_bit_iff', 'scan_valid_of_pairSums_nodup'],
+              'BitSidonCharacterization': ['pairSums_nodup_of_sidon', 'scan_valid_iff_nodup_sidon'],
+          }
+          allowed = {'propext', 'Quot.sound', 'Classical.choice'}
+          for module, names in checks.items():
+              path = pathlib.Path(sys.argv[1]) / (module + '.log')
+              messages = [json.loads(line)['data'] for line in path.read_text(encoding='utf-8').splitlines() if line.startswith('{')]
+              for leaf in names:
+                  name = 'DenseSidon.FiniteCertificate.' + leaf
+                  reports = [s for s in messages if name in s and 'axiom' in s]
+                  assert len(reports) == 1, (name, reports)
+                  report = reports[0]
+                  match = re.search(r'depends on axioms: \[([^\]]*)\]', report)
+                  if match:
+                      assert {v.strip() for v in match[1].split(',') if v.strip()} <= allowed, report
+                  else:
+                      assert 'does not depend on any axioms' in report, report
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bit-sidon-completeness-${{ github.run_id }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

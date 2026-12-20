@@ -1,0 +1,44 @@
+name: Reconcile 157 fleet submissions against the current canonical Git tree
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: [.github/workflows/w9061618-canonical-157.yml, research/math-fleet/workers/w9061618/publication/audit-canonical.py]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: scripts
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/audit-canonical.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 81806204fce5a82d2ca038df647e07879a9d703e
+          path: registry
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/oma-publication/ready.json
+            /verification/oma-publication/reconciliations/2026-12-08/*.json
+            /verification/oma-publication/signed-receipts-65009-65011.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Compare stored blob identities and rehash every exact canonical proof
+        run: python3 -I scripts/research/math-fleet/workers/w9061618/publication/audit-canonical.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fleet-canonical-157
+          path: canonical-comparison.json
+          if-no-files-found: error
+          retention-days: 30

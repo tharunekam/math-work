@@ -1,0 +1,59 @@
+{
+  "source_run": "https://github.com/tharunekam/math-work/actions/runs/48145059822",
+  "job": 147756684520,
+  "exit": 1,
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+      "endPos": {
+        "column": 39,
+        "line": 63
+      },
+      "fileName": "HeightScheduleBarrier.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "linter.unusedTactic",
+      "pos": {
+        "column": 35,
+        "line": 63
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "'DenseSidon.MixedRadix.HeightSchedule.coefficient_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 111
+      },
+      "fileName": "HeightScheduleBarrier.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 111
+      },
+      "severity": "information"
+    },
+    {
+      "caption": "",
+      "data": "'DenseSidon.MixedRadix.HeightSchedule.quadratic_attainment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "endPos": {
+        "column": 6,
+        "line": 112
+      },
+      "fileName": "HeightScheduleBarrier.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 0,
+        "line": 112
+      },
+      "severity": "information"
+    }
+  ],
+  "repair": "Remove the unused ring after field_simp closes the goal under warningAsError. Both named theorems elaborated with only propext, Classical.choice and Quot.sound in the original diagnostic. A fresh passing run is still required."
+}

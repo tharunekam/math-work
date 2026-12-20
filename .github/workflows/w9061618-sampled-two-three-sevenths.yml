@@ -1,0 +1,145 @@
+name: Verify the seeded Sidon exponent family and its two-sevenths specialization
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-sampled-two-three-sevenths.yml
+      - research/math-fleet/workers/w9061618/research/SampledSidonScales.lean
+      - research/math-fleet/workers/w9061618/research/SampledSidonExponentParameters.lean
+      - research/math-fleet/workers/w9061618/research/SampledSidonTradeoffFamily.lean
+      - research/math-fleet/workers/w9061618/research/sampled-exponent-family/**
+      - research/math-fleet/workers/w9061618/research/SampledSidonTradeoff.lean
+      - research/math-fleet/workers/w9061618/research/sampled-two-three-sevenths/**
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-26-intel
+    timeout-minutes: 120
+    env:
+      SOURCE: research/math-fleet/workers/w9061618/research
+      LEAN_ARCHIVE: 93c475c1600360df35471bf6ed1c7fe118d7fb42be6915ead67724f7ad58dfaf
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install and authenticate the exact native Intel Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -m)" = x86_64
+          for formula in coreutils gnu-tar zstd bash; do
+            if ! brew list --versions "$formula" >/dev/null; then brew install "$formula"; fi
+          done
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix gnu-tar)/libexec/gnubin" "$(brew --prefix bash)/bin" "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Replay exact integer and fixed-subset regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          for suite in sampled-difference-deletion sampled-two-three-sevenths sampled-exponent-family; do
+            node "evidence/$SOURCE/$suite/verify.mjs" | tee "result/$suite.json"
+            diff -u "evidence/$SOURCE/$suite/finite-checks.json" "result/$suite.json"
+          done
+      - name: Build the pinned upstream Sidon predicate
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic 2>&1 | tee ../result/predicate-build.log
+      - name: Check the ten-module closure and all family and specialization axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          mkdir -p stage
+          modules=(GreedyProfile SampledSidonScales SeparatedDifferenceGluing ForbiddenDifferenceDeletion SampledDifferenceDeletion ExponentialBlock PrimeCRTBlock SampledSidonExponentParameters SampledSidonTradeoffFamily SampledSidonTradeoff)
+          pins=(2159498319ff058393fd1515687322e846fcbbe7 9e929209ea30ee3ee7dee021b380ae9b83be7382 99906eb76ddad2f44d38895bac1003d888653578 2590eed15ad546e91918c8c0a3eee4fea2c54255 b5199d2e3f2d1b65338ab277bc71ac639d1ace23 c8a6e5ca9b6154f11bcfed5f3a1f78451b3e7c21 368496a4b2f7fffeabb12f447b37c6024efa714b 716a447d6190bbdde00572ef34f18933c8c16940 b8d9554046a48a4a7e5bd1430f1df7bbdc82a102 39976cc2b24defd7d4b48a91f9d60c8c70f4c835)
+          git -C evidence rev-parse HEAD > result/checked-commit.txt
+          for i in "${!modules[@]}"; do
+            file="$SOURCE/${modules[$i]}.lean"
+            test "$(git -C evidence rev-parse "HEAD:$file")" = "${pins[$i]}"
+            test "$(git -C evidence hash-object "$file")" = "${pins[$i]}"
+            cp "evidence/$file" stage/
+          done
+          cd formal
+          project_path="$(lake env printenv LEAN_PATH)"
+          project_path="$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
+          export LEAN_PATH="$root/stage:$project_path"
+          cd "$root/stage"
+          failed=0
+          for m in "${modules[@]}"; do
+            results="$root/result"
+            shasum -a 256 "$m.lean" > "$results/$m.sha256"
+            printf 'lean -j2 -DElab.async=false -DwarningAsError=true --json -o %s.olean %s.lean\n' "$m" "$m" > "$results/$m.command"
+            rc=0
+            lean -j2 -DElab.async=false -DwarningAsError=true --json -o "$m.olean" "$m.lean" > "$results/$m.jsonl" 2> "$results/$m.stderr" || rc=$?
+            printf '%d\n' "$rc" > "$results/$m.exit"
+            cat "$results/$m.jsonl" "$results/$m.stderr"
+            if [[ "$rc" != 0 ]] || grep -F sorryAx "$results/$m.jsonl"; then failed=1; fi
+          done
+          test "$failed" = 0
+          python3 - "$root/result" <<'PY'
+          import json, pathlib, re, sys
+          root = pathlib.Path(sys.argv[1])
+          audits = {
+            "SampledDifferenceDeletion": ("DenseSidon.Blocks", [
+              "count_samples_realizing_difference", "prune_forbidden_by_sampling",
+              "prune_forbidden_by_pair_budget", "glue_after_sampling_differences", "glue_square_sample"]),
+            "SampledSidonExponentParameters": ("DenseSidon.SampledFamily.Exponents", [
+              "next_mass_range", "fit_parameter", "regular", "peak"]),
+            "SampledSidonTradeoffFamily": ("DenseSidon.SampledFamily.Construction", [
+              "seeded_sidon_exponent_tradeoff"]),
+            "SampledSidonTradeoff": ("DenseSidon.SampledTradeoff", [
+              "exists_two_sevenths_and_three_sevenths", "seeded_two_sevenths_and_three_sevenths"])
+          }
+          for module, (space, names) in audits.items():
+              rows = [json.loads(r).get("data","") for r in (root/(module+".jsonl")).read_text().splitlines() if r.strip()]
+              for name in names:
+                  fullname = space+"."+name
+                  match = next((re.search(r"depends on axioms:\s*\[([^\]]+)\]", r) for r in rows if fullname in r), None)
+                  assert match, (fullname, rows)
+                  axioms = {x.strip() for x in match[1].split(",")}
+                  assert axioms <= {"propext","Classical.choice","Quot.sound"}, (fullname, axioms)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sampled-sidon-two-three-sevenths-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30

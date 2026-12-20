@@ -1,0 +1,44 @@
+{
+  "run_id": 48155903581,
+  "job_id": 147795033387,
+  "worker_input": "a98d0aacdb252f08f2d5b4766e3b0d4b8095df6b",
+  "workflow": "name: Check six registered Erdős 1052 successors against the four staged prerequisites\non:\n  push:\n    branches: [research/math-fleet/w9061618]\n    paths:\n      - .github/workflows/w9061618-w406-six-successors.yml\n      - research/math-fleet/workers/w9061618/publication/registry-audit/w406-six-successors.sh\npermissions:\n  contents: read\njobs:\n  verify:\n    runs-on: windows-2025\n    timeout-minutes: 220\n    env:\n      PYTHONUTF8: '1'\n      PYTHONIOENCODING: utf-8\n      BASE: d5335117aeca85f886de87219e57803ce60a0e54\n      CANDIDATE: 6e887ab0bcd3f2c0c9c6faeff0d6fb034f71fba5\n      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6\n      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474\n      STYLE_TREE: 34b64490d037eb7ed6a813a437a4dd80a1e0aca8\n      SIX_TREE: dddf51eeeb56e579acfe9e4a662dad4b6fd7b210\n      EXPECTED_TREE: abaad1bda62d4cf915d0b4d277e148bb58f47458\n    steps:\n      - name: Preserve exact file bytes on checkout\n        run: |\n          git config --global core.autocrlf false\n          git config --global core.longpaths true\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          path: harness\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /research/math-fleet/workers/w9061618/publication/registry-audit/w406-six-successors.sh\n            /research/math-fleet/workers/w9061618/publication/reproducible-forks/w406-after-h1/\n            /research/math-fleet/workers/w9061618/publication/reproducible-forks/w406-source-style/\n            /research/math-fleet/workers/w9061618/publication/registry-audit/w406-ten-filing.py\n      - name: Read live signed receipts and both public pull request views\n        run: python -I harness/research/math-fleet/workers/w9061618/publication/registry-audit/w406-ten-filing.py\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          path: canonical\n          repository: tharunekam/open-math-agents\n          ref: refs/heads/batch/w406-erdos1052-50488-h1-certificate-chain\n          fetch-depth: 6\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /tools/\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H3.lean\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H4.lean\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H2.lean\n            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H3.lean\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H4.lean\n            /data/\n            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean\n            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean\n            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.lean\n            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.lean\n            /proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R1.H4.lean\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          path: formal\n          repository: google-deepmind/formal-conjectures\n          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53\n          persist-credentials: false\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          path: native-loader\n          ref: 4242bf1879c6f38bc3a3e2f9ce9e295429f1c2cf\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /research/math-fleet/workers/w843/late-primes/admissible-components/review/windows/check.py\n      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262\n        with:\n          path: proven-setup\n          ref: 376d892c289c70b881dbe5b950a719d95d88e12f\n          persist-credentials: false\n          sparse-checkout-cone-mode: false\n          sparse-checkout: |\n            /research/math-fleet/workers/w9061608/checker/prepare.py\n            /research/math-fleet/workers/w9061608/checker/inputs.json\n      - name: Restore the pinned Lean and Mathlib dependencies\n        run: |\n          python -X utf8 -I -c \"import runpy; runpy.run_path('proven-setup/research/math-fleet/workers/w9061608/checker/prepare.py')['prepare_formal']()\"\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Install MSYS Python and the official checker utilities\n        run: |\n          $env:MSYSTEM = 'MSYS'\n          $env:CHERE_INVOKING = '1'\n          & 'C:\\msys64\\usr\\bin\\bash.exe' --login -c 'set -e; pacman -Sy --noconfirm --needed python coreutils diffutils git; /usr/bin/python3 --version'\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - name: Apply the six original stock checks and audit the exact staged successor source\n        run: |\n          $env:MSYSTEM = 'MSYS'\n          $env:CHERE_INVOKING = '1'\n          & 'C:\\msys64\\usr\\bin\\bash.exe' --noprofile --norc harness/research/math-fleet/workers/w9061618/publication/registry-audit/w406-six-successors.sh\n          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02\n        if: always()\n        with:\n          name: w406-six-successors-stock-${{ github.run_id }}-${{ github.run_attempt }}\n          path: |\n            result/\n            filing/\n          if-no-files-found: error\n          retention-days: 30\n",
+  "artifact": {
+    "id": 16222329376,
+    "node_id": "MDg6QXJ0aWZhY3QxNjIyMjMyOTM3Ng==",
+    "name": "w406-six-successors-stock-48155903581-1",
+    "size_in_bytes": 61606,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16222329376",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/16222329376/zip",
+    "expired": false,
+    "digest": "sha256:0010ea9c7fcc7ddffe99e729083a69531914edd02a9bdb7f2c58ffccbf4354bc",
+    "created_at": "2026-12-08T22:17:19Z",
+    "updated_at": "2026-12-08T22:17:19Z",
+    "expires_at": "2027-01-07T22:17:19Z",
+    "workflow_run": {
+      "id": 48155903581,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w9061618",
+      "head_sha": "a98d0aacdb252f08f2d5b4766e3b0d4b8095df6b"
+    }
+  },
+  "source_warning_counts": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+  ],
+  "source_verdicts": [
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted",
+    "accepted"
+  ],
+  "wrapper_conclusion": "failure",
+  "reason": "All six stock checks accepted. The wrapper separately required zero warnings; the 103 reducer at line 112 retained a local haveI warning."
+}

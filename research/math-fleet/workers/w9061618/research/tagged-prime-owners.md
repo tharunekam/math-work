@@ -1,0 +1,5 @@
+# Recovering actual prime owners from augmented words
+
+The proof first reads the original word sum and the tag sum, before making any assumption about matched heights. The original coordinate theorem then determines both height matches. On a positive-deficit row the two colors differ, so the tag sum determines both input marks. The code supports arbitrary finite marks that determine the actual congruences within the eligible set. Odd labels require only m marks to impose modulus 2m. The actual two-completion reconstruction returns the large owner, with the original physical predicate applied to the reconstructed labels.
+
+The independent mixed-radix replay used fifteen real primitive-root coordinate schedules. Three explicit abstract volume schedules exercise the hard-row hypotheses, separately from the concrete coordinate mass. Across 504 encodings it compared 473,958 equal augmented sums and recovered exactly all 750 nontrivial ordered hard-row tuples after checking 1,334,310 candidate records and 338,214 signed large-divisor hits.

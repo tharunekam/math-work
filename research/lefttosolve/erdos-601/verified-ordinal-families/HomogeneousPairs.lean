@@ -1,6 +1,5 @@
 import Mathlib.Data.Nat.Nth
 import Mathlib.Data.Set.Finite.Lattice
-import Mathlib.Tactic
 
 namespace OrdinalRay
 

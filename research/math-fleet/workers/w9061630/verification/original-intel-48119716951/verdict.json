@@ -1,0 +1,17 @@
+{
+  "file": "proofs/Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1.lean",
+  "type": "step",
+  "problem": "Erdos358.erdos_358.variants.prime_set_density_representation.R3.H1",
+  "ok": true,
+  "kind": "open",
+  "polarity": "proof",
+  "theorem": "OMA.solution",
+  "imports": "OMAReductions.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3",
+  "errors": [],
+  "target": "OMA.R_Erdos358_erdos_358_variants_prime_set_density_representation_R3.H1",
+  "prerequisite": "reductions/Erdos358.erdos_358.variants.prime_set_density_representation.R3.lean",
+  "needsReduction": "Erdos358.erdos_358.variants.prime_set_density_representation.R3",
+  "verdict": "rejected",
+  "reason": "does not compile",
+  "log": "OMASubmission_21010.lean:332:38: error: Application type mismatch: The argument\n  A\nhas type\n  24 * Real.log ↑n ≤ 76 * Real.log ↑n * recipMass (n ^ 52) (n ^ 76) + 2 * C\nbut is expected to have type\n  24 * Real.log ↑n - 2 * C ≤ 76 * Real.log ↑n * recipMass (n ^ 52) (n ^ 76)\nin the application\n  two_interval_margin Lpos herr A\nOMASubmission_21010.lean:422:15: error: unsolved goals\nP : Finset ℕ\nx : ℕ\nhpos : ∀ p ∈ P, 0 < p\nhsize : 50 * #P ≤ x\nhmass : 13 / 25 ≤ ∑ p ∈ P, (↑p)⁻¹\n⊢ 1 = ↑(#P)\nOMASubmission_21010.lean:421:8: error: Type mismatch\n  sum_le_sum fun p hp => floor_term (hpos p hp)\nhas type\n  ∑ i ∈ P, ↑(?m.155 i) * (↑i)⁻¹ ≤ ∑ i ∈ P, (↑((?m.155 i - 1) / i) + 1)\nbut is expected to have type\n  ∑ p ∈ P, ↑x * (↑p)⁻¹ ≤ ∑ p ∈ P, ↑((x - 1) / p) + 1\nOMASubmission_21010.lean:422:24: warning: This simp argument is unused:\n  Finset.sum_add_distrib\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_21010.lean:491:4: error: Type mismatch: After simplification, term\n  Chebyshev.pi_ge (n ^ 52)\n has type\n  (↑(n ^ 52) * Real.log 2 - Real.log (↑(n ^ 52) + 1)) / Real.log ↑(n ^ 52) ≤ ↑(n ^ 52).primeCounting\nbut is expected to have type\n  (↑n ^ 52 * Real.log 2 - Real.log (↑n ^ 52 + 1)) / Real.log (↑n ^ 52) ≤ ↑(n ^ 52).primeCounting\nOMASubmission_21010.lean:539:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  h ≥ 0\n  g ≥ 0\n  g - h ≥ 1\n  f ≥ 0\n  f - g ≥ 0\n  e ≥ 0\n  e - g ≥ 0\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - c ≥ 0\nwhere\n b := ↑p.primeCounting'\n c := ↑a\n d := ↑p\n e := ↑(total p.primeCounting')\n f := ↑↑(p.primeCounting' - a) * ↑p\n g := ↑(total p.primeCounting' - total a)\n h := ↑(p.primeCounting' - a) * ↑p\nOMA_AUDIT_b6594eef4de2281f7b835bc575c031a0\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+}

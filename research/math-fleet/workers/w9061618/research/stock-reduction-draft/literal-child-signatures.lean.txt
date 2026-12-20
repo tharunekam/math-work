@@ -1,0 +1,17 @@
+def H1 : Prop := ∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),
+  (∀ A ∈ P, 2 ≤ A.card) →
+  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →
+  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →
+  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →
+  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →
+  (P.filter fun A => 3 ≤ A.card).card = 6 →
+  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
+
+def H2 : Prop := ∀ (P : Finset (Finset (Fin 13))) (S : Finset (Fin 13)),
+  (∀ A ∈ P, 2 ≤ A.card) →
+  (∀ A ∈ P, ∀ B ∈ P, A ≠ B → (A ∩ B).card ≤ 1) →
+  (∀ A ∈ P, A.card ≤ 5) → S.card ≤ 12 →
+  (∀ A ∈ P.filter (fun A => 3 ≤ A.card), A ⊆ S) →
+  (∑ A ∈ P.filter (fun A => 3 ≤ A.card), A.card.choose 2 - 1) ≤ 23 →
+  (P.filter fun A => 3 ≤ A.card).card = 9 →
+  ∃ c : P → Fin 12, ∀ A B : P, A ≠ B → (A.val ∩ B.val).Nonempty → c A ≠ c B
