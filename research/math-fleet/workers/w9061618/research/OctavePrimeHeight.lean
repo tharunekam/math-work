@@ -88,9 +88,13 @@ private theorem read_digit {p j : ℕ} (hp : eligible p) (hj : j < height p) :
 
 noncomputable def coords : Coordinates := by
   classical
-  exact {q := modulus, g := fun j => DenseSidon.PrimeDigits.base (modulus j),
-    height := height, digit := fun p j =>
-      if h : eligible p ∧ j < height p then Classical.choose (read_digit h.1 h.2) else 0}
+  exact {
+    q := modulus
+    g := fun j => DenseSidon.PrimeDigits.base (modulus j)
+    height := height
+    digit := fun p j =>
+      if h : eligible p ∧ j < height p then Classical.choose (read_digit h.1 h.2) else 0
+  }
 
 theorem valid {p : ℕ} (hp : eligible p) : coords.valid p := by
   classical
