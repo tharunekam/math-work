@@ -5541,25 +5541,25 @@ theorem geoSuffix {future old : Family} (geo : Geometry (future++old)) : Geometr
     change card m*(card m-1)/2-1+loss (tail++old)≤23 at bd
     omega
 
-private theorem prepend (prefix : Family) {a b : Family} (p : a.Perm b) :
-    (prefix++a).Perm (prefix++b) := by
-  induction prefix with
+private theorem prepend (pre : Family) {a b : Family} (p : a.Perm b) :
+    (pre++a).Perm (pre++b) := by
+  induction pre with
   | nil => exact p
   | cons m rest ih => exact ih.cons m
 
-private theorem raiseOne (prefix : Family) (a : Nat) (tail : Family) :
-    (prefix++a::tail).Perm (a::(prefix++tail)) := by
-  induction prefix with
+private theorem raiseOne (pre : Family) (a : Nat) (tail : Family) :
+    (pre++a::tail).Perm (a::(pre++tail)) := by
+  induction pre with
   | nil => exact List.Perm.refl _
   | cons h rest ih => exact (ih.cons h).trans (List.Perm.swap _ _ _)
 
-private theorem raiseTwo (prefix : Family) {a b : Nat} {old rest : Family}
-    (p : old.Perm (a::b::rest)) : (prefix++old).Perm (a::b::(prefix++rest)) :=
-  (prepend prefix p).trans ((raiseOne prefix a _).trans ((raiseOne prefix b _).cons a))
+private theorem raiseTwo (pre : Family) {a b : Nat} {old rest : Family}
+    (p : old.Perm (a::b::rest)) : (pre++old).Perm (a::b::(pre++rest)) :=
+  (prepend pre p).trans ((raiseOne pre a _).trans ((raiseOne pre b _).cons a))
 
-private theorem raiseThree (prefix : Family) {a b c : Nat} {old rest : Family}
-    (p : old.Perm (a::b::c::rest)) : (prefix++old).Perm (a::b::c::(prefix++rest)) :=
-  (raiseTwo prefix p).trans (((raiseOne prefix c _).cons b).cons a)
+private theorem raiseThree (pre : Family) {a b c : Nat} {old rest : Family}
+    (p : old.Perm (a::b::c::rest)) : (pre++old).Perm (a::b::c::(pre++rest)) :=
+  (raiseTwo pre p).trans (((raiseOne pre c _).cons b).cons a)
 
 private theorem two {a b : Nat} (ab : a &&& b=0) : Matching [a,b] := by
   intro x hx y hy diff

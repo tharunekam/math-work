@@ -65,7 +65,7 @@ jobs:
           import hashlib,json,os,re,subprocess,time
           from pathlib import Path
           source=Path("formal/E19FiveChecksImplyH3.lean").read_bytes()
-          assert hashlib.sha256(source).hexdigest()=="2f731da6c13cb233c92b9a67c8420e57ea2af9c083f2def4dd9a8eaff6c54bf4"
+          assert hashlib.sha256(source).hexdigest()=="78bab67b7fd26517966c7c40266818c679627d1c9d6400c7a2a994029971340c"
           command=["lake","env","lean","-j1","-DElab.async=false","-DwarningAsError=true","--json","-o","E19FiveChecksImplyH3.olean","E19FiveChecksImplyH3.lean"]
           root=Path("result")
           (root/"command.json").write_text(json.dumps(command)+"\n")
