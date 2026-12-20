@@ -1,0 +1,27 @@
+name: Validate the complete signed Erdős 39 pair, GitHub signatures and upstream pull records
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: [.github/workflows/w9061618-signed-window-envelope.yml, research/math-fleet/workers/w9061618/verification/signed-window-envelope.py]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/verification/signed-window-envelope.py
+      - name: Verify published envelopes and exact source or pull metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w9061618/verification/signed-window-envelope.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: verified-erdos39-signed-envelopes-${{ github.run_id }}
+          path: window-signed/
+          retention-days: 30

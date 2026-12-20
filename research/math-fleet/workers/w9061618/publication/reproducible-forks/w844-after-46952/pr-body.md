@@ -1,0 +1,5 @@
+The verified A247824 parent from signed receipt 46952 is now on main. These two reductions split its third and fourth prime-count endpoints, at 11,092,009,835,083 and 30,110,134,441,897. For each endpoint, H1 proves the prime-counting sum, H2 proves the signed sieve sum on the upper interval, and H4 proves the final modular identity. The H3 lower-interval certificates depend on the new reductions and are tracked separately.
+
+The eight files are W844’s original registered sources. The three terminal proofs per endpoint export the exact corresponding OMA.solution declarations. The original stock checker accepted all eight and reported only propext, Classical.choice, and Quot.sound. The complete original source receipts are linked in the working repository package.
+
+The single-parent fork is 4b985ba07d9361a1ac76595c4416eb5055e3d027 on 13db777727d39a402254fca6eb545dcb5d07f4aa. The clean two-phase stock replay uses Lean 4.33.1 (819816b2), Mathlib 0df444a3 and FormalConjectures 9097e2f9. [Clean replay](https://github.com/tharunekam/math-work/actions/runs/48179486636)

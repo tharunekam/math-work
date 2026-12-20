@@ -1,0 +1,58 @@
+name: Verify the optimal twelve-color hard completions
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-twelve-color-banks.yml
+      - research/math-fleet/workers/w9061618/research/support-twelve-optimal/**
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prove:
+    strategy:
+      fail-fast: false
+      matrix:
+        rank: [ten, eleven]
+    runs-on: macos-15
+    timeout-minutes: 280
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: verifier
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research/support-twelve-optimal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c93507485d0b276bdba9605f4094c92578363fc0
+          path: original
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/support-twelve-kernel-colorings
+      - name: Install the exact Apple Silicon Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          cd "$RUNNER_TEMP"
+          url=https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          curl -fsSL --retry 4 "$url" -o lean.tar.zst
+          echo '88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  lean.tar.zst' | shasum -a 256 -c -
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+      - name: Check every physical line and prove the joined finite theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          pack="$PWD/verifier/research/math-fleet/workers/w9061618/research/support-twelve-optimal"
+          originals="$PWD/original/research/lefttosolve/Erdos19.erdos_19/support-twelve-kernel-colorings"
+          test "$(git -C verifier rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I "$pack/verify-optimal-colors.py" "$pack" "$originals" "$PWD/output" ${{ matrix.rank }} --commit "$GITHUB_SHA" --lean "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin/lean"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: optimal-twelve-${{ matrix.rank }}-${{ github.run_id }}
+          path: |
+            output/*.lean
+            output/receipts/
+            output/independent-replay/
+          retention-days: 30

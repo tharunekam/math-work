@@ -1,0 +1,240 @@
+name: Check every routed six-line model and the complete pruned seventh layer
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-seven-pruned.yml
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/E19SurvivorRouter.lean
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/build-proofs.py
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/check-core.py
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/make-seven.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/math-fleet/workers/w9061618/research
+jobs:
+  routes-mac:
+    runs-on: macos-15
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install and authenticate the original native Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$RUNNER_OS" in
+            macOS) dist=darwin_aarch64; expected=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d; test "$(uname -m)" = arm64 ;;
+            Linux) dist=linux; expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 ;;
+          esac
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$dist.tar.zst" -o lean.tar.zst
+          actual=$(python3 -c 'import hashlib; f=open("lean.tar.zst","rb"); print(hashlib.file_digest(f,"sha256").hexdigest())')
+          test "$actual" = "$expected"
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+          echo "KERNEL=$RUNNER_TEMP/lean-4.33.1-$dist/bin/lean" >> "$GITHUB_ENV"
+      - name: Generate exact physical witnesses and restore structural induction
+        run: |
+          set -euo pipefail
+          node "$SRC/survivor-indexed/make-seven.mjs" "$SRC/w632-original-enumerate.mjs" "$SRC/census-indexed/rank-6-witnesses.json.gz" evidence/data
+          python3 "$SRC/survivor-indexed/build-proofs.py" "$SRC/make-indexed-layer.py" evidence/data evidence/stage
+          python3 "$SRC/replay-census-closure.py" "$KERNEL" "$SRC" evidence/base --depth 1 --source-commit "$GITHUB_SHA"
+          python3 "$SRC/survivor-indexed/check-core.py" "$KERNEL" "$SRC" evidence/base --commit "$GITHUB_SHA"
+      - name: Kernel-check all 4471 certified cuts and all 352 retained addresses
+        run: |
+          set -euo pipefail
+          cp evidence/stage/routes-plan.json evidence/stage/indexed-rank-7.json
+          python3 "$SRC/check-indexed-layer.py" "$KERNEL" evidence/stage evidence/base 7 --resume --memory-retries 2
+          cp evidence/stage/indexed-rank-7-receipt.json evidence/stage/six-routing-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-routing-sources-and-receipts-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Save the exact verified native environment for the next transition
+        run: |
+          set -euo pipefail
+          tar -cf - evidence | zstd -T0 -3 -o routes.tar.zst
+          python3 -c 'import hashlib; print(hashlib.file_digest(open("routes.tar.zst","rb"),"sha256").hexdigest())' > routes.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-native-prefix-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
+          compression-level: 0
+          path: |
+            routes.tar.zst
+            routes.sha256
+  transition-mac:
+    needs: routes-mac
+    runs-on: macos-15
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install and authenticate the original native Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$RUNNER_OS" in
+            macOS) dist=darwin_aarch64; expected=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d; test "$(uname -m)" = arm64 ;;
+            Linux) dist=linux; expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 ;;
+          esac
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$dist.tar.zst" -o lean.tar.zst
+          actual=$(python3 -c 'import hashlib; f=open("lean.tar.zst","rb"); print(hashlib.file_digest(f,"sha256").hexdigest())')
+          test "$actual" = "$expected"
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+          echo "KERNEL=$RUNNER_TEMP/lean-4.33.1-$dist/bin/lean" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: six-native-prefix-macos-15-${{ github.run_id }}-*
+          path: predecessor
+      - name: Restore exactly the routed six-line bank from this operating system
+        run: |
+          set -euo pipefail
+          archive=$(python3 -c 'from pathlib import Path; print(max(Path("predecessor").rglob("routes.tar.zst"),key=lambda p:int(p.parent.name.rsplit("-",1)[1])))')
+          python3 -c 'import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); assert hashlib.file_digest(p.open("rb"),"sha256").hexdigest()==p.with_name("routes.sha256").read_text().strip()' "$archive"
+          zstd -dc "$archive" | tar -xf -
+          test "$(cat evidence/base/commit.txt)" = "$GITHUB_SHA"
+      - name: Check all 24071 extensions and join them to the prefix decision
+        run: |
+          set -euo pipefail
+          cp evidence/stage/transition-plan.json evidence/stage/indexed-rank-7.json
+          python3 "$SRC/check-indexed-layer.py" "$KERNEL" evidence/stage evidence/base 7 --resume --memory-retries 2
+          test "$(cat evidence/stage/E19PrunedSixToSeven.exit)" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pruned-seven-sources-and-receipts-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Preserve the completed transition for rank eight
+        run: |
+          set -euo pipefail
+          tar -cf - evidence | zstd -T0 -3 -o seven-native.tar.zst
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-native-prefix-macos-15-${{ github.run_id }}-${{ github.run_attempt }}
+          path: seven-native.tar.zst
+          compression-level: 0
+  routes-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install and authenticate the original native Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$RUNNER_OS" in
+            macOS) dist=darwin_aarch64; expected=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d; test "$(uname -m)" = arm64 ;;
+            Linux) dist=linux; expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 ;;
+          esac
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$dist.tar.zst" -o lean.tar.zst
+          actual=$(python3 -c 'import hashlib; f=open("lean.tar.zst","rb"); print(hashlib.file_digest(f,"sha256").hexdigest())')
+          test "$actual" = "$expected"
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+          echo "KERNEL=$RUNNER_TEMP/lean-4.33.1-$dist/bin/lean" >> "$GITHUB_ENV"
+      - name: Generate exact physical witnesses and restore structural induction
+        run: |
+          set -euo pipefail
+          node "$SRC/survivor-indexed/make-seven.mjs" "$SRC/w632-original-enumerate.mjs" "$SRC/census-indexed/rank-6-witnesses.json.gz" evidence/data
+          python3 "$SRC/survivor-indexed/build-proofs.py" "$SRC/make-indexed-layer.py" evidence/data evidence/stage
+          python3 "$SRC/replay-census-closure.py" "$KERNEL" "$SRC" evidence/base --depth 1 --source-commit "$GITHUB_SHA"
+          python3 "$SRC/survivor-indexed/check-core.py" "$KERNEL" "$SRC" evidence/base --commit "$GITHUB_SHA"
+      - name: Kernel-check all 4471 certified cuts and all 352 retained addresses
+        run: |
+          set -euo pipefail
+          cp evidence/stage/routes-plan.json evidence/stage/indexed-rank-7.json
+          python3 "$SRC/check-indexed-layer.py" "$KERNEL" evidence/stage evidence/base 7 --resume --memory-retries 2
+          cp evidence/stage/indexed-rank-7-receipt.json evidence/stage/six-routing-receipt.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: six-routing-sources-and-receipts-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Save the exact verified native environment for the next transition
+        run: |
+          set -euo pipefail
+          tar -cf - evidence | zstd -T0 -3 -o routes.tar.zst
+          python3 -c 'import hashlib; print(hashlib.file_digest(open("routes.tar.zst","rb"),"sha256").hexdigest())' > routes.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-native-prefix-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
+          compression-level: 0
+          path: |
+            routes.tar.zst
+            routes.sha256
+  transition-linux:
+    needs: routes-linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 335
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - name: Install and authenticate the original native Lean 4.33.1 release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          case "$RUNNER_OS" in
+            macOS) dist=darwin_aarch64; expected=88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d; test "$(uname -m)" = arm64 ;;
+            Linux) dist=linux; expected=890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 ;;
+          esac
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-$dist.tar.zst" -o lean.tar.zst
+          actual=$(python3 -c 'import hashlib; f=open("lean.tar.zst","rb"); print(hashlib.file_digest(f,"sha256").hexdigest())')
+          test "$actual" = "$expected"
+          zstd -dc lean.tar.zst | tar -xf -
+          rm lean.tar.zst
+          echo "KERNEL=$RUNNER_TEMP/lean-4.33.1-$dist/bin/lean" >> "$GITHUB_ENV"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: six-native-prefix-ubuntu-24.04-${{ github.run_id }}-*
+          path: predecessor
+      - name: Restore exactly the routed six-line bank from this operating system
+        run: |
+          set -euo pipefail
+          archive=$(python3 -c 'from pathlib import Path; print(max(Path("predecessor").rglob("routes.tar.zst"),key=lambda p:int(p.parent.name.rsplit("-",1)[1])))')
+          python3 -c 'import hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); assert hashlib.file_digest(p.open("rb"),"sha256").hexdigest()==p.with_name("routes.sha256").read_text().strip()' "$archive"
+          zstd -dc "$archive" | tar -xf -
+          test "$(cat evidence/base/commit.txt)" = "$GITHUB_SHA"
+      - name: Check all 24071 extensions and join them to the prefix decision
+        run: |
+          set -euo pipefail
+          cp evidence/stage/transition-plan.json evidence/stage/indexed-rank-7.json
+          python3 "$SRC/check-indexed-layer.py" "$KERNEL" evidence/stage evidence/base 7 --resume --memory-retries 2
+          test "$(cat evidence/stage/E19PrunedSixToSeven.exit)" = 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pruned-seven-sources-and-receipts-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            !evidence/**/*.olean
+      - name: Preserve the completed transition for rank eight
+        run: |
+          set -euo pipefail
+          tar -cf - evidence | zstd -T0 -3 -o seven-native.tar.zst
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-native-prefix-ubuntu-24.04-${{ github.run_id }}-${{ github.run_attempt }}
+          path: seven-native.tar.zst
+          compression-level: 0

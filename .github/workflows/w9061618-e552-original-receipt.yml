@@ -1,0 +1,29 @@
+name: Verify the thirteen original Erdős 552 stock-receipt files
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths: ['.github/workflows/w9061618-e552-original-receipt.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  original:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/publication/receipt-recovery/e552-original.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify archive bytes, zero exit file, exact registered target and all member digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -I research/math-fleet/workers/w9061618/publication/receipt-recovery/e552-original.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-erdos552-zip-and-manifest
+          path: receipt/

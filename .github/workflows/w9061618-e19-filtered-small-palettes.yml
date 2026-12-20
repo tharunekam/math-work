@@ -1,0 +1,96 @@
+name: Prove the palettes on the exact filtered six- and seven-line banks
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-e19-filtered-small-palettes.yml
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/E19FilteredSmallPalette.lean
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/filtered-palette-tape.json
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/check-small-palette.py
+      - research/math-fleet/workers/w9061618/research/survivor-indexed/filtered-palette-pages.py
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  SRC: research/math-fleet/workers/w9061618/research
+jobs:
+  native:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w9061618/research
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install the authenticated native Lean release for this runner
+        shell: python
+        run: |
+          import hashlib, os, platform, subprocess, zipfile
+          from pathlib import Path
+          work=Path(os.environ["RUNNER_TEMP"])
+          config={
+            "macOS":("darwin_aarch64","tar.zst","88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d"),
+            "Windows":("windows","zip","c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d"),
+            "Linux":("linux","tar.zst","890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235"),
+          }
+          dist,ext,digest=config[os.environ["RUNNER_OS"]]
+          name="lean-4.33.1-"+dist
+          archive=work/(name+"."+ext)
+          url="https://github.com/leanprover/lean4/releases/download/v4.33.1/"+archive.name
+          subprocess.run(["curl","-fsSL","--retry","3",url,"-o",str(archive)], check=True)
+          with archive.open("rb") as f: assert hashlib.file_digest(f,"sha256").hexdigest()==digest
+          if ext=="zip":
+              with zipfile.ZipFile(archive) as z: z.extractall(work)
+          else:
+              with subprocess.Popen(["zstd","-dc",str(archive)],stdout=subprocess.PIPE) as z:
+                  subprocess.run(["tar","-xf","-","-C",str(work)],stdin=z.stdout,check=True)
+                  z.stdout.close()
+                  assert z.wait()==0
+          archive.unlink()
+          kernel=work/name/"bin"/("lean.exe" if os.name=="nt" else "lean")
+          subprocess.run([str(kernel),"--version"],check=True)
+          with open(os.environ["GITHUB_ENV"],"a") as f: print("KERNEL="+str(kernel),file=f)
+      - name: Generate the authentic geometry banks and their row palettes
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          src=Path(os.environ["SRC"]); code=src/"survivor-indexed"
+          subprocess.run(["node",str(code/"make-seven.mjs"),str(src/"w632-original-enumerate.mjs"),str(src/"census-indexed"/"rank-6-witnesses.json.gz"),"data"],check=True)
+          subprocess.run([sys.executable,str(code/"filtered-palette-pages.py"),str(src/"make-indexed-layer.py"),"data",str(code/"filtered-palette-tape.json"),"palettes"],check=True)
+      - name: Rebuild the authentic geometric and coloring definitions
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          src=Path(os.environ["SRC"]); lean=os.environ["KERNEL"]; rev=os.environ["GITHUB_SHA"]
+          subprocess.run([sys.executable,str(src/"replay-census-closure.py"),lean,str(src),"evidence","--depth","1","--source-commit",rev],check=True)
+          subprocess.run([sys.executable,str(src/"survivor-indexed"/"check-small-palette.py"),lean,str(src),"evidence","--commit",rev],check=True)
+      - name: Check all 4823 original six-line rows
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          subprocess.run([sys.executable,str(Path(os.environ["SRC"])/"check-indexed-layer.py"),os.environ["KERNEL"],"palettes","evidence","6","--resume","--memory-retries","2"],check=True)
+      - name: Check all 9563 actual seven-line continuations and the joined theorem
+        shell: python
+        run: |
+          import os,subprocess,sys
+          from pathlib import Path
+          subprocess.run([sys.executable,str(Path(os.environ["SRC"])/"check-indexed-layer.py"),os.environ["KERNEL"],"palettes","evidence","7","--resume","--memory-retries","2"],check=True)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: filtered-six-seven-native-${{ matrix.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            evidence/
+            palettes/
+            data/generation.json
+          compression-level: 3

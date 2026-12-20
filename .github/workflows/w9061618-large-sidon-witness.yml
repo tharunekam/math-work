@@ -1,0 +1,81 @@
+name: Kernel-check the 2167-point Sidon witness on five square checkpoints
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - '.github/workflows/w9061618-large-sidon-witness.yml'
+      - 'research/math-fleet/workers/w9061618/research/BitSidonCertificate.lean'
+      - 'research/math-fleet/workers/w9061618/research/FiveSquareWitness.lean'
+      - 'research/math-fleet/workers/w9061618/research/finite-square-checkpoints/witness.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check every positive difference and unordered sum across all five scales
+        run: |
+          set -euo pipefail
+          mkdir -p result objects
+          python3 -I research/math-fleet/workers/w9061618/research/finite-square-checkpoints/verify.py | tee result/integer-enumeration.json
+          python3 -I - <<'PY'
+          import json, re
+          from pathlib import Path
+          root=Path('research/math-fleet/workers/w9061618/research')
+          values=json.loads((root/'finite-square-checkpoints/witness.json').read_text())['members']
+          literal=re.search(r'def fiveWitness : List Nat := \[(.*?)\]',(root/'FiveSquareWitness.lean').read_text(),re.S)
+          assert literal
+          assert [int(x) for x in literal.group(1).split(',')] == list(reversed(values))
+          PY
+          git rev-parse HEAD > result/commit.txt
+      - name: Install the exact release
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan default leanprover/lean4:v4.33.1
+          lean --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+      - name: Kernel-check the bit-mask argument and the five-scale witness
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH" LEAN_PATH="$PWD/objects" LEAN_NUM_THREADS=1
+          out="$PWD/result"
+          cd research/math-fleet/workers/w9061618/research
+          for name in GreedyProfile CubicCounting OrderedCoverage FiniteSidonCertificate BitSidonCertificate FiveSquareWitness; do
+            sha256sum "$name.lean" >> "$out/input-sha256.txt"
+            printf 'lean -j1 -s 131072 -DElab.async=false -DautoImplicit=false -DwarningAsError=true --json -o %q %q\n' "$LEAN_PATH/$name.olean" "$name.lean" >> "$out/commands.txt"
+            rc=0
+            lean -j1 -s 131072 -DElab.async=false -DautoImplicit=false -DwarningAsError=true --json -o "$LEAN_PATH/$name.olean" "$name.lean" > "$out/$name.log" 2>&1 || rc=$?
+            echo "$rc" > "$out/$name.exit"; cat "$out/$name.log"
+            test "$rc" -eq 0
+            test -s "$LEAN_PATH/$name.olean"
+            sha256sum "$LEAN_PATH/$name.olean" >> "$out/output-sha256.txt"
+            if grep -F sorryAx "$out/$name.log"; then exit 1; fi
+          done
+          python3 -I - "$out/FiveSquareWitness.log" <<'PY'
+          import json, re, sys
+          messages = [json.loads(line)["data"] for line in open(sys.argv[1]) if line.startswith("{")]
+          names = ["five_checkpoint_sidon", "five_counts", "five_degrees"]
+          for name in names:
+              matching = [x for x in messages if name in x and "axiom" in x]
+              assert len(matching) == 1, (name, matching)
+              match = re.search(r"depends on axioms: \[([^\]]*)\]", matching[0])
+              assert (match and set(match.group(1).split(", ")) <= {"propext","Quot.sound","Classical.choice"}) or "does not depend on any axioms" in matching[0]
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: large-sidon-witness-${{ github.run_id }}
+          path: result/
+          retention-days: 30

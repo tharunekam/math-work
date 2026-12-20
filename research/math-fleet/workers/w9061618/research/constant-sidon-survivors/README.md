@@ -1,0 +1,19 @@
+# Constant-penalty density bounds for one infinite Sidon set
+
+Let (c=\sqrt{2}-1). The source constructs one infinite Sidon set of positive integers and proves a proposed explicit counting inequality for each rational (a/b<c). The complete construction and the final inequality are undergoing native Lean verification. Erdős 39 asks for the larger limiting exponent one-half.
+
+For (b>0) and (a<bc), the final declaration uses height `max 100000 (120*b^2+1)`. Beyond the associated mixed-radix capacity it gives `N^a ≤ (Set.Icc 1 N ∩ sidonSet).ncard^b` with multiplicative constant one. In particular all nine registered indices 3 through 11 use the same set and the same cutoff. The quadratic cutoff comes from the positive integer (2b^2-(a+b)^2), which yields (1\le 3b(bc-a)).
+
+The label exponent at height (k) is the floor of (cV_k-2), where (V_k) is the binary logarithm of the product of the octave primes rounded down. Primes used at the smaller height (s) lie between its previous label cutoff and its current cutoff. Bounding their product by the primorial makes their number at most twice the current cutoff divided by the previous label length. A nonzero upper collision coefficient forces (V_s\ge L_k). Combining this observation with the increase of deletion exponents at successive heights removes the remaining factor of the label length from the cumulative deletion budget. The prime supply then needs only eleven bits of reserve.
+
+The accompanying finite tests cover 737,100 prime-window collision budgets, 302,400 height pairs across four volume trajectories and three schedules, and 800 rational stage inequalities. A separate exact calculation tests 752,500 choices of spacing and label rate. Its Lean module bounds the specific empty-row or crude-volume criterion, including the effect of skipping active heights.
+
+## Replay
+
+The `sources` directory contains the full local import closure for the construction and its spacing criterion. The original compiler is Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. Formal Conjectures is pinned at `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib at `0df444a360eaa60ab8c11dca51a86af692955474`. The source manifest records the original Git blobs. With that toolchain and the Formal Conjectures project built, run from this directory:
+
+```sh
+GITHUB_SHA="$(git rev-parse HEAD)" python3 verification/check-constant-octave.py sources /path/to/formal-conjectures /tmp/constant-sidon-proof
+```
+
+The checker records the source hash, compiler output, exit status, axiom audit and resulting object hash per module. The finite replay outputs are included separately from those formal results.

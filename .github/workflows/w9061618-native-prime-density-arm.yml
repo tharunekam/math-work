@@ -1,0 +1,83 @@
+name: Kernel-check the two explicit Erdős 39 prime constructions on Darwin ARM
+on:
+  push:
+    branches: [research/math-fleet/w9061618]
+    paths:
+      - .github/workflows/w9061618-native-prime-density-arm.yml
+      - research/math-fleet/workers/w9061618/verification/check-prime-density.py
+      - research/math-fleet/workers/w9061618/verification/prime-density-sources.json
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 150
+    env:
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN_ARCHIVE: 88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      RESEARCH: research/math-fleet/workers/w9061618/research
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w9061618/research/
+            /research/math-fleet/workers/w9061618/verification/check-prime-density.py
+            /research/math-fleet/workers/w9061618/verification/prime-density-sources.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          persist-credentials: false
+      - name: Install and authenticate the exact native ARM Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -m)" = arm64
+          for formula in coreutils gnu-tar zstd bash; do
+            if ! brew list --versions "$formula" >/dev/null; then brew install "$formula"; fi
+          done
+          archive="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
+          printf '%s  %s\n' "$LEAN_ARCHIVE" "$archive" | shasum -a 256 -c - | tee result/release-digest.txt
+          zstd -dq -c "$archive" | tar -x -C "$RUNNER_TEMP" -f -
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          printf '%s\n' "$(brew --prefix coreutils)/libexec/gnubin" "$(brew --prefix gnu-tar)/libexec/gnubin" "$(brew --prefix bash)/bin" "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Build the pinned FormalConjectures prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake build FormalConjecturesForMathlib.Combinatorics.Basic 2>&1 | tee ../result/formal-prerequisite.log
+      - name: Check both constructions and all named axiom audits
+        shell: bash
+        run: python3 evidence/research/math-fleet/workers/w9061618/verification/check-prime-density.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: prime-density-8-11-native-arm-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
