@@ -1,0 +1,30 @@
+{
+  "source_repo": "tharunekam/math-work",
+  "source_commit": "86e97afaa815bc502342499c8cc9bf9d2a58eb74",
+  "source_git_blobs": {
+    "Exclusions.lean": "9393406010ed5732386e1147e4e085820e7ceada",
+    "ExtractModulus.lean": "b0459715d0b37fdcac20de650dc561e979b29179",
+    "FourPrimes.lean": "df49e5606b04f6c54293f627f1eaf7201bff5b45",
+    "LargeConfiguration.lean": "a8facb839540547718b93884c15320b785771c87",
+    "LeastMissing.lean": "b00c381457d9df71144d9116cb2c0d8046c8e6ed",
+    "ShortSieve.lean": "5c75b512f1703bf6a9895bd6e6e9a84c30c8e41f",
+    "SieveParameters.lean": "4790ef4cca7284511b15bf1dd750205dc9ba30eb",
+    "TriangleRealization.lean": "a282a8d2e6d6bb7921906b02f1778ac7523fdd20",
+    "TriangleSizing.lean": "b57595d47f8249206c3b04504c00e5d63096d7e2"
+  },
+  "scope": "Nonauthor mathematical and executable review of the large-prime arithmetic only. The reviewer implemented the independent finite table integration and marked-parent bridge. No independent whole-proposal assertion.",
+  "checks": [
+    "Every odd prime smaller than the least missing p divides g. The four distinct primes with 5≤q<p and P≥48p² divide g as a product. The finite regimes cover p≤44, p≤205, p<512; above this use n=floor((p−1)/16)≥31 and four disjoint Bertrand intervals. The lower product 64n⁴≥48(32n)² dominates 48p².",
+    "Write g=Pz. Then M=2z is positive and coprime to p. Taking N=5M leaves g−4p²(N+1)≥(8z−4)p²>0. For a prime dividing M, the shared residue d+2=m mod M excludes d+1=m mod q. Each of the other four smooth exclusions rules out at most one j in {0,1,2,3,4}, including q=5 at the edge.",
+    "Pick h=h0+Mj with 0≤h<5M and d=(c−1)%p+ph. Then b=(c−1−d)/p exactly. For i=p the forbidden difference is −g modulo p; each smaller divisor has a prime divisor under p, so the four-prime cover and common modulus suffice. The odd L construction satisfies d≤L, b+d+1<m, and p(L+e)+d+1<m."
+  ],
+  "replay": {
+    "script": "large-prime.py",
+    "ordered_cases": 207,
+    "dependent_auxiliary_factor_cases": 69,
+    "p_min": 29,
+    "p_max": 1031,
+    "case_output_sha256": "a299265c73c4d5c885f1354621533e45e5a6ba6c1ef7edfa2ece3182b3067d8a"
+  },
+  "finding": "No mathematical error found in the reviewed argument."
+}
