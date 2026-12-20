@@ -40,7 +40,7 @@ theorem three_separate {X Y : ℕ} (h : HardRow X Y) : threeColor X≠threeColor
     _ ≤ 4*Y^3 := hi
     _ < 4*2^((Y^3).log2+1) := Nat.mul_lt_mul_of_pos_left Nat.lt_log2_self (by decide)
     _ = 2^((Y^3).log2+2+1) := by
-      rw [show (Y^3).log2+2+1=2+((Y^3).log2+1) by omega,Nat.pow_add] <;> rfl))
+      rw [show (Y^3).log2+2+1=2+((Y^3).log2+1) by omega,Nat.pow_add 2 2,show (2:ℕ)^2=4 by decide]))
   unfold threeColor
   omega
 
@@ -86,6 +86,7 @@ theorem two_do_not_separate (c : ℕ → ℕ) (bounded : ∀ n,c n<2) :
   have e : f 34=f 0 := even 17 (by decide)
   have endEq : f 35=f 0 := rfl
   have last := adj 34 (by decide)
+  change f 35 ≠ f 34 at last
   omega
 
 end DenseSidon.MixedRadix.IndexTwelveTags
