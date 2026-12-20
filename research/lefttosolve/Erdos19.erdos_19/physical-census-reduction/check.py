@@ -9,7 +9,7 @@ import subprocess
 
 root = Path.cwd()
 evidence = root / "result"
-evidence.mkdir()
+evidence.mkdir(exist_ok=True)
 formal = root / "formal"
 native = Path(os.environ["GRAPH_LEAN_BIN"])
 environment = dict(os.environ, PATH=str(native) + os.pathsep + os.environ["PATH"])
