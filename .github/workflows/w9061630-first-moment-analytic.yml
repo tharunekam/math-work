@@ -1,0 +1,105 @@
+name: Verify the weighted prime estimate for Erdős 358 on native Lean
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths:
+      - .github/workflows/w9061630-first-moment-analytic.yml
+      - research/math-fleet/workers/w9061630/research/MertensWeight.lean
+      - research/math-fleet/workers/w9061630/research/ReciprocalMargin.lean
+      - research/math-fleet/workers/w9061630/research/ReciprocalIntervals.lean
+permissions:
+  contents: read
+jobs:
+  analytic:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    env:
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/research/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile the analytic modules and record every original diagnostic
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir stage
+          root=$PWD
+          cp worker/research/math-fleet/workers/w9061630/research/{MertensWeight,ReciprocalMargin}.lean stage/
+          modules=(MertensWeight ReciprocalMargin)
+          if test -f worker/research/math-fleet/workers/w9061630/research/ReciprocalIntervals.lean; then
+            cp worker/research/math-fleet/workers/w9061630/research/ReciprocalIntervals.lean stage/
+            modules+=(ReciprocalIntervals)
+          fi
+          git -C worker rev-parse HEAD >result/source-commit.txt
+          cd formal
+          project_path="$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH="$root/stage:$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")"
+          cd "$root/stage"
+          failures=0
+          for module in "${modules[@]}"; do
+            sha256sum "$module.lean" >"$root/result/$module.sha256"
+            rc=0
+            lean --root=. --json -o "$module.olean" "$module.lean" >"$root/result/$module.jsonl" 2>&1 || rc=$?
+            echo "$rc" >"$root/result/$module.exit"
+            cat "$root/result/$module.jsonl"
+            if test "$rc" -ne 0; then failures=$((failures+1)); fi
+          done
+          test "$failures" -eq 0
+          python3 -I - <<'PY'
+          import json, pathlib, re
+          for name in ("MertensWeight","ReciprocalMargin","ReciprocalIntervals"):
+              path=pathlib.Path("../result",name+".jsonl")
+              if not path.exists(): continue
+              events=[json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+              audits=[e["data"] for e in events if "depends on axioms:" in e.get("data","")]
+              assert audits and not any(e.get("severity")=="error" for e in events), name
+              for text in audits:
+                  m=re.search(r"depends on axioms: \[(.*?)\]",text)
+                  assert m and set(map(str.strip,m[1].split(","))) <= {"propext","Classical.choice","Quot.sound"},text
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-native-analytic
+          path: result/
+          retention-days: 30

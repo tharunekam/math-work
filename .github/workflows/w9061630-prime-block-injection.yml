@@ -1,0 +1,93 @@
+name: Verify the prime-endpoint injection for the Erdős 358 first moment
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths: [.github/workflows/w9061630-prime-block-injection.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    env:
+      LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+      LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      SOURCE_BLOB: 465cc437c595b5dc28862545e0bd63ea583c1ecc
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: candidate
+          ref: 770ea6a2737e338ececb4d868cc89a4faa251143
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Verify and install the pinned Linux Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          test "$(uname -sm)" = "Linux x86_64"
+          df -h "$RUNNER_TEMP"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c - | tee result/release-digest.txt
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          "$native/lean" --version | tee result/native-toolchain.txt
+          grep -F "$LEAN_REV" result/native-toolchain.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Populate and check the pinned formal-conjectures Mathlib cache
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the injection and print all three theorem axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C candidate rev-parse HEAD > result/worker-source.txt
+          git -C formal rev-parse HEAD > result/formal-conjectures.txt
+          git -C formal/.lake/packages/mathlib rev-parse HEAD > result/mathlib.txt
+          src="candidate/research/math-fleet/workers/w9061630/research/PrimeBlockInjection.lean"
+          test "$(git hash-object "$src")" = "$SOURCE_BLOB"
+          sha256sum "$src" | tee result/source-sha256.txt
+          cp "$src" formal/PrimeBlockInjection.lean
+          cd formal
+          if rg -n '\b(sorry|admit|axiom|unsafe|native_decide)\b' PrimeBlockInjection.lean; then exit 2; fi
+          for theorem in weight_le_endpoint endpoint_mem sum_div_le_card; do
+            echo "#print axioms Erdos358PrimeBlocks.$theorem" >> PrimeBlockInjection.lean
+          done
+          echo 'lake env lean -j2 -s 65536 PrimeBlockInjection.lean' | tee ../result/command.txt
+          set +e
+          lake env lean -j2 -s 65536 PrimeBlockInjection.lean >../result/stdout.txt 2>../result/stderr.txt
+          rc="$?"
+          set -e
+          echo "$rc" > ../result/exit.txt
+          cat ../result/stdout.txt ../result/stderr.txt
+          test "$rc" = 0
+          test "$(grep -c "depends on axioms\|does not depend on any axioms" ../result/stdout.txt)" = 3
+          if grep -E 'sorryAx|ofReduceBool|Lean\.trustCompiler' ../result/stdout.txt; then exit 2; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-prime-endpoint-injection-${{ github.run_id }}
+          path: result/
+          retention-days: 30

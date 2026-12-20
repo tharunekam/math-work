@@ -1,0 +1,96 @@
+name: Check the Moser length estimate and current official filing priority
+on:
+  push:
+    branches: [research/math-fleet/w9061630]
+    paths:
+      - '.github/workflows/w9061630-moser-length.yml'
+      - 'research/math-fleet/workers/w9061630/research/Moser*.lean'
+      - 'research/math-fleet/workers/w9061630/publication/current-terminal-priority.py'
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: windows-2025
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/publication/current-terminal-priority.py
+      - name: Read the official problem desk and both public submission routes
+        run: python -I research/math-fleet/workers/w9061630/publication/current-terminal-priority.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos358-w406-live-intake-${{ github.run_id }}
+          path: filing/
+  mathematics:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061630/research/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install and authenticate the pinned native compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p stage results
+          test "$(uname -sm)" = "Linux aarch64"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl --fail --location --retry 4 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          native="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
+          "$native/lean" --version | tee results/lean.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean.txt
+          echo "$native" >> "$GITHUB_PATH"
+      - name: Verify each counting theorem and its axiom dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          cp worker/research/math-fleet/workers/w9061630/research/{PrimeBlockInjection,PrimeBlockUpper,MoserLengthSandwich,MoserSublinearError}.lean stage/
+          git -C worker rev-parse HEAD >results/commit.txt
+          cd formal
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          project_path=$(lake env printenv LEAN_PATH)
+          project_path=$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$project_path")
+          export LEAN_PATH="$root/stage:$project_path"
+          cd "$root/stage"
+          for module in PrimeBlockInjection PrimeBlockUpper MoserLengthSandwich MoserSublinearError; do
+            sha256sum "$module.lean" >"$root/results/$module.sha256"
+            printf 'lean -j2 -DElab.async=false --json -o %s.olean %s.lean\n' "$module" "$module" >"$root/results/$module.command"
+            rc=0
+            lean -j2 -DElab.async=false --json -o "$module.olean" "$module.lean" >"$root/results/$module.jsonl" 2>&1 || rc=$?
+            echo "$rc" >"$root/results/$module.exit"
+            cat "$root/results/$module.jsonl"
+            test "$rc" = 0
+          done
+          python3 -I - <<'PY'
+          import json, pathlib, re
+          logs=list(pathlib.Path("../results").glob("*.jsonl"))
+          rows=[json.loads(line) for log in logs for line in log.read_text().splitlines() if line.strip()]
+          for target in ("length_upper","length_lower","moser_finite_sandwich","eventually_large_prime_index","prefix_superquadratic","length_error_sublinear"):
+              hit=[r["data"] for r in rows if "Erdos358PrimeBlocks."+target+"'" in r.get("data","") and "depends on axioms" in r["data"]]
+              assert len(hit)==1,(target,hit)
+              used=re.search(r"depends on axioms: \[(.*?)\]",hit[0],re.S).group(1).split(",")
+              assert {a.strip() for a in used} <= {"propext","Classical.choice","Quot.sound"},used
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: moser-finite-sandwich-and-sublinear-error-${{ github.run_id }}
+          path: results/
