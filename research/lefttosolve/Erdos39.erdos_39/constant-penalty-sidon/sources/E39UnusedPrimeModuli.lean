@@ -7,7 +7,7 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 namespace DenseSidon.MixedRadix.UnusedPrimeModuli
 open Finset
 
-def coordinate (j : ℕ) : Nat.Primes := ⟨OctaveVolume.modulus j,(OctaveVolume.modulus_spec j).1⟩
+noncomputable def coordinate (j : ℕ) : Nat.Primes := ⟨OctaveVolume.modulus j,(OctaveVolume.modulus_spec j).1⟩
 
 private theorem coordinate_injective : Function.Injective coordinate := by
   have mono : StrictMono OctaveVolume.modulus := by
@@ -68,7 +68,8 @@ private theorem totient_product (S : Finset Unused) :
       have same : p=r := Subtype.ext (Subtype.ext eq)
       exact hp (by simpa only [same] using hr)
     have ins : modulusOf (insert p S)=v p*modulusOf S := by simp [modulusOf,hp]
-    rw [ins,Nat.totient_mul cop,Nat.totient_prime p.1.2,ih,Finset.prod_insert hp]
+    have tp : (v p).totient = v p - 1 := Nat.totient_prime p.1.2
+    rw [ins,Nat.totient_mul cop,tp,ih,Finset.prod_insert hp]
 
 private theorem ratio_lower (S : Finset Unused) :
     1+∑ p∈S,(1/(v p:ℝ)) ≤ ∏ p∈S,((v p:ℝ)/((v p-1:ℕ):ℝ)) := by
@@ -84,8 +85,8 @@ private theorem ratio_lower (S : Finset Unused) :
     have factor : 1+1/(v p:ℝ)≤(v p:ℝ)/((v p-1:ℕ):ℝ) := by
       rw [cast]
       calc
-        _ ≤ 1+1/((v p:ℝ)-1) :=
-          add_le_add_left (one_div_le_one_div_of_le dpos (by linarith)) _
+        _ ≤ 1+1/((v p:ℝ)-1) := by
+          linarith [one_div_le_one_div_of_le dpos (by linarith : (v p:ℝ)-1 ≤ (v p:ℝ))]
         _ = _ := by field_simp [ne_of_gt dpos] <;> ring
     rw [Finset.sum_insert hp,Finset.prod_insert hp]
     have s : 0≤∑ r∈S,(1/(v r:ℝ)) := Finset.sum_nonneg fun _ _ => by positivity
