@@ -65,7 +65,8 @@ theorem admissible_iff (test : ℤ → ℤ → Prop) {q r u v a d : ℤ}
 /-- Three nonmultiples of three in arithmetic progression have step a multiple
 of three. This can exclude one orientation before prime testing. -/
 theorem three_term_units (a step : ℤ) (unit : ¬3∣a)
-    (plus : ¬3∣a+step) (minus : ¬3∣a-step) : 3∣step := by omega
+    (plus : ¬3∣a+step) (minus : ¬3∣a-step) : 3∣step := by
+  simp only [Int.dvd_iff_emod_eq_zero] at *; omega
 
 /-- If both orientations pass the elementary primality screen for all six
 labels, both additive changes must be divisible by three. -/
