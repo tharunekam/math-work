@@ -1,0 +1,139 @@
+name: Check Erdős 601 ordinal sums, products and set mappings
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings/**'
+      - '.github/workflows/erdos601-ordinal-sums-and-set-mappings.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos601-sums-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-26.04-arm
+    timeout-minutes: 140
+    env:
+      PROOF_SHA: ${{ github.event.pull_request.head.sha }}
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      CANONICAL: 52009956837f8ded82f9617c63135d1970e70f92
+      SOURCE: research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings
+    steps:
+      - name: Check out the exact proposed head
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.PROOF_SHA }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/erdos-601/ordinal-sums-and-set-mappings/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Check out the frozen local proof prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 12e4992bdd671bbcabd7e56ae7d11708edd78d48
+          path: dependencies
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w852/
+      - name: Check out the canonical finite-orientation reduction and catalogue
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/catalog.json
+            /reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean
+      - name: Check out the registered Formal Conjectures version
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean compiler and mathlib cache
+        run: |
+          set -euo pipefail
+          mkdir -p result stage
+          test "$(git -C evidence rev-parse HEAD)" = "$PROOF_SHA"
+          test "$(git -C dependencies rev-parse HEAD)" = "12e4992bdd671bbcabd7e56ae7d11708edd78d48"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          (cd formal && lake env printenv LEAN_PATH) >result/lean-path.txt
+          (cd formal && elan which lean) >result/lean-exe.txt
+          echo "$PROOF_SHA" >result/worker-source-commit.txt
+      - name: Rebuild the registered statement and the immutable donor proof
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          donor=canonical/reductions/Erdos601.erdos_601.variants.erdos_hajnal_milner_1970.R1.lean
+          echo "cb520916b01dce4a132a0330464947074cd4fba1e74e65824b2f72076c3ff861  $donor" | sha256sum --check
+          cp "$donor" formal/CanonicalFiniteOrientation.lean
+          (
+            cd formal
+            lake build +FormalConjecturesUtil
+            mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+            lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/601.olean FormalConjectures/ErdosProblems/601.lean
+            lake env lean -j1 -DElab.async=false -o ../stage/CanonicalFiniteOrientation.olean CanonicalFiniteOrientation.lean
+          ) >result/canonical.log 2>&1 || { tail -100 result/canonical.log; exit 1; }
+          test -s stage/CanonicalFiniteOrientation.olean
+          sha256sum "$donor" stage/CanonicalFiniteOrientation.olean >result/donor-hashes.txt
+      - name: Check the source manifest and all proof dependencies
+        run: |
+          set -euo pipefail
+          cp evidence/"$SOURCE"/*.lean stage/
+          cp dependencies/research/math-fleet/workers/w852/ranked/CofinalOrdinalSum.lean stage/CofinalOrdinalSum.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/ConstantOrderCopy.lean stage/ConstantOrderCopy.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/FiberwiseLex.lean stage/FiberwiseLex.lean
+          cp dependencies/research/math-fleet/workers/w852/FiniteNeighbors.lean stage/FiniteNeighbors.lean
+          cp dependencies/research/math-fleet/workers/w852/blocks/refinements/FiniteOmegaOrdinal.lean stage/FiniteOmegaOrdinal.lean
+          cp dependencies/research/math-fleet/workers/w852/blocks/refinements/FiniteRayColumns.lean stage/FiniteRayColumns.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/HomogeneousOrdinalProducts.lean stage/HomogeneousOrdinalProducts.lean
+          cp dependencies/research/math-fleet/workers/w852/blocks/refinements/HomogeneousPairs.lean stage/HomogeneousPairs.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/IndexedMapPresentation.lean stage/IndexedMapPresentation.lean
+          cp dependencies/research/math-fleet/workers/w852/InitialOrdinal.lean stage/InitialOrdinal.lean
+          cp dependencies/research/math-fleet/workers/w852/blocks/refinements/LexColumns.lean stage/LexColumns.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/NatLexCofinalSum.lean stage/NatLexCofinalSum.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/ProjectedSlots.lean stage/ProjectedSlots.lean
+          cp dependencies/research/math-fleet/workers/w852/reservoirs/RankTree.lean stage/RankTree.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/RankedLimit.lean stage/RankedLimit.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/RankedRequests.lean stage/RankedRequests.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/RankedSweep.lean stage/RankedSweep.lean
+          cp dependencies/research/math-fleet/workers/w852/Ray.lean stage/Ray.lean
+          cp dependencies/research/math-fleet/workers/w852/reservoirs/RayReservoir.lean stage/RayReservoir.lean
+          cp dependencies/research/math-fleet/workers/w852/reservoirs/ReservoirChoice.lean stage/ReservoirChoice.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/SingularCardinalLayers.lean stage/SingularCardinalLayers.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/SingularMappingBounds.lean stage/SingularMappingBounds.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/SingularMappingDiagonal.lean stage/SingularMappingDiagonal.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/SingularMappingTransport.lean stage/SingularMappingTransport.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/SmallNaturalStrata.lean stage/SmallNaturalStrata.lean
+          cp dependencies/research/math-fleet/workers/w852/TransfiniteSelection.lean stage/TransfiniteSelection.lean
+          cp dependencies/research/math-fleet/workers/w852/ranked/WellFoundedColoring.lean stage/WellFoundedColoring.lean
+          cp "$GITHUB_WORKSPACE"/formal/CanonicalFiniteOrientation.lean stage/
+          (cd stage && sha256sum --check ../evidence/"$SOURCE"/sources.sha256)
+          python3 -I -u evidence/"$SOURCE"/check.py AtCofinalOrdinalSum CountableLimitOrdinals FiniteInitialOrdinalSums FiniteListIndependentCopy FullSizeOrderCopyCriterion HajnalBoundedOrdinalStrips HajnalOrdinalStrips IndependentColumnAssembly MixedOrdinalSum OmegaToOmega PredecessorMapSharpness RaylessInitialSums RaylessOrdinalProducts RegularOrdinalStrips SmallOrderCover MixedOverlappingReservoirs
+      - name: Preserve commands, exact source hashes, compiler output, axiom lists and exit codes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos601-sums-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 45
