@@ -1,0 +1,88 @@
+name: Verify the complete 11607-family physical V3 packet and individual native contracts
+on:
+  push:
+    branches: [research/erdos19-stock-matching-reduction]
+    paths:
+      - '.github/workflows/erdos19-v3-physical-packet.yml'
+      - 'research/lefttosolve/Erdos19.erdos_19/v3-physical-packet/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/v3-physical-packet
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MAT: 0df444a360eaa60ab8c11dca51a86af692955474
+jobs:
+  physical:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/v3-physical-packet
+      - name: Reconstruct the entire finite boundary from the empty family
+        run: |
+          set -euo pipefail
+          node "$PACKAGE/replay.mjs" "$PACKAGE/certificate.json" actual.json
+          cmp actual.json "$PACKAGE/receipt.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: v3-complete-physical-packet
+          path: actual.json
+  kernel:
+    needs: physical
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      matrix:
+        piece: [six,seven,eight,nine,regular,all]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/v3-physical-packet
+      - name: Prepare receipt directories
+        run: mkdir -p result receipt
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c20fe096b360021dbdddf127baa2c8c3c9099d99
+          path: loader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Prepare the official Formal Conjectures checkout and all pinned Mathlib dependencies
+        run: |
+          set -euo pipefail
+          script=loader/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c -
+          echo "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  formal/lake-manifest.json" | sha256sum -c -
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$script" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' result/version.txt
+          (cd formal && lake exe cache get) > result/mathlib-cache.log 2>&1
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MAT"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Run the selected proof under the stock time budget
+        env:
+          PIECE: ${{ matrix.piece }}
+        run: python3 -I "work/$PACKAGE/check-kernel.py" "$PIECE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: v3-kernel-${{ matrix.piece }}
+          path: |
+            result/version.txt
+            receipt/
