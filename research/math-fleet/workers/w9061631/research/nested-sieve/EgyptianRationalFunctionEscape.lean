@@ -11,7 +11,7 @@ open scoped Topology
 namespace EgyptianPolynomialRigidity
 
 private theorem clear_values (g : Polynomial ℚ) :
-    ∃d : ℕ, 0<d ∧ ∀k : ℕ, ∃z : ℤ, (d:ℚ)*g.eval k=z := by
+    ∃d : ℕ, 0<d ∧ ∀k : ℕ, ∃z : ℤ, (d:ℚ)*g.eval (k:ℚ)=z := by
   induction g using Polynomial.induction_on' with
   | add p q hp hq =>
     obtain ⟨d,hd,pd⟩ := hp
@@ -22,7 +22,7 @@ private theorem clear_values (g : Polynomial ℚ) :
     obtain ⟨v,ev⟩ := qe k
     refine ⟨(e:ℤ)*u+(d:ℤ)*v,?_⟩
     calc
-      ((d*e:ℕ):ℚ)*(p+q).eval k=(e:ℚ)*((d:ℚ)*p.eval k)+(d:ℚ)*((e:ℚ)*q.eval k) := by
+      ((d*e:ℕ):ℚ)*(p+q).eval (k:ℚ)=(e:ℚ)*((d:ℚ)*p.eval (k:ℚ))+(d:ℚ)*((e:ℚ)*q.eval (k:ℚ)) := by
         rw [Polynomial.eval_add]; push_cast; ring
       _ = _ := by rw [eu,ev]; push_cast; ring
   | monomial i c =>
@@ -30,15 +30,15 @@ private theorem clear_values (g : Polynomial ℚ) :
     intro k
     refine ⟨c.num*(k:ℤ)^i,?_⟩
     calc
-      (c.den:ℚ)*(Polynomial.monomial i c).eval k=(c.den*c)*(k:ℚ)^i := by
+      (c.den:ℚ)*(Polynomial.monomial i c).eval (k:ℚ)=(c.den*c)*(k:ℚ)^i := by
         rw [Polynomial.eval_monomial]; ring
       _ = _ := by rw [Rat.den_mul_eq_num]; push_cast; ring
 
 /-- At every sufficiently large natural input where the rational function
 is defined and integral, its value is that of its polynomial quotient. -/
 theorem integer_ratio_eventually_agrees (a b : Polynomial ℚ) :
-    ∃K : ℕ, ∀k : ℕ, K<k → b.eval k≠0 → (∃z : ℤ, a.eval k/b.eval k=z) →
-      a.eval k/b.eval k=(a/b).eval k := by
+    ∃K : ℕ, ∀k : ℕ, K<k → b.eval (k:ℚ)≠0 → (∃z : ℤ, a.eval (k:ℚ)/b.eval (k:ℚ)=z) →
+      a.eval (k:ℚ)/b.eval (k:ℚ)=(a/b).eval (k:ℚ) := by
   by_cases bz : b=0
   · exact ⟨0,fun k _ ne _ => False.elim (ne (by simp [bz]))⟩
   let H := a/b
@@ -53,19 +53,19 @@ theorem integer_ratio_eventually_agrees (a b : Polynomial ℚ) :
   refine ⟨K,?_⟩
   rintro k large den ⟨u,eu⟩
   obtain ⟨v,ev⟩ := integer k
-  have div : b.eval k*H.eval k+R.eval k=a.eval k := by
-    have h:=congrArg (fun p : Polynomial ℚ => p.eval k) (EuclideanDomain.div_add_mod a b)
+  have div : b.eval (k:ℚ)*H.eval (k:ℚ)+R.eval (k:ℚ)=a.eval (k:ℚ) := by
+    have h:=congrArg (fun p : Polynomial ℚ => p.eval (k:ℚ)) (EuclideanDomain.div_add_mod a b)
     simpa only [Polynomial.eval_add,Polynomial.eval_mul,H,R] using h
-  have formula : a.eval k/b.eval k=H.eval k+R.eval k/b.eval k := by
+  have formula : a.eval (k:ℚ)/b.eval (k:ℚ)=H.eval (k:ℚ)+R.eval (k:ℚ)/b.eval (k:ℚ) := by
     apply (div_eq_iff den).mpr
     rw [←div]
     field_simp [den] <;> ring
-  have frac : (D:ℚ)*(R.eval k/b.eval k)=(((D:ℤ)*u-v:ℤ):ℚ) := by
+  have frac : (D:ℚ)*(R.eval (k:ℚ)/b.eval (k:ℚ))=(((D:ℤ)*u-v:ℤ):ℚ) := by
     calc
-      _ = (D:ℚ)*(a.eval k/b.eval k-H.eval k) := by rw [formula]; ring
+      _ = (D:ℚ)*(a.eval (k:ℚ)/b.eval (k:ℚ)-H.eval (k:ℚ)) := by rw [formula]; ring
       _ = _ := by rw [eu,mul_sub,ev]; push_cast; ring
   have interval := small (k:ℚ) (hK.le.trans (by exact_mod_cast large.le))
-  change -1<(D:ℚ)*(R.eval k/b.eval k) ∧ (D:ℚ)*(R.eval k/b.eval k)<1 at interval
+  change -1<(D:ℚ)*(R.eval (k:ℚ)/b.eval (k:ℚ)) ∧ (D:ℚ)*(R.eval (k:ℚ)/b.eval (k:ℚ))<1 at interval
   rw [frac] at interval
   have q₁ : (-1:ℤ)<(D:ℤ)*u-v := by exact_mod_cast interval.1
   have q₂ : (D:ℤ)*u-v<1 := by exact_mod_cast interval.2
@@ -79,7 +79,7 @@ structure RationalFormula where
   num : Polynomial ℚ
   den : Polynomial ℚ
 
-noncomputable def RationalFormula.value (F : RationalFormula) (k : ℕ) : ℚ := F.num.eval k/F.den.eval k
+noncomputable def RationalFormula.value (F : RationalFormula) (k : ℕ) : ℚ := F.num.eval (k:ℚ)/F.den.eval (k:ℚ)
 noncomputable def RationalFormula.quotient (F : RationalFormula) : Polynomial ℚ := F.num/F.den
 
 noncomputable def ratioSum : List RationalFormula → ℕ → ℝ
@@ -87,12 +87,12 @@ noncomputable def ratioSum : List RationalFormula → ℕ → ℝ
   | F::Fs, k => ((F.value k:ℝ))⁻¹+ratioSum Fs k
 
 noncomputable def ratioHits (Fs : List RationalFormula) (m P : ℕ) (k : ℕ) : Prop :=
-  (∀F∈Fs, F.den.eval k≠0 ∧ ∃ z : ℤ, 0<z ∧ F.value k=z) ∧
+  (∀F∈Fs, F.den.eval (k:ℚ)≠0 ∧ ∃ z : ℤ, 0<z ∧ F.value k=z) ∧
     ratioSum Fs k=(m:ℝ)/(1+(P:ℝ)*k)
 
 private theorem list_agrees (Fs : List RationalFormula) :
-    ∃ K : ℕ, ∀k : ℕ, K<k → ∀F∈Fs, F.den.eval k≠0 →
-      (∃z : ℤ, F.value k=z) → F.value k=F.quotient.eval k := by
+    ∃ K : ℕ, ∀k : ℕ, K<k → ∀F∈Fs, F.den.eval (k:ℚ)≠0 →
+      (∃z : ℤ, F.value k=z) → F.value k=F.quotient.eval (k:ℚ) := by
   induction Fs with
   | nil => exact ⟨0,by simp⟩
   | cons F Fs ih =>
@@ -105,11 +105,11 @@ private theorem list_agrees (Fs : List RationalFormula) :
     · exact later k (lt_of_le_of_lt (le_max_right _ _) gt) G e
 
 theorem quotient_eval_real (F : RationalFormula) (k : ℕ) :
-    (F.quotient.map (algebraMap ℚ ℝ)).eval (k:ℝ)=((F.quotient.eval k:ℚ):ℝ) := by
+    (F.quotient.map (algebraMap ℚ ℝ)).eval (k:ℝ)=((F.quotient.eval (k:ℚ):ℚ):ℝ) := by
   simpa using Polynomial.eval_map_apply (p:=F.quotient) (algebraMap ℚ ℝ) (k:ℚ)
 
 theorem ratio_sum_agrees (Fs : List RationalFormula) (k : ℕ)
-    (all : ∀F∈Fs, F.value k=F.quotient.eval k) :
+    (all : ∀F∈Fs, F.value k=F.quotient.eval (k:ℚ)) :
     reciprocalSum (functions (realPolys (Fs.map RationalFormula.quotient))) k=ratioSum Fs k := by
   induction Fs with
   | nil => rfl
@@ -125,7 +125,7 @@ private theorem ratio_hits_transfer (Fs : List RationalFormula) :
   obtain ⟨K,all⟩ := list_agrees Fs
   refine ⟨K,?_⟩
   rintro k gt m P ⟨vals,eqn⟩
-  have trueVal : ∀F∈Fs, F.value k=F.quotient.eval k := by
+  have trueVal : ∀F∈Fs, F.value k=F.quotient.eval (k:ℚ) := by
     intro F hF
     obtain ⟨dn,z,_,ez⟩ := vals F hF
     exact all k gt F hF dn ⟨z,ez⟩
