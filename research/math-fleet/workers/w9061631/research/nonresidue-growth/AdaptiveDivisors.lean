@@ -48,7 +48,7 @@ private theorem sextuple {n : ℕ} (hn : n%5=1) :
     apply avoid d
     exact dvd_trans hd ⟨3,by ring⟩
   · intro all d hd
-    have two_three : d∣(n*2)*3 := by convert hd using 1 <;> ring
+    have two_three : d∣(n*2)*3 := by rw [show (n*2)*3 = 6*n by ring]; exact hd
     rcases divisor_split (by decide : Nat.Prime 3) two_three with h | ⟨b,hb,rfl⟩
     · exact (double hn).mpr all d (by simpa only [Nat.mul_comm] using h)
     · rcases divisor_split (by decide : Nat.Prime 2) hb with small | ⟨e,he,rfl⟩
@@ -83,8 +83,8 @@ theorem adaptive_iff (k : ℕ) :
 
 private theorem prime_lift {p q : ℕ} (prime : q.Prime) (one : q%5=1) (div : q∣p^2+5) :
     q%20=1 := by
-  letI : Fact q.Prime := ⟨prime⟩
-  letI : Fact (Nat.Prime 5) := ⟨by decide⟩
+  let : Fact q.Prime := ⟨prime⟩
+  let : Fact (Nat.Prime 5) := ⟨by decide⟩
   have qbig : 5<q := by have := prime.two_le; omega
   have qne : q≠2 := by omega
   have qcast : (q : ZMod 5)=1 := by
@@ -108,7 +108,7 @@ private theorem prime_lift {p q : ℕ} (prime : q.Prime) (one : q%5=1) (div : q�
   have odd := prime.mod_two_eq_one_iff_ne_two.mpr qne
   omega
 
-private theorem prod_one {m : ℕ} (hm : 1<m) (L : List ℕ)
+private theorem prod_one {m : ℕ} (hm : 1 < m) (L : List ℕ)
     (classes : ∀ q∈L, q%m=1) : L.prod%m=1 := by
   induction L with
   | nil => simpa only [List.prod_nil] using Nat.mod_eq_of_lt hm
