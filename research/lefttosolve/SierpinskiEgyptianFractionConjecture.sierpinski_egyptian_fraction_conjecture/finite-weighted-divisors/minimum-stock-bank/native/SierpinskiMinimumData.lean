@@ -1570,7 +1570,7 @@ private theorem length_of_subset {xs ys : List Nat} (unique : xs.Nodup) (incl : 
   | nil => exact Nat.zero_le _
   | cons x xs ih =>
     have split := List.nodup_cons.mp unique
-    have present := incl (List.mem_cons_self x xs)
+    have present := incl List.mem_cons_self
     have rest : xs ⊆ ys.erase x := by
       intro y hy
       have different : y≠x := by intro eq; subst y; exact split.1 hy
