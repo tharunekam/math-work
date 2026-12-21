@@ -16,7 +16,7 @@ jobs:
           git config --global core.autocrlf false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: e87b5b05d0491c5a8900fcdaa710f39db3aca740
+          ref: f1e07dd0bfc33232e34bef6e3b9bfb30db009fd0
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -79,7 +79,7 @@ jobs:
           output=pathlib.Path(".lake/build/lib/lean")
           output.mkdir(parents=True,exist_ok=True)
           modules=["EgyptianPrimeCoverage","EgyptianPolynomialRigidity","EgyptianRationalPolynomial","EgyptianRationalFunctionEscape","EgyptianFormulaPeriodicity"]
-          blobs={"EgyptianPrimeCoverage":"0645b7d032e2a131be0d4e2b6204dfae3aa56518","EgyptianPolynomialRigidity":"834da368a3a94cc60c6a41ee45f2abc1d89c11bf","EgyptianRationalPolynomial":"24874c3d7656fda0f69a4fb2beeeba81f5955480","EgyptianRationalFunctionEscape":"61c191a4c96dcef527a5d12d454b5005c4e72edc","EgyptianFormulaPeriodicity":"4fc1d47d13f2024ca8350174404729f9e264f7fd"}
+          blobs={"EgyptianPrimeCoverage":"0645b7d032e2a131be0d4e2b6204dfae3aa56518","EgyptianPolynomialRigidity":"834da368a3a94cc60c6a41ee45f2abc1d89c11bf","EgyptianRationalPolynomial":"24874c3d7656fda0f69a4fb2beeeba81f5955480","EgyptianRationalFunctionEscape":"ff78447fad9a8dc4c331a4491f56f00a4ecc7f32","EgyptianFormulaPeriodicity":"4fc1d47d13f2024ca8350174404729f9e264f7fd"}
           names=["EgyptianPolynomialRigidity."+n for n in ["hits_iff_defect","rational_function_bank_escape_progression","rational_evaluation_congr","rational_integrality_periodic","nonpolynomial_integral_bounded","rational_formula_hits_periodic","rational_function_bank_hits_periodic"]]+["EgyptianPrimeCoverage.two_terms_iff","EgyptianPrimeCoverage.three_term_class"]
           for mod in modules:
               file=worker/(mod+".lean")
