@@ -8,7 +8,7 @@ open scoped BigOperators
 private theorem counts {rows : List Nat} (nd : rows.Nodup)
     (bd : ∀ m∈rows, m<2^12) :
     (decoded rows).card=rows.length ∧
-      (∑ A∈decoded rows,A.card.choose 2-1)=loss rows := by
+      (∑ A∈decoded rows,(A.card.choose 2-1))=loss rows := by
   induction rows with
   | nil => simp [decoded,loss]
   | cons m rows ih =>
