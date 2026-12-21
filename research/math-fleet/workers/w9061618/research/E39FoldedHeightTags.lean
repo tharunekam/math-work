@@ -84,6 +84,7 @@ theorem folded_good {M h : ℕ} (hp : 0<h) (room : h+2≤M) (half : M≤2*h)
     have a := Nat.mul_le_mul (show h≤M by omega) (show r.val≤M-1 by omega)
     have b := Nat.mul_le_mul_left M (show r.val≤M-1 by omega)
     unfold foldedCode folded
+    dsimp only
     split_ifs <;> omega
   · intro i j ne a b c d eq
     have neq : i.val≠j.val := fun e => ne (Fin.ext e)
@@ -128,9 +129,17 @@ private theorem width_exists {M : ℕ} (hm : 5≤M) (six : M≠6) :
     · refine ⟨M/2+2,by omega,by omega,by omega,cop_shift (Or.inr (Or.inr (by omega))) (Or.inr (by omega))⟩
 
 private def fourCode (i : Fin 3) (r : Fin 4) : ℕ :=
-  (#[#[0,2,5,7],#[0,1,10,11],#[0,4,8,12]] : Array (Array ℕ))[i.val]![r.val]!
+  match i.val, r.val with
+  | 0, 0 => 0 | 0, 1 => 2 | 0, 2 => 5 | 0, 3 => 7
+  | 1, 0 => 0 | 1, 1 => 1 | 1, 2 => 10 | 1, 3 => 11
+  | 2, 0 => 0 | 2, 1 => 4 | 2, 2 => 8 | 2, 3 => 12
+  | _, _ => 0
 private def sixCode (i : Fin 3) (r : Fin 6) : ℕ :=
-  (#[#[0,1,14,15,28,29],#[0,2,4,7,9,11],#[0,6,12,18,24,30]] : Array (Array ℕ))[i.val]![r.val]!
+  match i.val, r.val with
+  | 0, 0 => 0 | 0, 1 => 1 | 0, 2 => 14 | 0, 3 => 15 | 0, 4 => 28 | 0, 5 => 29
+  | 1, 0 => 0 | 1, 1 => 2 | 1, 2 => 4 | 1, 3 => 7 | 1, 4 => 9 | 1, 5 => 11
+  | 2, 0 => 0 | 2, 1 => 6 | 2, 2 => 12 | 2, 3 => 18 | 2, 4 => 24 | 2, 5 => 30
+  | _, _ => 0
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 4000000 in
