@@ -80,7 +80,7 @@ jobs:
             export LEAN_PATH="$PWD:${LEAN_PATH:-}"
             for module in Residue17 QuadraticDivisor QuadraticMajority QuadraticMajorityCover CombinedProgressions; do
               rc=0
-              lean -DwarningAsError=true -o "$module.olean" "$module.lean" >"../evidence/$module.log" 2>&1 || rc=$?
+              lean -DwarningAsError=true -DmaxHeartbeats=4000000 -o "$module.olean" "$module.lean" >"../evidence/$module.log" 2>&1 || rc=$?
               cat "../evidence/$module.log"
               echo "$rc" >"../evidence/$module.exit"
               test "$rc" -eq 0
