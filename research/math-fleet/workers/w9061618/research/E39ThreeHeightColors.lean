@@ -86,7 +86,7 @@ theorem two_do_not_separate (c : ℕ → ℕ) (bounded : ∀ n,c n<2) :
   have e : f 34=f 0 := even 17 (by decide)
   have endEq : f 35=f 0 := rfl
   have last := adj 34 (by decide)
-  change f 35 ≠ f 34 at last
+  change f 34 + f 35 = 1 at last
   omega
 
 end DenseSidon.MixedRadix.IndexTwelveTags
