@@ -147,7 +147,7 @@ def progression (t : Nat) : Nat := (1+period*t)*1054171591201
 theorem progression_hits (t : Nat) : (progression t)%278460=1 ∧
     SierpinskiFusedResult.fullMask (progression t)=true ∧ Weighted108 (progression t) := by
   have factor : period ∣ period*t := ⟨t,rfl⟩
-  have scale : Nat.ModEq period (1+period*t) 1 := by simpa using factor.modEq_zero_nat.add_left 1
+  have scale : Nat.ModEq period (1+period*t) 1 := by simp [Nat.ModEq, Nat.add_mod]
   have modular : Nat.ModEq period (progression t) 1054171591201 := by
     simpa only [progression,Nat.one_mul] using scale.mul_right 1054171591201
   have root : SierpinskiFusedResult.fullMask 1054171591201=true := by decide +kernel
@@ -166,7 +166,15 @@ theorem arbitrarily_large_masked_hits (L : Nat) :
     simpa only [Nat.mul_one,progression] using
       Nat.mul_le_mul_left (1+period*t) (show 1≤1054171591201 by decide)
   obtain ⟨base,pass,good⟩ := progression_hits t
-  exact ⟨progression t,by dsimp [t] at first; omega,by dsimp [t] at first; omega,base,pass,good⟩
+  have gtL : L < progression t := by
+    have : t ≤ progression t := first.trans ((Nat.le_add_left _ 1).trans big)
+    dsimp [t] at this
+    omega
+  have gt17 : 10^17 < progression t := by
+    have : t ≤ progression t := first.trans ((Nat.le_add_left _ 1).trans big)
+    dsimp [t] at this
+    omega
+  exact ⟨progression t,gtL,gt17,base,pass,good⟩
 
 #print axioms weighted_multiples
 #print axioms arbitrarily_large_masked_hits
