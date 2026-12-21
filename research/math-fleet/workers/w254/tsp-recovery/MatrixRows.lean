@@ -75,7 +75,7 @@ theorem complete_matrix (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle)
   obtain ⟨k,v,trace,cost,good,done⟩ := fill_rows tour w o limit s s large one initial
   have v6 := good.frame.nat 6 (by decide) (by decide) (by decide) (by decide) (by decide)
   have last := matrix_rows_done tour w o limit v good.pc (by omega)
-  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,⟨good.frame.nat,good.frame.real,good.frame.high⟩,rfl,?_⟩
+  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,{nat := good.frame.nat, real := good.frame.real, high := good.frame.high},rfl,?_⟩
   · rw [zero,Nat.sub_zero] at cost
     omega
   · intro i j hi hj
