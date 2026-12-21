@@ -108,7 +108,7 @@ jobs:
           [[lean_lib]]
           name = "SierpinskiCompute18"
           globs = ["SierpinskiCompute18.+"]
-          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true }
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false }
           TOML
           printf '%s\n' 'lake build SierpinskiCompute18.Result' >../evidence/command.txt
           rc=0
