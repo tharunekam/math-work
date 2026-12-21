@@ -86,7 +86,7 @@ theorem solve_root {p d r : ℕ} (hp : p%5=1) (hmem : (d,r) ∈ roots)
 /-- More generally, the residual numerator can be t when x is a multiple of t.
 Given a divisor d of p²+5t with 5t dividing p+d, the other divisor supplies y and
 the third denominator is p*(x/t)*y. -/
-theorem solve_scaled {p d t : ℕ} (hp : p%5=1) (ht : 0<t)
+theorem solve_scaled {p d t : ℕ} (hp : p%5=1) (_ht : 0<t)
     (hres : 5*t ∣ p+d) (hdiv : d ∣ p^2+5*t) : Solution p := by
   obtain ⟨b,hb⟩ := hres
   obtain ⟨e,he⟩ := hdiv
