@@ -1,0 +1,190 @@
+name: Verify the two-pass twelve-color certificates for all 8931 hard geometries
+on:
+  push:
+    branches: [research/erdos19-two-pass-palette]
+    paths:
+      - .github/workflows/erdos19-two-pass-palette.yml
+      - 'research/lefttosolve/Erdos19.erdos_19/two-pass-palette/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: two-pass-palette-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  PACKAGE: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+  CHECKS: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+jobs:
+  numeric:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 72dcb59b57adc64d1d728485c065d18789731e6c
+          path: lower
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos19.erdos_19/lower-palette-census/original/*-twelve-color-bank.ndjson
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c8387a858fde3a71b525dd0ccb140ab2ff8c7bcc
+          path: upper
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/lefttosolve/Erdos19.erdos_19/support-twelve-kernel-colorings/rank-*/sources-and-complete-checker-receipts.zip
+      - name: Compare every compact geometry to the originals and verify all generated assignments
+        run: python3 -I "$PACKAGE/verify-original.py" lower upper numerical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: two-pass-physical-audit
+          path: numerical/numerical-replay.json
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated stock compiler and verify its archive identity
+        run: bash "checker/$CHECKS/install-lean.sh"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 85bd415955218ddb32cb239b6564db29f03a4f6e
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061618/research/E19*.lean
+      - name: Compile all foundations and check both color priorities against exact numerical words
+        run: python3 -I "$PACKAGE/kernel.py" prepare
+      - name: Archive checker inputs, commands, output and objects
+        if: always()
+        run: if test -d deps; then tar --zstd -cf deps.tar.zst deps; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-pass-kernel-dependencies
+          path: deps.tar.zst
+          compression-level: 0
+  shard:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated stock compiler and verify its archive identity
+        run: bash "checker/$CHECKS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: two-pass-kernel-dependencies
+      - name: Check all sixteen-geometry pages in the assigned interval
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          tar --zstd -xf deps.tar.zst
+          python3 -I "$PACKAGE/kernel.py" shard --index "$INDEX"
+      - name: Preserve exact checker receipts and declarations
+        if: always()
+        env:
+          INDEX: ${{ matrix.index }}
+        run: if test -d part; then tar --zstd -cf "shard-$INDEX.tar.zst" -C part .; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-pass-shard-${{ matrix.index }}
+          path: shard-*.tar.zst
+          compression-level: 0
+  join:
+    needs: [numeric,shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated stock compiler and verify its archive identity
+        run: bash "checker/$CHECKS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: two-pass-kernel-dependencies
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: two-pass-shard-*
+          path: packets
+          merge-multiple: true
+      - name: Join all 560 validated pages into a single theorem
+        run: |
+          set -euo pipefail
+          tar --zstd -xf deps.tar.zst
+          for i in {0..15}; do
+            mkdir -p "bundles/$i"
+            tar --zstd -xf "packets/shard-$i.tar.zst" -C "bundles/$i"
+          done
+          python3 -I "$PACKAGE/kernel.py" final
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-pass-complete-8931
+          path: |
+            part/E19AllGreedy*
+            part/final.json
+  single-file:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/two-pass-palette
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 80894aaf05408c113f102beb9e2916c0d7beb0e0
+          path: checker
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos19.erdos_19/complete-palette-verification
+      - name: Install the authenticated stock compiler and verify its archive identity
+        run: bash "checker/$CHECKS/install-lean.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: two-pass-kernel-dependencies
+      - name: Measure the complete monolithic geometry computation against the stock 1800-second Lean budget
+        run: |
+          tar --zstd -xf deps.tar.zst
+          timeout 1800 python3 -I "$PACKAGE/kernel.py" standalone
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: two-pass-full-monolithic
+          path: part/
