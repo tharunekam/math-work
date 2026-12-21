@@ -59,7 +59,7 @@ theorem arbitrarily_large_primes_avoid_bounded_width (width threshold : Nat) :
   · apply List.all_eq_true.mpr
     intro t mem
     have check := List.all_eq_true.mp masks_at_one t mem
-    obtain ⟨bounds,yes⟩ := Bool.and_eq_true.mp check
+    obtain ⟨bounds,yes⟩ := (Bool.and_eq_true _ _).mp check
     obtain ⟨lo,hi⟩ := of_decide_eq_true bounds
     rwa [remainder t.1 lo (by omega)]
   · intro a d f ha hd small factor hit
