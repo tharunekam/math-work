@@ -75,8 +75,8 @@ for module in theorems:
         if len(matched)!=1:
             invalid.add(module)
             continue
-        ds = re.search(r"depends on axioms: \[(.*?)\]",matched[0])
-        if "does not depend on any axioms" not in matched[0] and not (ds and set(ds[1].split(", ")) <= {"propext","Quot.sound","Classical.choice"}):
+        ds = re.search(r"depends on axioms: \[(.*?)\]",matched[0],re.S)
+        if "does not depend on any axioms" not in matched[0] and not (ds and {a.strip() for a in ds[1].split(",") if a.strip()} <= {"propext","Quot.sound","Classical.choice"}):
             invalid.add(module)
 (result/"modules.json").write_text(json.dumps({"source_commit":rev,"modules":summary,"failed_or_dependent":sorted(invalid)},indent=2))
 if invalid:
