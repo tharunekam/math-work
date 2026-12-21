@@ -111,6 +111,6 @@ theorem RoundRegs.matrixValue
       roundWeight tour n w first a b U.length (labelAt U i) (labelAt U j) := by
   simp only [OMA.TspRecovery.matrixValue,reg.n4,reg.active i hi,reg.active j hj,reg.n1,reg.n15,
     reg.n16,reg.n19,penalty,reg.effective,roundWeight]
-  cases first <;> simp [shifted,pin] <;> split_ifs <;> ring
+  cases first ; simp [shifted,pin] ; split_ifs ; ring
 
 end OMA.TspRecovery
