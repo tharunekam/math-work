@@ -1,0 +1,7 @@
+# A single product digit
+
+Append one bounded discrete logarithm for an auxiliary prime to each original word. An equality of augmented sums gives both the original word sum and equality of the log sums. The latter imposes the product congruence directly. The high-label difference keeps its original modulus. The complete two-orientation owner test still recovers every physical tuple and the record charge gains the one auxiliary modulus, with all low labels included.
+
+The exact uniform abstract window is X≤204j+227 when the low modulus gains j bits. Its first obstruction is (204j+228,144j+156), with Q=j+1 and deficit j+1. At this horizon the leading volume-normalized ratio is 17/41, strictly between sqrt(2)−1 and 5/12. This is a finite-endpoint calculation. A growing common tag makes even consecutive distinct original word values separated by more than the tag amplitude. Translation therefore cannot make the finite prefixes dense uniformly across growing horizons. The infinitary registered theorem remains open.
+
+The physical replay used 141 auxiliary-prime schedules from fifteen actual mixed-radix configurations and checked 107,937 equal augmented sums. All 3,194 original nontrivial physical tuples were recovered. Of these, 3,066 had different residues on at least one matched pair; the single digit genuinely needed only their products to agree. The independent row audit checked 25,891,999 finite-window comparisons plus nine explicit prime first-obstruction certificates.
