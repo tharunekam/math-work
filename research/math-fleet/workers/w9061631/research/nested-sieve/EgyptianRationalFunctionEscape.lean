@@ -59,7 +59,7 @@ theorem integer_ratio_eventually_agrees (a b : Polynomial ℚ) :
   have formula : a.eval (k:ℚ)/b.eval (k:ℚ)=H.eval (k:ℚ)+R.eval (k:ℚ)/b.eval (k:ℚ) := by
     apply (div_eq_iff den).mpr
     rw [←div]
-    field_simp [den] <;> ring
+    field_simp [den]
   have frac : (D:ℚ)*(R.eval (k:ℚ)/b.eval (k:ℚ))=(((D:ℤ)*u-v:ℤ):ℚ) := by
     calc
       _ = (D:ℚ)*(a.eval (k:ℚ)/b.eval (k:ℚ)-H.eval (k:ℚ)) := by rw [formula]; ring
