@@ -36,7 +36,7 @@ private theorem scaled_divisor {q s C m a : ℕ} (hs : 0<s) (hC : 0<C)
       by simpa only [Nat.mul_assoc,Nat.one_mul] using (q_class eq).mul_right d⟩
 
 private theorem no_pair {m p q s C t : ℕ} (hs : 0<s) (hC : 0<C)
-    (eq : s*q=m+1) (hp : p≡t [MOD m]) (ht : 1≤ t) (gap : (t+1)*(s*C)<m)
+    (eq : s*q=m+1) (hp : p≡t [MOD m]) (ht : 1≤ t) (gap : (t+1)*(s*C)< m)
     {a b : ℕ} (ha : Endpoint C q a) (hb : Endpoint C q b) :
     ¬(m∣a+b ∨ m∣a+p*b) := by
   obtain ⟨A,hA,Ale,ra⟩ := scaled_divisor hs hC eq ha
@@ -46,7 +46,7 @@ private theorem no_pair {m p q s C t : ℕ} (hs : 0<s) (hC : 0<C)
     have congr : s*(a+u*b) ≡ A+v*B [MOD m] := calc
       s*(a+u*b) = s*a+u*(s*b) := by ring
       _ ≡ A+v*B [MOD m] := ra.add (uv.mul rb)
-    have sum_lt : A+v*B<m := calc
+    have sum_lt : A+v*B< m := calc
       A+v*B ≤ s*C+t*(s*C) := Nat.add_le_add Ale (Nat.mul_le_mul hv Ble)
       _ = (t+1)*(s*C) := by ring
       _ < m := gap
@@ -87,10 +87,9 @@ theorem moving_endpoints_fail {s q : ℕ} (large : 3101765943≤ q)
   have sle : s≤278460 := Nat.le_of_dvd (by decide) sdiv
   have s5 : 5≤ s := Nat.le_of_dvd sp five
   have su : s*u=278460 := by rw [Nat.mul_comm]; exact Nat.div_mul_cancel sdiv
-  have up : 0<u := by
-    by_contra! h
-    have hz : u=0 := by omega
-    simp [hz] at su
+  have up : 0<u :=
+    Nat.pos_of_ne_zero fun hz => by
+      simp [hz] at su
   have sc : 5*C=278460+s := by
     rw [Nat.mul_comm]
     exact Nat.div_mul_cancel (dvd_add (by decide : 5∣278460) five)
@@ -104,7 +103,7 @@ theorem moving_endpoints_fail {s q : ℕ} (large : 3101765943≤ q)
   have max := max_rep s5 up su sc
   have lower : (u+2)*C+1≤ q := by omega
   have multiplied := Nat.mul_le_mul_left s lower
-  have gap : (u+1+1)*(s*C)<m := by
+  have gap : (u+1+1)*(s*C)< m := by
     have bound : (u+1+1)*(s*C)+s≤ s*q := by nlinarith only [multiplied]
     omega
   have id : 5*(C*q)=278460*q+s*q := by rw [←Nat.mul_assoc,sc,Nat.add_mul]
@@ -173,7 +172,7 @@ theorem moving_prime_factor {U s u C q : ℕ} (prime : q.Prime)
     _ = u+1 := by simp
   have multi := Nat.mul_le_mul_left s (show (u+2)*C+1≤ q by omega)
   have bound : (u+1+1)*(s*C)+s≤ s*q := by nlinarith only [multi]
-  have gap : (u+1+1)*(s*C)<m := by omega
+  have gap : (u+1+1)*(s*C)< m := by omega
   have ident : 5*(C*q)=U*q+s*q := by rw [←Nat.mul_assoc,coeff,Nat.add_mul]
   have sle : s≤ U := by
     rw [←factor]
@@ -199,10 +198,9 @@ theorem dominant_factor_72 {s t q : ℕ} (prime : q.Prime) (ht : 0<t)
   have sp := Nat.pos_of_dvd_of_pos sdiv (by decide : 0<278460)
   have s5 : 5≤ s := Nat.le_of_dvd sp five
   have su : s*u=278460 := by rw [Nat.mul_comm]; exact Nat.div_mul_cancel sdiv
-  have up : 0<u := by
-    by_contra! h
-    have hz : u=0 := by omega
-    simp [hz] at su
+  have up : 0<u :=
+    Nat.pos_of_ne_zero fun hz => by
+      simp [hz] at su
   have sc : 5*C=278460+s := by
     rw [Nat.mul_comm]
     exact Nat.div_mul_cancel (dvd_add (by decide : 5∣278460) five)
@@ -232,7 +230,6 @@ private theorem max_rep_cofactor {s u C t : ℕ} (hs : 5≤ s) (hu : 0<u) (ht : 
     nlinarith only [Nat.mul_le_mul_left v lower]
   rw [factor] at aux
   have scaled := congrArg (fun z : ℕ => z*u) scale
-  dsimp only at scaled
   nlinarith only [aux,factor,scale,scaled]
 
 /-- Every moving choice d=s*q, across all scale divisors of 278460*t*q,
@@ -249,11 +246,10 @@ theorem dominant_factor_all_scales {s t q : ℕ} (prime : q.Prime) (ht : 0<t)
   have sp := Nat.pos_of_dvd_of_pos sdiv Upos
   have s5 : 5≤ s := Nat.le_of_dvd sp five
   have su : s*u=278460*t := by rw [Nat.mul_comm]; exact Nat.div_mul_cancel sdiv
-  have up : 0<u := by
-    by_contra! h
-    have hz : u=0 := by omega
-    simp [hz] at su
-    omega
+  have up : 0<u :=
+    Nat.pos_of_ne_zero fun hz => by
+      have : 278460*t = 0 := by simpa [hz] using su.symm
+      omega
   have fiveU : 5∣278460*t := dvd_mul_of_dvd_left (by decide : 5∣278460) t
   have sc : 5*C=278460*t+s := by
     rw [Nat.mul_comm]
