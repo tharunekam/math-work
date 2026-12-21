@@ -27,7 +27,7 @@ theorem extend {α : Type*} [DecidableEq α] {k : Nat} {old L : Family α}
   · by_cases hb : B.val ∈ old
     · simp only [color,dif_pos ha,dif_pos hb] at same
       have ne : (⟨A.val,ha⟩ : old) ≠ ⟨B.val,hb⟩ :=
-        fun h => diff (Subtype.ext (congrArg Subtype.val h))
+        fun h => diff (Subtype.ext (congrArg (Subtype.val : old → _) h))
       exact proper _ _ ne overlap (Fin.castSucc_injective _ same)
     · simp only [color,dif_pos ha,dif_neg hb] at same
       exact spare _ same
