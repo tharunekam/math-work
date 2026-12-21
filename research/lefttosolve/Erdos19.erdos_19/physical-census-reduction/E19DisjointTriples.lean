@@ -139,7 +139,7 @@ theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
 /-- Each nontriple costs at least five pair replacements, whereas each triple
 costs two. Thus nine large blocks within budget 23 include at least eight triples. -/
 theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) :
-    5*F.card ≤ (∑ A∈F, A.card.choose 2-1)+3*(F.filter fun A => A.card=3).card := by
+    5*F.card ≤ (∑ A∈F, (A.card.choose 2-1))+3*(F.filter fun A => A.card=3).card := by
   classical
   let T:=F.filter fun A => A.card=3
   have localCost (A : Finset α) (ha : A∈F) :
@@ -151,7 +151,7 @@ theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) 
       have h := Nat.choose_le_choose 2 (show 4≤A.card by omega)
       change 6≤A.card.choose 2 at h
       omega
-  have paid : 5*F.card ≤ (∑ A∈F,A.card.choose 2-1)+3*T.card := calc
+  have paid : 5*F.card ≤ (∑ A∈F, (A.card.choose 2-1))+3*T.card := calc
     _ = ∑ _A∈F,(5:ℕ) := by simp [Nat.mul_comm]
     _ ≤ ∑ A∈F,((A.card.choose 2-1)+(if A.card=3 then 3 else 0)) := Finset.sum_le_sum localCost
     _ = _ := by
@@ -163,13 +163,13 @@ theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) 
   exact paid
 
 theorem triples_within_budget {F : Finset (Finset α)}
-    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (nine : 9≤F.card) : 8≤(F.filter fun A => A.card=3).card := by
   have paid := triple_penalty large
   omega
 
 theorem all_triples_of_eleven {F : Finset (Finset α)}
-    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, A.card.choose 2-1)≤23)
+    (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (eleven : F.card=11) : ∀ A∈F, A.card=3 := by
   have paid := triple_penalty large
   have cap := Finset.card_filter_le F (fun A => A.card=3)
@@ -180,7 +180,7 @@ theorem disjoint_within_budget {F : Finset (Finset α)} {S : Finset α}
     (sites : S.card≤12) (inside : ∀ A∈F, A⊆S)
     (large : ∀ A∈F, 3≤A.card)
     (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (nine : 9≤F.card) :
+    (budget : (∑ A∈F, (A.card.choose 2-1))≤23) (nine : 9≤F.card) :
     ∃ A∈F, ∃ B∈F, A.card=3 ∧ B.card=3 ∧ A≠B ∧ Disjoint A B := by
   let T := F.filter fun A => A.card=3
   have eight : 8≤T.card := triples_within_budget large budget nine
@@ -233,7 +233,7 @@ theorem some_disjoint_of_six_triples {F : Finset (Finset α)} {S : Finset α}
 theorem disjoint_at_eight {F : Finset (Finset α)} {S : Finset α}
     (sites : S.card≤12) (inside : ∀ A∈F, A⊆S) (large : ∀ A∈F, 3≤A.card)
     (linear : ∀ A∈F, ∀ B∈F, A≠B → (A∩B).card≤1)
-    (budget : (∑ A∈F, A.card.choose 2-1)≤23) (eight : 8≤F.card) :
+    (budget : (∑ A∈F, (A.card.choose 2-1))≤23) (eight : 8≤F.card) :
     ∃ A∈F, ∃ B∈F, A≠B ∧ Disjoint A B := by
   apply some_disjoint_of_six_triples sites inside large linear _ eight
   have bound:=triple_penalty large
