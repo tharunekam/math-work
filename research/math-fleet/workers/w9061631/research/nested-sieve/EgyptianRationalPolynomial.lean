@@ -27,7 +27,7 @@ theorem rational_shift (g : Polynomial ℚ) :
       _ = _ := by push_cast; ring
   | monomial i c =>
     cases i with
-    | zero => exact ⟨1,by decide,fun k => ⟨0,by simp [Polynomial.eval_monomial]⟩⟩
+    | zero => exact ⟨1,by decide,fun k => ⟨0,by simp⟩⟩
     | succ i =>
       refine ⟨c.den,c.den_pos,?_⟩
       intro k
@@ -38,13 +38,13 @@ theorem rational_shift (g : Polynomial ℚ) :
             (c*(c.den:ℚ))*(k:ℚ)*(((c.den*k:ℕ):ℚ)^i) := by rw [pow_succ]; push_cast; ring
         _ = _ := by rw [Rat.mul_den_eq_num]; push_cast; ring
 
-def realPolys (ps : List (Polynomial ℚ)) : List (Polynomial ℝ) := ps.map (fun q => q.map (algebraMap ℚ ℝ))
+noncomputable def realPolys (ps : List (Polynomial ℚ)) : List (Polynomial ℝ) := ps.map (fun q => q.map (algebraMap ℚ ℝ))
 
 def rationalHits (ps : List (Polynomial ℚ)) (m P : ℝ) (k : ℕ) : Prop :=
   (∀q∈ps, ∃z : ℤ, q.eval (k:ℚ)=z) ∧ hits (realPolys ps) m P k
 
 private theorem common_shift (ps : List (Polynomial ℚ)) :
-    ∃D : ℕ, 0<D ∧ ∀q∈ps, ∀k : ℕ, ∃z : ℤ, q.eval (D*k:ℕ)=q.eval 0+z := by
+    ∃D : ℕ, 0<D ∧ ∀q∈ps, ∀k : ℕ, ∃z : ℤ, q.eval ((D*k:ℕ):ℚ)=q.eval 0+z := by
   induction ps with
   | nil => exact ⟨1,by decide,by simp⟩
   | cons g gs ih =>
