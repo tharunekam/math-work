@@ -45,7 +45,8 @@ theorem witness_valid (v : ℕ × ℕ) (hv : v∈primeWitnesses) :
     dvd_mul_of_dvd_left (Nat.gcd_dvd_right _ _) _
   have whole : g∣(278460*v.1)*t+(278460*v.2+1+w.f) := by
     have h := dvd_trans (Nat.gcd_dvd_left (modulus w) (278460*v.1)) fit
-    convert h using 1 <;> ring
+    have eq : (278460*v.1)*t+(278460*v.2+1+w.f) = 278460*(v.2+v.1*t)+1+w.f := by ring
+    rwa [eq]
   apply no
   simpa only [Nat.add_sub_cancel_left] using Nat.dvd_sub whole front
 

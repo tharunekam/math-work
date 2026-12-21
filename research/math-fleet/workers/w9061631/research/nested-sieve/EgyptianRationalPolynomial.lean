@@ -8,7 +8,7 @@ the continuous obstruction to the actual unit-fraction equation. -/
 namespace EgyptianPolynomialRigidity
 
 theorem rational_shift (g : Polynomial ℚ) :
-    ∃ d : ℕ, 0<d ∧ ∀ k : ℕ, ∃z : ℤ, g.eval (d*k:ℕ)=g.eval 0+z := by
+    ∃ d : ℕ, 0<d ∧ ∀ k : ℕ, ∃z : ℤ, g.eval ((d*k:ℕ):ℚ)=g.eval 0+z := by
   induction g using Polynomial.induction_on' with
   | add p q hp hq =>
     obtain ⟨d,hd,P⟩ := hp
