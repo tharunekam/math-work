@@ -162,7 +162,7 @@ private theorem per_exact_list (Fs : List RationalFormula) (all : ∀F∈Fs, exa
     rcases List.mem_cons.mp mem with rfl|mem
     · have nz := den k (lt_of_le_of_lt (le_max_left _ _) large)
       refine ⟨nz,(div_eq_iff nz).mpr ?_⟩
-      have iden := congrArg (fun p : Polynomial ℚ => p.eval (k:ℚ)) (all F (by simp)).2
+      have iden := congrArg (fun p : Polynomial ℚ => p.eval (k:ℚ)) (all G (by simp)).2
       simpa only [Polynomial.eval_mul,mul_comm] using iden
     · exact old k (lt_of_le_of_lt (le_max_right _ _) large) G mem
 
