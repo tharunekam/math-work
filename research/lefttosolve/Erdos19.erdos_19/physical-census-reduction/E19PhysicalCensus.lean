@@ -24,7 +24,7 @@ theorem read_bit (a : Block) (i : Fin 12) :
   simp only [ds,List.getElem_ofFn]
   change (if (⟨i.val,i.isLt⟩ : Fin 12).castSucc ∈ a then (1 : Nat) else 0).testBit 0 =
     decide (i.castSucc ∈ a)
-  by_cases h : i.castSucc ∈ a <;> simp [h] <;> decide
+  by_cases h : i.castSucc ∈ a <;> simp [h]
 
 theorem decode_encode (a : Block) (hole : (12 : Point) ∉ a) : decode (encode a) = a := by
   ext v
