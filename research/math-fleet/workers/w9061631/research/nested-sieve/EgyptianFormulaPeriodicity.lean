@@ -36,7 +36,7 @@ private theorem per_combine {A B : ℕ → Prop} (a : TailPeriodic A) (b : TailP
     (lt_of_le_of_lt (le_max_left _ _) hj) (h.of_dvd (dvd_mul_right d e))
   have h₂ := eqe i j (lt_of_le_of_lt (le_max_right _ _) hi)
     (lt_of_le_of_lt (le_max_right _ _) hj) (h.of_dvd (dvd_mul_left e d))
-  rw [propext h₁,propext h₂]
+  dsimp only; rw [propext h₁,propext h₂]
 
 private theorem per_list_all {α : Type} (xs : List α) (S : α → ℕ → Prop)
     (h : ∀x∈xs, TailPeriodic (S x)) : TailPeriodic (fun k => ∀x∈xs, S x k) := by
@@ -53,7 +53,7 @@ private theorem per_list_exists {α : Type} (xs : List α) (S : α → ℕ → P
     simpa using per_combine (h x (by simp)) (ih (fun a ha => h a (by simp [ha]))) Or
 
 theorem rational_evaluation_congr (g : Polynomial ℚ) :
-    ∃d : ℕ, 0<d ∧ ∀i j : ℕ, i ≡ j [MOD d] → ∃z : ℤ, g.eval j=g.eval i+z := by
+    ∃d : ℕ, 0<d ∧ ∀i j : ℕ, i ≡ j [MOD d] → ∃z : ℤ, g.eval (j:ℚ)=g.eval (i:ℚ)+z := by
   induction g using Polynomial.induction_on' with
   | add g f hg hf =>
     obtain ⟨d,hd,eqg⟩ := hg
@@ -80,7 +80,7 @@ theorem rational_evaluation_congr (g : Polynomial ℚ) :
       _ = _ := by rw [Rat.mul_den_eq_num]
 
 theorem rational_integrality_periodic (g : Polynomial ℚ) :
-    TailPeriodic (fun k => ∃z : ℤ, g.eval k=z) := by
+    TailPeriodic (fun k => ∃z : ℤ, g.eval (k:ℚ)=z) := by
   obtain ⟨d,hd,eqs⟩ := rational_evaluation_congr g
   refine ⟨d,0,hd,?_⟩
   intro i j _ _ h
@@ -120,7 +120,7 @@ private theorem real_root_periodic (g : Polynomial ℝ) :
   exact (not_le_of_gt (gt.trans (by exact_mod_cast large))) (bounds k root)
 
 private theorem eventual_nonroot (g : Polynomial ℚ) (nonzero : g≠0) :
-    ∃K : ℕ, ∀k : ℕ, K<k → g.eval k≠0 := by
+    ∃K : ℕ, ∀k : ℕ, K<k → g.eval (k:ℚ)≠0 := by
   obtain ⟨R,bound⟩ := g.exists_max_root nonzero
   obtain ⟨K,gt⟩ := exists_nat_gt R
   exact ⟨K,fun k h e => (not_le_of_gt (gt.trans (by exact_mod_cast h))) (bound k e)⟩
@@ -128,7 +128,7 @@ private theorem eventual_nonroot (g : Polynomial ℚ) (nonzero : g≠0) :
 /-- A genuinely nonpolynomial rational function can be integral only finitely often. -/
 theorem nonpolynomial_integral_bounded (F : RationalFormula)
     (nonpoly : F.num≠F.den*F.quotient) :
-    ∃K : ℕ, ∀k : ℕ, K<k → F.den.eval k≠0 → ¬∃z : ℤ, F.value k=z := by
+    ∃K : ℕ, ∀k : ℕ, K<k → F.den.eval (k:ℚ)≠0 → ¬∃z : ℤ, F.value k=z := by
   obtain ⟨A,eqs⟩ := integer_ratio_eventually_agrees F.num F.den
   obtain ⟨B,miss⟩ := eventual_nonroot (F.num-F.den*F.quotient) (sub_ne_zero.mpr nonpoly)
   refine ⟨max A B,?_⟩
@@ -143,15 +143,15 @@ private theorem per_rat_hits (ps : List (Polynomial ℚ)) (m P : ℕ) :
   let rs := realPolys ps
   have sign := per_list_all rs (fun p k => 0<p.eval (k:ℝ)) (fun p _ => real_sign_periodic p)
   have root := real_root_periodic (defect rs m P)
-  have integrals := per_list_all ps (fun p k => ∃z : ℤ, p.eval k=z) (fun p _ => rational_integrality_periodic p)
+  have integrals := per_list_all ps (fun p k => ∃z : ℤ, p.eval (k:ℚ)=z) (fun p _ => rational_integrality_periodic p)
   apply per_congr (per_combine integrals (per_combine sign root And) And)
   refine ⟨0,fun k _ => ?_⟩
-  exact and_congr_right (fun _ => hits_iff_defect (by positivity))
+  exact and_congr_right (fun _ => hits_iff_defect (mul_nonneg (Nat.cast_nonneg P) (Nat.cast_nonneg k)))
 
 private def exactFormula (F : RationalFormula) : Prop := F.den≠0 ∧ F.num=F.den*F.quotient
 
 private theorem per_exact_list (Fs : List RationalFormula) (all : ∀F∈Fs, exactFormula F) :
-    ∃K : ℕ, ∀k : ℕ, K<k → ∀F∈Fs, F.den.eval k≠0 ∧ F.value k=F.quotient.eval k := by
+    ∃K : ℕ, ∀k : ℕ, K<k → ∀F∈Fs, F.den.eval (k:ℚ)≠0 ∧ F.value k=F.quotient.eval (k:ℚ) := by
   induction Fs with
   | nil => exact ⟨0,by simp⟩
   | cons F Fs ih =>
@@ -162,12 +162,12 @@ private theorem per_exact_list (Fs : List RationalFormula) (all : ∀F∈Fs, exa
     rcases List.mem_cons.mp mem with rfl|mem
     · have nz := den k (lt_of_le_of_lt (le_max_left _ _) large)
       refine ⟨nz,(div_eq_iff nz).mpr ?_⟩
-      have iden := congrArg (fun p : Polynomial ℚ => p.eval k) (all F (by simp)).2
+      have iden := congrArg (fun p : Polynomial ℚ => p.eval (k:ℚ)) (all F (by simp)).2
       simpa only [Polynomial.eval_mul,mul_comm] using iden
     · exact old k (lt_of_le_of_lt (le_max_right _ _) large) G mem
 
 private theorem exact_list_hits {Fs : List RationalFormula} {k m P : ℕ}
-    (all : ∀F∈Fs, F.den.eval k≠0 ∧ F.value k=F.quotient.eval k) :
+    (all : ∀F∈Fs, F.den.eval (k:ℚ)≠0 ∧ F.value k=F.quotient.eval (k:ℚ)) :
     ratioHits Fs m P k ↔ rationalHits (Fs.map RationalFormula.quotient) m P k := by
   have sums := ratio_sum_agrees Fs k (fun F mem => (all F mem).2)
   constructor
@@ -200,7 +200,7 @@ theorem rational_formula_hits_periodic (Fs : List RationalFormula) (m P : ℕ) :
   by_cases good : ∀F∈Fs, exactFormula F
   · obtain ⟨K,values⟩ := per_exact_list Fs good
     exact per_congr (per_rat_hits _ m P) ⟨K,fun k large => exact_list_hits (values k large)⟩
-  · push_neg at good
+  · push Not at good
     obtain ⟨F,hF,bad⟩ := good
     apply per_congr (per_const False)
     by_cases den : F.den=0
