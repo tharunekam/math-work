@@ -63,6 +63,7 @@ theorem initialize_round (tour : Bool) (n : Nat) (hn : 3≤n) (w : Nat → Nat �
       have e := (frame.natReg (n+64+n) (by omega) (by omega)).trans
         ((uf.output (n+64+n) (by omega)).trans (hreg.pivotOutput rfl))
       simpa [firstOutput,labelAt] using e
-  · cases tour <;> simp [firstActive,firstOutput] <;> omega
+  · cases tour <;> simp [firstActive,firstOutput]
+    omega
 
 end OMA.TspRecovery

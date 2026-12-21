@@ -63,6 +63,7 @@ theorem choose_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edge
     have sel : selectedIndex o limit s =
         (if labelAt U ans.1=b then ans.2 else ans.1) := by
       simp [selectedIndex,actual,reg.n19,reg.n1,reg.n15]
+      rw [label ans.1 p1]
     obtain ⟨hi,suffix,best⟩ := oracle_pinned o valid hp U hu hk (logicalWeight tour n w)
       (logical_symmetric tour n w) a b (commonMagnitude n w) (shiftedMagnitude_nonneg n w)
       (logical_bounded tour n w) r hr he q mat

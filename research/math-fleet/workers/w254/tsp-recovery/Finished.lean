@@ -14,7 +14,8 @@ theorem all_finished (tour : Bool) (hp : endpointStep) (cycle : tour=true → cy
   obtain ⟨j,price,s,a,b,setup,initial⟩ := initialize_round tour n hn w o limit
   have cap : n≤limit := W254.size_le_cap n
   have size : 2≤(firstActive tour n).length := by
-    cases tour <;> simp [firstActive] <;> omega
+    cases tour <;> simp [firstActive]
+    omega
   have nodup : (firstActive tour n).Nodup := List.nodup_range
   have step : RoundStep (AtRound tour n w) (program tour) (inputWeight n w)
       (logicalWeight tour n w) o limit n := round_step tour n w o valid hp limit cap
