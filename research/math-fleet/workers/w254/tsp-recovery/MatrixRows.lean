@@ -7,11 +7,11 @@ open OMA.S_mo_515627
 structure RowInv (start : Registers) (w : Nat → Nat → ℝ) (s : Registers) : Prop where
   pc : s.pc=44
   frame : MatrixFrame start s
-  count : s.natReg 7≤start.natReg 6
-  previous : ∀ a b, a<s.natReg 7 → b<start.natReg 6 → s.query (a,b)=matrixValue start w a b
+  count : s.natReg 7≤ start.natReg 6
+  previous : ∀ a b, a < s.natReg 7 → b<start.natReg 6 → s.query (a,b)=matrixValue start w a b
 
 theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (start s : Registers) (large : 32≤start.natReg 4) (unit : start.natReg 2=1)
+    (start s : Registers) (large : 32≤ start.natReg 4) (unit : start.natReg 2=1)
     (initial : RowInv start w s) :
     ∃ ticks t, W254.Exec (program tour) w o limit ticks s t ∧
       ticks≤(start.natReg 6-s.natReg 7)*(7+33*start.natReg 6) ∧
@@ -25,19 +25,19 @@ theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limi
   have base := inv.frame.nat 4 (by decide) (by decide) (by decide) (by decide) (by decide)
   have first := matrix_row_begin tour w o limit z inv.pc (by omega) (by omega)
   let addr := z.natReg 4+z.natReg 7
-  let u := {z with pc:=48, natReg:=Function.update
-     (Function.update (Function.update z.natReg 9 addr) 10 (z.natReg addr)) 8 0}
+  let nr := Function.update (Function.update (Function.update z.natReg 9 addr) 10 (z.natReg addr)) 8 0
+  let u := {z with pc := 48, natReg := nr}
   have frame : MatrixFrame z u := by
     refine ⟨?_,fun _ _ => rfl⟩
     intro r r7 r8 r9 r10 r11
-    simp [u,Function.update_of_ne r8,Function.update_of_ne r9,Function.update_of_ne r10]
-  have col0 : u.natReg 8=0 := by simp [u]
+    simp [u,nr,Function.update_of_ne r8,Function.update_of_ne r9,Function.update_of_ne r10]
+  have col0 : u.natReg 8=0 := by simp [u,nr]
   have value : u.natReg 10=start.natReg (start.natReg 4+z.natReg 7) := by
     have eq := inv.frame.high addr (by dsimp [addr]; omega)
-    simpa [u,addr,base,Function.update] using eq
+    simpa [u,nr,addr,base,Function.update] using eq
   have cinv : ColInv start w (z.natReg 7) u := by
     refine ⟨rfl, inv.frame.trans frame,?_,value,by rw [col0]; omega,?_⟩
-    · simp [u,Function.update]
+    · simp [u,nr,Function.update]
     · intro a b ha hb h
       change z.query (a,b)=_
       unfold GridBefore at h
@@ -66,16 +66,16 @@ theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limi
   · omega
 
 theorem complete_matrix (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=44) (large : 32≤s.natReg 4) (one : s.natReg 2=1)
+    (s : Registers) (pc : s.pc=44) (large : 32 ≤ s.natReg 4) (one : s.natReg 2=1)
     (zero : s.natReg 7=0) :
-    ∃ k t, W254.Exec (program tour) w o limit k s t ∧ k≤s.natReg 6*(7+33*s.natReg 6)+1 ∧
+    ∃ k t, W254.Exec (program tour) w o limit k s t ∧ k ≤ s.natReg 6*(7+33*s.natReg 6)+1 ∧
       MatrixFrame s t ∧ t.pc=83 ∧
-      ∀ i j, i<s.natReg 6 → j<s.natReg 6 → t.query (i,j)=matrixValue s w i j := by
+      ∀ i j, i < s.natReg 6 → j < s.natReg 6 → t.query (i,j)=matrixValue s w i j := by
   have initial : RowInv s w s := ⟨pc,MatrixFrame.refl s,by omega,fun a b h _ => by omega⟩
   obtain ⟨k,v,trace,cost,good,done⟩ := fill_rows tour w o limit s s large one initial
   have v6 := good.frame.nat 6 (by decide) (by decide) (by decide) (by decide) (by decide)
   have last := matrix_rows_done tour w o limit v good.pc (by omega)
-  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,good.frame,rfl,?_⟩
+  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,{nat := good.frame.nat, real := good.frame.real},rfl,?_⟩
   · rw [zero,Nat.sub_zero] at cost
     omega
   · intro i j hi hj
