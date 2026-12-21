@@ -10,7 +10,7 @@ theorem enlarge {L : Family} {small large : Nat} (le : small ≤ large)
   obtain ⟨c,proper⟩ := colored
   refine ⟨fun a => ⟨(c a).val,(c a).isLt.trans_le le⟩,?_⟩
   intro a b ne overlap same
-  exact proper a b ne overlap (Fin.ext (congrArg Fin.val same))
+  exact proper a b ne overlap (Fin.ext (congrArg (Fin.val : Fin large → Nat) same))
 
 /-- An archived twelve-color certificate is optimal for every represented
 physical family satisfying pair coverage and the support bound. -/
