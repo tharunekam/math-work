@@ -117,7 +117,7 @@ theorem solve_scaled {p d t : ℕ} (hp : p%5=1) (_ht : 0<t)
     by_contra! h
     rw [show b=0 by omega,Nat.mul_zero] at hb
     omega
-  have hxp : 0<x := Nat.mul_pos ht hbp
+  have hxp : 0<x := Nat.mul_pos _ht hbp
   let z := p*b*y
   have hz : 0<z := Nat.mul_pos (Nat.mul_pos (by omega) hbp) hyp
   refine ⟨x,y,z,hxp,hyp,hz,?_⟩
