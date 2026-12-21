@@ -28,7 +28,7 @@ theorem decoded_perm {rows more : List Nat} (perm : rows.Perm more) : decoded ro
   exact (List.mem_toFinset.trans ((perm.map decode).mem_iff.trans List.mem_toFinset.symm))
 
 /-- No geometry of rank above eleven needs a certificate, and all ranks
-below six admit a direct five-color assignment. -/
+below six allow a direct five-color assignment. -/
 theorem six_through_eleven
     (cert : ∀ rows, E19CensusOrder.Geometry rows → 6 ≤ rows.length → rows.length ≤ 11 →
       Restorable rows) (rows : List Nat) (geo : E19CensusOrder.Geometry rows) : Restorable rows := by
