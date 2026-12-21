@@ -59,7 +59,7 @@ theorem solve_partial {k : Nat} (done : RankComplete k) (L : Family) (S : Finset
     (minimum : ∀ A ∈ L, 2 ≤ A.card)
     (linear : ∀ A ∈ L, ∀ B ∈ L, A ≠ B → (A ∩ B).card ≤ 1) (upper : ∀ A ∈ L, A.card ≤ 5)
     (size : S.card ≤ 12) (inside : ∀ A ∈ large L, A ⊆ S)
-    (paid : (∑ A ∈ large L, A.card.choose 2 - 1) ≤ 23) (rank : (large L).card = k) : Proper 12 L := by
+    (paid : (∑ A ∈ large L, (A.card.choose 2 - 1)) ≤ 23) (rank : (large L).card = k) : Proper 12 L := by
   classical
   have fewer : S.card < (Finset.univ : Finset Point).card := by
     rw [Finset.card_univ,Fintype.card_fin]
