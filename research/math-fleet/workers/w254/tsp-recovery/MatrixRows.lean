@@ -31,10 +31,10 @@ theorem fill_rows (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limi
     refine ⟨?_,fun _ _ => rfl⟩
     intro r r7 r8 r9 r10 r11
     simp [u,nr,Function.update_of_ne r8,Function.update_of_ne r9,Function.update_of_ne r10]
-  have col0 : u.natReg 8=0 := by simp [u]
+  have col0 : u.natReg 8=0 := by simp [u,nr]
   have value : u.natReg 10=start.natReg (start.natReg 4+z.natReg 7) := by
     have eq := inv.frame.high addr (by dsimp [addr]; omega)
-    simpa [u,addr,base,Function.update] using eq
+    simpa [u,nr,addr,base,Function.update] using eq
   have cinv : ColInv start w (z.natReg 7) u := by
     refine ⟨rfl, inv.frame.trans frame,?_,value,by rw [col0]; omega,?_⟩
     · simp [u,nr,Function.update]
@@ -75,7 +75,7 @@ theorem complete_matrix (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle)
   obtain ⟨k,v,trace,cost,good,done⟩ := fill_rows tour w o limit s s large one initial
   have v6 := good.frame.nat 6 (by decide) (by decide) (by decide) (by decide) (by decide)
   have last := matrix_rows_done tour w o limit v good.pc (by omega)
-  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,⟨good.frame.nat,good.frame.high⟩,rfl,?_⟩
+  refine ⟨k+1,{v with pc:=83},trace.trans last,?_,⟨good.frame.nat,good.frame.real,good.frame.high⟩,rfl,?_⟩
   · rw [zero,Nat.sub_zero] at cost
     omega
   · intro i j hi hj
