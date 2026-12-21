@@ -54,7 +54,7 @@ private theorem prime_mem_of_dvd_prod {q : Nat} (hq : q.Prime) (xs : List Nat)
   | cons x xs ih =>
     rw [List.prod_cons] at divides
     obtain here | tail := hq.dvd_mul.mp divides
-    · have hx := valid x (List.mem_cons_self x xs)
+    · have hx := valid x List.mem_cons_self
       exact List.mem_cons.mpr (Or.inl ((Nat.prime_dvd_prime_iff_eq hq hx).mp here))
     · exact List.mem_cons_of_mem x
         (ih (fun y hy => valid y (List.mem_cons_of_mem x hy)) tail)
@@ -75,15 +75,15 @@ private theorem properOrders : factors.all (fun q =>
 theorem prime : p.Prime := by
   have size : p-1 < 2^1390 := by decide +kernel
   apply lucas_primality p (521 : ZMod p)
-  · rw [← modularPower_correct 521 p 1390 (p-1) size]
-    exact fullOrder
+  · simpa only [Nat.cast_ofNat] using (modularPower_correct 521 p 1390 (p-1) size).symm.trans fullOrder
   · intro q hq divides
     have hd : q ∣ factors.prod := by rwa [factorization]
     have inList := prime_mem_of_dvd_prod hq factors
       (fun x hx => of_decide_eq_true (List.all_eq_true.mp smallFactors x hx)) hd
     have cert := of_decide_eq_true (List.all_eq_true.mp properOrders q inList)
     have lengthBound := lt_of_le_of_lt (Nat.div_le_self (p-1) q) size
-    rwa [← modularPower_correct 521 p 1390 ((p-1)/q) lengthBound]
+    intro h
+    exact cert ((modularPower_correct 521 p 1390 ((p-1)/q) lengthBound).trans (by simpa only [Nat.cast_ofNat] using h))
 
 /-- The order of the triples agrees with the original 859-family file. -/
 def stock : List (Nat × Nat × Nat) := [(5,1,14),
