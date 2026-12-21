@@ -8,11 +8,11 @@ namespace SierpinskiTwoRemainders
 private theorem cancel_unit {m a b c v : Nat} (unit : Nat.ModEq m (c*v) 1)
     (same : Nat.ModEq m (a*c) (b*c)) : Nat.ModEq m a b := by
   calc
-    a ≡ a*1 [MOD m] := by simp
+    a ≡ a*1 [MOD m] := by rw [Nat.mul_one]
     _ ≡ a*(c*v) [MOD m] := unit.symm.mul_left a
     _ ≡ b*(c*v) [MOD m] := by simpa only [Nat.mul_assoc] using same.mul_right v
     _ ≡ b*1 [MOD m] := unit.mul_left b
-    _ ≡ b [MOD m] := by simp
+    _ ≡ b [MOD m] := by rw [Nat.mul_one]
 
 /-- Given the least residues of −p and its inverse, just two divisibility tests suffice. -/
 theorem two_remainder_test {p a d r s : Nat} (ha : 0<a) (hd : 0<d)
