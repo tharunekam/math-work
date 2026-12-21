@@ -25,7 +25,7 @@ theorem round_final (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeO
     cases xs with
     | cons y ys => simp at hk
     | nil =>
-      apply List.ext_getElem (by simp [total])
+      apply List.ext_getElem (by simp only [List.length_map,List.length_range,List.length_append,List.length_singleton] at total ⊢; omega)
       intro i hi ht
       simp only [List.getElem_map,List.getElem_range]
       have hil : i<n := by simpa using hi
@@ -35,7 +35,7 @@ theorem round_final (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeO
       by_cases eq : i=out.length
       · subst i
         rw [h,if_pos rfl]
-        have head := reg.active 0 (by decide)
+        have head := reg.active 0 (by simp)
         simpa [labelAt,List.getElem_append_right] using head
       · have before : i<out.length := by simp only [List.length_singleton] at total; omega
         rw [h,if_neg eq,List.getElem_append_left before]
