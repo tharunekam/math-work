@@ -68,7 +68,6 @@ private theorem max_rep {s u C : ℕ} (hs : 5≤ s) (hu : 0<u)
     nlinarith only [Nat.mul_le_mul_left v lower]
   rw [factor] at aux
   have scaled := congrArg (fun z : ℕ => z*u) scale
-  dsimp only at scaled
   nlinarith only [aux,factor,scale,scaled]
 
 /-- A moving shift has a valid bounded x, but neither allowed divisibility
