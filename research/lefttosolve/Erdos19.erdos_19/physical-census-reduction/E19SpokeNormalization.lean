@@ -37,7 +37,7 @@ theorem spoke_injective : Function.Injective spoke := by
     rw [← equal]
     simp [spoke]
   rcases (Finset.mem_insert.mp member) with same | last
-  · exact Fin.ext (congrArg Fin.val same)
+  · exact Fin.castSucc_injective _ same
   · exact False.elim (different i (Finset.mem_singleton.mp last))
 
 /-- Each admissible coloring with twelve colors has one and only one relabeling
