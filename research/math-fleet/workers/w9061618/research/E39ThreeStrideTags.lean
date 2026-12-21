@@ -12,7 +12,7 @@ theorem short_radix_exact {M : ℕ} (hm : 0<M) : shortRadix M+1=2*(M*M) := by
   cases M with
   | zero => omega
   | succ n =>
-    simp only [shortRadix,Nat.succ_eq_add_one,Nat.add_sub_cancel]
+    simp only [shortRadix,Nat.add_sub_cancel]
     ring
 
 private theorem tag_top {M i p : ℕ} (hm : 0<M) : shortTag M i p≤(M+1)*(M-1) := by
