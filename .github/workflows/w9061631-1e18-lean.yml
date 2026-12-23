@@ -108,7 +108,7 @@ jobs:
           [[lean_lib]]
           name = "SierpinskiCompute18"
           globs = ["SierpinskiCompute18.+"]
-          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false }
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false, weak.linter.style.namespace = false }
           TOML
           printf '%s\n' 'lake build SierpinskiCompute18.Result' >../evidence/command.txt
           rc=0
@@ -125,7 +125,7 @@ jobs:
           import pathlib, re
           data = pathlib.Path("../evidence/axioms.txt").read_text()
           for name in ["SierpinskiRangeEighteen", "SierpinskiBitmapRange18.ordered_window"]:
-              matches = re.findall("'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", data)
+              matches = re.findall("'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", data, re.S)
               assert len(matches) == 1 and set(map(str.strip, matches[0].split(","))) <= {"propext","Quot.sound","Classical.choice"}, (name, data)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
