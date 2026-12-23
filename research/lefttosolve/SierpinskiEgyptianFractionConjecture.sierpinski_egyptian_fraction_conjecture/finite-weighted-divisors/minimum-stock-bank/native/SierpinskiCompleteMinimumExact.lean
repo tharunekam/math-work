@@ -1,6 +1,8 @@
 import SierpinskiCompleteMinimumUpper
 import SierpinskiCompleteMinimumLower
 
+/-! Exact 653-family minimum cover theorem over the original 859 Type I families through 10^17. -/
+
 namespace SierpinskiCompleteMinimum
 
 /-- For every masked nonunit through 10^17, the minimum number of families drawn from
