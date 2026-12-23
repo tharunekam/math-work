@@ -44,6 +44,7 @@ jobs:
           path: evidence
           retention-days: 30
   check:
+    needs: independent-arithmetic
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
@@ -156,7 +157,7 @@ jobs:
           TOML
           printf '%s\n' 'lake build SierpinskiCompute19.Result' >../evidence/command.txt
           rc=0
-          lake build SierpinskiCompute19.Result 2>&1 | tee ../evidence/lean-build.txt || rc=$?
+          for mod in Base Part{00..59} Result; do lake build "SierpinskiCompute19.$mod" 2>&1 | tee -a ../evidence/lean-build.txt || { rc=$?; break; }; done
           echo "$rc" >../evidence/exit.txt
           test "$rc" -eq 0
           cat >Audit.lean <<'LEAN'
