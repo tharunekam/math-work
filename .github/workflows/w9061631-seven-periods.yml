@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: f66b4eb48dec7cf02c84f24825dcfd4c3c37f875
+          ref: 60343bd1a5fc4053d094de055f9e18b98ec793b1
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -35,12 +35,12 @@ jobs:
           set -euo pipefail
           mkdir evidence
           evidence="$PWD/evidence"
-          test "$(git -C worker rev-parse HEAD)" = f66b4eb48dec7cf02c84f24825dcfd4c3c37f875
+          test "$(git -C worker rev-parse HEAD)" = 60343bd1a5fc4053d094de055f9e18b98ec793b1
           test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
           cd worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period
           test "$(git hash-object SharpPeriod.lean)" = 457db10d91ec3fa53435a4ce72d006a498c62f15
           test "$(git hash-object PrimeCompatible.lean)" = 69bd80c2550a0e2cab11007f1d1a88a04861c348
-          test "$(git hash-object UnmaskedClassification.lean)" = f26d4ae42abc70ce36e274c2c094c780185f186c
+          test "$(git hash-object UnmaskedClassification.lean)" = 1375d34f5078f2d7691001679dde99f39b31fcef
           test "$(git hash-object prime-starts.json)" = a189d568f2e146e8bd2dc5f3a7d2db6d43ccf290
           test "$(git hash-object seven-periods.json)" = deedc15969d3c82b350fdd03a9f8423a80f523c8
           test "$(git hash-object verify-prime-starts.mjs)" = ee103c7ca67e29a3bd152a3c558bc6724ef92142
