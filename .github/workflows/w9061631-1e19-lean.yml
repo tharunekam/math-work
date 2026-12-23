@@ -33,6 +33,7 @@ jobs:
           dir=worker/research/math-fleet/workers/w9061631/research/finite-1e19
           g++ --version | head -1 | tee evidence/compiler.txt
           test "$(git -C parent hash-object 'reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean')" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+          sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev libssl-dev >/dev/null
           g++ -O3 -std=c++20 "$dir/replay.cpp" -lcrypto -o replay
           ./replay 'parent/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean' "$dir/families-1e19.json" "$dir/ordered-index-digests.txt" | tee evidence/replay.txt
           grep -F 'VERIFIED rows=77280 masks=25 families=2677 survivors=13736975 unit=1 ordered=13736974 upper=10000000000000000000' evidence/replay.txt
@@ -151,7 +152,7 @@ jobs:
           [[lean_lib]]
           name = "SierpinskiCompute19"
           globs = ["SierpinskiCompute19.+"]
-          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false }
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false, maxRecDepth = 16384 }
           TOML
           printf '%s\n' 'lake build SierpinskiCompute19.Result' >../evidence/command.txt
           rc=0
