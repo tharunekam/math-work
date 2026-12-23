@@ -918,15 +918,19 @@ def ownerHit (n id : ℕ) : Bool :=
     if h : id < familyBank.size then fits n familyBank[id] else false
 
 theorem ownerHit_sound {n id : ℕ} (ok : ownerHit n id = true) : good n = true := by
-  by_cases unit : n≤10^15
-  · simp [good,unit]
+  have pow15 : (10 : ℕ) ^ 15 = 1000000000000000 := by decide
+  by_cases unit : n ≤ 10 ^ 15
+  · simp [good, pow15] at unit ⊢; exact Or.inl unit
   · by_cases range : id < familyBank.size
-    · have fit : fits n familyBank[id] = true := by simpa [ownerHit,unit,range] using ok
+    · have fit : fits n familyBank[id] = true := by
+        simp only [ownerHit, if_neg unit, dif_pos range] at ok
+        exact ok
       have member : familyBank[id] ∈ families := by
         simp [familyBank]
       apply Bool.or_eq_true_iff.mpr
       exact Or.inr (List.any_eq_true.mpr ⟨_,member,fit⟩)
-    · simp [ownerHit,unit,range] at ok
+    · simp only [ownerHit, if_neg unit, dif_neg range] at ok
+      cases ok
 
 def masks : List (ℕ × ℕ) := [(23,4178),(43,340798646),(29,6588774),(19,7558),(59,2323434605418366),(47,18835637523434),(11,1594),(89,46407209737292398989844478),(37,12048781294),(31,1916651182),(67,3660145826484698782),(41,1867241186814),(83,1257535800131598351022014),(53,1235138021096878),(73,801827491959699061758),(97,13273208295288282532824480766),(107,1534246092520493449164376367102),(127,4624538610445492180189527913733283838),(103,216860567636961622674791858174),(109,131160268505048864256579317530622),(101,2182831581441917915888233737982),(61,2273613226524528638),(113,2086600993532990144149029168045694),(79,90262783041439694060286),(71,1904538357533391683582)]
 
