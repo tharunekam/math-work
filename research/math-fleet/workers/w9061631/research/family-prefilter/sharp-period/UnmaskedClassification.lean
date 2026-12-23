@@ -103,10 +103,69 @@ private structure Block where
   rules : List Rule
   deriving DecidableEq
 
+private def divTest (g : ℕ) (absent : List ℕ) (d : ℕ) : Bool :=
+  decide (g % d = 0) || absent.any (fun z => decide (d % z = 0))
+
+private def allDivsFuel (q g : ℕ) (absent : List ℕ) : ℕ → ℕ → Bool
+  | 0, _ => false
+  | fuel + 1, d =>
+    if q < d * d then true
+    else
+      (if q % d = 0 then divTest g absent d && divTest g absent (q / d) else true) &&
+        allDivsFuel q g absent fuel (d + 1)
+
+private theorem divTest_sound {g d : ℕ} {absent : List ℕ} (h : divTest g absent d = true) :
+    d ∣ g ∨ ∃ z ∈ absent, z ∣ d := by
+  rcases Bool.or_eq_true_iff.mp h with hg | hz
+  · exact Or.inl (Nat.dvd_of_mod_eq_zero (of_decide_eq_true hg))
+  · obtain ⟨z, hzm, hzd⟩ := List.any_eq_true.mp hz
+    exact Or.inr ⟨z, hzm, Nat.dvd_of_mod_eq_zero (of_decide_eq_true hzd)⟩
+
+private theorem allDivsFuel_sound {q g : ℕ} {absent : List ℕ} :
+    ∀ {fuel d m : ℕ}, allDivsFuel q g absent fuel d = true →
+      d ≤ m → m * m ≤ q → m ∣ q →
+      divTest g absent m = true ∧ divTest g absent (q / m) = true := by
+  intro fuel
+  induction fuel with
+  | zero => intro d m h; simp [allDivsFuel] at h
+  | succ fuel ih =>
+    intro d m h dm sq md
+    unfold allDivsFuel at h
+    have nlt : ¬ q < d * d := by
+      have : d * d ≤ m * m := Nat.mul_le_mul dm dm
+      omega
+    rw [if_neg nlt] at h
+    obtain ⟨here, rest⟩ := Bool.and_eq_true_iff.mp h
+    by_cases eq : m = d
+    · subst m
+      rw [if_pos (Nat.mod_eq_zero_of_dvd md)] at here
+      exact Bool.and_eq_true_iff.mp here
+    · exact ih rest (by omega) sq md
+
+private theorem div_check_sound {q g G : ℕ} {absent : List ℕ} (qpos : 0 < q)
+    (ok : allDivsFuel q g absent (q + 1) 1 = true) (hGq : G ∣ q) :
+    G ∣ g ∨ ∃ z ∈ absent, z ∣ G := by
+  have Gpos : 0 < G := Nat.pos_of_dvd_of_pos hGq qpos
+  let H := q / G
+  have GH : G * H = q := Nat.mul_div_cancel' hGq
+  have Hpos : 0 < H := by
+    by_contra! h
+    have hz : H = 0 := by omega
+    simp [hz] at GH
+    omega
+  have Hq : H ∣ q := ⟨G, by rw [← GH, Nat.mul_comm]⟩
+  rcases le_total G H with le | le
+  · have sq : G * G ≤ q := by rw [← GH]; exact Nat.mul_le_mul_left G le
+    exact divTest_sound (allDivsFuel_sound ok Gpos sq hGq).1
+  · have sq : H * H ≤ q := by rw [← GH]; exact Nat.mul_le_mul_right H le
+    have eqG : q / H = G := by
+      have : H * G = q := by rw [Nat.mul_comm]; exact GH
+      rw [← this, Nat.mul_div_cancel_left G Hpos]
+    exact divTest_sound (eqG ▸ (allDivsFuel_sound ok Hpos sq Hq).2)
+
 private def ruleOK (b : Block) (v : Rule) : Bool :=
-  (ruleCheck v.q v.r v.w && decide (v.g ∣ b.period)) &&
-    (List.range (v.q+1)).all (fun d =>
-      decide (d ∣ v.q → d ∣ v.g) || b.absent.any (fun z => decide (z ∣ d)))
+  (ruleCheck v.q v.r v.w && decide (b.period % v.g = 0)) &&
+    allDivsFuel v.q v.g b.absent (v.q + 1) 1
 
 private def blockOK (b : Block) : Bool :=
   (decide (0<b.period) && b.rules.all (ruleOK b)) &&
@@ -131,14 +190,11 @@ private theorem blocked {b : Block} {a m : ℕ} (hm : 0<m)
   let G := Nat.gcd v.q m
   have hGq : G∣v.q := Nat.gcd_dvd_left _ _
   have hGm : G∣m := Nat.gcd_dvd_right _ _
-  have hGr : G<v.q+1 := Nat.lt_succ_of_le (Nat.le_of_dvd qpos hGq)
-  have alt := Bool.or_eq_true_iff.mp (List.all_eq_true.mp divs G (List.mem_range.mpr hGr))
   have small : G ∣ v.g := by
-    rcases alt with good | bad
-    · exact (of_decide_eq_true good) hGq
-    · obtain ⟨z,hz,hdiv⟩ := List.any_eq_true.mp bad
-      exact False.elim ((missing z hz) (dvd_trans (of_decide_eq_true hdiv) hGm))
-  have dper : v.g∣b.period := of_decide_eq_true gdiv
+    rcases div_check_sound qpos divs hGq with good | ⟨z, hz, hdiv⟩
+    · exact good
+    · exact False.elim ((missing z hz) (dvd_trans hdiv hGm))
+  have dper : v.g∣b.period := Nat.dvd_of_mod_eq_zero (of_decide_eq_true gdiv)
   have beginEq : a ≡ v.r [MOD v.g] := by
     change a%v.g = v.r%v.g
     rw [← Nat.mod_mod_of_dvd a dper]
