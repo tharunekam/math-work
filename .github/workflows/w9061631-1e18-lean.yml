@@ -11,7 +11,7 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -98,7 +98,7 @@ jobs:
           lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
       - name: Check the prime and composite theorem and ordered divisors
         env:
-          LEAN_NUM_THREADS: 4
+          LEAN_NUM_THREADS: 1
         run: |
           set -euo pipefail
           node 'worker/research/math-fleet/workers/w9061631/research/finite-1e18/emit.mjs' split 'worker/research/math-fleet/workers/w9061631/research/finite-1e18/RangeEighteen.lean' formal/SierpinskiCompute18
