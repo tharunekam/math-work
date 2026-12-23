@@ -136,6 +136,7 @@ theorem disjoint_of_eight {F : Finset (Finset α)} {S : Finset α}
   · have bound := nonpencil_bound triple linear meet center (Finset.card_pos.mp (by omega))
     omega
 
+omit [DecidableEq α] in
 /-- Each nontriple costs at least five pair replacements, whereas each triple
 costs two. Thus nine large blocks within budget 23 include at least eight triples. -/
 theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) :
