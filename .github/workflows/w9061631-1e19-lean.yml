@@ -9,7 +9,7 @@ permissions:
   contents: read
 jobs:
   independent-arithmetic:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -43,7 +43,7 @@ jobs:
           path: evidence
           retention-days: 30
   check:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -141,7 +141,7 @@ jobs:
           lake build 'OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2' | tee ../evidence/prerequisite-build.txt
       - name: Check the prime and composite theorem and ordered divisors
         env:
-          LEAN_NUM_THREADS: 4
+          LEAN_NUM_THREADS: 1
         run: |
           set -euo pipefail
           node 'worker/research/math-fleet/workers/w9061631/research/finite-1e19/emit.mjs' split 'worker/research/math-fleet/workers/w9061631/research/finite-1e19/RangeNineteen.lean' formal/SierpinskiCompute19
@@ -151,7 +151,7 @@ jobs:
           [[lean_lib]]
           name = "SierpinskiCompute19"
           globs = ["SierpinskiCompute19.+"]
-          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true }
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false }
           TOML
           printf '%s\n' 'lake build SierpinskiCompute19.Result' >../evidence/command.txt
           rc=0
