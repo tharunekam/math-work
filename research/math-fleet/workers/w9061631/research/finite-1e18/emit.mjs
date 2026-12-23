@@ -47,10 +47,10 @@ function splitModules(out) {
   for(let i=0;i<proofs.length;i+=5){
     const name='Part'+String(i/5).padStart(2,'0');
     parts.push(name);
-    modules[name+'.lean']='import SierpinskiCompute18.Base\n\nnamespace '+ns+'\n\n'+proofs.slice(i,i+5).join('')
+    modules[name+'.lean']='import SierpinskiCompute18.Base\n\n/-! Partition '+name+' of the kernel-checked Sierpiński 10^18 covering proof. -/\n\nnamespace '+ns+'\n\n'+proofs.slice(i,i+5).join('')
       .replaceAll('private def residuesPart','def residuesPart').replaceAll('private theorem checkedPart','theorem checkedPart')+'end '+ns+'\n';
   }
-  modules['Result.lean']=parts.map(n=>'import SierpinskiCompute18.'+n).join('\n')+'\n\nnamespace '+ns+'\n\n'+out.slice(end);
+  modules['Result.lean']=parts.map(n=>'import SierpinskiCompute18.'+n).join('\n')+'\n\n/-! Combined Sierpiński 10^18 covering theorem and ordered witness assembly. -/\n\nnamespace '+ns+'\n\n'+out.slice(end);
   return modules;
 }
 
