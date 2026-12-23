@@ -101,7 +101,7 @@ private theorem constant_sorted {rows : List Nat} (all : ∀ m∈rows, E19Census
       ih (fun n hn => all n (List.mem_cons_of_mem _ hn))⟩
 
 private theorem legal_tail {m : Nat} {rows : List Nat} (h : Legal (m::rows)) : Legal rows := by
-  cases h <;> assumption
+  cases h; assumption
 
 /-- A ten- or eleven-line instance is a legal continuation of a nine-line
 instance by one block or by two disjoint blocks. The original labels, complete
@@ -115,7 +115,7 @@ theorem decompose {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
   rcases rank with ten|eleven
   · obtain ⟨ordered,p,leg⟩ := E19CensusOrder.arrange geo
     cases ordered with
-    | nil => have size:=p.length_eq; simp at size; omega
+    | nil => have size:=p.length_eq; simp only [List.length_nil] at size; omega
     | cons m old =>
       have size:=p.length_eq
       refine ⟨[m],old,p,?_,legal_tail leg,leg,p.nodup geo.distinct,?_⟩
@@ -177,7 +177,7 @@ theorem decompose_six {rows : List Nat} (geo : E19CensusOrder.Geometry rows)
   rcases rank with seven|eight
   · obtain ⟨ordered,p,leg⟩ := E19CensusOrder.arrange geo
     cases ordered with
-    | nil => have size:=p.length_eq; simp at size; omega
+    | nil => have size:=p.length_eq; simp only [List.length_nil] at size; omega
     | cons m old =>
       have size:=p.length_eq
       refine ⟨[m],old,p,?_,legal_tail leg,(List.nodup_cons.mp (p.nodup geo.distinct)).2,?_⟩
