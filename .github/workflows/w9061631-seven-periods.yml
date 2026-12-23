@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 60343bd1a5fc4053d094de055f9e18b98ec793b1
+          ref: f213ddbd2af611926d22f131e5e5aefbc58cd61c
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -40,7 +40,7 @@ jobs:
           cd worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period
           test "$(git hash-object SharpPeriod.lean)" = 457db10d91ec3fa53435a4ce72d006a498c62f15
           test "$(git hash-object PrimeCompatible.lean)" = 69bd80c2550a0e2cab11007f1d1a88a04861c348
-          test "$(git hash-object UnmaskedClassification.lean)" = 1375d34f5078f2d7691001679dde99f39b31fcef
+          test "$(git hash-object UnmaskedClassification.lean)" = 5001f12749fd7c3b4e3680028c813bd3658f003d
           test "$(git hash-object prime-starts.json)" = a189d568f2e146e8bd2dc5f3a7d2db6d43ccf290
           test "$(git hash-object seven-periods.json)" = deedc15969d3c82b350fdd03a9f8423a80f523c8
           test "$(git hash-object verify-prime-starts.mjs)" = ee103c7ca67e29a3bd152a3c558bc6724ef92142
@@ -105,7 +105,7 @@ jobs:
               (out/(module+".stdout")).write_bytes(stdout)
               (out/(module+".stderr")).write_bytes(stderr)
               text=(stdout+stderr).decode(errors="replace")
-              receipt={"commit":"b3249a302dec5343749568f28c74518627fb5694","module":module,"command":cmd,"exit":code,"seconds":round(time.monotonic()-start,3)}
+              receipt={"commit":"f213ddbd2af611926d22f131e5e5aefbc58cd61c","module":module,"command":cmd,"exit":code,"seconds":round(time.monotonic()-start,3)}
               print(json.dumps(receipt),flush=True)
               print(text,flush=True)
               (out/(module+".json")).write_text(json.dumps(receipt,indent=2)+"\n")
