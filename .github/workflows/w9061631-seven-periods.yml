@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           mkdir evidence
           evidence="$PWD/evidence"
-          test "$(git -C worker rev-parse HEAD)" = 60343bd1a5fc4053d094de055f9e18b98ec793b1
+          test "$(git -C worker rev-parse HEAD)" = f213ddbd2af611926d22f131e5e5aefbc58cd61c
           test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
           cd worker/research/math-fleet/workers/w9061631/research/family-prefilter/sharp-period
           test "$(git hash-object SharpPeriod.lean)" = 457db10d91ec3fa53435a4ce72d006a498c62f15
