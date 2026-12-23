@@ -60,7 +60,7 @@ variable {tour first : Bool} {n a b : Nat} {w : Nat → Nat → ℝ}
 
 theorem RoundRegs.transfer
     (reg : RoundRegs tour n w first a b U out s)
-    (nat : ∀ i : Nat, (i<7 ∨ i=15 ∨ i=16 ∨ i=18 ∨ i=19 ∨ i=20 ∨ 32≤i) →
+    (nat : ∀ i : Nat, (i<7 ∨ i=15 ∨ i=16 ∨ i=18 ∨ i=19 ∨ i=20 ∨ 32 ≤ i) →
        t.natReg i=s.natReg i)
     (real : ∀ i : Nat, (i=1 ∨ i=3 ∨ i=4 ∨ i=7) → t.realReg i=s.realReg i) :
     RoundRegs tour n w first a b U out t := by
@@ -111,6 +111,7 @@ theorem RoundRegs.matrixValue
       roundWeight tour n w first a b U.length (labelAt U i) (labelAt U j) := by
   simp only [OMA.TspRecovery.matrixValue,reg.n4,reg.active i hi,reg.active j hj,reg.n1,reg.n15,
     reg.n16,reg.n19,penalty,reg.effective,roundWeight]
-  cases first <;> simp [shifted,pin] <;> split_ifs <;> ring
+  cases first <;> simp [shifted,pin]
+  split_ifs <;> ring
 
 end OMA.TspRecovery

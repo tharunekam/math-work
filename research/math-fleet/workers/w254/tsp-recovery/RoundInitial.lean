@@ -52,7 +52,8 @@ theorem initialize_round (tour : Bool) (n : Nat) (hn : 3≤n) (w : Nat → Nat �
   · intro j hj
     have jm : j < m := by simpa [firstActive,m] using hj
     have e := (frame.natReg (n+64+j) (by omega) (by omega)).trans (uf.labels j jm)
-    simpa [labelAt,firstActive,List.getElem?_eq_getElem hj] using e
+    have hj' : j < (List.range m).length := by simpa [m] using jm
+    simpa [labelAt,firstActive,m,List.getElem?_eq_getElem hj'] using e
   · intro j hj
     cases tour with
     | false => simp [firstOutput] at hj
@@ -62,6 +63,7 @@ theorem initialize_round (tour : Bool) (n : Nat) (hn : 3≤n) (w : Nat → Nat �
       have e := (frame.natReg (n+64+n) (by omega) (by omega)).trans
         ((uf.output (n+64+n) (by omega)).trans (hreg.pivotOutput rfl))
       simpa [firstOutput,labelAt] using e
-  · cases tour <;> simp [firstActive,firstOutput] <;> omega
+  · cases tour <;> simp [firstActive,firstOutput]
+    omega
 
 end OMA.TspRecovery

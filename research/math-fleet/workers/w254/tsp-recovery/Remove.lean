@@ -20,7 +20,7 @@ set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2000000 in
 theorem remove_selected (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle)
     (limit : Nat) (s : Registers) (pc : s.pc=99) (one : s.natReg 2=1)
-    (active : 32≤s.natReg 4) (output : 32≤s.natReg 5)
+    (active : 32 ≤ s.natReg 4) (output : 32 ≤ s.natReg 5)
     (separate : s.natReg 4+(s.natReg 6-1) ≠ s.natReg 5+s.natReg 18) :
     ∃ t, W254.Exec (program tour) w o limit 10 s t ∧ RemoveFinished s t := by
   have out_1 : s.natReg 5+s.natReg 18 ≠ 1 := by omega

@@ -10,12 +10,12 @@ def answerLabel (s : Registers) (idx : Nat) : Nat := s.natReg (s.natReg 4+idx)
 
 def selectedIndex (o : EdgeOracle) (limit : Nat) (s : Registers) : Nat :=
   let ans := answerPair o limit s
-  if s.natReg 19≤s.natReg 1 ∧ answerLabel s ans.1=s.natReg 15 then ans.2 else ans.1
+  if s.natReg 19 ≤ s.natReg 1 ∧ answerLabel s ans.1=s.natReg 15 then ans.2 else ans.1
 
 def AskFinished (o : EdgeOracle) (limit : Nat) (s t : Registers) : Prop :=
   t.pc=99 ∧ t.natReg 14=selectedIndex o limit s ∧
   t.natReg 16=answerLabel s (selectedIndex o limit s) ∧
-  t.natReg 15=(if s.natReg 19≤s.natReg 1 then s.natReg 15 else answerLabel s (answerPair o limit s).2) ∧
+  t.natReg 15=(if s.natReg 19 ≤ s.natReg 1 then s.natReg 15 else answerLabel s (answerPair o limit s).2) ∧
   t.natReg 19=0 ∧ t.realReg=s.realReg ∧ t.query=s.query ∧
   (∀ r, r≠9 → r≠10 → r≠11 → r≠12 → r≠13 → r≠14 → r≠15 → r≠16 → r≠19 → t.natReg r=s.natReg r)
 
@@ -30,7 +30,7 @@ attribute [local simp] aligned follow advance Function.update answerPair answerL
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2000000 in
 private theorem ask_first (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=83) (base : 32≤s.natReg 4) (zero : s.natReg 1=0)
+    (s : Registers) (pc : s.pc=83) (base : 32 ≤ s.natReg 4) (zero : s.natReg 1=0)
     (flag : ¬ s.natReg 19 ≤ s.natReg 1) : DidAsk tour w o limit s := by
   have addr_1_9 : s.natReg 4+(answerPair o limit s).1 ≠ 9 := by omega
   have addr_1_10 : s.natReg 4+(answerPair o limit s).1 ≠ 10 := by omega
@@ -50,7 +50,7 @@ private theorem ask_first (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracl
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2000000 in
 private theorem ask_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=83) (base : 32≤s.natReg 4) (zero : s.natReg 1=0)
+    (s : Registers) (pc : s.pc=83) (base : 32 ≤ s.natReg 4) (zero : s.natReg 1=0)
     (flag : s.natReg 19 ≤ s.natReg 1) (cmp : answerLabel s (answerPair o limit s).1 < s.natReg 15) : DidAsk tour w o limit s := by
   have zeroFlag : s.natReg 19=0 := by omega
   have addr_1_9 : s.natReg 4+(answerPair o limit s).1 ≠ 9 := by omega
@@ -74,7 +74,7 @@ private theorem ask_lt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2000000 in
 private theorem ask_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=83) (base : 32≤s.natReg 4) (zero : s.natReg 1=0)
+    (s : Registers) (pc : s.pc=83) (base : 32 ≤ s.natReg 4) (zero : s.natReg 1=0)
     (flag : s.natReg 19 ≤ s.natReg 1) (cmp : answerLabel s (answerPair o limit s).1 = s.natReg 15) : DidAsk tour w o limit s := by
   have zeroFlag : s.natReg 19=0 := by omega
   have addr_1_9 : s.natReg 4+(answerPair o limit s).1 ≠ 9 := by omega
@@ -97,7 +97,7 @@ private theorem ask_eq (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
 set_option maxRecDepth 8000 in
 set_option maxHeartbeats 2000000 in
 private theorem ask_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=83) (base : 32≤s.natReg 4) (zero : s.natReg 1=0)
+    (s : Registers) (pc : s.pc=83) (base : 32 ≤ s.natReg 4) (zero : s.natReg 1=0)
     (flag : s.natReg 19 ≤ s.natReg 1) (cmp : answerLabel s (answerPair o limit s).1 > s.natReg 15) : DidAsk tour w o limit s := by
   have zeroFlag : s.natReg 19=0 := by omega
   have addr_1_9 : s.natReg 4+(answerPair o limit s).1 ≠ 9 := by omega
@@ -119,9 +119,9 @@ private theorem ask_gt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
     all_goals first | (intro r h1 h2 h3 h4 h5 h6 h7 h8 h9; simp_all [pcs]) | (simp_all [pcs])
 
 theorem ask_select (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=83) (base : 32≤s.natReg 4) (zero : s.natReg 1=0) :
+    (s : Registers) (pc : s.pc=83) (base : 32 ≤ s.natReg 4) (zero : s.natReg 1=0) :
     DidAsk tour w o limit s := by
-  by_cases pin : s.natReg 19≤s.natReg 1
+  by_cases pin : s.natReg 19 ≤ s.natReg 1
   · rcases Nat.lt_trichotomy (answerLabel s (answerPair o limit s).1) (s.natReg 15) with h | h | h
     · exact ask_lt tour w o limit s pc base zero pin h
     · exact ask_eq tour w o limit s pc base zero pin h

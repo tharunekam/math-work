@@ -10,11 +10,11 @@ private theorem highBounds (pcs : List Nat) (ok : pcs.all (fun i => decide (i<21
 attribute [local simp] aligned follow advance Function.update
 
 def HighSetup (s : Registers) : Prop :=
-  s.natReg 1=0 ∧ s.natReg 2=1 ∧ s.natReg 21=32 ∧ 32≤s.natReg 5 ∧ s.natReg 7≤s.natReg 5
+  s.natReg 1=0 ∧ s.natReg 2=1 ∧ s.natReg 21=32 ∧ 32 ≤ s.natReg 5 ∧ s.natReg 7 ≤ s.natReg 5
 
 def HighPost (s t : Registers) : Prop :=
   t.pc=120 ∧ t.natReg 1=0 ∧ t.natReg 5=s.natReg 5 ∧
-  ∀ r, 32≤r → t.natReg r = if r<s.natReg 7 then s.natReg (s.natReg 5+r) else s.natReg r
+  ∀ r, 32≤r → t.natReg r = if r < s.natReg 7 then s.natReg (s.natReg 5+r) else s.natReg r
 
 def HighSingle (s t : Registers) : Prop :=
   t.pc=114 ∧ t.natReg 7=s.natReg 7-1 ∧ t.natReg 1=0 ∧ t.natReg 2=1 ∧
@@ -24,7 +24,7 @@ def HighSingle (s t : Registers) : Prop :=
 
 set_option maxRecDepth 8000 in
 theorem copy_high_step (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (s : Registers) (pc : s.pc=114) (setup : HighSetup s) (large : 32<s.natReg 7) :
+    (s : Registers) (pc : s.pc=114) (setup : HighSetup s) (large : 32 < s.natReg 7) :
     ∃ t, W254.Exec (program tour) w o limit 6 s t ∧ HighSingle s t := by
   obtain ⟨zero,one,cut,base,separated⟩ := setup
   have guard : ¬ s.natReg 7≤32 := by omega
@@ -73,9 +73,9 @@ theorem copy_high_loop (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
     refine ⟨1,by omega,t,W254.Steps.single hit,?_,zero,rfl,?_⟩
     · simp [t,advance,cut,small]
     · intro r hr
-      have ge : ¬r<s.natReg 7 := by omega
+      have ge : ¬r < s.natReg 7 := by omega
       simp [t,advance,ge]
-  · have large : 32<s.natReg 7 := by omega
+  · have large : 32 < s.natReg 7 := by omega
     obtain ⟨u,first,upc,dec,zero,one,cut,B,copy⟩ := copy_high_step tour w o limit s pc setup large
     have usetup : HighSetup u :=
       ⟨zero,one,cut,by rw [B]; exact setup.2.2.2.1,by rw [dec,B]; exact Nat.le_trans (Nat.sub_le ..) setup.2.2.2.2⟩
@@ -83,8 +83,8 @@ theorem copy_high_loop (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
     refine ⟨6+k,by omega,t,first.trans rest,hpc,zeroT,baseT.trans B,?_⟩
     intro r hr
     rw [post r hr,dec,B]
-    by_cases before : r<s.natReg 7-1
-    · have smaller : r<s.natReg 7 := by omega
+    by_cases before : r < s.natReg 7-1
+    · have smaller : r < s.natReg 7 := by omega
       have addr := copy (s.natReg 5+r) (by omega)
       have distinct : s.natReg 5+r ≠ s.natReg 7-1 := by have := setup.2.2.2.2; omega
       simp only [if_pos before,if_pos smaller,if_neg distinct] at addr ⊢
@@ -92,9 +92,9 @@ theorem copy_high_loop (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) 
     · rw [if_neg before,copy r hr]
       by_cases last : r=s.natReg 7-1
       · subst r
-        have lt : s.natReg 7-1<s.natReg 7 := by omega
+        have lt : s.natReg 7-1 < s.natReg 7 := by omega
         simp [lt]
-      · have ge : ¬ r<s.natReg 7 := by omega
+      · have ge : ¬ r < s.natReg 7 := by omega
         simp [last,ge]
 termination_by s.natReg 7
 decreasing_by omega
@@ -102,16 +102,16 @@ decreasing_by omega
 theorem copy_to_halt (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=114) (setup : HighSetup s) :
     ∃ k ≤ 6*s.natReg 7+98, ∃ t, W254.Exec (program tour) w o limit k s t ∧ t.pc=217 ∧
-      ∀ i, i<s.natReg 7 → t.natReg i=s.natReg (s.natReg 5+i) := by
+      ∀ i, i < s.natReg 7 → t.natReg i=s.natReg (s.natReg 5+i) := by
   obtain ⟨k,hk,u,first,upc,zero,B,stable⟩ := copy_high_loop tour w o limit s pc setup
   obtain ⟨t,second,halt,low,high⟩ := CopyLow.copy_low tour u w o limit upc zero (by rw [B]; exact setup.2.2.2.1)
   refine ⟨k+97,by omega,t,first.trans second,halt,?_⟩
   intro i hi
   by_cases lt : i<32
   · rw [low i lt,B]
-    have beyond : ¬ s.natReg 5+i<s.natReg 7 := by have := setup.2.2.2.2; omega
+    have beyond : ¬ s.natReg 5+i < s.natReg 7 := by have := setup.2.2.2.2; omega
     simpa [beyond] using stable (s.natReg 5+i) (by have := setup.2.2.2.1; omega)
-  · have ge : 32≤i := by omega
+  · have ge : 32 ≤ i := by omega
     simpa [high i ge,hi] using stable i ge
 
 end OMA.TspRecovery

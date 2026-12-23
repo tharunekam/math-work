@@ -29,6 +29,7 @@ theorem prepare_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edg
     unfold W254.rowCost
     omega
   · intro i j hi hj
+    dsimp only
     rw [entries i j (by rw [zreg.n6]; exact hi) (by rw [zreg.n6]; exact hj)]
     exact zreg.matrixValue penalty i j hi hj
 
@@ -52,7 +53,7 @@ theorem choose_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edge
     have e := first_query o valid U hu hk q (logicalWeight tour n w) (logical_symmetric tour n w) mat
     obtain ⟨hi,hj,suffix,best,last⟩ := e
     have sel : selectedIndex o limit s=ans.1 := by simp [selectedIndex,reg.n19,reg.n1,actual]
-    simp only [sel,actual,Bool.true_eq,if_true,RoundChoice,label ans.2 hj]
+    simp only [sel,actual,if_true,RoundChoice,label ans.2 hj]
     exact ⟨hi,label ans.1 hi,suffix,best,last⟩
   | false =>
     obtain ⟨v,hv,tv⟩ := seed rfl
@@ -61,11 +62,12 @@ theorem choose_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edge
       (symmetric_shifted _ (logical_symmetric tour n w) _) mat
     have sel : selectedIndex o limit s =
         (if labelAt U ans.1=b then ans.2 else ans.1) := by
-      simp [selectedIndex,actual,reg.n19,reg.n1,reg.n15,label _ p1]
+      simp [selectedIndex,actual,reg.n19,reg.n1,reg.n15]
+      rw [label ans.1 p1]
     obtain ⟨hi,suffix,best⟩ := oracle_pinned o valid hp U hu hk (logicalWeight tour n w)
       (logical_symmetric tour n w) a b (commonMagnitude n w) (shiftedMagnitude_nonneg n w)
       (logical_bounded tour n w) r hr he q mat
     simp only [sel,Bool.false_eq_true,if_false,RoundChoice]
-    exact ⟨hi,label _ hi,rfl,suffix,best⟩
+    exact ⟨hi,label _ hi,trivial,suffix,best⟩
 
 end OMA.TspRecovery

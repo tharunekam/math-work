@@ -241,10 +241,10 @@ set_option maxRecDepth 10000 in
 theorem final_cells : ∀ i : Fin 32, finalBank i = Atom.cell i.val := by decide +kernel
 
 theorem copy_low (tour : Bool) (s : Registers) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (pc : s.pc=120) (zero : s.natReg 1=0) (large : 32≤s.natReg 5) :
+    (pc : s.pc=120) (zero : s.natReg 1=0) (large : 32 ≤ s.natReg 5) :
     ∃ t, W254.Exec (program tour) w o limit 97 s t ∧ t.pc=217 ∧
-      (∀ i, i<32 → t.natReg i = s.natReg (s.natReg 5+i)) ∧
-      (∀ i, 32≤i → t.natReg i = s.natReg i) := by
+      (∀ i : Nat, (i < 32) → t.natReg i = s.natReg (s.natReg 5+i)) ∧
+      (∀ i : Nat, (32 ≤ i) → t.natReg i = s.natReg i) := by
   have fits : W254.FitsAt (program tour) 120 (ops.map Op.code) :=
     ⟨(program tour).take 120,[],by cases tour <;> rfl,by cases tour <;> rfl⟩
   have init : Models s s.natReg (s.natReg 5) initial := by
@@ -252,7 +252,6 @@ theorem copy_low (tour : Bool) (s : Registers) (w : Nat → Nat → ℝ) (o : Ed
     intro i
     by_cases h : i=5
     · subst i
-      simp [initial,val]
       rfl
     · by_cases h' : i=1
       · subst i

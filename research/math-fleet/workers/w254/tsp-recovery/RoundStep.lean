@@ -10,7 +10,7 @@ private theorem label_append_left (U : List Nat) (x j : Nat) (hj : j<U.length) :
   rw [List.getElem?_append_left hj]
 
 private theorem label_append_last (U : List Nat) (x : Nat) :
-    labelAt (U++[x]) U.length=x := by simp [labelAt,List.getElem?_append_right]
+    labelAt (U++[x]) U.length=x := by simp [labelAt]
 
 variable {tour first : Bool} {n a b : Nat} {w : Nat → Nat → ℝ}
   {U out : List Nat} {s t : Registers}

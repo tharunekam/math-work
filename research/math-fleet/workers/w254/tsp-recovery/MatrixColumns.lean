@@ -25,13 +25,13 @@ def matrixValue (s : Registers) (w : Nat → Nat → ℝ) (i j : Nat) : ℝ :=
   let x := s.natReg (s.natReg 4+i)
   let y := s.natReg (s.natReg 4+j)
   let e := machineEffective s w
-  if s.natReg 19≤s.natReg 1 then
+  if s.natReg 19 ≤ s.natReg 1 then
     let v := e x y - e (s.natReg 16) x - e (s.natReg 16) y
     (v+(if x=s.natReg 15 then s.realReg 6 else 0))+(if y=s.natReg 15 then s.realReg 6 else 0)
   else e x y
 
 theorem cell_value_eq {start s : Registers} (w : Nat → Nat → ℝ) (frame : MatrixFrame start s)
-    (large : 32≤start.natReg 4) (i j : Nat)
+    (large : 32≤ start.natReg 4) (i j : Nat)
     (row : s.natReg 10=start.natReg (start.natReg 4+i)) (col : s.natReg 8=j) :
     machineCell s w=matrixValue start w i j := by
   have base := frame.nat 4 (by decide) (by decide) (by decide) (by decide) (by decide)
@@ -42,19 +42,19 @@ theorem cell_value_eq {start s : Registers} (w : Nat → Nat → ℝ) (frame : M
     ctrl 1 (by decide),ctrl 3 (by decide),ctrl 15 (by decide),ctrl 16 (by decide),
     ctrl 19 (by decide),ctrl 20 (by decide),frame.real 6 (by decide)]
 
-def GridBefore (i j a b : Nat) : Prop := a<i ∨ a=i ∧ b<j
+def GridBefore (i j a b : Nat) : Prop := a < i ∨ a=i ∧ b<j
 
 structure ColInv (start : Registers) (w : Nat → Nat → ℝ) (row : Nat) (s : Registers) : Prop where
   pc : s.pc=48
   frame : MatrixFrame start s
   rowIndex : s.natReg 7=row
   value : s.natReg 10=start.natReg (start.natReg 4+row)
-  column_bound : s.natReg 8≤start.natReg 6
+  column_bound : s.natReg 8≤ start.natReg 6
   previous : ∀ a b, a<start.natReg 6 → b<start.natReg 6 → GridBefore row (s.natReg 8) a b →
     s.query (a,b)=matrixValue start w a b
 
 theorem fill_columns (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
-    (start s : Registers) (row : Nat) (large : 32≤start.natReg 4) (unit : start.natReg 2=1)
+    (start s : Registers) (row : Nat) (large : 32≤ start.natReg 4) (unit : start.natReg 2=1)
     (initial : ColInv start w row s) :
     ∃ ticks t, W254.Exec (program tour) w o limit ticks s t ∧
       ticks≤(start.natReg 6-s.natReg 8)*33 ∧ ColInv start w row t ∧ t.natReg 8=start.natReg 6 := by
