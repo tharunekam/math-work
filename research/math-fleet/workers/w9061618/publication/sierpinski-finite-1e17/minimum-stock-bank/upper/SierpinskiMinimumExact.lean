@@ -1,6 +1,8 @@
 import SierpinskiMinimumUpper
 import SierpinskiMinimumLower
 
+/-! Exact 649-family stock-cover minimum for the registered Sierpiński window. -/
+
 namespace SierpinskiMinimum
 
 /-- For the registered finite interval, the minimum number of families drawn from
