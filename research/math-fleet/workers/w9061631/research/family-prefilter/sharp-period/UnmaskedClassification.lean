@@ -19,10 +19,58 @@ private def familyWitnesses : List FamilyWitness := [⟨2,4,7,⟨32,2,539⟩⟩,
 private def ruleCheck (q r : ℕ) (w : Family) : Bool :=
   decide (r<q ∧ w∈bank ∧ modulus w ∣ 278460*q ∧ modulus w ∣ 278460*r+1+w.f)
 
+private def noDivFrom (n : ℕ) : ℕ → ℕ → Bool
+  | 0, _ => false
+  | fuel + 1, d =>
+    if Nat.blt n (d * d) then true
+    else (n % d != 0) && noDivFrom n fuel (d + 1)
+
+private def isPrimeFast (n : ℕ) : Bool :=
+  Nat.ble 2 n && noDivFrom n (n + 1) 2
+
+private theorem noDivFrom_sound {n : ℕ} :
+    ∀ {fuel d m : ℕ}, noDivFrom n fuel d = true →
+      d ≤ m → m * m ≤ n → ¬ m ∣ n := by
+  intro fuel
+  induction fuel with
+  | zero => intro d m h; simp [noDivFrom] at h
+  | succ fuel ih =>
+    intro d m h dm sq md
+    unfold noDivFrom at h
+    have hlt : Nat.blt n (d * d) = false := by
+      have : d * d ≤ m * m := Nat.mul_le_mul dm dm
+      have : ¬ n < d * d := by omega
+      exact Bool.eq_false_iff.mpr (by simpa [Nat.blt_eq] using this)
+    rw [hlt] at h
+    simp only [Bool.false_eq_true, ↓reduceIte] at h
+    obtain ⟨here, rest⟩ := Bool.and_eq_true_iff.mp h
+    by_cases eq : m = d
+    · subst m
+      simp [Nat.mod_eq_zero_of_dvd md] at here
+    · exact ih rest (by omega) sq md
+
+private theorem isPrimeFast_sound {n : ℕ} (h : isPrimeFast n = true) : n.Prime := by
+  obtain ⟨h2, hnd⟩ := Bool.and_eq_true_iff.mp h
+  have two_le : 2 ≤ n := by simpa [Nat.ble_eq] using h2
+  rw [Nat.prime_def_lt']
+  refine ⟨two_le, ?_⟩
+  intro m hm2 hmn hmd
+  let k := n / m
+  have mk : m * k = n := Nat.mul_div_cancel' hmd
+  have hk2 : 2 ≤ k := by
+    by_contra hk
+    have hle1 : k ≤ 1 := by omega
+    have := Nat.mul_le_mul_left m hle1
+    omega
+  have hkd : k ∣ n := ⟨m, by rw [← mk, Nat.mul_comm]⟩
+  rcases le_total m k with le | le
+  · exact noDivFrom_sound hnd hm2 (by rw [← mk]; exact Nat.mul_le_mul_left m le) hmd
+  · exact noDivFrom_sound hnd hk2 (by rw [← mk]; exact Nat.mul_le_mul_right k le) hkd
+
 set_option maxRecDepth 30000 in
 set_option maxHeartbeats 80000000 in
 private theorem familyCheck : familyWitnesses.all (fun v =>
-    decide v.p.Prime && ruleCheck (v.p^v.e) v.r v.w) = true := by decide +kernel
+    isPrimeFast v.p && ruleCheck (v.p^v.e) v.r v.w) = true := by decide +kernel
 
 private theorem reaches {q m : ℕ} (hq : 0<q) (hm : 0<m) (a r : ℕ) (compatible : r ≡ a [MOD Nat.gcd q m]) : ∃ t, a+m*t ≡ r [MOD q] := by
   let z := Nat.chineseRemainder' compatible
@@ -64,7 +112,7 @@ private theorem family_forces {a m} (hm : 0<m) (avoid : avoids a m)
     (v : FamilyWitness) (mem : v∈familyWitnesses) : v.p ∣ m := by
   by_contra hn
   obtain ⟨hp,cert⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp familyCheck v mem)
-  have prime : v.p.Prime := of_decide_eq_true hp
+  have prime : v.p.Prime := isPrimeFast_sound hp
   have cop := (prime.coprime_iff_not_dvd.mpr hn).pow_left v.e
   obtain ⟨t,hit⟩ := reaches (q := v.p^v.e) (Nat.pow_pos prime.pos) hm a v.r (by
     rw [cop.gcd_eq_one]
@@ -149,9 +197,9 @@ private theorem div_check_sound {q g G : ℕ} {absent : List ℕ} (qpos : 0 < q)
   let H := q / G
   have GH : G * H = q := Nat.mul_div_cancel' hGq
   have Hpos : 0 < H := by
-    by_contra! h
-    have hz : H = 0 := by omega
-    simp [hz] at GH
+    by_contra h
+    have hz : H = 0 := Nat.eq_zero_of_not_pos h
+    rw [hz, Nat.mul_zero] at GH
     omega
   have Hq : H ∣ q := ⟨G, by rw [← GH, Nat.mul_comm]⟩
   rcases le_total G H with le | le
