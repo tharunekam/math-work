@@ -146,7 +146,7 @@ theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) 
   have localCost (A : Finset α) (ha : A∈F) :
       5 ≤ (A.card.choose 2-1)+(if A.card=3 then 3 else 0) := by
     by_cases equal : A.card=3
-    · rw [if_pos equal,equal] <;> decide
+    · rw [if_pos equal,equal] ; decide
     · rw [if_neg equal]
       have lo := large A ha
       have h := Nat.choose_le_choose 2 (show 4≤A.card by omega)
@@ -163,12 +163,14 @@ theorem triple_penalty {F : Finset (Finset α)} (large : ∀ A∈F, 3≤A.card) 
         _ = _ := by simp [Nat.mul_comm]
   exact paid
 
+omit [DecidableEq α] in
 theorem triples_within_budget {F : Finset (Finset α)}
     (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (nine : 9≤F.card) : 8≤(F.filter fun A => A.card=3).card := by
   have paid := triple_penalty large
   omega
 
+omit [DecidableEq α] in
 theorem all_triples_of_eleven {F : Finset (Finset α)}
     (large : ∀ A∈F, 3≤A.card) (budget : (∑ A∈F, (A.card.choose 2-1))≤23)
     (eleven : F.card=11) : ∀ A∈F, A.card=3 := by
