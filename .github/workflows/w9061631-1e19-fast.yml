@@ -70,6 +70,7 @@ jobs:
           lake build OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2
           lake build SierpinskiCompute19Fast.Base
           mkdir -p ../out
+          cp -r .lake/build/lib/lean/FormalConjectures* ../out/
           cp .lake/build/lib/lean/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean ../out/
           cp .lake/build/lib/lean/SierpinskiCompute19Fast/Base.olean ../out/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -118,6 +119,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p formal/SierpinskiCompute19Fast formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/SierpinskiCompute19Fast out
+          cp -r base-oleans/FormalConjectures* formal/.lake/build/lib/lean/
           cp base-oleans/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean formal/.lake/build/lib/lean/OMAReductions/
           cp base-oleans/Base.olean formal/.lake/build/lib/lean/SierpinskiCompute19Fast/
           cp worker/research/math-fleet/workers/w9061631/research/finite-1e19/fast/Shard${{ matrix.shard }}.lean formal/SierpinskiCompute19Fast/
@@ -182,6 +184,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/SierpinskiCompute19Fast formal/SierpinskiCompute19Fast evidence
+          cp -r all-oleans/fast19-base/FormalConjectures* formal/.lake/build/lib/lean/
           cp all-oleans/fast19-base/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean formal/.lake/build/lib/lean/OMAReductions/
           cp all-oleans/fast19-base/Base.olean formal/.lake/build/lib/lean/SierpinskiCompute19Fast/
           for s in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19; do
