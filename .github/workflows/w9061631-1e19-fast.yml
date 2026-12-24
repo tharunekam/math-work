@@ -1,0 +1,223 @@
+name: Sierpiński 10^19 fast 20-shard kernel proof (repeatBits + Nat.beq + everySub)
+on:
+  push:
+    branches: ['research/sierpinski-weighted-divisors-1e19']
+    paths:
+      - '.github/workflows/w9061631-1e19-fast.yml'
+      - 'research/math-fleet/workers/w9061631/research/finite-1e19/fast/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_REV: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e19/fast/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Fetch pinned R2 reduction
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          curl -fsSL --retry 5 --retry-all-errors \
+            "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/6b5c4e877143714912d1cee0a861d330ae266d66/reductions/SierpinskiEgyptianFractionConjecture.sierpinski_egyptian_fraction_conjecture.R2.lean" \
+            -o formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean
+          test "$(git hash-object formal/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.lean)" = 2150a04f5e8de94335121fa6b1e97b2f2e2515d3
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build OMAReductions and Base.olean
+        run: |
+          set -euo pipefail
+          mkdir -p formal/SierpinskiCompute19Fast
+          cp worker/research/math-fleet/workers/w9061631/research/finite-1e19/fast/Base.lean formal/SierpinskiCompute19Fast/
+          cd formal
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          cat >> lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+          [[lean_lib]]
+          name = "SierpinskiCompute19Fast"
+          globs = ["SierpinskiCompute19Fast.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false, weak.linter.style.namespace = false, maxRecDepth = 20000 }
+          TOML
+          lake build OMAReductions.R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2
+          lake build SierpinskiCompute19Fast.Base
+          mkdir -p ../out
+          cp -r .lake/build/lib/lean/FormalConjectures* ../out/
+          cp .lake/build/lib/lean/OMAReductions/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean ../out/
+          cp .lake/build/lib/lean/SierpinskiCompute19Fast/Base.olean ../out/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fast19-base
+          path: out/
+          retention-days: 7
+
+  shard:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e19/fast/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: fast19-base
+          path: base-oleans
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile Shard${{ matrix.shard }}
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          mkdir -p formal/SierpinskiCompute19Fast formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/SierpinskiCompute19Fast out
+          cp -r base-oleans/FormalConjectures* formal/.lake/build/lib/lean/
+          cp base-oleans/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean formal/.lake/build/lib/lean/OMAReductions/
+          cp base-oleans/Base.olean formal/.lake/build/lib/lean/SierpinskiCompute19Fast/
+          cp worker/research/math-fleet/workers/w9061631/research/finite-1e19/fast/Shard${{ matrix.shard }}.lean formal/SierpinskiCompute19Fast/
+          cd formal
+          lake exe cache get
+          cat >> lakefile.toml <<'TOML'
+
+          [[lean_lib]]
+          name = "OMAReductions"
+          globs = ["OMAReductions.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true }
+
+          [[lean_lib]]
+          name = "SierpinskiCompute19Fast"
+          globs = ["SierpinskiCompute19Fast.+"]
+          leanOptions = { autoImplicit = true, relaxedAutoImplicit = true, warningAsError = true, weak.linter.style.copyright.formalConjectures = false, weak.linter.style.namespace = false, maxRecDepth = 20000 }
+          TOML
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
+          lean -j1 -DElab.async=false -DwarningAsError=true -DmaxRecDepth=20000 \
+            -DautoImplicit=true -DrelaxedAutoImplicit=true \
+            -Dweak.linter.style.copyright.formalConjectures=false -Dweak.linter.style.namespace=false \
+            -o .lake/build/lib/lean/SierpinskiCompute19Fast/Shard${{ matrix.shard }}.olean \
+            SierpinskiCompute19Fast/Shard${{ matrix.shard }}.lean
+          cp .lake/build/lib/lean/SierpinskiCompute19Fast/Shard${{ matrix.shard }}.olean ../out/
+          sha256sum ../out/Shard${{ matrix.shard }}.olean > ../out/Shard${{ matrix.shard }}.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fast19-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+
+  finalize:
+    needs: [setup, shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w9061631/research/finite-1e19/fast/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: all-oleans
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Verify Result.lean and axiom audit
+        run: |
+          set -euo pipefail
+          mkdir -p formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/SierpinskiCompute19Fast formal/SierpinskiCompute19Fast evidence
+          cp -r all-oleans/fast19-base/FormalConjectures* formal/.lake/build/lib/lean/
+          cp all-oleans/fast19-base/R_SierpinskiEgyptianFractionConjecture_sierpinski_egyptian_fraction_conjecture_R2.olean formal/.lake/build/lib/lean/OMAReductions/
+          cp all-oleans/fast19-base/Base.olean formal/.lake/build/lib/lean/SierpinskiCompute19Fast/
+          for s in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19; do
+            cp "all-oleans/fast19-shard-$s/Shard$s.olean" formal/.lake/build/lib/lean/SierpinskiCompute19Fast/
+            cat "all-oleans/fast19-shard-$s/Shard$s.sha256" >> evidence/shards.sha256
+          done
+          cp worker/research/math-fleet/workers/w9061631/research/finite-1e19/fast/Result.lean formal/SierpinskiCompute19Fast/
+          cd formal
+          lake exe cache get
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
+          lean -j1 -DElab.async=false -DwarningAsError=true -DmaxRecDepth=20000 \
+            -DautoImplicit=true -DrelaxedAutoImplicit=true \
+            -Dweak.linter.style.copyright.formalConjectures=false -Dweak.linter.style.namespace=false \
+            -o .lake/build/lib/lean/SierpinskiCompute19Fast/Result.olean \
+            SierpinskiCompute19Fast/Result.lean
+          cat > Audit19.lean <<'LEAN'
+          import SierpinskiCompute19Fast.Result
+          /-! Axiom audit for the complete Sierpiński 10^19 theorems. -/
+          #print axioms SierpinskiRangeNineteen
+          #print axioms SierpinskiBitmapRange19.ordered_window
+          LEAN
+          lean -DwarningAsError=true -Dweak.linter.style.copyright.formalConjectures=false Audit19.lean | tee ../evidence/axioms.txt
+          python3 -I - <<'PY'
+          import pathlib, re
+          data = pathlib.Path("../evidence/axioms.txt").read_text()
+          for name in ["SierpinskiRangeNineteen", "SierpinskiBitmapRange19.ordered_window"]:
+              matches = re.findall("'" + re.escape(name) + r"' depends on axioms: \[(.*?)\]", data, re.S)
+              assert len(matches) == 1 and set(map(str.strip, matches[0].split(","))) <= {"propext", "Quot.sound", "Classical.choice"}, (name, data)
+          print("ALL 10^19 AXIOMS STRICTLY STANDARD!")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sierpinski-1e19-fast-final-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
