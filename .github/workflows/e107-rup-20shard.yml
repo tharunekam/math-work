@@ -1,0 +1,221 @@
+name: Erdős 107 H2 20-shard RUP kernel proof (990 cases, 79,537 leaves)
+on:
+  push:
+    branches: ['verify/e107-h2-reduced-9538-windows-2415242']
+    paths:
+      - '.github/workflows/e107-rup-20shard.yml'
+      - 'verification/e107-reduced-9538/rup-20shard/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_ARCHIVE: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
+  PREORDER_SHA: 6d848c4315cd9b021a1c7f39f098706906179286938984c5ebe68c2efe7fcf3f
+  FORMULA_SHA: d41829dcc20fe565ee6da967d4ef05f06bbc8dbb5b3519645ee13f6fe59b5545
+jobs:
+  setup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/rup-20shard/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Fetch pinned Erdos107 canonical OMAReductions chain
+        run: |
+          set -euo pipefail
+          mkdir -p formal/OMAReductions
+          BASE="https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/reductions"
+          fetch_red() {
+            local src="$1" dst="$2" blob="$3"
+            curl -fsSL --retry 5 --retry-all-errors "$BASE/$src.lean" -o "formal/OMAReductions/$dst.lean"
+            test "$(git hash-object "formal/OMAReductions/$dst.lean")" = "$blob"
+          }
+          fetch_red Erdos107.erdos_107.R1                               R_Erdos107_erdos_107_R1                               450ebf77119b3a46635cdb3ba0c66bdd64a19157
+          fetch_red Erdos107.erdos_107.R1.H1.R1                         R_Erdos107_erdos_107_R1_H1_R1                         b629ceeeb32fd83794cc09c9fc7c662c962f6c58
+          fetch_red Erdos107.erdos_107.R1.H1.R1.H2.R1                   R_Erdos107_erdos_107_R1_H1_R1_H2_R1                   16c2bcc3ecd538d426874ee92389e00bd2869336
+          fetch_red Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1             R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1             4aa9ea5ac3a1d47b12cfa777b1766ebb03b7bda7
+          fetch_red Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1       R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1       82e0879556188408715b1695157e49249c5f7f10
+          fetch_red Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1 R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1 d059dd3b395b1106ce8620566f0614a5247c4f27
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Build OMAReductions and E107Direct base
+        run: |
+          set -euo pipefail
+          mkdir -p formal/E107Direct formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/E107Direct out/OMAReductions out/E107Direct
+          cp worker/verification/e107-reduced-9538/rup-20shard/E107Direct/*.lean formal/E107Direct/
+          cd formal
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          lake build 'FormalConjectures.ErdosProblems.«107»'
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
+          for m in R_Erdos107_erdos_107_R1 R_Erdos107_erdos_107_R1_H1_R1 R_Erdos107_erdos_107_R1_H1_R1_H2_R1 R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1 R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1 R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H3_R1_H1_R1; do
+            lean -j1 -DautoImplicit=true -DrelaxedAutoImplicit=true -o ".lake/build/lib/lean/OMAReductions/$m.olean" "OMAReductions/$m.lean"
+            cp ".lake/build/lib/lean/OMAReductions/$m.olean" ../out/OMAReductions/
+          done
+          FLAGS=(-j1 -DElab.async=false -DwarningAsError=true -DautoImplicit=true -DrelaxedAutoImplicit=true -Dweak.linter.style.copyright.formalConjectures=false -Dweak.linter.style.namespace=false)
+          for m in CoreTraceAndFleet PackedDefinitions RupTree E107IntegratedReadIndex BridgeBase; do
+            lean "${FLAGS[@]}" -o ".lake/build/lib/lean/E107Direct/$m.olean" "E107Direct/$m.lean"
+            cp ".lake/build/lib/lean/E107Direct/$m.olean" ../out/E107Direct/
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-rup-base
+          path: out/
+          retention-days: 7
+
+  shard:
+    needs: setup
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["00","01","02","03","04","05","06","07","08","09","10","11","12","13","14","15","16","17","18","19"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/rup-20shard/
+            /verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin
+            /verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: e107-rup-base
+          path: base-oleans
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Decode all990-preorder.bin and compile RupShard${{ matrix.shard }}
+        env:
+          LEAN_NUM_THREADS: 1
+        run: |
+          set -euo pipefail
+          SRC=worker/verification/e107-reduced-9538/rup-20shard
+          SEARCH=worker/verification/e107-reduced-9538/direct-trees-6969b4/search
+          echo "$PREORDER_SHA  $SEARCH/all990-preorder.bin" | sha256sum -c -
+          echo "$FORMULA_SHA  $SEARCH/formula.json" | sha256sum -c -
+          mkdir -p work/E107Direct work/.lake/build/lib/lean/E107Direct out
+          cp base-oleans/E107Direct/CoreTraceAndFleet.olean work/.lake/build/lib/lean/E107Direct/
+          cp base-oleans/E107Direct/PackedDefinitions.olean work/.lake/build/lib/lean/E107Direct/
+          cp base-oleans/E107Direct/RupTree.olean work/.lake/build/lib/lean/E107Direct/
+          g++ -O3 -std=c++20 "$SRC/decode_all990.cpp" -o /tmp/decode_all990
+          /tmp/decode_all990 "$SEARCH/formula.json" "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
+          S=$((10#${{ matrix.shard }}))
+          python3 "$SRC/gen_rup_shards.py" /tmp/all990-trees.jsonl work/E107Direct --shards 20 --only-shard "$S"
+          export LEAN_PATH="$PWD/work/.lake/build/lib/lean:$(lean --print-libdir)"
+          lean -j1 -DElab.async=false -DwarningAsError=true -DmaxRecDepth=65536 \
+            -DautoImplicit=true -DrelaxedAutoImplicit=true \
+            -Dweak.linter.style.copyright.formalConjectures=false -Dweak.linter.style.namespace=false \
+            -o "work/.lake/build/lib/lean/E107Direct/RupShard${{ matrix.shard }}.olean" \
+            "work/E107Direct/RupShard${{ matrix.shard }}.lean"
+          cp "work/.lake/build/lib/lean/E107Direct/RupShard${{ matrix.shard }}.olean" out/
+          sha256sum "out/RupShard${{ matrix.shard }}.olean" > "out/RupShard${{ matrix.shard }}.sha256"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: e107-rup-shard-${{ matrix.shard }}
+          path: out/
+          retention-days: 7
+
+  finalize:
+    needs: [setup, shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/e107-reduced-9538/rup-20shard/
+            /verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin
+            /verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: all-oleans
+      - name: Install Lean 4.33.1
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --location --retry 4 --output "$archive" "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst"
+          echo "$LEAN_ARCHIVE  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Assemble Result.lean and verify OMA.solution axioms
+        run: |
+          set -euo pipefail
+          SRC=worker/verification/e107-reduced-9538/rup-20shard
+          SEARCH=worker/verification/e107-reduced-9538/direct-trees-6969b4/search
+          mkdir -p formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/E107Direct formal/E107Direct evidence
+          cp all-oleans/e107-rup-base/OMAReductions/*.olean formal/.lake/build/lib/lean/OMAReductions/
+          cp all-oleans/e107-rup-base/E107Direct/*.olean formal/.lake/build/lib/lean/E107Direct/
+          for s in 00 01 02 03 04 05 06 07 08 09 10 11 12 13 14 15 16 17 18 19; do
+            cp "all-oleans/e107-rup-shard-$s/RupShard$s.olean" formal/.lake/build/lib/lean/E107Direct/
+            cat "all-oleans/e107-rup-shard-$s/RupShard$s.sha256" >> evidence/shards.sha256
+          done
+          g++ -O3 -std=c++20 "$SRC/decode_all990.cpp" -o /tmp/decode_all990
+          /tmp/decode_all990 "$SEARCH/formula.json" "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
+          python3 "$SRC/gen_rup_shards.py" /tmp/all990-trees.jsonl formal/E107Direct --shards 20 --emit-result
+          cd formal
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«107»'
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH)"
+          lean -j1 -DElab.async=false -DwarningAsError=true -DmaxRecDepth=65536 \
+            -DautoImplicit=true -DrelaxedAutoImplicit=true \
+            -Dweak.linter.style.copyright.formalConjectures=false -Dweak.linter.style.namespace=false \
+            -o .lake/build/lib/lean/E107Direct/Result.olean \
+            E107Direct/Result.lean
+          cat > AuditE107.lean <<'LEAN'
+          import E107Direct.Result
+          /-! Axiom audit for the complete Erdős 107 H2 theorem. -/
+          #print axioms OMA.solution
+          LEAN
+          lean -DwarningAsError=true -Dweak.linter.style.copyright.formalConjectures=false AuditE107.lean | tee ../evidence/axioms.txt
+          python3 -I - <<'PY'
+          import pathlib, re
+          data = pathlib.Path("../evidence/axioms.txt").read_text()
+          matches = re.findall(r"'OMA\.solution' depends on axioms: \[(.*?)\]", data, re.S)
+          assert len(matches) == 1 and set(map(str.strip, matches[0].split(","))) <= {"propext", "Quot.sound", "Classical.choice"}, data
+          print("OMA.solution AXIOMS STRICTLY STANDARD!")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos107-h2-rup-final-${{ github.run_id }}
+          path: evidence
+          retention-days: 30
