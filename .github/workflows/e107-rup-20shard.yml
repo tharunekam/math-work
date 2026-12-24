@@ -98,8 +98,6 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /verification/e107-reduced-9538/rup-20shard/
-            /verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin
-            /verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: e107-rup-base
@@ -119,7 +117,10 @@ jobs:
         run: |
           set -euo pipefail
           SRC=worker/verification/e107-reduced-9538/rup-20shard
-          SEARCH=worker/verification/e107-reduced-9538/direct-trees-6969b4/search
+          SEARCH=/tmp/e107-search
+          mkdir -p "$SEARCH"
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/tharunekam/math-work/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2/verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin" -o "$SEARCH/all990-preorder.bin"
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/tharunekam/math-work/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2/verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json" -o "$SEARCH/formula.json"
           echo "$PREORDER_SHA  $SEARCH/all990-preorder.bin" | sha256sum -c -
           echo "$FORMULA_SHA  $SEARCH/formula.json" | sha256sum -c -
           mkdir -p work/E107Direct work/.lake/build/lib/lean/E107Direct out
@@ -156,8 +157,6 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /verification/e107-reduced-9538/rup-20shard/
-            /verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin
-            /verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -180,7 +179,12 @@ jobs:
         run: |
           set -euo pipefail
           SRC=worker/verification/e107-reduced-9538/rup-20shard
-          SEARCH=worker/verification/e107-reduced-9538/direct-trees-6969b4/search
+          SEARCH=/tmp/e107-search
+          mkdir -p "$SEARCH"
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/tharunekam/math-work/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2/verification/e107-reduced-9538/direct-trees-6969b4/search/all990-preorder.bin" -o "$SEARCH/all990-preorder.bin"
+          curl -fsSL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/tharunekam/math-work/swarm/problem-Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H3.R1.H1.R1.H2/verification/e107-reduced-9538/direct-trees-6969b4/search/formula.json" -o "$SEARCH/formula.json"
+          echo "$PREORDER_SHA  $SEARCH/all990-preorder.bin" | sha256sum -c -
+          echo "$FORMULA_SHA  $SEARCH/formula.json" | sha256sum -c -
           mkdir -p formal/.lake/build/lib/lean/OMAReductions formal/.lake/build/lib/lean/E107Direct formal/E107Direct evidence
           cp all-oleans/e107-rup-base/OMAReductions/*.olean formal/.lake/build/lib/lean/OMAReductions/
           cp all-oleans/e107-rup-base/E107Direct/*.olean formal/.lake/build/lib/lean/E107Direct/
