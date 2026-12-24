@@ -23,15 +23,11 @@ import SierpinskiCompute19Fast.Shard19
 
 namespace SierpinskiBitmapRange19
 
-private lemma append_all {a b : List ℕ} {p : ℕ → Bool}
-    (ha : a.all p = true) (hb : b.all p = true) : (a ++ b).all p = true := by
-  rw [List.all_append, ha, hb]; rfl
-
 private lemma residues_eq_shards : residues = shardList00 ++ shardList01 ++ shardList02 ++ shardList03 ++ shardList04 ++ shardList05 ++ shardList06 ++ shardList07 ++ shardList08 ++ shardList09 ++ shardList10 ++ shardList11 ++ shardList12 ++ shardList13 ++ shardList14 ++ shardList15 ++ shardList16 ++ shardList17 ++ shardList18 ++ shardList19 := by decide +kernel
 
 private theorem all_chunks : residues.all (scan restMasks prefixMod) = true := by
   rw [residues_eq_shards]
-  exact append_all shard00_ok (append_all shard01_ok (append_all shard02_ok (append_all shard03_ok (append_all shard04_ok (append_all shard05_ok (append_all shard06_ok (append_all shard07_ok (append_all shard08_ok (append_all shard09_ok (append_all shard10_ok (append_all shard11_ok (append_all shard12_ok (append_all shard13_ok (append_all shard14_ok (append_all shard15_ok (append_all shard16_ok (append_all shard17_ok (append_all shard18_ok (shard19_ok)))))))))))))))))))
+  simp only [List.all_append, Bool.and_eq_true, shard00_ok, shard01_ok, shard02_ok, shard03_ok, shard04_ok, shard05_ok, shard06_ok, shard07_ok, shard08_ok, shard09_ok, shard10_ok, shard11_ok, shard12_ok, shard13_ok, shard14_ok, shard15_ok, shard16_ok, shard17_ok, shard18_ok, shard19_ok, and_self]
 
 lemma checked_good {n : ℕ} (hn : n ≤ bound) (hbase : n%278460 = 1)
     (hp : SierpinskiFiniteRange19.passes (headMasks++tailMasks) n = true) :
