@@ -127,8 +127,9 @@ jobs:
           cp base-oleans/E107Direct/CoreTraceAndFleet.olean work/.lake/build/lib/lean/E107Direct/
           cp base-oleans/E107Direct/PackedDefinitions.olean work/.lake/build/lib/lean/E107Direct/
           cp base-oleans/E107Direct/RupTree.olean work/.lake/build/lib/lean/E107Direct/
+          python3 "$SRC/formula_to_txt.py" "$SEARCH/formula.json" /tmp/formula_sorted.txt
           g++ -O3 -std=c++20 "$SRC/decode_all990.cpp" -o /tmp/decode_all990
-          /tmp/decode_all990 "$SEARCH/formula.json" "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
+          /tmp/decode_all990 /tmp/formula_sorted.txt "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
           S=$((10#${{ matrix.shard }}))
           python3 "$SRC/gen_rup_shards.py" /tmp/all990-trees.jsonl work/E107Direct --shards 20 --only-shard "$S"
           export LEAN_PATH="$PWD/work/.lake/build/lib/lean:$(lean --print-libdir)"
@@ -192,8 +193,9 @@ jobs:
             cp "all-oleans/e107-rup-shard-$s/RupShard$s.olean" formal/.lake/build/lib/lean/E107Direct/
             cat "all-oleans/e107-rup-shard-$s/RupShard$s.sha256" >> evidence/shards.sha256
           done
+          python3 "$SRC/formula_to_txt.py" "$SEARCH/formula.json" /tmp/formula_sorted.txt
           g++ -O3 -std=c++20 "$SRC/decode_all990.cpp" -o /tmp/decode_all990
-          /tmp/decode_all990 "$SEARCH/formula.json" "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
+          /tmp/decode_all990 /tmp/formula_sorted.txt "$SEARCH/all990-preorder.bin" /tmp/all990-trees.jsonl
           python3 "$SRC/gen_rup_shards.py" /tmp/all990-trees.jsonl formal/E107Direct --shards 20 --emit-result
           cd formal
           lake exe cache get
